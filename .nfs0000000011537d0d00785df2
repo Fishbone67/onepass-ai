@@ -5,6 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OnePass AI — One API for Every Major LLM</title>
 <meta name="description" content="OnePass AI aggregates GPT, Claude, Gemini, DeepSeek and more into one API: unified billing, automatic failover, pay-as-you-go. Save up to 50% on model costs.">
+<meta name="keywords" content="LLM API, unified AI API, GPT API, Claude API, Gemini API, DeepSeek API, cheap LLM API, AI model aggregator, OpenAI alternative, pay-as-you-go AI">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OnePass AI">
+<meta property="og:title" content="OnePass AI — One API for Every Major LLM">
+<meta property="og:description" content="Access GPT, Claude, Gemini, DeepSeek and 400+ models through one API. Unified billing, automatic failover, pay-as-you-go. Save up to 50%.">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OnePass AI — One API for Every Major LLM">
+<meta name="twitter:description" content="One API for GPT, Claude, Gemini, DeepSeek and more. Pay as you go, save up to 50%.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "OnePass AI",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Web",
+  "description": "Unified API gateway for 400+ large language models including GPT, Claude, Gemini and DeepSeek. Pay-as-you-go billing with automatic failover.",
+  "offers": {
+    "@type": "Offer",
+    "price": "5.00",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
 <style>
 :root{--bg:#0b0f1a;--panel:#131a2b;--panel2:#1a2338;--line:#26304a;--txt:#e8eef7;--dim:#8b96ad;
   --acc:#5b8cff;--acc2:#22d3ee;--grad:linear-gradient(135deg,#5b8cff,#22d3ee);--ok:#34d17b;--gold:#f5c542}
