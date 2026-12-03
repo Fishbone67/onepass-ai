@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OnePass AI — すべての主要LLMをひとつのAPIで</title>
-<meta name="description" content="OnePass AI は GPT、Claude、Gemini、DeepSeek などをひとつの API に集約：統合請求、自動フェイルオーバー、従量課金。モデルコストを最大 50% 削減。">
-<meta name="keywords" content="LLM API, unified AI API, GPT API, Claude API, Gemini API, DeepSeek API, cheap LLM API, AI model aggregator, pay-as-you-go AI">
+<title>OnePass AI — 200以上のオープンモデルをひとつのAPIキーで</title>
+<meta name="description" content="OnePass AI は、DeepSeek、Qwen、Llama、GLM、Kimi など 200 以上のオープンモデルをひとつの API キーで利用できます。PayPal で支払うとキーは即時発行、クレジットは無期限——国際カードは不要です。">
+<meta name="keywords" content="LLM API, unified AI API, DeepSeek API, Qwen API, Llama API, GLM API, Kimi API, open model API, pay-as-you-go AI, OnePass AI">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://fishbone67.github.io/onepass-ai/ja/">
 <link rel="alternate" hreflang="en" href="https://fishbone67.github.io/onepass-ai/ja">
@@ -21,12 +21,12 @@
 <link rel="alternate" hreflang="x-default" href="https://fishbone67.github.io/onepass-ai/ja">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OnePass AI">
-<meta property="og:title" content="OnePass AI — すべての主要LLMをひとつのAPIで">
-<meta property="og:description" content="GPT、Claude、Gemini、DeepSeek など 400 以上のモデルに 1 つの API でアクセス。統合請求、自動フェイルオーバー、従量課金。最大 50% お得。">
+<meta property="og:title" content="OnePass AI — 200以上のオープンモデルをひとつのAPIキーで">
+<meta property="og:description" content="DeepSeek、Qwen、Llama、GLM、Kimi など 200 以上のオープンモデルをひとつの API キーで。PayPal 決済、即時発行、クレジット無期限。">
 <meta property="og:url" content="https://fishbone67.github.io/onepass-ai/ja/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="OnePass AI — すべての主要LLMをひとつのAPIで">
-<meta name="twitter:description" content="GPT、Claude、Gemini、DeepSeek などを 1 つの API で。従量課金で最大 50% 節約。">
+<meta name="twitter:title" content="OnePass AI — 200以上のオープンモデルをひとつのAPIキーで">
+<meta name="twitter:description" content="DeepSeek、Qwen、Llama など 200 以上のオープンモデルをひとつの API キーで。即時発行、従量課金。">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,10 +34,10 @@
   "name": "OnePass AI",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Web",
-  "description": "OnePass AI は GPT、Claude、Gemini、DeepSeek などをひとつの API に集約：統合請求、自動フェイルオーバー、従量課金。モデルコストを最大 50% 削減。",
+  "description": "OnePass AI は、DeepSeek、Qwen、Llama、GLM、Kimi など 200 以上のオープンモデルをひとつの API キーで利用できます。PayPal で支払うとキーは即時発行、クレジットは無期限——国際カードは不要です。",
   "offers": {
     "@type": "Offer",
-    "price": "5.00",
+    "price": "10.00",
     "priceCurrency": "USD"
   }
 }
@@ -135,11 +135,11 @@ footer a:hover{color:var(--acc)}
 
 <header>
   <div class="wrap">
-    <span class="pill">⚡ 1 つの API キーで主要 LLM すべてに対応</span>
-    <h1>モデルごとのアカウント管理はもう不要。<br><span>1 つのエンドポイント。すべてのモデル。</span></h1>
-    <p class="sub">OnePass AI は GPT、Claude、Gemini、DeepSeek、Qwen などを 1 つの API に集約：統合請求、自動フェイルオーバー、従量課金。開発者の結合作業を減らし、モデルコストを最大 50% 削減します。</p>
-    <a href="#pricing" class="btn btn-grad">無料で開始 — 5 万トークン</a>
-    <a href="#calc" class="btn btn-ghost">節約額を計算する</a>
+    <span class="pill">⚡ ひとつの API キー · 200以上のオープンモデル</span>
+    <h1>登録作業やカード手配ともうお別れ。<br><span>ひとつのキーで、200以上のモデル。</span></h1>
+    <p class="sub">OnePass AI は、DeepSeek、Qwen、Llama、GLM、Kimi など 200 以上のオープンモデルをひとつの API キーで呼び出せます。PayPal で支払えば数分でキーを取得でき、クレジットは無期限——国際カードは不要です。</p>
+    <a href="#pricing" class="btn btn-grad">クレジット購入 — $10 から</a>
+    <a href="#calc" class="btn btn-ghost">利用量を見積もる</a>
   </div>
 </header>
 
@@ -155,21 +155,15 @@ footer a:hover{color:var(--acc)}
 <section id="calc" style="background:var(--panel)">
   <div class="wrap">
     <span class="kicker">コスト計算機</span>
-    <h2>OnePass AI でどれくらい節約できる？</h2>
+    <h2>月額コストを見積もる</h2>
     <div class="calc">
-      <label>アプリケーションの種類</label>
-      <select id="cType">
-        <option value="chat">チャットボット / カスタマーサポート（会話多め）</option>
-        <option value="agent">AI エージェント / 自動化（ツール呼び出し多め）</option>
-        <option value="gen">コンテンツ生成 / 一括ライティング（長文）</option>
-      </select>
       <label>月間呼び出し数（万回単位）</label>
       <input id="cVol" type="number" min="1" value="10">
       <label>1 回あたりの平均入力+出力トークン（千単位）</label>
       <input id="cTok" type="number" min="1" value="2">
       <div class="out">
-        <div><b id="oDirect">$--</b><span>ベンダー直接 · 月額推定</span></div>
-        <div><b id="oOne">$--</b><span>OnePass AI 経由 · 月額推定</span></div>
+        <div><b id="oDirect">$--</b><span>あなたの月間利用量</span></div>
+        <div><b id="oOne">$--</b><span>推定月額コスト</span></div>
       </div>
       <div class="save" id="oSave"></div>
     </div>
@@ -183,12 +177,12 @@ footer a:hover{color:var(--acc)}
     <div class="price-grid">
       <div class="plan">
         <h3>スターター</h3><div class="price">$0</div>
-        <ul><li>登録で 5 万トークン無料</li><li>主要モデルをすべて収録</li><li>標準の同時実行</li><li>コミュニティサポート</li></ul>
-        <button class="btn btn-ghost" style="width:100%" onclick="toast('アーリーアクセスに追加（デモ）')">無料で始める</button>
+        <ul><li>$6 分の API クレジット</li><li>200以上の全モデル対応</li><li>クレジットは無期限</li><li>即時発行</li></ul>
+        <button class="btn btn-ghost" style="width:100%" onclick="toast('アーリーアクセスに追加（デモ）')">今すぐ購入</button>
       </div>
       <div class="plan hot">
         <h3>従量課金</h3><div class="price">チャージ<small>使った分だけ支払い</small></div>
-        <ul><li>ベンダー定価の 30〜50% 引から</li><li>自動フェイルオーバーでダウンタイムゼロ</li><li>使用レポートと予算アラート</li><li>請求書と明細</li></ul>
+        <ul><li>$10〜$100 のクレジットパック</li><li>記載のモデルレートで消費</li><li>OpenAI SDK 互換</li><li>メールサポート</li></ul>
         <button class="btn btn-grad" style="width:100%" onclick="toast('チャージは近日オープン（デモ）')">チャージする</button>
       </div>
       <div class="plan">
@@ -205,7 +199,7 @@ footer a:hover{color:var(--acc)}
     <span class="kicker">よくある質問</span>
     <h2>気になるポイント</h2>
     <div class="faq">
-      <details><summary>なぜ OnePass AI は直接契約より安いの？</summary><p>各チャネルの大口クォータと無料枠の容量をプールし、同等モデル間でインテリジェントにルーティングすることで、削減分をお客様にお渡しします。</p></details><details><summary>モデルがダウンしたら？</summary><p>気づかないレベルです。リクエストは自動で同等のバックアップモデルにフェイルオーバーし、サービスは動き続けます。</p></details><details><summary>データは安全？</summary><p>デフォルトではリクエスト内容を保存しません。呼び出し回数やレイテンシなどの計測データのみです。エンタープライズプランではプライベート導入や監査ログも選択できます。</p></details><details><summary>導入方法は？</summary><p>OpenAI API 互換です。base_url を OnePass AI に向けて、キーを差し込むだけ。既存のコードがほぼ無変更で動きます。</p></details>
+      <details><summary>直接契約ではなく OnePass AI で買う理由は？</summary><p>OnePass AI は PayPal 決済に対応——国際クレジットカードは不要です。クレジットを購入して数分で API キーを受け取り、OpenAI 互換のエンドポイントひとつで 200 以上のオープンモデルを呼び出せます。</p></details><details><summary>利用中のモデルが落ちたら？</summary><p>キーはそのまま使えます。同じモデルを複数プロバイダーでルーティングし、カタログも最新に保つため、一部の障害でもサービスは止まりません。</p></details><details><summary>データは安全ですか？</summary><p>既定ではリクエスト内容を保存せず、呼び出し回数やレイテンシなどの計測データのみ記録します。エンタープライズプランではプライベートデプロイや監査ログも選択できます。</p></details><details><summary>組み込み方は？</summary><p>OpenAI API 互換です。base_url を OnePass AI に向けてキーを設定すれば、既存のコードがほぼそのまま動きます。</p></details>
     </div>
   </div>
 </section>
@@ -221,12 +215,12 @@ function toast(t){const e=document.getElementById('toast');e.textContent=t;e.cla
 document.getElementById('langSel').addEventListener('change',function(){location.href='../'+''.concat(this.value==='en'?'':this.value+'/')});
 /* Model wall: vendor list prices checked 2026-12-04; shown in USD, subject to vendor live pricing */
 const MODELS=[
- {n:"GPT シリーズ",d:"OpenAI の旗艦、総合推論力は最強",in:"$2.50 / 100万入力 (GPT-4o)",out:"$10 / 100万出力",fit:"複雑な推論、コード、エージェント"},
- {n:"Claude シリーズ",d:"長文コンテキストとコードに強い",in:"$3 / 100万入力 (Sonnet)",out:"$15 / 100万出力",fit:"長文書分析、プログラミング"},
- {n:"Gemini シリーズ",d:"超長コンテキストのマルチモーダル",in:"$0.30–1.25 / 100万入力 (Flash / Pro)",out:"$2.50–10 / 100万出力",fit:"画像+テキスト、超長入力"},
- {n:"DeepSeek",d:"コスパNo.1",in:"入力 $0.14 / 100万から",out:"出力 $0.28 / 100万から",fit:"日常チャット、バッチ処理"},
- {n:"Qwen",d:"多言語性能が安定",in:"入力 $0.12 / 100万から",out:"出力 $0.30 / 100万から",fit:"多言語対応、コンテンツ生成"},
- {n:"Llama / オープンソース",d:"プライベート導入に最適",in:"導入ごとに価格設定",out:"導入ごとに価格設定",fit:"機微データ、カスタム構築"}
+ {n:"DeepSeek V3.1",d:"コスパ最高峰",in:"入力 $0.25 / 100万",out:"出力 $0.95 / 100万",fit:"日常チャット、バッチ処理"},
+ {n:"Qwen Plus",d:"安定の多言語性能",in:"入力 $0.26 / 100万",out:"出力 $0.78 / 100万",fit:"多言語対応、コンテンツ生成"},
+ {n:"GLM 4.6",d:"エージェントとコードに強い",in:"入力 $0.30 / 100万",out:"出力 $0.90 / 100万",fit:"エージェント、ツール呼び出し、コード"},
+ {n:"Llama 3.3 70B",d:"オープンソースの主力",in:"入力 $0.59 / 100万",out:"出力 $0.79 / 100万",fit:"汎用、セルフホスト同等"},
+ {n:"Kimi K2",d:"長コンテキストのエージェント型",in:"入力 $0.63 / 100万",out:"出力 $3.50 / 100万",fit:"長文書、エージェント業務"},
+ {n:"MiniMax M2",d:"高速で効率的な推論",in:"入力 $0.60 / 100万",out:"出力 $1.80 / 100万",fit:"チャット、下書き、要約"}
 ];
 const chips=document.getElementById('modelChips'),info=document.getElementById('modelInfo');
 MODELS.forEach((m,i)=>{
@@ -234,21 +228,20 @@ MODELS.forEach((m,i)=>{
   c.onclick=()=>{document.querySelectorAll('.mchip').forEach(x=>x.classList.remove('on'));c.classList.add('on');show(i)};
   chips.appendChild(c);
 });
-function show(i){const m=MODELS[i];info.innerHTML=`<b>${m.n}</b> — ${m.d}<div class="row"><span>入力価格</span><span>${m.in}</span></div><div class="row"><span>出力価格</span><span>${m.out}</span></div><div class="row"><span>こんな用途に</span><span>${m.fit}</span></div><div class="row"><span>フェイルオーバー</span><span>自動バックアップ ✓</span></div>`}
+function show(i){const m=MODELS[i];info.innerHTML=`<b>${m.n}</b> — ${m.d}<div class="row"><span>入力価格</span><span>${m.in}</span></div><div class="row"><span>出力価格</span><span>${m.out}</span></div><div class="row"><span>こんな用途に</span><span>${m.fit}</span></div><div class="row"><span>課金方式</span><span>トークン単位の従量課金 ✓</span></div>`}
 show(0);
-/* Calculator: direct = GPT-4o vendor list ($2.50 in / $10 out per 1M tokens), 3:1 input-output mix; OnePass = discount by app type */
-const IN_P=2.50, OUT_P=10.0;
-const DISC={chat:.6,agent:.65,gen:.5};
+/* Calculator: single-side estimate using DeepSeek-class rates ($0.25 in / $0.95 out per 1M tokens), 3:1 input-output mix */
+const IN_P=0.25, OUT_P=0.95;
 function calc(){
   const t=+document.getElementById('cVol').value||0, k=+document.getElementById('cTok').value||0;
-  const disc=DISC[document.getElementById('cType').value];
-  const direct=t*10000*k*1000*(0.75*IN_P+0.25*OUT_P)/1e6;
-  const ours=direct*disc;
-  document.getElementById('oDirect').textContent='$'+direct.toLocaleString('en-US',{maximumFractionDigits:0});
-  document.getElementById('oOne').textContent='$'+ours.toLocaleString('en-US',{maximumFractionDigits:0});
-  document.getElementById('oSave').textContent='GPT-4o のベンダー定価に基づく推定 · 実課金接続後は実際の請求額が適用されます';
+  const tokens=t*10000*k*1000;
+  const cost=tokens*(0.75*IN_P+0.25*OUT_P)/1e6;
+  const usage=tokens>=1e6?(tokens/1e6).toLocaleString('en-US',{maximumFractionDigits:1})+'M':tokens.toLocaleString('en-US');
+  document.getElementById('oDirect').textContent=usage;
+  document.getElementById('oOne').textContent='$'+cost.toLocaleString('en-US',{maximumFractionDigits:2});
+  document.getElementById('oSave').textContent='DeepSeek クラスのレート（100万トークンあたり入力 $0.25 / 出力 $0.95）、入出力比 3:1 で試算。実際のコストは利用モデルにより異なります。';
 }
-['cType','cVol','cTok'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
+['cVol','cTok'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
 calc();
 </script>
 </body>

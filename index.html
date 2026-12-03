@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OnePass AI — One API for Every Major LLM</title>
-<meta name="description" content="OnePass AI aggregates GPT, Claude, Gemini, DeepSeek and more into one API: unified billing, automatic failover, pay-as-you-go. Save up to 50% on model costs.">
-<meta name="keywords" content="LLM API, unified AI API, GPT API, Claude API, Gemini API, DeepSeek API, cheap LLM API, AI model aggregator, pay-as-you-go AI">
+<title>OnePass AI — One API Key for 200+ Open Models</title>
+<meta name="description" content="OnePass AI gives you one API key for DeepSeek, Qwen, Llama, GLM, Kimi and 200+ more open models. Pay with PayPal, get your key instantly, credits never expire — no international card needed.">
+<meta name="keywords" content="LLM API, unified AI API, DeepSeek API, Qwen API, Llama API, GLM API, Kimi API, open model API, pay-as-you-go AI, OnePass AI">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://fishbone67.github.io/onepass-ai/">
 <link rel="alternate" hreflang="en" href="https://fishbone67.github.io/onepass-ai">
@@ -21,12 +21,12 @@
 <link rel="alternate" hreflang="x-default" href="https://fishbone67.github.io/onepass-ai">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OnePass AI">
-<meta property="og:title" content="OnePass AI — One API for Every Major LLM">
-<meta property="og:description" content="Access GPT, Claude, Gemini, DeepSeek and 400+ models through one API. Unified billing, automatic failover, pay-as-you-go. Save up to 50%.">
+<meta property="og:title" content="OnePass AI — One API Key for 200+ Open Models">
+<meta property="og:description" content="One API key for DeepSeek, Qwen, Llama, GLM, Kimi and 200+ open models. PayPal checkout, instant delivery, credits never expire.">
 <meta property="og:url" content="https://fishbone67.github.io/onepass-ai/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="OnePass AI — One API for Every Major LLM">
-<meta name="twitter:description" content="One API for GPT, Claude, Gemini, DeepSeek and more. Pay as you go, save up to 50%.">
+<meta name="twitter:title" content="OnePass AI — One API Key for 200+ Open Models">
+<meta name="twitter:description" content="One API key for DeepSeek, Qwen, Llama and 200+ open models. Instant delivery, pay as you go.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,10 +34,10 @@
   "name": "OnePass AI",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Web",
-  "description": "OnePass AI aggregates GPT, Claude, Gemini, DeepSeek and more into one API: unified billing, automatic failover, pay-as-you-go. Save up to 50% on model costs.",
+  "description": "OnePass AI gives you one API key for DeepSeek, Qwen, Llama, GLM, Kimi and 200+ more open models. Pay with PayPal, get your key instantly, credits never expire — no international card needed.",
   "offers": {
     "@type": "Offer",
-    "price": "5.00",
+    "price": "10.00",
     "priceCurrency": "USD"
   }
 }
@@ -135,11 +135,11 @@ footer a:hover{color:var(--acc)}
 
 <header>
   <div class="wrap">
-    <span class="pill">⚡ One API Key for Every Major LLM</span>
-    <h1>Stop juggling model accounts.<br><span>One endpoint. Every model.</span></h1>
-    <p class="sub">OnePass AI brings GPT, Claude, Gemini, DeepSeek, Qwen and more into a single API: unified billing, automatic failover, pay-as-you-go. Less plumbing for developers, up to 50% lower model costs.</p>
-    <a href="#pricing" class="btn btn-grad">Start Free — 50K Tokens</a>
-    <a href="#calc" class="btn btn-ghost">Calculate Your Savings</a>
+    <span class="pill">⚡ One API Key · 200+ Open Models</span>
+    <h1>Stop wrestling with signups and cards.<br><span>One key. 200+ models.</span></h1>
+    <p class="sub">OnePass AI gives you a single API key for DeepSeek, Qwen, Llama, GLM, Kimi and 200+ more open models. Pay with PayPal, get your key in minutes, and your credits never expire — no international card required.</p>
+    <a href="#pricing" class="btn btn-grad">Get Credits — from $10</a>
+    <a href="#calc" class="btn btn-ghost">Estimate your usage</a>
   </div>
 </header>
 
@@ -155,21 +155,15 @@ footer a:hover{color:var(--acc)}
 <section id="calc" style="background:var(--panel)">
   <div class="wrap">
     <span class="kicker">Cost Calculator</span>
-    <h2>How much would OnePass AI save you?</h2>
+    <h2>Estimate your monthly cost</h2>
     <div class="calc">
-      <label>Your application type</label>
-      <select id="cType">
-        <option value="chat">Chatbot / customer support (conversation-heavy)</option>
-        <option value="agent">AI agents / automation (tool-call heavy)</option>
-        <option value="gen">Content generation / batch copywriting (long-form)</option>
-      </select>
       <label>Monthly calls (10k calls)</label>
       <input id="cVol" type="number" min="1" value="10">
       <label>Avg input + output tokens per call (thousands)</label>
       <input id="cTok" type="number" min="1" value="2">
       <div class="out">
-        <div><b id="oDirect">$--</b><span>Direct from vendor · est. monthly</span></div>
-        <div><b id="oOne">$--</b><span>Via OnePass AI · est. monthly</span></div>
+        <div><b id="oDirect">$--</b><span>Your monthly usage</span></div>
+        <div><b id="oOne">$--</b><span>Estimated monthly cost</span></div>
       </div>
       <div class="save" id="oSave"></div>
     </div>
@@ -183,12 +177,12 @@ footer a:hover{color:var(--acc)}
     <div class="price-grid">
       <div class="plan">
         <h3>Starter</h3><div class="price">$0</div>
-        <ul><li>50K free tokens on signup</li><li>All major models included</li><li>Standard concurrency</li><li>Community support</li></ul>
-        <button class="btn btn-ghost" style="width:100%" onclick="toast('Added to early access (demo)')">Start Free</button>
+        <ul><li>$6 in API credits</li><li>All 200+ models included</li><li>Credits never expire</li><li>Instant delivery</li></ul>
+        <button class="btn btn-ghost" style="width:100%" onclick="toast('Added to early access (demo)')">Buy Now</button>
       </div>
       <div class="plan hot">
         <h3>Pay-as-you-go</h3><div class="price">Top-up<small>only pay for what you use</small></div>
-        <ul><li>From 30–50% off vendor list price</li><li>Automatic failover, zero downtime</li><li>Usage reports & budget alerts</li><li>Invoices & statements</li></ul>
+        <ul><li>Credit packs from $10 to $100</li><li>Spend at listed model rates</li><li>Works with the OpenAI SDK</li><li>Email support</li></ul>
         <button class="btn btn-grad" style="width:100%" onclick="toast('Top-up opens soon (demo)')">Add Credits</button>
       </div>
       <div class="plan">
@@ -205,7 +199,7 @@ footer a:hover{color:var(--acc)}
     <span class="kicker">FAQ</span>
     <h2>You might be wondering</h2>
     <div class="faq">
-      <details><summary>How can OnePass AI be cheaper than going direct?</summary><p>We pool bulk quotas and free-tier capacity across channels and route intelligently between equivalent models, passing the savings on to you.</p></details><details><summary>What happens when a model goes down?</summary><p>Nothing you will notice. Requests automatically fail over to an equivalent backup model, so your service keeps running.</p></details><details><summary>Is my data safe?</summary><p>By default we do not store request content — only metering data such as call counts and latency. Enterprise plans can opt into private deployment and audit logs.</p></details><details><summary>How do I integrate?</summary><p>We are OpenAI-API compatible: point your base_url at OnePass AI, drop in your key, and existing code works with almost zero changes.</p></details>
+      <details><summary>Why buy from OnePass AI instead of signing up directly?</summary><p>OnePass AI works with PayPal — no international credit card needed. Buy credits, get your API key in minutes, and start calling 200+ open models through one OpenAI-compatible endpoint.</p></details><details><summary>What if a model I rely on goes down?</summary><p>Your key keeps working. We route across multiple providers for the same model and keep the catalog up to date, so a single provider outage doesn't leave you stranded.</p></details><details><summary>Is my data safe?</summary><p>By default we do not store request content — only metering data such as call counts and latency. Enterprise plans can opt into private deployment and audit logs.</p></details><details><summary>How do I integrate?</summary><p>We are OpenAI-API compatible: point your base_url at OnePass AI, drop in your key, and existing code works with almost zero changes.</p></details>
     </div>
   </div>
 </section>
@@ -221,12 +215,12 @@ function toast(t){const e=document.getElementById('toast');e.textContent=t;e.cla
 document.getElementById('langSel').addEventListener('change',function(){location.href=''+''.concat(this.value==='en'?'':this.value+'/')});
 /* Model wall: vendor list prices checked 2026-12-04; shown in USD, subject to vendor live pricing */
 const MODELS=[
- {n:"GPT Series",d:"OpenAI flagship, strongest general reasoning",in:"$2.50 / 1M in (GPT-4o)",out:"$10 / 1M out",fit:"Complex reasoning, code, agents"},
- {n:"Claude Series",d:"Excels at long context and code",in:"$3 / 1M in (Sonnet)",out:"$15 / 1M out",fit:"Long-document analysis, coding"},
- {n:"Gemini Series",d:"Multimodal with ultra-long context",in:"$0.30–1.25 / 1M in (Flash / Pro)",out:"$2.50–10 / 1M out",fit:"Image+text, very long inputs"},
- {n:"DeepSeek",d:"Best value per dollar",in:"from $0.14 / 1M in",out:"from $0.28 / 1M out",fit:"Everyday chat, batch jobs"},
- {n:"Qwen",d:"Reliable multilingual performance",in:"from $0.12 / 1M in",out:"from $0.30 / 1M out",fit:"Multilingual support, content gen"},
- {n:"Llama / Open Source",d:"Preferred for private deployment",in:"Priced per deployment",out:"Priced per deployment",fit:"Data-sensitive, custom builds"}
+ {n:"DeepSeek V3.1",d:"Best value per dollar",in:"$0.25 / 1M in",out:"$0.95 / 1M out",fit:"Everyday chat, batch jobs"},
+ {n:"Qwen Plus",d:"Reliable multilingual performance",in:"$0.26 / 1M in",out:"$0.78 / 1M out",fit:"Multilingual support, content gen"},
+ {n:"GLM 4.6",d:"Strong at agents and coding",in:"$0.30 / 1M in",out:"$0.90 / 1M out",fit:"Agents, tool calls, code"},
+ {n:"Llama 3.3 70B",d:"The open-source workhorse",in:"$0.59 / 1M in",out:"$0.79 / 1M out",fit:"General purpose, self-hosted parity"},
+ {n:"Kimi K2",d:"Long-context agentic model",in:"$0.63 / 1M in",out:"$3.50 / 1M out",fit:"Long documents, agentic tasks"},
+ {n:"MiniMax M2",d:"Fast, efficient reasoning",in:"$0.60 / 1M in",out:"$1.80 / 1M out",fit:"Chat, drafting, summarization"}
 ];
 const chips=document.getElementById('modelChips'),info=document.getElementById('modelInfo');
 MODELS.forEach((m,i)=>{
@@ -234,21 +228,20 @@ MODELS.forEach((m,i)=>{
   c.onclick=()=>{document.querySelectorAll('.mchip').forEach(x=>x.classList.remove('on'));c.classList.add('on');show(i)};
   chips.appendChild(c);
 });
-function show(i){const m=MODELS[i];info.innerHTML=`<b>${m.n}</b> — ${m.d}<div class="row"><span>Input price</span><span>${m.in}</span></div><div class="row"><span>Output price</span><span>${m.out}</span></div><div class="row"><span>Best for</span><span>${m.fit}</span></div><div class="row"><span>Failover</span><span>Automatic backup ✓</span></div>`}
+function show(i){const m=MODELS[i];info.innerHTML=`<b>${m.n}</b> — ${m.d}<div class="row"><span>Input price</span><span>${m.in}</span></div><div class="row"><span>Output price</span><span>${m.out}</span></div><div class="row"><span>Best for</span><span>${m.fit}</span></div><div class="row"><span>Billing</span><span>Pay per token ✓</span></div>`}
 show(0);
-/* Calculator: direct = GPT-4o vendor list ($2.50 in / $10 out per 1M tokens), 3:1 input-output mix; OnePass = discount by app type */
-const IN_P=2.50, OUT_P=10.0;
-const DISC={chat:.6,agent:.65,gen:.5};
+/* Calculator: single-side estimate using DeepSeek-class rates ($0.25 in / $0.95 out per 1M tokens), 3:1 input-output mix */
+const IN_P=0.25, OUT_P=0.95;
 function calc(){
   const t=+document.getElementById('cVol').value||0, k=+document.getElementById('cTok').value||0;
-  const disc=DISC[document.getElementById('cType').value];
-  const direct=t*10000*k*1000*(0.75*IN_P+0.25*OUT_P)/1e6;
-  const ours=direct*disc;
-  document.getElementById('oDirect').textContent='$'+direct.toLocaleString('en-US',{maximumFractionDigits:0});
-  document.getElementById('oOne').textContent='$'+ours.toLocaleString('en-US',{maximumFractionDigits:0});
-  document.getElementById('oSave').textContent='Estimate based on GPT-4o vendor list pricing · actual billing applies once live billing is connected';
+  const tokens=t*10000*k*1000;
+  const cost=tokens*(0.75*IN_P+0.25*OUT_P)/1e6;
+  const usage=tokens>=1e6?(tokens/1e6).toLocaleString('en-US',{maximumFractionDigits:1})+'M':tokens.toLocaleString('en-US');
+  document.getElementById('oDirect').textContent=usage;
+  document.getElementById('oOne').textContent='$'+cost.toLocaleString('en-US',{maximumFractionDigits:2});
+  document.getElementById('oSave').textContent='Based on DeepSeek-class rates ($0.25 in / $0.95 out per 1M tokens), 3:1 input-output mix. Actual cost depends on the models you use.';
 }
-['cType','cVol','cTok'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
+['cVol','cTok'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
 calc();
 </script>
 </body>

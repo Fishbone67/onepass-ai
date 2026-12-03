@@ -390,6 +390,273 @@ T["fr"] = dict(
  toast1="Vous êtes sur la liste d'accès anticipé (démo)", toast2="Ajouté à l'accès anticipé (démo)", toast3="La recharge ouvre bientôt (démo)", toast4="Noté — nous vous contacterons (démo)",
 )
 
+# ---- accuracy overrides (2026-12-04): real catalog ~289 models via OpenRouter; GPT/Claude/Gemini NOT available (billing-region restriction).
+# Real per-token rates pulled from OpenRouter API 2026-12-04. No fake "save 50%" claims — value prop is convenience (PayPal, instant key, no international card).
+OVERRIDE = {
+"en": dict(
+ title="OnePass AI — One API Key for 200+ Open Models",
+ desc="OnePass AI gives you one API key for DeepSeek, Qwen, Llama, GLM, Kimi and 200+ more open models. Pay with PayPal, get your key instantly, credits never expire — no international card needed.",
+ ogdesc="One API key for DeepSeek, Qwen, Llama, GLM, Kimi and 200+ open models. PayPal checkout, instant delivery, credits never expire.",
+ twdesc="One API key for DeepSeek, Qwen, Llama and 200+ open models. Instant delivery, pay as you go.",
+ pill="⚡ One API Key · 200+ Open Models",
+ h1a="Stop wrestling with signups and cards.", h1b="One key. 200+ models.",
+ sub="OnePass AI gives you a single API key for DeepSeek, Qwen, Llama, GLM, Kimi and 200+ more open models. Pay with PayPal, get your key in minutes, and your credits never expire — no international card required.",
+ btn1="Get Credits — from $10", btn2="Estimate your usage",
+ lbl_fail="Billing", fail_val="Pay per token ✓",
+ m=[["DeepSeek V3.1","Best value per dollar","$0.25 / 1M in","$0.95 / 1M out","Everyday chat, batch jobs"],
+    ["Qwen Plus","Reliable multilingual performance","$0.26 / 1M in","$0.78 / 1M out","Multilingual support, content gen"],
+    ["GLM 4.6","Strong at agents and coding","$0.30 / 1M in","$0.90 / 1M out","Agents, tool calls, code"],
+    ["Llama 3.3 70B","The open-source workhorse","$0.59 / 1M in","$0.79 / 1M out","General purpose, self-hosted parity"],
+    ["Kimi K2","Long-context agentic model","$0.63 / 1M in","$3.50 / 1M out","Long documents, agentic tasks"],
+    ["MiniMax M2","Fast, efficient reasoning","$0.60 / 1M in","$1.80 / 1M out","Chat, drafting, summarization"]],
+ h2_calc="Estimate your monthly cost",
+ out_direct="Your monthly usage", out_one="Estimated monthly cost",
+ save_note="Based on DeepSeek-class rates ($0.25 in / $0.95 out per 1M tokens), 3:1 input-output mix. Actual cost depends on the models you use.",
+ p1name="Starter", p1f=["$6 in API credits","All 200+ models included","Credits never expire","Instant delivery"], b1="Buy Now",
+ p2f=["Credit packs from $10 to $100","Spend at listed model rates","Works with the OpenAI SDK","Email support"],
+ faq=[["Why buy from OnePass AI instead of signing up directly?","OnePass AI works with PayPal — no international credit card needed. Buy credits, get your API key in minutes, and start calling 200+ open models through one OpenAI-compatible endpoint."],
+      ["What if a model I rely on goes down?","Your key keeps working. We route across multiple providers for the same model and keep the catalog up to date, so a single provider outage doesn't leave you stranded."],
+      ["Is my data safe?","By default we do not store request content — only metering data such as call counts and latency. Enterprise plans can opt into private deployment and audit logs."],
+      ["How do I integrate?","We are OpenAI-API compatible: point your base_url at OnePass AI, drop in your key, and existing code works with almost zero changes."]],
+),
+"zh": dict(
+ title="OnePass AI — 一个 Key，接入 200+ 开源模型",
+ desc="OnePass AI 为你提供一把 API Key，调用 DeepSeek、Qwen、Llama、GLM、Kimi 等 200+ 主流开源模型。支持 PayPal 付款，Key 即时到账，额度永不过期——无需国际信用卡。",
+ ogdesc="一把 API Key 调用 DeepSeek、Qwen、Llama、GLM、Kimi 等 200+ 开源模型。PayPal 付款、即时发货、额度永不过期。",
+ twdesc="一把 API Key 接入 DeepSeek、Qwen、Llama 等 200+ 开源模型。即时发货，按量付费。",
+ pill="⚡ 一把 API Key · 200+ 开源模型",
+ h1a="别再折腾注册和国际卡了。", h1b="一个 Key，200+ 模型。",
+ sub="OnePass AI 为你提供一把 API Key，即可调用 DeepSeek、Qwen、Llama、GLM、Kimi 等 200+ 主流开源模型。PayPal 付款，几分钟拿到 Key，额度永不过期——不需要国际信用卡。",
+ btn1="购买额度 — $10 起", btn2="估算你的用量",
+ lbl_fail="计费方式", fail_val="按 Token 计费 ✓",
+ m=[["DeepSeek V3.1","性价比之王","$0.25 / 百万输入","$0.95 / 百万输出","日常对话、批量任务"],
+    ["Qwen Plus","多语言表现稳定","$0.26 / 百万输入","$0.78 / 百万输出","多语言支持、内容生成"],
+    ["GLM 4.6","智能体与代码见长","$0.30 / 百万输入","$0.90 / 百万输出","智能体、工具调用、编程"],
+    ["Llama 3.3 70B","开源主力模型","$0.59 / 百万输入","$0.79 / 百万输出","通用场景、自托管对等"],
+    ["Kimi K2","长上下文智能体模型","$0.63 / 百万输入","$3.50 / 百万输出","长文档、智能体任务"],
+    ["MiniMax M2","快速高效推理","$0.60 / 百万输入","$1.80 / 百万输出","聊天、起草、摘要"]],
+ h2_calc="估算你的每月成本",
+ out_direct="你的每月用量", out_one="预计每月成本",
+ save_note="基于 DeepSeek 级模型费率（百万 Token 输入 $0.25 / 输出 $0.95）、输入输出 3:1 估算。实际成本取决于你调用的模型。",
+ p1name="入门包", p1f=["$6 API 额度","包含全部 200+ 模型","额度永不过期","即时发货"], b1="立即购买",
+ p2f=["额度包 $10 至 $100","按所列模型费率扣费","兼容 OpenAI SDK","邮件支持"],
+ faq=[["为什么不直接去官方注册，要买 OnePass AI？","OnePass AI 支持 PayPal 付款——不需要国际信用卡。购买额度，几分钟拿到 API Key，通过一个兼容 OpenAI 的接口调用 200+ 开源模型。"],
+      ["依赖的模型挂了怎么办？","你的 Key 不受影响。同一模型我们接入多家服务线路并保持目录更新，单一线路故障不会让你陷入停摆。"],
+      ["我的数据安全吗？","默认我们不存储请求内容——只记录调用量、延迟等计量数据。企业版可选私有化部署和审计日志。"],
+      ["怎么接入？","兼容 OpenAI API：把 base_url 指向 OnePass AI，填上你的 Key，现有代码几乎零改动即可运行。"]],
+),
+"es": dict(
+ title="OnePass AI — Una clave de API para más de 200 modelos abiertos",
+ desc="OnePass AI te da una sola clave de API para DeepSeek, Qwen, Llama, GLM, Kimi y más de 200 modelos abiertos. Paga con PayPal, recibe tu clave al instante y los créditos nunca caducan: sin tarjeta internacional.",
+ ogdesc="Una clave de API para DeepSeek, Qwen, Llama, GLM, Kimi y más de 200 modelos abiertos. Pago con PayPal, entrega instantánea, créditos sin caducidad.",
+ twdesc="Una clave de API para DeepSeek, Qwen, Llama y más de 200 modelos abiertos. Entrega instantánea, pago por uso.",
+ pill="⚡ Una clave de API · Más de 200 modelos abiertos",
+ h1a="Deja de pelear con registros y tarjetas.", h1b="Una clave. Más de 200 modelos.",
+ sub="OnePass AI te da una sola clave de API para DeepSeek, Qwen, Llama, GLM, Kimi y más de 200 modelos abiertos. Paga con PayPal, recibe tu clave en minutos y los créditos nunca caducan: no necesitas tarjeta internacional.",
+ btn1="Compra créditos — desde $10", btn2="Estima tu consumo",
+ lbl_fail="Facturación", fail_val="Pago por token ✓",
+ m=[["DeepSeek V3.1","La mejor relación calidad-precio","$0.25 / 1M de entrada","$0.95 / 1M de salida","Chat diario, trabajos por lotes"],
+    ["Qwen Plus","Rendimiento multilingüe confiable","$0.26 / 1M de entrada","$0.78 / 1M de salida","Soporte multilingüe, generación de contenido"],
+    ["GLM 4.6","Fuerte en agentes y código","$0.30 / 1M de entrada","$0.90 / 1M de salida","Agentes, llamadas a herramientas, código"],
+    ["Llama 3.3 70B","El caballo de batalla del código abierto","$0.59 / 1M de entrada","$0.79 / 1M de salida","Uso general, paridad autoalojada"],
+    ["Kimi K2","Modelo agéntico de contexto largo","$0.63 / 1M de entrada","$3.50 / 1M de salida","Documentos largos, tareas agénticas"],
+    ["MiniMax M2","Razonamiento rápido y eficiente","$0.60 / 1M de entrada","$1.80 / 1M de salida","Chat, redacción, resúmenes"]],
+ h2_calc="Estima tu costo mensual",
+ out_direct="Tu consumo mensual", out_one="Costo mensual estimado",
+ save_note="Basado en tarifas de nivel DeepSeek ($0.25 entrada / $0.95 salida por 1M de tokens), mezcla 3:1 entrada-salida. El costo real depende de los modelos que uses.",
+ p1name="Inicial", p1f=["$6 en créditos de API","Todos los más de 200 modelos incluidos","Créditos sin caducidad","Entrega instantánea"], b1="Comprar ahora",
+ p2f=["Paquetes de créditos de $10 a $100","Consume a las tarifas de modelo listadas","Compatible con el SDK de OpenAI","Soporte por correo"],
+ faq=[["¿Por qué comprar en OnePass AI en lugar de registrarse directamente?","OnePass AI funciona con PayPal: no necesitas tarjeta de crédito internacional. Compra créditos, recibe tu clave de API en minutos y llama a más de 200 modelos abiertos desde un endpoint compatible con OpenAI."],
+      ["¿Qué pasa si un modelo que uso se cae?","Tu clave sigue funcionando. Enrutamos entre varios proveedores para el mismo modelo y mantenemos el catálogo al día, así una caída puntual no te deja tirado."],
+      ["¿Mis datos están seguros?","Por defecto no almacenamos el contenido de las solicitudes: solo métricas como número de llamadas y latencia. Los planes empresariales pueden optar por despliegue privado y registros de auditoría."],
+      ["¿Cómo me integro?","Somos compatibles con la API de OpenAI: apunta tu base_url a OnePass AI, agrega tu clave y tu código existente funciona casi sin cambios."]],
+),
+"pt": dict(
+ title="OnePass AI — Uma chave de API para mais de 200 modelos abertos",
+ desc="A OnePass AI te dá uma única chave de API para DeepSeek, Qwen, Llama, GLM, Kimi e mais de 200 modelos abertos. Pague com PayPal, receba sua chave na hora e os créditos nunca expiram: sem cartão internacional.",
+ ogdesc="Uma chave de API para DeepSeek, Qwen, Llama, GLM, Kimi e mais de 200 modelos abertos. Pagamento via PayPal, entrega instantânea, créditos sem expiração.",
+ twdesc="Uma chave de API para DeepSeek, Qwen, Llama e mais de 200 modelos abertos. Entrega instantânea, pagamento por uso.",
+ pill="⚡ Uma chave de API · Mais de 200 modelos abertos",
+ h1a="Pare de sofrer com cadastros e cartões.", h1b="Uma chave. Mais de 200 modelos.",
+ sub="A OnePass AI te dá uma única chave de API para DeepSeek, Qwen, Llama, GLM, Kimi e mais de 200 modelos abertos. Pague com PayPal, receba sua chave em minutos e os créditos nunca expiram — sem precisar de cartão internacional.",
+ btn1="Comprar créditos — a partir de $10", btn2="Estime seu consumo",
+ lbl_fail="Faturamento", fail_val="Pagamento por token ✓",
+ m=[["DeepSeek V3.1","Melhor custo-benefício","$0.25 / 1M de entrada","$0.95 / 1M de saída","Conversas do dia a dia, tarefas em lote"],
+    ["Qwen Plus","Desempenho multilíngue confiável","$0.26 / 1M de entrada","$0.78 / 1M de saída","Suporte multilíngue, geração de conteúdo"],
+    ["GLM 4.6","Forte em agentes e código","$0.30 / 1M de entrada","$0.90 / 1M de saída","Agentes, chamadas de ferramentas, código"],
+    ["Llama 3.3 70B","O cavalo de batalha do código aberto","$0.59 / 1M de entrada","$0.79 / 1M de saída","Uso geral, paridade self-hosted"],
+    ["Kimi K2","Modelo agético de contexto longo","$0.63 / 1M de entrada","$3.50 / 1M de saída","Documentos longos, tarefas agéticas"],
+    ["MiniMax M2","Raciocínio rápido e eficiente","$0.60 / 1M de entrada","$1.80 / 1M de saída","Chat, redação, resumos"]],
+ h2_calc="Estime seu custo mensal",
+ out_direct="Seu consumo mensal", out_one="Custo mensal estimado",
+ save_note="Com base nas tarifas de nível DeepSeek ($0.25 entrada / $0.95 saída por 1M de tokens), mistura 3:1 entrada-saída. O custo real depende dos modelos que você usar.",
+ p1name="Inicial", p1f=["$6 em créditos de API","Todos os mais de 200 modelos incluídos","Créditos sem expiração","Entrega instantânea"], b1="Comprar agora",
+ p2f=["Pacotes de créditos de $10 a $100","Consumo nas tarifas de modelo listadas","Compatível com o SDK da OpenAI","Suporte por e-mail"],
+ faq=[["Por que comprar na OnePass AI em vez de se cadastrar direto?","A OnePass AI aceita PayPal — você não precisa de cartão de crédito internacional. Compre créditos, receba sua chave de API em minutos e chame mais de 200 modelos abertos por um endpoint compatível com a OpenAI."],
+      ["E se um modelo que eu uso sair do ar?","Sua chave continua funcionando. Fazemos roteamento entre vários provedores para o mesmo modelo e mantemos o catálogo atualizado, então uma falha pontual não te deixa na mão."],
+      ["Meus dados estão seguros?","Por padrão não armazenamos o conteúdo das requisições — apenas métricas como contagem de chamadas e latência. Planos empresariais podem optar por implantação privada e logs de auditoria."],
+      ["Como faço a integração?","Somos compatíveis com a API da OpenAI: aponte seu base_url para a OnePass AI, insira sua chave e seu código atual funciona com quase nenhuma alteração."]],
+),
+"ru": dict(
+ title="OnePass AI — один API-ключ для 200+ открытых моделей",
+ desc="OnePass AI даёт вам один API-ключ для DeepSeek, Qwen, Llama, GLM, Kimi и ещё 200+ открытых моделей. Оплата через PayPal, ключ мгновенно, кредиты не сгорают — международная карта не нужна.",
+ ogdesc="Один API-ключ для DeepSeek, Qwen, Llama, GLM, Kimi и 200+ открытых моделей. Оплата PayPal, мгновенная выдача, кредиты без срока действия.",
+ twdesc="Один API-ключ для DeepSeek, Qwen, Llama и 200+ открытых моделей. Мгновенная выдача, оплата по факту.",
+ pill="⚡ Один API-ключ · 200+ открытых моделей",
+ h1a="Хватит возиться с регистрациями и картами.", h1b="Один ключ. 200+ моделей.",
+ sub="OnePass AI даёт вам один API-ключ для DeepSeek, Qwen, Llama, GLM, Kimi и ещё 200+ открытых моделей. Оплатите через PayPal, получите ключ за считаные минуты — кредиты не сгорают, международная карта не нужна.",
+ btn1="Купить кредиты — от $10", btn2="Оцените расход",
+ lbl_fail="Тарификация", fail_val="Оплата за токен ✓",
+ m=[["DeepSeek V3.1","Лучшая цена за доллар","$0.25 / 1М вход","$0.95 / 1М выход","Повседневный чат, пакетные задачи"],
+    ["Qwen Plus","Стабильное многоязычие","$0.26 / 1М вход","$0.78 / 1М выход","Многоязычная поддержка, генерация контента"],
+    ["GLM 4.6","Силён в агентах и коде","$0.30 / 1М вход","$0.90 / 1М выход","Агенты, вызовы инструментов, код"],
+    ["Llama 3.3 70B","Рабочая лошадка open-source","$0.59 / 1М вход","$0.79 / 1М выход","Универсальные задачи, паритет self-hosted"],
+    ["Kimi K2","Агентная модель с длинным контекстом","$0.63 / 1М вход","$3.50 / 1М выход","Длинные документы, агентные задачи"],
+    ["MiniMax M2","Быстрые и эффективные рассуждения","$0.60 / 1М вход","$1.80 / 1М выход","Чат, черновики, резюме"]],
+ h2_calc="Рассчитайте месячный расход",
+ out_direct="Ваш месячный объём", out_one="Ожидаемые расходы в месяц",
+ save_note="Расчёт по тарифам уровня DeepSeek ($0.25 вход / $0.95 выход за 1М токенов), соотношение вход-выход 3:1. Фактическая стоимость зависит от используемых моделей.",
+ p1name="Стартовый", p1f=["$6 в виде API-кредитов","Все 200+ моделей включены","Кредиты не сгорают","Мгновенная выдача"], b1="Купить сейчас",
+ p2f=["Пакеты кредитов от $10 до $100","Списание по тарифам моделей","Совместимость с OpenAI SDK","Поддержка по email"],
+ faq=[["Зачем покупать у OnePass AI, а не регистрироваться напрямую?","OnePass AI работает с PayPal — международная кредитная карта не нужна. Купите кредиты, получите API-ключ за минуты и вызывайте 200+ открытых моделей через один эндпоинт, совместимый с OpenAI."],
+      ["Что делать, если нужная модель упала?","Ваш ключ продолжает работать. Мы маршрутизируем запросы между несколькими провайдерами одной модели и следим за актуальностью каталога — сбой одного провайдера не оставит вас в простое."],
+      ["Мои данные в безопасности?","По умолчанию мы не храним содержимое запросов — только метрики: количество вызовов и задержку. Корпоративные планы могут выбрать приватное развёртывание и журналы аудита."],
+      ["Как интегрировать?","Мы совместимы с API OpenAI: направьте base_url на OnePass AI, вставьте свой ключ — и существующий код работает почти без изменений."]],
+),
+"ar": dict(
+ title="OnePass AI — مفتاح API واحد لأكثر من 200 نموذج مفتوح",
+ desc="يمنحك OnePass AI مفتاح API واحدًا لـ DeepSeek وQwen وLlama وGLM وKimi وأكثر من 200 نموذج مفتوح. ادفع عبر PayPal، واحصل على مفتاحك فورًا، والأرصدة لا تنتهي أبدًا — دون الحاجة إلى بطاقة دولية.",
+ ogdesc="مفتاح API واحد لـ DeepSeek وQwen وLlama وGLM وKimi وأكثر من 200 نموذج مفتوح. دفع عبر PayPal، تسليم فوري، أرصدة لا تنتهي.",
+ twdesc="مفتاح API واحد لـ DeepSeek وQwen وLlama وأكثر من 200 نموذج مفتوح. تسليم فوري، دفع حسب الاستخدام.",
+ pill="⚡ مفتاح API واحد · أكثر من 200 نموذج مفتوح",
+ h1a="كفّى عنك عن عناء التسجيلات والبطاقات.", h1b="مفتاح واحد. أكثر من 200 نموذج.",
+ sub="يمنحك OnePass AI مفتاح API واحدًا للاتصال بـ DeepSeek وQwen وLlama وGLM وKimi وأكثر من 200 نموذج مفتوح. ادفع عبر PayPal، واحصل على مفتاحك في دقائق، وأرصدتك لا تنتهي أبدًا — لا حاجة إلى بطاقة دولية.",
+ btn1="اشترِ رصيدًا — من $10", btn2="قدّر استهلاكك",
+ lbl_fail="الفوترة", fail_val="دفع لكل رمز ✓",
+ m=[["DeepSeek V3.1","أفضل قيمة مقابل السعر","$0.25 / مليون إدخال","$0.95 / مليون إخراج","محادثة يومية، مهام دفعية"],
+    ["Qwen Plus","أداء متعدد اللغات موثوق","$0.26 / مليون إدخال","$0.78 / مليون إخراج","دعم متعدد اللغات، توليد المحتوى"],
+    ["GLM 4.6","قوي في الوكلاء والبرمجة","$0.30 / مليون إدخال","$0.90 / مليون إخراج","الوكلاء، استدعاء الأدوات، البرمجة"],
+    ["Llama 3.3 70B","حصان العمل مفتوح المصدر","$0.59 / مليون إدخال","$0.79 / مليون إخراج","استخدام عام، مكافئة الاستضافة الذاتية"],
+    ["Kimi K2","نموذج وكيل بسياق طويل","$0.63 / مليون إدخال","$3.50 / مليون إخراج","مستندات طويلة، مهام الوكلاء"],
+    ["MiniMax M2","استدلال سريع وفعال","$0.60 / مليون إدخال","$1.80 / مليون إخراج","دردشة، صياغة، تلخيص"]],
+ h2_calc="احسب تكلفتك الشهرية",
+ out_direct="استهلاكك الشهري", out_one="التكلفة الشهرية التقديرية",
+ save_note="استنادًا إلى أسعار فئة DeepSeek ($0.25 إدخال / $0.95 إخراج لكل مليون رمز)، بنسبة 3:1 بين الإدخال والإخراج. التكلفة الفعلية تعتمد على النماذج التي تستخدمها.",
+ p1name="الباقة الأساسية", p1f=["رصيد API بقيمة $6","جميع النماذج الـ 200+ مشمولة","الرصيد لا ينتهي أبدًا","تسليم فوري"], b1="اشترِ الآن",
+ p2f=["حزم رصيد من $10 إلى $100","الاستهلاك بأسعار النماذج المدرجة","متوافق مع OpenAI SDK","دعم عبر البريد الإلكتروني"],
+ faq=[["لماذا أشتري من OnePass AI بدلاً من التسجيل مباشرة؟","يعمل OnePass AI مع PayPal — لا حاجة إلى بطاقة ائتمان دولية. اشترِ الرصيد، واحصل على مفتاح API في دقائق، وابدأ الاتصال بأكثر من 200 نموذج مفتوح عبر نقطة نهاية واحدة متوافقة مع OpenAI."],
+      ["ماذا لو تعطل نموذج أعتمد عليه؟","مفتاحك يظل يعمل. نوجه الطلبات بين عدة مزودين للنموذج نفسه ونحافظ على تحديث الكتالوج، فانقطاع مزود واحد لا يتركك معطلًا."],
+      ["هل بياناتي آمنة؟","افتراضيًا لا نخزن محتوى الطلبات — فقط بيانات قياس مثل عدد الاستدعاءات وزمن الاستجابة. الخطط المؤسسية يمكنها اختيار النشر الخاص وسجلات التدقيق."],
+      ["كيف أدمج؟","نحن متوافقون مع واجهة OpenAI: وجّه base_url إلى OnePass AI، وأدرج مفتاحك، ويعمل كودك الحالي تقريبًا دون أي تغيير."]],
+),
+"ja": dict(
+ title="OnePass AI — 200以上のオープンモデルをひとつのAPIキーで",
+ desc="OnePass AI は、DeepSeek、Qwen、Llama、GLM、Kimi など 200 以上のオープンモデルをひとつの API キーで利用できます。PayPal で支払うとキーは即時発行、クレジットは無期限——国際カードは不要です。",
+ ogdesc="DeepSeek、Qwen、Llama、GLM、Kimi など 200 以上のオープンモデルをひとつの API キーで。PayPal 決済、即時発行、クレジット無期限。",
+ twdesc="DeepSeek、Qwen、Llama など 200 以上のオープンモデルをひとつの API キーで。即時発行、従量課金。",
+ pill="⚡ ひとつの API キー · 200以上のオープンモデル",
+ h1a="登録作業やカード手配ともうお別れ。", h1b="ひとつのキーで、200以上のモデル。",
+ sub="OnePass AI は、DeepSeek、Qwen、Llama、GLM、Kimi など 200 以上のオープンモデルをひとつの API キーで呼び出せます。PayPal で支払えば数分でキーを取得でき、クレジットは無期限——国際カードは不要です。",
+ btn1="クレジット購入 — $10 から", btn2="利用量を見積もる",
+ lbl_fail="課金方式", fail_val="トークン単位の従量課金 ✓",
+ m=[["DeepSeek V3.1","コスパ最高峰","入力 $0.25 / 100万","出力 $0.95 / 100万","日常チャット、バッチ処理"],
+    ["Qwen Plus","安定の多言語性能","入力 $0.26 / 100万","出力 $0.78 / 100万","多言語対応、コンテンツ生成"],
+    ["GLM 4.6","エージェントとコードに強い","入力 $0.30 / 100万","出力 $0.90 / 100万","エージェント、ツール呼び出し、コード"],
+    ["Llama 3.3 70B","オープンソースの主力","入力 $0.59 / 100万","出力 $0.79 / 100万","汎用、セルフホスト同等"],
+    ["Kimi K2","長コンテキストのエージェント型","入力 $0.63 / 100万","出力 $3.50 / 100万","長文書、エージェント業務"],
+    ["MiniMax M2","高速で効率的な推論","入力 $0.60 / 100万","出力 $1.80 / 100万","チャット、下書き、要約"]],
+ h2_calc="月額コストを見積もる",
+ out_direct="あなたの月間利用量", out_one="推定月額コスト",
+ save_note="DeepSeek クラスのレート（100万トークンあたり入力 $0.25 / 出力 $0.95）、入出力比 3:1 で試算。実際のコストは利用モデルにより異なります。",
+ p1name="スターター", p1f=["$6 分の API クレジット","200以上の全モデル対応","クレジットは無期限","即時発行"], b1="今すぐ購入",
+ p2f=["$10〜$100 のクレジットパック","記載のモデルレートで消費","OpenAI SDK 互換","メールサポート"],
+ faq=[["直接契約ではなく OnePass AI で買う理由は？","OnePass AI は PayPal 決済に対応——国際クレジットカードは不要です。クレジットを購入して数分で API キーを受け取り、OpenAI 互換のエンドポイントひとつで 200 以上のオープンモデルを呼び出せます。"],
+      ["利用中のモデルが落ちたら？","キーはそのまま使えます。同じモデルを複数プロバイダーでルーティングし、カタログも最新に保つため、一部の障害でもサービスは止まりません。"],
+      ["データは安全ですか？","既定ではリクエスト内容を保存せず、呼び出し回数やレイテンシなどの計測データのみ記録します。エンタープライズプランではプライベートデプロイや監査ログも選択できます。"],
+      ["組み込み方は？","OpenAI API 互換です。base_url を OnePass AI に向けてキーを設定すれば、既存のコードがほぼそのまま動きます。"]],
+),
+"ko": dict(
+ title="OnePass AI — 200개 이상 오픈 모델을 위한 단 하나의 API 키",
+ desc="OnePass AI는 DeepSeek, Qwen, Llama, GLM, Kimi 등 200개 이상의 오픈 모델을 하나의 API 키로 사용하게 해줍니다. PayPal 결제, 키 즉시 발급, 크레딧 무기한 — 국제 카드가 필요 없습니다.",
+ ogdesc="DeepSeek, Qwen, Llama, GLM, Kimi 등 200개 이상 오픈 모델을 하나의 API 키로. PayPal 결제, 즉시 발급, 크레딧 무기한.",
+ twdesc="DeepSeek, Qwen, Llama 등 200개 이상 오픈 모델을 하나의 API 키로. 즉시 발급, 사용량 기반 과금.",
+ pill="⚡ 하나의 API 키 · 200개 이상 오픈 모델",
+ h1a="가입 절차와 카드 고민은 이제 그만.", h1b="하나의 키. 200개 이상의 모델.",
+ sub="OnePass AI는 DeepSeek, Qwen, Llama, GLM, Kimi 등 200개 이상의 오픈 모델을 하나의 API 키로 호출할 수 있게 해줍니다. PayPal로 결제하면 몇 분 안에 키를 받고, 크레딧은 무기한 — 국제 카드가 필요 없습니다.",
+ btn1="크레딧 구매 — $10부터", btn2="사용량 추정하기",
+ lbl_fail="과금 방식", fail_val="토큰 단위 과금 ✓",
+ m=[["DeepSeek V3.1","가성비 최강","입력 $0.25 / 100만","출력 $0.95 / 100만","일상 채팅, 배치 작업"],
+    ["Qwen Plus","안정적인 다국어 성능","입력 $0.26 / 100만","출력 $0.78 / 100만","다국어 지원, 콘텐츠 생성"],
+    ["GLM 4.6","에이전트와 코드에 강함","입력 $0.30 / 100만","출력 $0.90 / 100만","에이전트, 도구 호출, 코드"],
+    ["Llama 3.3 70B","오픈소스의 주력","입력 $0.59 / 100만","출력 $0.79 / 100만","범용, 셀프호스팅 대등"],
+    ["Kimi K2","긴 컨텍스트 에이전트 모델","입력 $0.63 / 100만","출력 $3.50 / 100만","긴 문서, 에이전트 작업"],
+    ["MiniMax M2","빠르고 효율적인 추론","입력 $0.60 / 100만","출력 $1.80 / 100만","채팅, 초안 작성, 요약"]],
+ h2_calc="월간 비용 추정하기",
+ out_direct="월간 사용량", out_one="추정 월간 비용",
+ save_note="DeepSeek 급 요금 기준(100만 토큰당 입력 $0.25 / 출력 $0.95), 입력:출력 3:1 혼합으로 추산했습니다. 실제 비용은 사용 모델에 따라 달라집니다.",
+ p1name="스타터", p1f=["API 크레딧 $6","200개 이상 전 모델 포함","크레딧 무기한","즉시 발급"], b1="지금 구매",
+ p2f=["$10~$100 크레딧 팩","표시된 모델 요금으로 사용","OpenAI SDK 호환","이메일 지원"],
+ faq=[["직접 가입하지 않고 OnePass AI에서 사는 이유는?","OnePass AI는 PayPal 결제를 지원합니다 — 국제 신용카드가 필요 없어요. 크레딧을 구매하고 몇 분 만에 API 키를 받아, OpenAI 호환 엔드포인트 하나로 200개 이상의 오픈 모델을 호출하세요."],
+      ["내가 쓰는 모델이 다운되면?","키는 계속 작동합니다. 동일 모델을 여러 공급사로 라우팅하고 카탈로그를 최신으로 유지해, 일부 공급사 장애로도 서비스가 멈추지 않습니다."],
+      ["내 데이터는 안전한가요?","기본적으로 요청 내용은 저장하지 않고 호출 수, 지연 시간 같은 계측 데이터만 기록합니다. 엔터프라이즈 플랜은 프라이빗 배포와 감사 로그를 선택할 수 있습니다."],
+      ["연동 방법은?","OpenAI API와 호환됩니다. base_url을 OnePass AI로 향하고 키를 넣으면 기존 코드가 거의 수정 없이 동작합니다."]],
+),
+"de": dict(
+ title="OnePass AI — Ein API-Schlüssel für 200+ offene Modelle",
+ desc="OnePass AI gibt Ihnen einen einzigen API-Schlüssel für DeepSeek, Qwen, Llama, GLM, Kimi und 200+ weitere offene Modelle. Zahlung mit PayPal, Schlüssel sofort, Credits verfallen nie — keine internationale Karte nötig.",
+ ogdesc="Ein API-Schlüssel für DeepSeek, Qwen, Llama, GLM, Kimi und 200+ offene Modelle. PayPal-Zahlung, sofortige Lieferung, Credits ohne Ablauf.",
+ twdesc="Ein API-Schlüssel für DeepSeek, Qwen, Llama und 200+ offene Modelle. Sofortige Lieferung, Pay-as-you-go.",
+ pill="⚡ Ein API-Schlüssel · 200+ offene Modelle",
+ h1a="Schluss mit Anmeldungen und Karten-Hickhack.", h1b="Ein Schlüssel. 200+ Modelle.",
+ sub="OnePass AI gibt Ihnen einen einzigen API-Schlüssel für DeepSeek, Qwen, Llama, GLM, Kimi und 200+ weitere offene Modelle. Zahlen Sie mit PayPal, erhalten Sie Ihren Schlüssel in Minuten — Credits verfallen nie, keine internationale Karte nötig.",
+ btn1="Credits kaufen — ab $10", btn2="Verbrauch schätzen",
+ lbl_fail="Abrechnung", fail_val="Zahlung pro Token ✓",
+ m=[["DeepSeek V3.1","Bestes Preis-Leistungs-Verhältnis","$0.25 / 1M Eingabe","$0.95 / 1M Ausgabe","Alltäglicher Chat, Batch-Jobs"],
+    ["Qwen Plus","Zuverlässige Mehrsprachigkeit","$0.26 / 1M Eingabe","$0.78 / 1M Ausgabe","Mehrsprachige Unterstützung, Content-Generierung"],
+    ["GLM 4.6","Stark bei Agenten und Code","$0.30 / 1M Eingabe","$0.90 / 1M Ausgabe","Agenten, Tool-Aufrufe, Code"],
+    ["Llama 3.3 70B","Das Open-Source-Arbeitstier","$0.59 / 1M Eingabe","$0.79 / 1M Ausgabe","Universell einsetzbar, Self-Hosting-nah"],
+    ["Kimi K2","Agentenmodell mit langem Kontext","$0.63 / 1M Eingabe","$3.50 / 1M Ausgabe","Lange Dokumente, Agenten-Aufgaben"],
+    ["MiniMax M2","Schnelles, effizientes Reasoning","$0.60 / 1M Eingabe","$1.80 / 1M Ausgabe","Chat, Entwürfe, Zusammenfassungen"]],
+ h2_calc="Monatskosten schätzen",
+ out_direct="Ihr Monatsverbrauch", out_one="Geschätzte Monatskosten",
+ save_note="Basis: DeepSeek-Klassen-Tarife ($0.25 Eingabe / $0.95 Ausgabe pro 1M Token), 3:1 Eingabe-Ausgabe-Mix. Tatsächliche Kosten hängen von den genutzten Modellen ab.",
+ p1name="Starter", p1f=["$6 in API-Credits","Alle 200+ Modelle inklusive","Credits verfallen nie","Sofortige Lieferung"], b1="Jetzt kaufen",
+ p2f=["Credit-Pakete von $10 bis $100","Verbrauch zu den gelisteten Modelltarifen","Kompatibel mit dem OpenAI SDK","E-Mail-Support"],
+ faq=[["Warum bei OnePass AI kaufen statt direkt anzumelden?","OnePass AI funktioniert mit PayPal — keine internationale Kreditkarte nötig. Credits kaufen, API-Schlüssel in Minuten erhalten und 200+ offene Modelle über einen OpenAI-kompatiblen Endpunkt aufrufen."],
+      ["Was, wenn ein Modell ausfällt, das ich nutze?","Ihr Schlüssel funktioniert weiter. Wir routen zwischen mehreren Anbietern desselben Modells und halten den Katalog aktuell — ein einzelner Ausfall bringt Sie nicht zum Stehen."],
+      ["Sind meine Daten sicher?","Standardmäßig speichern wir keine Anfrageinhalte — nur Messdaten wie Aufrufanzahl und Latenz. Enterprise-Pläne können Private Deployment und Audit-Logs wählen."],
+      ["Wie integriere ich?","Wir sind OpenAI-API-kompatibel: base_url auf OnePass AI zeigen lassen, Schlüssel einsetzen — bestehender Code läuft fast ohne Änderungen."]],
+),
+"fr": dict(
+ title="OnePass AI — Une clé API pour plus de 200 modèles ouverts",
+ desc="OnePass AI vous donne une seule clé API pour DeepSeek, Qwen, Llama, GLM, Kimi et plus de 200 modèles ouverts. Payez avec PayPal, recevez votre clé instantanément, les crédits n'expirent jamais — sans carte internationale.",
+ ogdesc="Une clé API pour DeepSeek, Qwen, Llama, GLM, Kimi et plus de 200 modèles ouverts. Paiement PayPal, livraison instantanée, crédits sans expiration.",
+ twdesc="Une clé API pour DeepSeek, Qwen, Llama et plus de 200 modèles ouverts. Livraison instantanée, paiement à l'usage.",
+ pill="⚡ Une clé API · Plus de 200 modèles ouverts",
+ h1a="Fini de vous battre avec les inscriptions et les cartes.", h1b="Une clé. Plus de 200 modèles.",
+ sub="OnePass AI vous donne une seule clé API pour DeepSeek, Qwen, Llama, GLM, Kimi et plus de 200 modèles ouverts. Payez avec PayPal, recevez votre clé en quelques minutes, et vos crédits n'expirent jamais — aucune carte internationale requise.",
+ btn1="Acheter des crédits — dès $10", btn2="Estimez votre consommation",
+ lbl_fail="Facturation", fail_val="Paiement au token ✓",
+ m=[["DeepSeek V3.1","Le meilleur rapport qualité-prix","$0.25 / 1M entrée","$0.95 / 1M sortie","Chat quotidien, traitements par lots"],
+    ["Qwen Plus","Performance multilingue fiable","$0.26 / 1M entrée","$0.78 / 1M sortie","Support multilingue, génération de contenu"],
+    ["GLM 4.6","Fort en agents et en code","$0.30 / 1M entrée","$0.90 / 1M sortie","Agents, appels d'outils, code"],
+    ["Llama 3.3 70B","Le cheval de bataille open source","$0.59 / 1M entrée","$0.79 / 1M sortie","Usage général, équivalent auto-hébergé"],
+    ["Kimi K2","Modèle agentique à long contexte","$0.63 / 1M entrée","$3.50 / 1M sortie","Longs documents, tâches agentiques"],
+    ["MiniMax M2","Raisonnement rapide et efficace","$0.60 / 1M entrée","$1.80 / 1M sortie","Chat, rédaction, résumés"]],
+ h2_calc="Estimez votre coût mensuel",
+ out_direct="Votre consommation mensuelle", out_one="Coût mensuel estimé",
+ save_note="Basé sur les tarifs de classe DeepSeek ($0.25 entrée / $0.95 sortie par 1M de tokens), mix 3:1 entrée-sortie. Le coût réel dépend des modèles utilisés.",
+ p1name="Starter", p1f=["$6 en crédits API","Tous les 200+ modèles inclus","Crédits sans expiration","Livraison instantanée"], b1="Acheter maintenant",
+ p2f=["Packs de crédits de $10 à $100","Consommation aux tarifs de modèles listés","Compatible avec le SDK OpenAI","Support par e-mail"],
+ faq=[["Pourquoi acheter chez OnePass AI plutôt que s'inscrire directement ?","OnePass AI fonctionne avec PayPal — aucune carte de crédit internationale requise. Achetez des crédits, recevez votre clé API en quelques minutes et appelez plus de 200 modèles ouverts via un endpoint compatible OpenAI."],
+      ["Que se passe-t-il si un modèle que j'utilise tombe ?","Votre clé continue de fonctionner. Nous routons entre plusieurs fournisseurs pour un même modèle et gardons le catalogue à jour — une panne isolée ne vous bloque pas."],
+      ["Mes données sont-elles en sécurité ?","Par défaut, nous ne stockons pas le contenu des requêtes — uniquement des données de mesure (nombre d'appels, latence). Les offres Entreprise peuvent opter pour un déploiement privé et des journaux d'audit."],
+      ["Comment intégrer ?","Nous sommes compatibles avec l'API OpenAI : pointez votre base_url vers OnePass AI, insérez votre clé, et votre code existant fonctionne presque sans modification."]],
+),
+}
+for _c, _o in OVERRIDE.items():
+    T[_c].update(_o)
+
 # ---- template ----
 def hreflang_block(path_slug=""):
     lines = []
@@ -427,7 +694,7 @@ def build(code):
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{t['title']}</title>
 <meta name="description" content="{t['desc']}">
-<meta name="keywords" content="LLM API, unified AI API, GPT API, Claude API, Gemini API, DeepSeek API, cheap LLM API, AI model aggregator, pay-as-you-go AI">
+<meta name="keywords" content="LLM API, unified AI API, DeepSeek API, Qwen API, Llama API, GLM API, Kimi API, open model API, pay-as-you-go AI, OnePass AI">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="{canonical}">
 {hreflang_block(slug)}
@@ -449,7 +716,7 @@ def build(code):
   "description": {json.dumps(t['desc'], ensure_ascii=False)},
   "offers": {{
     "@type": "Offer",
-    "price": "5.00",
+    "price": "10.00",
     "priceCurrency": "USD"
   }}
 }}
@@ -560,12 +827,6 @@ footer a:hover{{color:var(--acc)}}
     <span class="kicker">{t['k_calc']}</span>
     <h2>{t['h2_calc']}</h2>
     <div class="calc">
-      <label>{t['lbl_type']}</label>
-      <select id="cType">
-        <option value="chat">{t['opt_chat']}</option>
-        <option value="agent">{t['opt_agent']}</option>
-        <option value="gen">{t['opt_gen']}</option>
-      </select>
       <label>{t['lbl_vol']}</label>
       <input id="cVol" type="number" min="1" value="10">
       <label>{t['lbl_tok']}</label>
@@ -634,19 +895,18 @@ MODELS.forEach((m,i)=>{{
 }});
 function show(i){{const m=MODELS[i];info.innerHTML=`<b>${{m.n}}</b> — ${{m.d}}<div class="row"><span>{t['lbl_in']}</span><span>${{m.in}}</span></div><div class="row"><span>{t['lbl_out']}</span><span>${{m.out}}</span></div><div class="row"><span>{t['lbl_fit']}</span><span>${{m.fit}}</span></div><div class="row"><span>{t['lbl_fail']}</span><span>{t['fail_val']}</span></div>`}}
 show(0);
-/* Calculator: direct = GPT-4o vendor list ($2.50 in / $10 out per 1M tokens), 3:1 input-output mix; OnePass = discount by app type */
-const IN_P=2.50, OUT_P=10.0;
-const DISC={{chat:.6,agent:.65,gen:.5}};
+/* Calculator: single-side estimate using DeepSeek-class rates ($0.25 in / $0.95 out per 1M tokens), 3:1 input-output mix */
+const IN_P=0.25, OUT_P=0.95;
 function calc(){{
   const t=+document.getElementById('cVol').value||0, k=+document.getElementById('cTok').value||0;
-  const disc=DISC[document.getElementById('cType').value];
-  const direct=t*10000*k*1000*(0.75*IN_P+0.25*OUT_P)/1e6;
-  const ours=direct*disc;
-  document.getElementById('oDirect').textContent='$'+direct.toLocaleString('en-US',{{maximumFractionDigits:0}});
-  document.getElementById('oOne').textContent='$'+ours.toLocaleString('en-US',{{maximumFractionDigits:0}});
+  const tokens=t*10000*k*1000;
+  const cost=tokens*(0.75*IN_P+0.25*OUT_P)/1e6;
+  const usage=tokens>=1e6?(tokens/1e6).toLocaleString('en-US',{{maximumFractionDigits:1}})+'M':tokens.toLocaleString('en-US');
+  document.getElementById('oDirect').textContent=usage;
+  document.getElementById('oOne').textContent='$'+cost.toLocaleString('en-US',{{maximumFractionDigits:2}});
   document.getElementById('oSave').textContent='{t['save_note']}';
 }}
-['cType','cVol','cTok'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
+['cVol','cTok'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
 calc();
 </script>
 </body>

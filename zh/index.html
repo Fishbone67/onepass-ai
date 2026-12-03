@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OnePass AI — 一个 API 接入所有主流大模型</title>
-<meta name="description" content="OnePass AI 将 GPT、Claude、Gemini、DeepSeek 等模型聚合为一个 API：统一计费、自动故障切换、按量付费。模型成本最高省 50%。">
-<meta name="keywords" content="LLM API, unified AI API, GPT API, Claude API, Gemini API, DeepSeek API, cheap LLM API, AI model aggregator, pay-as-you-go AI">
+<title>OnePass AI — 一个 Key，接入 200+ 开源模型</title>
+<meta name="description" content="OnePass AI 为你提供一把 API Key，调用 DeepSeek、Qwen、Llama、GLM、Kimi 等 200+ 主流开源模型。支持 PayPal 付款，Key 即时到账，额度永不过期——无需国际信用卡。">
+<meta name="keywords" content="LLM API, unified AI API, DeepSeek API, Qwen API, Llama API, GLM API, Kimi API, open model API, pay-as-you-go AI, OnePass AI">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://fishbone67.github.io/onepass-ai/zh/">
 <link rel="alternate" hreflang="en" href="https://fishbone67.github.io/onepass-ai/zh">
@@ -21,12 +21,12 @@
 <link rel="alternate" hreflang="x-default" href="https://fishbone67.github.io/onepass-ai/zh">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OnePass AI">
-<meta property="og:title" content="OnePass AI — 一个 API 接入所有主流大模型">
-<meta property="og:description" content="一个 API 调用 GPT、Claude、Gemini、DeepSeek 等 400+ 模型。统一计费、自动故障切换、按量付费，最高省 50%。">
+<meta property="og:title" content="OnePass AI — 一个 Key，接入 200+ 开源模型">
+<meta property="og:description" content="一把 API Key 调用 DeepSeek、Qwen、Llama、GLM、Kimi 等 200+ 开源模型。PayPal 付款、即时发货、额度永不过期。">
 <meta property="og:url" content="https://fishbone67.github.io/onepass-ai/zh/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="OnePass AI — 一个 API 接入所有主流大模型">
-<meta name="twitter:description" content="一个 API 接入 GPT、Claude、Gemini、DeepSeek 等。按量付费，最高省 50%。">
+<meta name="twitter:title" content="OnePass AI — 一个 Key，接入 200+ 开源模型">
+<meta name="twitter:description" content="一把 API Key 接入 DeepSeek、Qwen、Llama 等 200+ 开源模型。即时发货，按量付费。">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,10 +34,10 @@
   "name": "OnePass AI",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Web",
-  "description": "OnePass AI 将 GPT、Claude、Gemini、DeepSeek 等模型聚合为一个 API：统一计费、自动故障切换、按量付费。模型成本最高省 50%。",
+  "description": "OnePass AI 为你提供一把 API Key，调用 DeepSeek、Qwen、Llama、GLM、Kimi 等 200+ 主流开源模型。支持 PayPal 付款，Key 即时到账，额度永不过期——无需国际信用卡。",
   "offers": {
     "@type": "Offer",
-    "price": "5.00",
+    "price": "10.00",
     "priceCurrency": "USD"
   }
 }
@@ -135,11 +135,11 @@ footer a:hover{color:var(--acc)}
 
 <header>
   <div class="wrap">
-    <span class="pill">⚡ 一把 API Key，通连所有主流大模型</span>
-    <h1>别再来回切换模型账号了。<br><span>一个接口，全部模型。</span></h1>
-    <p class="sub">OnePass AI 把 GPT、Claude、Gemini、DeepSeek、Qwen 等模型收进同一个 API：统一计费、自动故障切换、按量付费。开发者少写胶水代码，模型成本最高降 50%。</p>
-    <a href="#pricing" class="btn btn-grad">免费开始 — 5 万 Token</a>
-    <a href="#calc" class="btn btn-ghost">算算能省多少</a>
+    <span class="pill">⚡ 一把 API Key · 200+ 开源模型</span>
+    <h1>别再折腾注册和国际卡了。<br><span>一个 Key，200+ 模型。</span></h1>
+    <p class="sub">OnePass AI 为你提供一把 API Key，即可调用 DeepSeek、Qwen、Llama、GLM、Kimi 等 200+ 主流开源模型。PayPal 付款，几分钟拿到 Key，额度永不过期——不需要国际信用卡。</p>
+    <a href="#pricing" class="btn btn-grad">购买额度 — $10 起</a>
+    <a href="#calc" class="btn btn-ghost">估算你的用量</a>
   </div>
 </header>
 
@@ -155,21 +155,15 @@ footer a:hover{color:var(--acc)}
 <section id="calc" style="background:var(--panel)">
   <div class="wrap">
     <span class="kicker">成本计算器</span>
-    <h2>用 OnePass AI 能省多少？</h2>
+    <h2>估算你的每月成本</h2>
     <div class="calc">
-      <label>你的应用类型</label>
-      <select id="cType">
-        <option value="chat">聊天机器人 / 客服（对话密集）</option>
-        <option value="agent">AI 智能体 / 自动化（工具调用密集）</option>
-        <option value="gen">内容生成 / 批量文案（长文本）</option>
-      </select>
       <label>每月调用次数（万次）</label>
       <input id="cVol" type="number" min="1" value="10">
       <label>每次调用平均输入+输出 Token（千）</label>
       <input id="cTok" type="number" min="1" value="2">
       <div class="out">
-        <div><b id="oDirect">$--</b><span>直连厂商 · 每月估算</span></div>
-        <div><b id="oOne">$--</b><span>经 OnePass AI · 每月估算</span></div>
+        <div><b id="oDirect">$--</b><span>你的每月用量</span></div>
+        <div><b id="oOne">$--</b><span>预计每月成本</span></div>
       </div>
       <div class="save" id="oSave"></div>
     </div>
@@ -182,13 +176,13 @@ footer a:hover{color:var(--acc)}
     <h2>按量付费，无订阅捆绑。</h2>
     <div class="price-grid">
       <div class="plan">
-        <h3>入门版</h3><div class="price">$0</div>
-        <ul><li>注册即送 5 万免费 Token</li><li>包含所有主流模型</li><li>标准并发</li><li>社区支持</li></ul>
-        <button class="btn btn-ghost" style="width:100%" onclick="toast('已加入抢先体验（演示）')">免费开始</button>
+        <h3>入门包</h3><div class="price">$0</div>
+        <ul><li>$6 API 额度</li><li>包含全部 200+ 模型</li><li>额度永不过期</li><li>即时发货</li></ul>
+        <button class="btn btn-ghost" style="width:100%" onclick="toast('已加入抢先体验（演示）')">立即购买</button>
       </div>
       <div class="plan hot">
         <h3>按量付费</h3><div class="price">充值<small>用多少付多少</small></div>
-        <ul><li>厂商牌价 3–5 折起</li><li>自动故障切换，零停机</li><li>用量报表与预算提醒</li><li>发票与对账单</li></ul>
+        <ul><li>额度包 $10 至 $100</li><li>按所列模型费率扣费</li><li>兼容 OpenAI SDK</li><li>邮件支持</li></ul>
         <button class="btn btn-grad" style="width:100%" onclick="toast('充值功能即将开放（演示）')">充值</button>
       </div>
       <div class="plan">
@@ -205,7 +199,7 @@ footer a:hover{color:var(--acc)}
     <span class="kicker">常见问题</span>
     <h2>你可能想问</h2>
     <div class="faq">
-      <details><summary>OnePass AI 为什么比直连便宜？</summary><p>我们把各渠道的批量额度和免费层容量汇聚起来，在等价模型之间智能路由，把省下的钱让给你。</p></details><details><summary>模型挂了怎么办？</summary><p>你完全感觉不到。请求会自动切换到等价的备用模型，你的服务照常运行。</p></details><details><summary>我的数据安全吗？</summary><p>默认我们不存储请求内容——只记录调用量、延迟等计量数据。企业版可选私有化部署和审计日志。</p></details><details><summary>怎么接入？</summary><p>兼容 OpenAI API：把 base_url 指向 OnePass AI，填上你的 Key，现有代码几乎零改动即可运行。</p></details>
+      <details><summary>为什么不直接去官方注册，要买 OnePass AI？</summary><p>OnePass AI 支持 PayPal 付款——不需要国际信用卡。购买额度，几分钟拿到 API Key，通过一个兼容 OpenAI 的接口调用 200+ 开源模型。</p></details><details><summary>依赖的模型挂了怎么办？</summary><p>你的 Key 不受影响。同一模型我们接入多家服务线路并保持目录更新，单一线路故障不会让你陷入停摆。</p></details><details><summary>我的数据安全吗？</summary><p>默认我们不存储请求内容——只记录调用量、延迟等计量数据。企业版可选私有化部署和审计日志。</p></details><details><summary>怎么接入？</summary><p>兼容 OpenAI API：把 base_url 指向 OnePass AI，填上你的 Key，现有代码几乎零改动即可运行。</p></details>
     </div>
   </div>
 </section>
@@ -221,12 +215,12 @@ function toast(t){const e=document.getElementById('toast');e.textContent=t;e.cla
 document.getElementById('langSel').addEventListener('change',function(){location.href='../'+''.concat(this.value==='en'?'':this.value+'/')});
 /* Model wall: vendor list prices checked 2026-12-04; shown in USD, subject to vendor live pricing */
 const MODELS=[
- {n:"GPT 系列",d:"OpenAI 旗舰，通用推理能力最强",in:"$2.50 / 百万输入（GPT-4o）",out:"$10 / 百万输出",fit:"复杂推理、代码、智能体"},
- {n:"Claude 系列",d:"长上下文与代码见长",in:"$3 / 百万输入（Sonnet）",out:"$15 / 百万输出",fit:"长文档分析、编程"},
- {n:"Gemini 系列",d:"多模态，超长上下文",in:"$0.30–1.25 / 百万输入（Flash / Pro）",out:"$2.50–10 / 百万输出",fit:"图文混合、超长输入"},
- {n:"DeepSeek",d:"性价比之王",in:"低至 $0.14 / 百万输入",out:"低至 $0.28 / 百万输出",fit:"日常对话、批量任务"},
- {n:"Qwen",d:"多语言表现稳定",in:"低至 $0.12 / 百万输入",out:"低至 $0.30 / 百万输出",fit:"多语言支持、内容生成"},
- {n:"Llama / 开源",d:"私有部署首选",in:"按部署定价",out:"按部署定价",fit:"数据敏感、定制化场景"}
+ {n:"DeepSeek V3.1",d:"性价比之王",in:"$0.25 / 百万输入",out:"$0.95 / 百万输出",fit:"日常对话、批量任务"},
+ {n:"Qwen Plus",d:"多语言表现稳定",in:"$0.26 / 百万输入",out:"$0.78 / 百万输出",fit:"多语言支持、内容生成"},
+ {n:"GLM 4.6",d:"智能体与代码见长",in:"$0.30 / 百万输入",out:"$0.90 / 百万输出",fit:"智能体、工具调用、编程"},
+ {n:"Llama 3.3 70B",d:"开源主力模型",in:"$0.59 / 百万输入",out:"$0.79 / 百万输出",fit:"通用场景、自托管对等"},
+ {n:"Kimi K2",d:"长上下文智能体模型",in:"$0.63 / 百万输入",out:"$3.50 / 百万输出",fit:"长文档、智能体任务"},
+ {n:"MiniMax M2",d:"快速高效推理",in:"$0.60 / 百万输入",out:"$1.80 / 百万输出",fit:"聊天、起草、摘要"}
 ];
 const chips=document.getElementById('modelChips'),info=document.getElementById('modelInfo');
 MODELS.forEach((m,i)=>{
@@ -234,21 +228,20 @@ MODELS.forEach((m,i)=>{
   c.onclick=()=>{document.querySelectorAll('.mchip').forEach(x=>x.classList.remove('on'));c.classList.add('on');show(i)};
   chips.appendChild(c);
 });
-function show(i){const m=MODELS[i];info.innerHTML=`<b>${m.n}</b> — ${m.d}<div class="row"><span>输入价格</span><span>${m.in}</span></div><div class="row"><span>输出价格</span><span>${m.out}</span></div><div class="row"><span>适用场景</span><span>${m.fit}</span></div><div class="row"><span>故障切换</span><span>自动备用通道 ✓</span></div>`}
+function show(i){const m=MODELS[i];info.innerHTML=`<b>${m.n}</b> — ${m.d}<div class="row"><span>输入价格</span><span>${m.in}</span></div><div class="row"><span>输出价格</span><span>${m.out}</span></div><div class="row"><span>适用场景</span><span>${m.fit}</span></div><div class="row"><span>计费方式</span><span>按 Token 计费 ✓</span></div>`}
 show(0);
-/* Calculator: direct = GPT-4o vendor list ($2.50 in / $10 out per 1M tokens), 3:1 input-output mix; OnePass = discount by app type */
-const IN_P=2.50, OUT_P=10.0;
-const DISC={chat:.6,agent:.65,gen:.5};
+/* Calculator: single-side estimate using DeepSeek-class rates ($0.25 in / $0.95 out per 1M tokens), 3:1 input-output mix */
+const IN_P=0.25, OUT_P=0.95;
 function calc(){
   const t=+document.getElementById('cVol').value||0, k=+document.getElementById('cTok').value||0;
-  const disc=DISC[document.getElementById('cType').value];
-  const direct=t*10000*k*1000*(0.75*IN_P+0.25*OUT_P)/1e6;
-  const ours=direct*disc;
-  document.getElementById('oDirect').textContent='$'+direct.toLocaleString('en-US',{maximumFractionDigits:0});
-  document.getElementById('oOne').textContent='$'+ours.toLocaleString('en-US',{maximumFractionDigits:0});
-  document.getElementById('oSave').textContent='基于 GPT-4o 厂商牌价估算 · 正式计费接入后按实际账单为准';
+  const tokens=t*10000*k*1000;
+  const cost=tokens*(0.75*IN_P+0.25*OUT_P)/1e6;
+  const usage=tokens>=1e6?(tokens/1e6).toLocaleString('en-US',{maximumFractionDigits:1})+'M':tokens.toLocaleString('en-US');
+  document.getElementById('oDirect').textContent=usage;
+  document.getElementById('oOne').textContent='$'+cost.toLocaleString('en-US',{maximumFractionDigits:2});
+  document.getElementById('oSave').textContent='基于 DeepSeek 级模型费率（百万 Token 输入 $0.25 / 输出 $0.95）、输入输出 3:1 估算。实际成本取决于你调用的模型。';
 }
-['cType','cVol','cTok'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
+['cVol','cTok'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
 calc();
 </script>
 </body>

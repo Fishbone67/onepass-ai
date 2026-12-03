@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OnePass AI — Una API para todos los grandes modelos</title>
-<meta name="description" content="OnePass AI reúne GPT, Claude, Gemini, DeepSeek y más en una sola API: facturación unificada, conmutación automática y pago por uso. Ahorra hasta un 50% en costos de modelos.">
-<meta name="keywords" content="LLM API, unified AI API, GPT API, Claude API, Gemini API, DeepSeek API, cheap LLM API, AI model aggregator, pay-as-you-go AI">
+<title>OnePass AI — Una clave de API para más de 200 modelos abiertos</title>
+<meta name="description" content="OnePass AI te da una sola clave de API para DeepSeek, Qwen, Llama, GLM, Kimi y más de 200 modelos abiertos. Paga con PayPal, recibe tu clave al instante y los créditos nunca caducan: sin tarjeta internacional.">
+<meta name="keywords" content="LLM API, unified AI API, DeepSeek API, Qwen API, Llama API, GLM API, Kimi API, open model API, pay-as-you-go AI, OnePass AI">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://fishbone67.github.io/onepass-ai/es/">
 <link rel="alternate" hreflang="en" href="https://fishbone67.github.io/onepass-ai/es">
@@ -21,12 +21,12 @@
 <link rel="alternate" hreflang="x-default" href="https://fishbone67.github.io/onepass-ai/es">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OnePass AI">
-<meta property="og:title" content="OnePass AI — Una API para todos los grandes modelos">
-<meta property="og:description" content="Accede a GPT, Claude, Gemini, DeepSeek y más de 400 modelos con una sola API. Facturación unificada, conmutación automática, pago por uso. Ahorra hasta un 50%.">
+<meta property="og:title" content="OnePass AI — Una clave de API para más de 200 modelos abiertos">
+<meta property="og:description" content="Una clave de API para DeepSeek, Qwen, Llama, GLM, Kimi y más de 200 modelos abiertos. Pago con PayPal, entrega instantánea, créditos sin caducidad.">
 <meta property="og:url" content="https://fishbone67.github.io/onepass-ai/es/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="OnePass AI — Una API para todos los grandes modelos">
-<meta name="twitter:description" content="Una API para GPT, Claude, Gemini, DeepSeek y más. Paga por uso y ahorra hasta un 50%.">
+<meta name="twitter:title" content="OnePass AI — Una clave de API para más de 200 modelos abiertos">
+<meta name="twitter:description" content="Una clave de API para DeepSeek, Qwen, Llama y más de 200 modelos abiertos. Entrega instantánea, pago por uso.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,10 +34,10 @@
   "name": "OnePass AI",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Web",
-  "description": "OnePass AI reúne GPT, Claude, Gemini, DeepSeek y más en una sola API: facturación unificada, conmutación automática y pago por uso. Ahorra hasta un 50% en costos de modelos.",
+  "description": "OnePass AI te da una sola clave de API para DeepSeek, Qwen, Llama, GLM, Kimi y más de 200 modelos abiertos. Paga con PayPal, recibe tu clave al instante y los créditos nunca caducan: sin tarjeta internacional.",
   "offers": {
     "@type": "Offer",
-    "price": "5.00",
+    "price": "10.00",
     "priceCurrency": "USD"
   }
 }
@@ -135,11 +135,11 @@ footer a:hover{color:var(--acc)}
 
 <header>
   <div class="wrap">
-    <span class="pill">⚡ Una sola clave de API para todos los grandes modelos</span>
-    <h1>Deja de cambiar de cuenta en cada modelo.<br><span>Un endpoint. Todos los modelos.</span></h1>
-    <p class="sub">OnePass AI reúne GPT, Claude, Gemini, DeepSeek, Qwen y más en una sola API: facturación unificada, conmutación automática y pago por uso. Menos trabajo de integración y hasta un 50% menos en costos de modelos.</p>
-    <a href="#pricing" class="btn btn-grad">Empieza gratis — 50 000 tokens</a>
-    <a href="#calc" class="btn btn-ghost">Calcula tu ahorro</a>
+    <span class="pill">⚡ Una clave de API · Más de 200 modelos abiertos</span>
+    <h1>Deja de pelear con registros y tarjetas.<br><span>Una clave. Más de 200 modelos.</span></h1>
+    <p class="sub">OnePass AI te da una sola clave de API para DeepSeek, Qwen, Llama, GLM, Kimi y más de 200 modelos abiertos. Paga con PayPal, recibe tu clave en minutos y los créditos nunca caducan: no necesitas tarjeta internacional.</p>
+    <a href="#pricing" class="btn btn-grad">Compra créditos — desde $10</a>
+    <a href="#calc" class="btn btn-ghost">Estima tu consumo</a>
   </div>
 </header>
 
@@ -155,21 +155,15 @@ footer a:hover{color:var(--acc)}
 <section id="calc" style="background:var(--panel)">
   <div class="wrap">
     <span class="kicker">Calculadora de costos</span>
-    <h2>¿Cuánto ahorrarías con OnePass AI?</h2>
+    <h2>Estima tu costo mensual</h2>
     <div class="calc">
-      <label>Tipo de aplicación</label>
-      <select id="cType">
-        <option value="chat">Chatbot / atención al cliente (mucho diálogo)</option>
-        <option value="agent">Agentes de IA / automatización (muchas llamadas a herramientas)</option>
-        <option value="gen">Generación de contenido / redacción por lotes (textos largos)</option>
-      </select>
       <label>Llamadas mensuales (en 10 000)</label>
       <input id="cVol" type="number" min="1" value="10">
       <label>Tokens promedio de entrada + salida por llamada (miles)</label>
       <input id="cTok" type="number" min="1" value="2">
       <div class="out">
-        <div><b id="oDirect">$--</b><span>Directo del proveedor · estimado mensual</span></div>
-        <div><b id="oOne">$--</b><span>Vía OnePass AI · estimado mensual</span></div>
+        <div><b id="oDirect">$--</b><span>Tu consumo mensual</span></div>
+        <div><b id="oOne">$--</b><span>Costo mensual estimado</span></div>
       </div>
       <div class="save" id="oSave"></div>
     </div>
@@ -183,12 +177,12 @@ footer a:hover{color:var(--acc)}
     <div class="price-grid">
       <div class="plan">
         <h3>Inicial</h3><div class="price">$0</div>
-        <ul><li>50 000 tokens gratis al registrarte</li><li>Todos los modelos principales</li><li>Concurrencia estándar</li><li>Soporte de la comunidad</li></ul>
-        <button class="btn btn-ghost" style="width:100%" onclick="toast('Añadido al acceso anticipado (demo)')">Empieza gratis</button>
+        <ul><li>$6 en créditos de API</li><li>Todos los más de 200 modelos incluidos</li><li>Créditos sin caducidad</li><li>Entrega instantánea</li></ul>
+        <button class="btn btn-ghost" style="width:100%" onclick="toast('Añadido al acceso anticipado (demo)')">Comprar ahora</button>
       </div>
       <div class="plan hot">
         <h3>Pago por uso</h3><div class="price">Recarga<small>solo pagas lo que usas</small></div>
-        <ul><li>Desde 30–50% de descuento sobre la lista del proveedor</li><li>Conmutación automática, cero caídas</li><li>Informes de uso y alertas de presupuesto</li><li>Facturas y estados de cuenta</li></ul>
+        <ul><li>Paquetes de créditos de $10 a $100</li><li>Consume a las tarifas de modelo listadas</li><li>Compatible con el SDK de OpenAI</li><li>Soporte por correo</li></ul>
         <button class="btn btn-grad" style="width:100%" onclick="toast('La recarga se abre pronto (demo)')">Agregar saldo</button>
       </div>
       <div class="plan">
@@ -205,7 +199,7 @@ footer a:hover{color:var(--acc)}
     <span class="kicker">Preguntas frecuentes</span>
     <h2>Quizás te preguntes</h2>
     <div class="faq">
-      <details><summary>¿Cómo puede OnePass AI ser más barato que ir directo?</summary><p>Agrupamos cuotas mayoristas y capacidad de niveles gratuitos entre canales, y enrutamos con inteligencia entre modelos equivalentes para transferirte el ahorro.</p></details><details><summary>¿Qué pasa si un modelo se cae?</summary><p>No lo notarás. Las solicitudes conmutan automáticamente a un modelo de respaldo equivalente, así tu servicio sigue funcionando.</p></details><details><summary>¿Mis datos están seguros?</summary><p>Por defecto no almacenamos el contenido de las solicitudes: solo métricas como número de llamadas y latencia. Los planes empresariales pueden optar por despliegue privado y registros de auditoría.</p></details><details><summary>¿Cómo me integro?</summary><p>Somos compatibles con la API de OpenAI: apunta tu base_url a OnePass AI, agrega tu clave y tu código existente funciona casi sin cambios.</p></details>
+      <details><summary>¿Por qué comprar en OnePass AI en lugar de registrarse directamente?</summary><p>OnePass AI funciona con PayPal: no necesitas tarjeta de crédito internacional. Compra créditos, recibe tu clave de API en minutos y llama a más de 200 modelos abiertos desde un endpoint compatible con OpenAI.</p></details><details><summary>¿Qué pasa si un modelo que uso se cae?</summary><p>Tu clave sigue funcionando. Enrutamos entre varios proveedores para el mismo modelo y mantenemos el catálogo al día, así una caída puntual no te deja tirado.</p></details><details><summary>¿Mis datos están seguros?</summary><p>Por defecto no almacenamos el contenido de las solicitudes: solo métricas como número de llamadas y latencia. Los planes empresariales pueden optar por despliegue privado y registros de auditoría.</p></details><details><summary>¿Cómo me integro?</summary><p>Somos compatibles con la API de OpenAI: apunta tu base_url a OnePass AI, agrega tu clave y tu código existente funciona casi sin cambios.</p></details>
     </div>
   </div>
 </section>
@@ -221,12 +215,12 @@ function toast(t){const e=document.getElementById('toast');e.textContent=t;e.cla
 document.getElementById('langSel').addEventListener('change',function(){location.href='../'+''.concat(this.value==='en'?'':this.value+'/')});
 /* Model wall: vendor list prices checked 2026-12-04; shown in USD, subject to vendor live pricing */
 const MODELS=[
- {n:"Serie GPT",d:"Buque insignia de OpenAI, el mejor razonamiento general",in:"$2.50 / 1M de entrada (GPT-4o)",out:"$10 / 1M de salida",fit:"Razonamiento complejo, código, agentes"},
- {n:"Serie Claude",d:"Sobresale en contexto largo y código",in:"$3 / 1M de entrada (Sonnet)",out:"$15 / 1M de salida",fit:"Análisis de documentos largos, programación"},
- {n:"Serie Gemini",d:"Multimodal con contexto ultralargo",in:"$0.30–1.25 / 1M de entrada (Flash / Pro)",out:"$2.50–10 / 1M de salida",fit:"Imagen+texto, entradas muy largas"},
- {n:"DeepSeek",d:"La mejor relación calidad-precio",in:"desde $0.14 / 1M de entrada",out:"desde $0.28 / 1M de salida",fit:"Chat diario, trabajos por lotes"},
- {n:"Qwen",d:"Rendimiento multilingüe confiable",in:"desde $0.12 / 1M de entrada",out:"desde $0.30 / 1M de salida",fit:"Soporte multilingüe, generación de contenido"},
- {n:"Llama / Código abierto",d:"Preferido para despliegue privado",in:"Precio por despliegue",out:"Precio por despliegue",fit:"Datos sensibles, proyectos a medida"}
+ {n:"DeepSeek V3.1",d:"La mejor relación calidad-precio",in:"$0.25 / 1M de entrada",out:"$0.95 / 1M de salida",fit:"Chat diario, trabajos por lotes"},
+ {n:"Qwen Plus",d:"Rendimiento multilingüe confiable",in:"$0.26 / 1M de entrada",out:"$0.78 / 1M de salida",fit:"Soporte multilingüe, generación de contenido"},
+ {n:"GLM 4.6",d:"Fuerte en agentes y código",in:"$0.30 / 1M de entrada",out:"$0.90 / 1M de salida",fit:"Agentes, llamadas a herramientas, código"},
+ {n:"Llama 3.3 70B",d:"El caballo de batalla del código abierto",in:"$0.59 / 1M de entrada",out:"$0.79 / 1M de salida",fit:"Uso general, paridad autoalojada"},
+ {n:"Kimi K2",d:"Modelo agéntico de contexto largo",in:"$0.63 / 1M de entrada",out:"$3.50 / 1M de salida",fit:"Documentos largos, tareas agénticas"},
+ {n:"MiniMax M2",d:"Razonamiento rápido y eficiente",in:"$0.60 / 1M de entrada",out:"$1.80 / 1M de salida",fit:"Chat, redacción, resúmenes"}
 ];
 const chips=document.getElementById('modelChips'),info=document.getElementById('modelInfo');
 MODELS.forEach((m,i)=>{
@@ -234,21 +228,20 @@ MODELS.forEach((m,i)=>{
   c.onclick=()=>{document.querySelectorAll('.mchip').forEach(x=>x.classList.remove('on'));c.classList.add('on');show(i)};
   chips.appendChild(c);
 });
-function show(i){const m=MODELS[i];info.innerHTML=`<b>${m.n}</b> — ${m.d}<div class="row"><span>Precio de entrada</span><span>${m.in}</span></div><div class="row"><span>Precio de salida</span><span>${m.out}</span></div><div class="row"><span>Ideal para</span><span>${m.fit}</span></div><div class="row"><span>Conmutación</span><span>Respaldo automático ✓</span></div>`}
+function show(i){const m=MODELS[i];info.innerHTML=`<b>${m.n}</b> — ${m.d}<div class="row"><span>Precio de entrada</span><span>${m.in}</span></div><div class="row"><span>Precio de salida</span><span>${m.out}</span></div><div class="row"><span>Ideal para</span><span>${m.fit}</span></div><div class="row"><span>Facturación</span><span>Pago por token ✓</span></div>`}
 show(0);
-/* Calculator: direct = GPT-4o vendor list ($2.50 in / $10 out per 1M tokens), 3:1 input-output mix; OnePass = discount by app type */
-const IN_P=2.50, OUT_P=10.0;
-const DISC={chat:.6,agent:.65,gen:.5};
+/* Calculator: single-side estimate using DeepSeek-class rates ($0.25 in / $0.95 out per 1M tokens), 3:1 input-output mix */
+const IN_P=0.25, OUT_P=0.95;
 function calc(){
   const t=+document.getElementById('cVol').value||0, k=+document.getElementById('cTok').value||0;
-  const disc=DISC[document.getElementById('cType').value];
-  const direct=t*10000*k*1000*(0.75*IN_P+0.25*OUT_P)/1e6;
-  const ours=direct*disc;
-  document.getElementById('oDirect').textContent='$'+direct.toLocaleString('en-US',{maximumFractionDigits:0});
-  document.getElementById('oOne').textContent='$'+ours.toLocaleString('en-US',{maximumFractionDigits:0});
-  document.getElementById('oSave').textContent='Estimación basada en precios de lista de GPT-4o · la facturación real aplica al conectar el cobro en vivo';
+  const tokens=t*10000*k*1000;
+  const cost=tokens*(0.75*IN_P+0.25*OUT_P)/1e6;
+  const usage=tokens>=1e6?(tokens/1e6).toLocaleString('en-US',{maximumFractionDigits:1})+'M':tokens.toLocaleString('en-US');
+  document.getElementById('oDirect').textContent=usage;
+  document.getElementById('oOne').textContent='$'+cost.toLocaleString('en-US',{maximumFractionDigits:2});
+  document.getElementById('oSave').textContent='Basado en tarifas de nivel DeepSeek ($0.25 entrada / $0.95 salida por 1M de tokens), mezcla 3:1 entrada-salida. El costo real depende de los modelos que uses.';
 }
-['cType','cVol','cTok'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
+['cVol','cTok'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
 calc();
 </script>
 </body>
