@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Refund Policy — OnePass AI</title>
+<style>
+:root{--bg:#0b0f1a;--panel:#131a2b;--line:#26304a;--txt:#e8eef7;--dim:#8b96ad;--acc:#5b8cff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:760px;margin:0 auto;padding:40px 20px}
+h1{font-size:28px;margin-bottom:6px}
+.meta{color:var(--dim);font-size:13px;margin-bottom:30px}
+h2{font-size:18px;margin:28px 0 10px;color:var(--acc)}
+p,li{font-size:14.5px;color:#c4cede}
+ul{padding-left:22px;margin:8px 0}
+a{color:var(--acc);text-decoration:none}
+footer{border-top:1px solid var(--line);color:var(--dim);padding:24px 0;font-size:12.5px;text-align:center;margin-top:40px}
+footer a{margin:0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Refund Policy</h1>
+<p class="meta">Last updated: December 4, 2026 · OnePass AI</p>
+
+<p>We want you to pay only for value you receive. This policy explains when and how refunds work for OnePass AI credits and services.</p>
+
+<h2>1. Free tier</h2>
+<p>Starter accounts include free promotional tokens. No payment is involved, so nothing to refund there.</p>
+
+<h2>2. Pay-as-you-go credits</h2>
+<ul>
+<li><strong>Unused credits</strong>: if you have consumed none of a top-up, you may request a full refund within <strong>7 days</strong> of purchase.</li>
+<li><strong>Partially used credits</strong>: we refund the unused portion pro-rated by consumption, within the same 7-day window.</li>
+<li><strong>Fully consumed credits</strong>: usage already delivered cannot be refunded, except where required by law.</li>
+</ul>
+
+<h2>3. Service failures</h2>
+<p>If a billing error or extended service failure (beyond our failover guarantees) causes incorrect charges, we will credit or refund the affected amount — just contact us with your account email and approximate time of the issue.</p>
+
+<h2>4. How to request a refund</h2>
+<p>Email <a href="mailto:support@onepassai.app">support@onepassai.app</a> with your account email and the transaction in question. We review and respond within <strong>5 business days</strong>; approved refunds are returned via the original payment method and may take 5–10 business days to appear.</p>
+
+<h2>5. Abuse</h2>
+<p>We may decline refunds where we detect fraud, chargeback abuse, or violation of our Terms of Service.</p>
+
+<h2>6. Statutory rights</h2>
+<p>Nothing in this policy limits consumer rights you may have under mandatory local law.</p>
+
+<footer>© 2026 OnePass AI · <a href="index.html">Home</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></footer>
+</div>
+</body>
+</html>
