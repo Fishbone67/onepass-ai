@@ -212,6 +212,7 @@ async function loadModels(){
       const r=await fetch(LIST);const j=await r.json();models=j.data;
       localStorage.setItem('op_models',JSON.stringify({t:Date.now(),d:models}));
     }
+    models=models.filter(m=>m.id.indexOf(':batch')<0);
     if(models.length&&!models.some(m=>m.id===model)){model=DEFAULT_MODEL;localStorage.setItem('op_model',model);document.getElementById('curModel').textContent=model.split('/').pop();}
     if(!localStorage.getItem('op_model')&&models.length){var ff=models.find(m=>isFree(m)&&m.id.indexOf('deepseek/')===0)||models.find(m=>isFree(m));if(ff){model=ff.id;localStorage.setItem('op_model',model);document.getElementById('curModel').textContent=model.split('/').pop();}}
     document.getElementById('pill').textContent=models.length+' models · live list';
