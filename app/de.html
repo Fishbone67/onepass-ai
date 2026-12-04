@@ -95,6 +95,10 @@ img{display:block}
 .seo b{color:var(--ink)}
 .seo ul{padding-left:20px;margin:8px 0}
 @media(max-width:420px){.hero h1{font-size:33px}.galaxy{width:272px;height:272px;margin-bottom:36px}.r2{width:186px}.r3{width:246px}.orb{width:32px;height:32px;margin:-16px}.orb img{width:18px;height:18px}}
+.mitem{flex-wrap:wrap}
+.tag.info{background:#f1f5f9;color:#475569;cursor:pointer}
+.mdesc{flex-basis:100%;width:100%;display:none;font-size:12.5px;color:#4b5563;line-height:1.6;background:var(--soft);border-radius:10px;padding:8px 10px;margin-top:4px;text-align:left}
+.mdesc b{font-size:13px}
 </style>
 </head>
 <body>
@@ -146,7 +150,7 @@ img{display:block}
 <div class="overlay" id="ov1" onclick="closeModels()"></div>
 <div class="modal" id="m1">
   <header><b>Modell wählen <span id="mcount" style="color:var(--gray);font-weight:500;font-size:13px"></span></b><button onclick="closeModels()">✕</button></header>
-  <div class="search-wrap"><input id="msearch" placeholder="460+ Modelle durchsuchen…" oninput="renderModels()"></div>
+  <div class="search-wrap"><input id="msearch" placeholder="460+ Modelle durchsuchen…" oninput="renderModels()"></div><label style="display:flex;align-items:center;gap:6px;font-size:13px;color:#6b7280;padding:8px 14px 0"><input type="checkbox" id="freeOnly" onchange="renderModels()">Nur kostenlose</label>
   <div id="mlist"><div class="empty">Modellliste wird geladen…</div></div>
 </div>
 
@@ -162,7 +166,7 @@ img{display:block}
 </div>
 
 <script>
-window.LIC_I18N={'err_invalid':'Dieser Lizenzschlüssel ist ungültig. Bitte prüfen und erneut versuchen.','err_net':'Lizenzserver nicht erreichbar. Bitte Verbindung prüfen und erneut versuchen.'};
+window.LIC_I18N={'err_invalid':'Dieser Lizenzschlüssel ist ungültig. Bitte prüfen und erneut versuchen.','err_net':'Lizenzserver nicht erreichbar. Bitte Verbindung prüfen und erneut versuchen.','free':'Kostenlos','region':'intl. Karte','c0':'Vision','c1':'Bildgen.','c2':'Audio','c3':'Langer Kontext','c4':'Reasoning','c5':'Agenten','ctx':'Kontext','price':'Eingabe','perM':'/Mio. Tokens','onlyFree':'Nur kostenlose'};
 const API='https://openrouter.ai/api/v1/chat/completions';
 const LIST='https://openrouter.ai/api/v1/models';
 const ICON='https://unpkg.com/@lobehub/icons-static-svg@latest/icons/';
@@ -199,8 +203,8 @@ const RESTRICTED=['openai/','anthropic/','google/'];
 function vendorOf(id){const p=id.split('/')[0];return VENDOR[p]||p.charAt(0).toUpperCase()+p.slice(1)}
 function isFree(m){return m.pricing&&m.pricing.prompt==='0'&&m.pricing.completion==='0'}
 function isRestricted(id){return RESTRICTED.some(r=>id.startsWith(r))}
-function capTags(m){var a=m.architecture||{};var inp=(a.input_modalities||(a.modality||'').split('->')[0]||'').toString();var out=a.output_modalities||[];var t=[];if(inp.indexOf('image')>=0)t.push('Bilderkennung');if(out.indexOf('image')>=0)t.push('Bildgenerierung');if(out.indexOf('audio')>=0)t.push('Audio');return t}
-
+function capTags(m){var a=m.architecture||{};var inp=(a.input_modalities||(a.modality||'').split('->')[0]||'').toString();var out=a.output_modalities||[];var sp=m.supported_parameters||[];var L=window.LIC_I18N;var t=[];if(inp.indexOf('image')>=0)t.push(L.c0);if(out.indexOf('image')>=0)t.push(L.c1);if(out.indexOf('audio')>=0)t.push(L.c2);if((m.context_length||0)>=100000)t.push(L.c3);if(sp.indexOf('reasoning')>=0)t.push(L.c4);if(sp.indexOf('tools')>=0)t.push(L.c5);return t}
+function modelInfo(m){var pp=parseFloat((m.pricing||{}).prompt||'0')*1e6;var price=pp===0?window.LIC_I18N.free:'$'+(pp<0.01?pp.toFixed(3):pp.toFixed(2))+' '+window.LIC_I18N.perM;var ctx=m.context_length?Math.round(m.context_length/1000)+'K':'';var d=(m.description||'—').replace(/</g,'&lt;');return '<b>'+m.name+'</b><br>'+d.slice(0,300)+(d.length>300?'…':'')+'<br>'+window.LIC_I18N.ctx+': '+ctx+' · '+window.LIC_I18N.price+': '+price}function modelInfo(m){var pp=parseFloat((m.pricing||{}).prompt||'0')*1e6;var price=pp===0?window.LIC_I18N.free:'$'+(pp<0.01?pp.toFixed(3):pp.toFixed(2))+' '+window.LIC_I18N.perM;var ctx=m.context_length?Math.round(m.context_length/1000)+'K':'';var d=(m.description||'—').replace(/</g,'&lt;');return '<b>'+m.name+'</b><br>'+d.slice(0,300)+(d.length>300?'…':'')+'<br>'+window.LIC_I18N.ctx+': '+ctx+' · '+window.LIC_I18N.price+': '+price}
 async function loadModels(){
   try{
     const cache=JSON.parse(localStorage.getItem('op_models')||'null');
@@ -216,16 +220,16 @@ async function loadModels(){
   }catch(e){document.getElementById('mlist').innerHTML='<div class="empty">Modellliste konnte nicht geladen werden. Verbindung prüfen.</div>'}
 }
 function renderModels(){
-  const q=(document.getElementById('msearch').value||'').toLowerCase();
+  const q=(document.getElementById('msearch').value||'').toLowerCase();const fo=document.getElementById('freeOnly')&&document.getElementById('freeOnly').checked;
   const box=document.getElementById('mlist');if(!models.length)return;
   const seen={},groups={};
-  models.filter(m=>!seen[m.id]&&(seen[m.id]=1)&&(m.name+' '+m.id).toLowerCase().includes(q)).forEach(m=>{const v=vendorOf(m.id);(groups[v]=groups[v]||[]).push(m)});
+  models.filter(m=>!seen[m.id]&&(seen[m.id]=1)&&(!fo||isFree(m))&&(m.name+' '+m.id).toLowerCase().includes(q)).forEach(m=>{const v=vendorOf(m.id);(groups[v]=groups[v]||[]).push(m)});
   let html='';
   Object.keys(groups).sort((a,b)=>groups[b].length-groups[a].length).forEach(v=>{
     html+='<div class="vgroup">'+v+' · '+groups[v].length+'</div>';
-    groups[v].sort((a,b)=>a.name.localeCompare(b.name)).forEach(m=>{
+    groups[v].sort((a,b)=>(isFree(b)?1:0)-(isFree(a)?1:0)||a.name.localeCompare(b.name)).forEach(m=>{
       const free=isFree(m),res=isRestricted(m.id),cap=capTags(m).join('·');
-      html+='<div class="mitem" onclick="pick(\''+m.id+'\')">'+iconImg(m.id,'micon')+'<div class="mi"><b>'+m.name+'</b><small>'+m.id+'</small></div>'+(free?'<span class="tag free">'+window.LIC_I18N.free+'</span>':'')+(res?'<span class="tag region">'+window.LIC_I18N.region+'</span>':'')+(cap?'<span class="tag cap" style="background:#eef2ff;color:#4338ca">'+cap+'</span>':'')+'</div>';
+      html+='<div class="mitem" onclick="pick(\''+m.id+'\')">'+iconImg(m.id,'micon')+'<div class="mi"><b>'+m.name+'</b><small>'+m.id+'</small></div>'+(free?'<span class="tag free">'+window.LIC_I18N.free+'</span>':'')+(res?'<span class="tag region">'+window.LIC_I18N.region+'</span>':'')+capTags(m).map(t=>'<span class="tag cap" style="background:#eef2ff;color:#4338ca">'+t+'</span>').join('')+'<span class="tag info" onclick="event.stopPropagation();var d=this.parentNode.querySelector(\'.mdesc\');d.style.display=d.style.display===\'block\'?\'none\':\'block\'">ⓘ</span>'+'<div class="mdesc">'+modelInfo(m)+'</div></div>';
     });
   });
   box.innerHTML=html||'<div class="empty">Keine Treffer.</div>';
@@ -275,11 +279,10 @@ loadModels();
   </div>
 </div>
 <script>
-window.LIC_I18N={'err_invalid':'Dieser Lizenzschlüssel ist ungültig. Bitte prüfen und erneut versuchen.','err_net':'Lizenzserver nicht erreichbar. Bitte Verbindung prüfen und erneut versuchen.'};
 function openGate(){document.getElementById('licGate').style.display='flex'}
 function closeGate(){document.getElementById('licGate').style.display='none'}
 (function(){
-  var PID='''';
+  var PID='';
   document.getElementById('licLater').addEventListener('click',closeGate);
   document.getElementById('licGo').addEventListener('click',async function(){
     var b=this,e=document.getElementById('licErr');
