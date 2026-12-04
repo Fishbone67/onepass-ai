@@ -76,14 +76,20 @@ img{display:block}
 .set-body .hint{font-size:12.5px;color:var(--gray);margin-top:8px;line-height:1.65}
 .set-body .btn-primary{width:100%;margin-top:20px}
 .icon-btn{width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:#fff;font-size:16px;cursor:pointer;flex-shrink:0}
-.lang-sw{position:absolute;top:18px;right:20px;z-index:6;background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:13px;font-weight:700;color:var(--ink);text-decoration:none}
+.lang-sw{position:absolute;top:18px;right:20px;z-index:6}
+.lang-sw summary{list-style:none;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:13px;font-weight:700;color:var(--ink);display:inline-block}
+.lang-sw summary::-webkit-details-marker{display:none}
+.lang-menu{position:absolute;right:0;top:42px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(20,10,50,.14);padding:6px;min-width:140px}
+.lang-menu a{display:block;padding:9px 12px;border-radius:9px;font-size:13.5px;font-weight:600;color:var(--ink);text-decoration:none}
+.lang-menu a:hover{background:var(--soft)}
+.lang-menu a.cur{color:var(--purple-dark);background:#f1ebff}
 @media(max-width:420px){.hero h1{font-size:31px}.galaxy{width:272px;height:272px;margin-bottom:36px}.r2{width:186px}.r3{width:246px}.orb{width:32px;height:32px;margin:-16px}.orb img{width:18px;height:18px}}
 </style>
 </head>
 <body>
 
 <section id="hero">
-  <a class="lang-sw" href="index.html">English</a>
+  <details class="lang-sw"><summary>🌐 中文</summary><div class="lang-menu"><a href="index.html">English</a><a href="zh.html" class="cur">中文</a><a href="../ja/">日本語</a><a href="../ko/">한국어</a><a href="../de/">Deutsch</a><a href="../fr/">Français</a><a href="../es/">Español</a><a href="../pt/">Português</a><a href="../ru/">Русский</a><a href="../ar/">العربية</a></div></details>
   <div class="galaxy" id="galaxy">
     <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
     <div class="core"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lg)"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3.4"/><ellipse cx="24" cy="24" rx="16" ry="6.6" fill="none" stroke="#fff" stroke-width="2" transform="rotate(-22 24 24)"/><circle cx="37.5" cy="16.5" r="2.8" fill="#fff"/></svg></div>
