@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://unpkg.com data: blob:; connect-src 'self' https://openrouter.ai https://api.gumroad.com; base-uri 'self'; form-action 'none'">
 <title>OnePass Chat — Every Model. One Clean App.</title>
 <meta name="description" content="Bring your own API key. Chat with 300+ AI models — DeepSeek, Qwen, Llama, GLM, Mistral and more. Pay once, use forever. Your key never leaves your browser.">
 <meta name="keywords" content="AI chat, BYOK, OpenRouter, DeepSeek, Qwen, Llama, multi-model">
@@ -11,6 +12,7 @@
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://fishbone67.github.io/onepass-ai/app/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OnePass Chat","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Bring your own API key. Chat with 300+ AI models — DeepSeek, Qwen, Llama, GLM, Mistral and more. Pay once, use forever.","offers":{"@type":"Offer","price":"10.00","priceCurrency":"USD"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
@@ -186,71 +188,235 @@ html.dark .mitem:active{background:#22222e}
 html.dark .ring{border-color:#2e2a45}
 html.dark .gal img,html.dark .srow img{box-shadow:0 10px 30px rgba(0,0,0,.55)}
 html.dark #licGate>div{background:#1a1a24!important}
+
+/* ===== design system v2 ===== */
+#hero{padding:0;overflow:visible;background:none}
+html.dark #hero{background:none}
+.foot2 .lang-sw{position:static}
+
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans","Noto Sans CJK SC","Noto Sans",sans-serif}
+html[dir="rtl"] body{font-family:"Noto Sans Arabic",Inter,-apple-system,"Segoe UI",sans-serif}
+:root{--gray:#52525b}
+html.dark{--gray:#a8a8b3}
+.nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+html.dark .nav{background:rgba(15,15,20,.82)}
+.nav-in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:0 20px;height:56px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15.5px;color:var(--ink);text-decoration:none}
+.brand svg{width:26px;height:26px;flex-shrink:0}
+.nav-links{display:none;gap:22px;margin-left:8px}
+@media(min-width:900px){.nav-links{display:flex}}
+.nav-links a{color:var(--tx2,var(--gray));text-decoration:none;font-size:14px;font-weight:500}
+.nav-links a:hover{color:var(--purple)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.nav .lang-sw{position:static}
+.btn-sm{padding:9px 16px;font-size:13.5px;border-radius:12px}
+.hero-v2{max-width:760px;margin:0 auto;padding:52px 20px 40px;text-align:center}
+.badge{display:inline-block;background:var(--soft);color:var(--gray);border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:12.5px;font-weight:600}
+.hero-v2 h1{font-size:33px;max-width:100%;line-height:1.2;font-weight:700;letter-spacing:-.02em;margin:22px 0 0;text-wrap:balance;line-break:strict}
+@media(min-width:768px){.hero-v2 h1{font-size:56px}}
+.hero-v2 .sub{color:var(--gray);font-size:16px;line-height:1.75;margin:18px auto 0;max-width:560px}
+.cta-row2{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.shot-wrap{position:relative;max-width:300px;margin:48px auto 0}
+.galaxy-mini{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.85);opacity:.45;pointer-events:none;z-index:0}
+.galaxy-mini .galaxy{margin:0}
+.phone-frame{position:relative;z-index:1;width:264px;margin:0 auto;border:8px solid var(--ink);border-radius:36px;background:var(--bg);box-shadow:0 24px 60px rgba(15,15,20,.16);overflow:hidden;aspect-ratio:9/18;display:flex;align-items:center;justify-content:center}
+.shot-ph{color:var(--gray);font-size:12px;text-align:center;padding:20px;line-height:1.7;opacity:.8}
+.trust{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:36px;font-size:12.5px;color:var(--gray)}
+.trust span{display:inline-flex;align-items:center;gap:6px}
+.trust svg{color:var(--purple)}
+.marquee{overflow:hidden;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mq-track{display:flex;gap:36px;width:max-content;animation:mq 42s linear infinite;align-items:center}
+.mq-track img{width:26px;height:26px;filter:grayscale(1);opacity:.5;transition:filter .2s,opacity .2s}
+.marquee:hover .mq-track img{filter:none;opacity:1}
+@keyframes mq{to{transform:translateX(-50%)}}
+.sect{max-width:1120px;margin:64px auto;padding:0 20px}
+@media(min-width:768px){.sect{margin:112px auto}}
+.sect h2{font-size:28px;font-weight:700;letter-spacing:-.02em;margin-bottom:28px;text-wrap:balance;line-break:strict;line-height:1.2}
+.steps{display:grid;gap:14px}
+@media(min-width:768px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step-card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 1px 2px rgba(15,15,20,.05)}
+.step-n{display:inline-flex;width:28px;height:28px;border-radius:12px;background:var(--soft);color:var(--purple-dark);font-weight:700;align-items:center;justify-content:center;font-size:14px}
+.step-card h3{font-size:20px;margin:12px 0 8px;font-weight:600;line-height:1.3}
+.step-card p{color:var(--gray);font-size:14px;line-height:1.75}
+.btn-outline{display:inline-flex;align-items:center;gap:8px;margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:11px 16px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;background:var(--bg);min-height:44px}
+.howtopup{margin-top:12px}
+.howtopup summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--purple-dark);min-height:44px;display:flex;align-items:center}
+.howtopup p{margin-top:8px;font-size:13px;color:var(--gray);line-height:1.7}
+.feat{display:grid;gap:18px;align-items:center;margin:34px 0}
+@media(min-width:768px){.feat{grid-template-columns:1fr 1fr}.feat.rev .feat-txt{order:2}}
+.feat-txt h3{font-size:20px;font-weight:600;margin-bottom:8px;line-height:1.3}
+.feat-txt p{color:var(--gray);font-size:14.5px;line-height:1.75}
+.shot-ph2{border:1px dashed var(--line);border-radius:16px;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;color:var(--gray);font-size:12px;text-align:center;padding:16px;opacity:.75}
+.pm-grid{display:grid;gap:12px}
+@media(min-width:640px){.pm-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.pm-grid{grid-template-columns:repeat(3,1fr)}}
+.pm-card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 1px 2px rgba(15,15,20,.05)}
+.pm-top{display:flex;align-items:center;gap:10px}
+.pm-top .micon{width:28px;height:28px}
+.pm-top b{font-size:15px;line-height:1.3}
+.pm-d{color:var(--gray);font-size:12.5px;line-height:1.65;margin:10px 0;min-height:40px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pm-meta{display:flex;gap:10px;align-items:center;font-size:11.5px;color:var(--gray)}
+.pm-try{margin-left:auto;border:none;background:var(--purple);color:#fff;border-radius:10px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;min-height:36px}
+.price-card{max-width:420px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:32px 26px;text-align:center;box-shadow:0 1px 2px rgba(15,15,20,.05)}
+.badge2{display:inline-block;background:var(--soft);color:var(--purple-dark);border-radius:99px;padding:6px 14px;font-size:12.5px;font-weight:700}
+.price-num{font-size:56px;font-weight:700;letter-spacing:-.03em;margin:14px 0 4px}
+.inc{list-style:none;padding:0;margin:20px 0;text-align:start}
+.inc li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;font-size:14px;color:var(--gray);border-bottom:1px solid var(--line);line-height:1.6}
+.inc li:last-child{border-bottom:0}
+.inc svg{color:#16a34a;flex-shrink:0;margin-top:2px}
+.refund{display:inline-block;margin-top:12px;color:var(--gray);font-size:13px}
+.price-note{max-width:520px;margin:18px auto 0;color:var(--gray);font-size:13px;line-height:1.75;text-align:center}
+.estim{max-width:420px;margin:26px auto 0;background:var(--soft);border-radius:16px;padding:18px}
+.estim label{font-size:13.5px;font-weight:600;display:flex;justify-content:space-between;gap:10px}
+.estim input[type=range]{width:100%;margin:12px 0;accent-color:var(--purple)}
+#estOut{font-size:13.5px;font-weight:600;color:var(--ink)}
+.est-note{font-size:11.5px;color:var(--gray);margin-top:6px;line-height:1.6}
+.acc{max-width:680px;margin:0 auto}
+.acc-i{border:1px solid var(--line);border-radius:16px;margin-bottom:10px;background:var(--bg);overflow:hidden}
+.acc-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 18px;background:none;border:none;font:inherit;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;text-align:start;min-height:48px}
+.acc-q svg{transition:transform .2s;flex-shrink:0;color:var(--gray)}
+.acc-q[aria-expanded="true"] svg{transform:rotate(180deg)}
+.acc-a{max-height:0;overflow:hidden;transition:max-height .25s ease}
+.acc-a p{padding:0 18px 16px;color:var(--gray);font-size:14px;line-height:1.75}
+.final{text-align:center}
+.final .btn{margin-top:20px}
+.galscroll{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+.galscroll figure{margin:0;flex:0 0 62%;scroll-snap-align:start}
+@media(min-width:768px){.galscroll figure{flex:0 0 30%}}
+.galscroll img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px;border:1px solid var(--line);cursor:zoom-in}
+.galscroll figcaption{font-size:12px;color:var(--gray);margin-top:6px;line-height:1.5}
+.foot2{border-top:1px solid var(--line);margin-top:64px;padding:32px 20px calc(32px + env(safe-area-inset-bottom));text-align:center;color:var(--gray);font-size:13px;line-height:2}
+.foot2 a{color:var(--gray);text-decoration:none;margin:0 8px}
+.foot2 a:hover{color:var(--purple)}
+.f2-note{font-size:12px;color:var(--gray);margin-top:10px;opacity:.85}
+.mcta{position:fixed;left:0;right:0;bottom:0;z-index:15;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s ease}
+html.dark .mcta{background:rgba(15,15,20,.92)}
+.mcta.show{transform:none}
+.mcta .btn{width:100%}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.brand b,.lang-sw summary,.nav .btn-sm{white-space:nowrap}@media(max-width:420px){.nav-in{gap:9px;padding:0 12px}.nav-right{gap:7px}}
+/* ---- chat P0 ---- */
+#app{position:relative;height:var(--vvh,100dvh)}
+.logo{display:flex;align-items:center}
+.topbar{height:56px;padding:0 12px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(255,255,255,.85)}
+html.dark .topbar{background:rgba(15,15,20,.82)}
+.tb-actions{margin-left:auto;display:flex;gap:6px}
+.tb-actions .icon-btn{width:38px;height:38px;display:flex;align-items:center;justify-content:center}
+.model-btn{gap:7px;padding:9px 12px}
+.model-btn .chev{flex-shrink:0;color:var(--gray)}
+.msg.bot{white-space:normal}
+.msg-md{word-break:break-word}
+.msg-md>*:first-child{margin-top:0}
+.msg-md>*:last-child{margin-bottom:0}
+.msg-md p{margin:0 0 10px}
+.msg-md ul,.msg-md ol{margin:0 0 10px;padding-left:22px}
+.msg-md h1,.msg-md h2,.msg-md h3{margin:14px 0 8px;font-size:1.12em;line-height:1.4}
+.msg-md blockquote{margin:0 0 10px;padding:2px 12px;border-left:3px solid var(--purple);color:var(--gray)}
+.msg-md a{color:var(--purple)}
+.msg-md table{border-collapse:collapse;margin:0 0 10px;font-size:.92em;display:block;overflow-x:auto}
+.msg-md th,.msg-md td{border:1px solid var(--line);padding:5px 9px}
+.msg-md code{background:rgba(139,92,246,.12);border-radius:5px;padding:1.5px 5px;font-size:.88em}
+.msg-md pre{position:relative;background:#0d1117;border-radius:12px;margin:0 0 10px;overflow:hidden}
+.msg-md pre code,.msg-md pre code.hljs{display:block;background:none;padding:40px 14px 12px!important;overflow-x:auto;font-size:13px;line-height:1.6}
+.codebar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:7px 12px;background:rgba(255,255,255,.06);color:#8b949e;font-size:11.5px;z-index:1}
+.cb-act{display:flex;gap:4px}
+.cb-btn{background:none;border:none;color:#c9d1d9;font-size:11.5px;cursor:pointer;padding:2px 6px;border-radius:6px}
+.cb-btn:hover{background:rgba(255,255,255,.12)}
+.msg-act{display:flex;align-items:center;gap:2px;margin-top:8px;flex-wrap:wrap}
+.ma-btn{display:inline-flex;align-items:center;gap:5px;background:none;border:none;color:var(--gray);font-size:12px;cursor:pointer;padding:4px 7px;border-radius:8px}
+.ma-btn:hover{background:var(--soft);color:var(--ink)}
+.msg-meta{margin-left:auto;font-size:11.5px;color:var(--gray)}
+.ebtn{background:var(--purple);color:#fff;border:none;border-radius:9px;padding:6px 12px;font-size:12.5px;cursor:pointer;margin-left:6px}
+.composer{flex-direction:column;gap:6px;padding:8px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff;position:relative}
+.comp-row{display:flex;gap:8px;align-items:flex-end}
+.composer textarea{flex:1;border:none;background:var(--soft);border-radius:16px;padding:12px 14px;font-size:16px;resize:none;outline:none;font-family:inherit;max-height:160px;line-height:1.5}
+.composer .send-btn{width:44px;height:44px;border:none;border-radius:50%;background:var(--purple);color:#fff;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.composer .send-btn:disabled{opacity:.4;cursor:default}
+.composer .soft-btn{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.composer .soft-btn:disabled{opacity:.4}
+.att-menu{position:absolute;bottom:calc(100% + 8px);left:12px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(20,10,50,.14);padding:6px;display:none;flex-direction:column;min-width:190px;z-index:8}
+.att-menu.open{display:flex}
+.att-menu button{display:flex;align-items:center;gap:9px;background:none;border:none;padding:10px 12px;border-radius:9px;font-size:14px;color:var(--ink);cursor:pointer;text-align:left}
+.att-menu button:hover{background:var(--soft)}
+.att-menu button.dis{opacity:.45}
+#backbtm{position:absolute;bottom:88px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:12.5px;color:var(--ink);box-shadow:0 6px 18px rgba(20,10,50,.16);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:6}
+#backbtm.show{opacity:1;pointer-events:auto}
+.empty2{max-width:520px;margin:auto;padding:24px;text-align:center}
+.empty2 h3{font-size:22px;margin:0 0 18px}
+.echips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-bottom:22px}
+.echip{border:1px solid var(--line);background:var(--soft);border-radius:99px;padding:9px 16px;font-size:13.5px;color:var(--ink);cursor:pointer}
+.echip:hover{border-color:var(--purple)}
+.nokey{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:left}
+.nokey b{font-size:15px}
+.nokey p{font-size:13px;color:var(--gray);line-height:1.65;margin:8px 0 12px}
+.nk-row{display:flex;gap:9px;flex-wrap:wrap}
+.nk-row .btn{text-decoration:none}
+.nk-st{font-size:12.5px;margin-top:10px;min-height:1.2em;color:var(--gray)}
+.nk-st.ok{color:#16a34a}
+.nk-st.bad{color:#dc2626}
+#mP{width:94%;height:90%;flex-direction:column}
+#mP.full{width:100%;height:100%;max-width:none;border-radius:0}
+#mP iframe{flex:1;border:none;width:100%;background:#fff}
+.pv-bar{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line)}
+.pv-bar .cb-btn{color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 10px}
+html.dark .att-menu,html.dark #backbtm{background:#1a1a24}
+html.dark .echip{background:#1a1a24}
+@media(max-width:420px){.msg{max-width:94%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.composer .att-menu button{width:auto;background:none;border:none;border-radius:9px;display:flex;align-items:center;gap:9px;padding:10px 12px;font-size:14px;color:var(--ink);cursor:pointer;text-align:left}
+.composer .att-menu button:hover{background:var(--soft)}
 </style>
+<link rel="stylesheet" href="https://unpkg.com/@highlightjs/cdn-assets@11.9.0/styles/github-dark.min.css">
+<script src="https://unpkg.com/marked@12.0.2/lib/marked.umd.js"></script>
+<script src="https://unpkg.com/dompurify@3.1.6/dist/purify.min.js"></script>
+<script src="https://unpkg.com/@highlightjs/cdn-assets@11.9.0/highlight.min.js"></script>
 </head>
 <body>
 
-<section id="hero">
-  <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" style="position:absolute;top:18px;right:20px;z-index:6" aria-label="Theme">🌙</button>
-  <nav class="hnav"><a href="#models">Models</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="javascript:void(0)" onclick="enterApp()" class="hna">Launch</a></nav>
-  <details class="lang-sw"><summary>🌐 English</summary><div class="lang-menu"><a href="index.html" class="cur">English</a><a href="zh.html">中文</a><a href="ja.html">日本語</a><a href="ko.html">한국어</a><a href="de.html">Deutsch</a><a href="fr.html">Français</a><a href="es.html">Español</a><a href="pt.html">Português</a><a href="ru.html">Русский</a><a href="ar.html">العربية</a></div></details>
-  <div class="galaxy" id="galaxy">
-    <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
-    <div class="core"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lg)"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3.4"/><ellipse cx="24" cy="24" rx="16" ry="6.6" fill="none" stroke="#fff" stroke-width="2" transform="rotate(-22 24 24)"/><circle cx="37.5" cy="16.5" r="2.8" fill="#fff"/></svg></div>
-  </div>
-  <span class="count-pill" id="pill">300+ models · live list</span>
-  <div class="stats" id="stats"><span><b>—</b> Models</span><span><b>—</b> Providers</span><span><b>—</b> Free</span></div>
-  <h1>One Workspace.<br>Every Leading AI.</h1>
-  <p class="sub">Bring your own API key. Chat with every model on OpenRouter — <span style="color:#D97757;font-weight:700">Claude</span>, <span style="color:#10A37F;font-weight:700">GPT</span>, <span style="color:#4285F4;font-weight:700">Gemini</span>, <span style="color:#4D6BFE;font-weight:700">DeepSeek</span>, <span style="color:#0F0F14;font-weight:700">Kimi</span>, <span style="color:#7C3AED;font-weight:700">Qwen</span>, <span style="color:#3859FF;font-weight:700">GLM</span> and more.</p>
-  <div class="cta-row">
-    <button class="btn btn-primary" onclick="enterApp()">Open workspace</button>
-    <button class="btn btn-ghost" onclick="document.getElementById('models').scrollIntoView({behavior:'smooth'})">Browse all models</button>
-  </div>
-  <div class="seo">
-    <h2>One AI app for every model</h2>
-    <p>OnePass Chat is a bring-your-own-key AI chat app: one $10 lifetime license, no subscription. Your API key stays in your browser — we never see it, store it or charge for usage.</p>
-    <b>Why OnePass?</b>
-    <ul>
-      <li><strong>300+ models, live list</strong> — DeepSeek, Qwen, Llama, GLM, Mistral, Kimi, Grok and more, updated hourly</li>
-      <li><strong>Zero middleman</strong> — your key talks straight to OpenRouter, you pay OpenRouter's raw price</li>
-      <li><strong>Mobile-first</strong> — works in any phone browser, nothing to install</li>
-    </ul>
-    <b>FAQ</b>
-    <p>Do I need a subscription? No — pay once, use forever.</p>
-    <p>Is my API key safe? It never leaves your browser (localStorage).</p>
-    <p>Are there free models? Yes — models tagged FREE in the list cost nothing to try.</p>
-  </div>
-  <div class="story">
-  <div class="srow"><img src="img/hero.jpg" alt="OnePass Chat" loading="lazy"><div class="stxt"><h2>How it works</h2><ol><li><b>Get your key</b> — Create a free account at openrouter.ai — top up from $5, or start with free models.</li><li><b>Paste it in</b> — One tap in Settings. Your key is saved in your browser only — never uploaded anywhere.</li><li><b>Chat with 300+ models</b> — Switch between GPT, Claude, DeepSeek, Qwen and more — even mid-conversation.</li></ol></div></div>
-  <span id="models"></span><div class="srow sblock"><div class="stxt"><div class="srow sblock"><div class="stxt"><h2>Popular models on OnePass</h2><ul class="plist"><li><b>DeepSeek</b> — Very strong at coding and reasoning, and cheap.</li><li><b>Qwen (Alibaba)</b> — Alibaba&#x27;s family: images, code, long documents.</li><li><b>GPT (OpenAI)</b> — OpenAI&#x27;s main family, solid all-round.</li><li><b>Claude (Anthropic)</b> — Strong writing and coding, steady quality.</li><li><b>Gemini (Google)</b> — Google&#x27;s multimodal family, long context.</li><li><b>Llama (Meta)</b> — The most widely used open-weight family.</li><li><b>Kimi (Moonshot)</b> — Good with long documents and Chinese text.</li><li><b>GLM (Zhipu)</b> — Solid bilingual assistant, free versions exist.</li><li><b>Grok (xAI)</b> — Pulls real-time info from X.</li><li><b>Mistral</b> — Fast, lightweight models from Europe.</li></ul></div></div>
-  <div class="srow sblock"><div class="stxt"><div class="srow sblock"><div class="stxt"><h2>What can you use it for?</h2><ul class="plist"><li><b>Writing &amp; translation</b> — Emails, posts, contracts — in 10+ languages.</li><li><b>Code</b> — Describe the problem, get scripts, sites and fixes.</li><li><b>Study &amp; summaries</b> — Papers, reports, long PDFs — down to the point.</li><li><b>Everyday stuff</b> — Names, images, plans, quick answers.</li></ul></div></div>
-  
-  <span id="features"></span><div class="srow rev"><img src="img/feat.jpg" alt="OnePass Chat features" loading="lazy"><div class="stxt"><h2>Everything you need, nothing you don’t</h2><ul class="fgrid"><li><b>🔒 Private by design</b>Your key never leaves your browser. We can’t see it.</li><li><b>💸 One price, forever</b>$10 once. No subscription, no markup on usage.</li><li><b>🧠 300+ models</b>Live list updated hourly, including free models.</li><li><b>🖼️ Vision & files</b>Send images and documents to vision models.</li><li><b>🎙️ Voice input</b>Talk instead of typing.</li><li><b>🌐 10 languages</b>Interface in your language.</li></ul></div></div>
-  <div class="srow"><img src="img/key.jpg" alt="Your key, your control" loading="lazy"><div class="stxt faq"><h2>FAQ</h2><details><summary>Do I need a subscription?</summary><p>No — pay once ($10), use forever. AI usage is billed by OpenRouter directly, at their raw price.</p></details><details><summary>Is my API key safe?</summary><p>It never leaves your browser (localStorage). We can’t see, store or reset it.</p></details><details><summary>Which models can I use?</summary><p>Every model on OpenRouter — 300+ and counting, including free ones.</p></details><details><summary>Are free models really free?</summary><p>Yes. Models tagged FREE cost nothing, no limits.</p></details><details><summary>Does it work on my phone?</summary><p>Yes — mobile-first, works in any modern browser. Nothing to install.</p></details></div></div>
-  <div class="srow sblock"><div class="stxt"><h2>Made with AI — a glimpse of what it can create</h2><div class="gal"><figure><img src="img/ai1.jpg" alt="An astronaut overlooking a future city" loading="lazy"><figcaption>An astronaut overlooking a future city</figcaption></figure><figure><img src="img/ai2.jpg" alt="Neon streets and flying cars" loading="lazy"><figcaption>Neon streets and flying cars</figcaption></figure><figure><img src="img/ai3.jpg" alt="Cinematic character art" loading="lazy"><figcaption>Cinematic character art</figcaption></figure></div></div></div>
-  
-</div>
-  
-  <div class="srow sblock" id="pricing"><div class="stxt"><h2>Simple pricing</h2><ul class="plist"><li><b>$10</b> — One $10 lifetime license — no subscription, ever.</li><li><b>0%</b> — AI usage is billed by OpenRouter at raw price — zero markup.</li><li><b>FREE</b> — Models tagged FREE cost nothing — try them without a license.</li></ul></div></div>
-  <div class="foot">© 2026 OnePass AI · All rights reserved<br><a href="../privacy.html">Privacy Policy</a> · <a href="../terms.html">Terms of Service</a> · <a href="../refund.html">Refund Policy</a></div>
-</section>
+<div id="hero"><header class="nav"><div class="nav-in"><a class="brand" href="./"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" width="26" height="26" aria-hidden="true"><defs><linearGradient id="lgN" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lgN)"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3.4"/><ellipse cx="24" cy="24" rx="16" ry="6.6" fill="none" stroke="#fff" stroke-width="2" transform="rotate(-22 24 24)"/><circle cx="37.5" cy="16.5" r="2.8" fill="#fff"/></svg><b>OnePass Chat</b></a><nav class="nav-links"><a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav><div class="nav-right"><button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Theme" style="width:38px;height:38px"></button><details class="lang-sw"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> <bdi>Language</bdi></summary><div class="lang-menu"><a href="index.html" class="cur">English</a><a href="zh.html">中文</a><a href="ja.html">日本語</a><a href="ko.html">한국어</a><a href="de.html">Deutsch</a><a href="fr.html">Français</a><a href="es.html">Español</a><a href="pt.html">Português</a><a href="ru.html">Русский</a><a href="ar.html">العربية</a></div></details><button class="btn btn-primary btn-sm" onclick="enterApp()">Start</button></div></div></header>
+<div class="hero-v2"><span class="badge">One-time $10 · No subscription · Key stays on your device</span><h1>Every AI model.<br>One app. Your own key.</h1><p class="sub">Bring your own OpenRouter key. Chat with GPT, Claude, Gemini, DeepSeek and 300+ more — usage is billed by OpenRouter directly. We never touch your key.</p><div class="cta-row2"><button class="btn btn-primary" onclick="enterApp()">Start chatting</button><button class="btn btn-ghost" onclick="openSettings()">I already have an OpenRouter key</button></div><div class="shot-wrap"><div class="galaxy-mini"><div class="galaxy" id="galaxy"></div></div><!-- REPLACE: assets/screens/chat.png（建议 390×844，替换 .shot-ph 整个占位元素） --><div class="phone-frame"><div class="shot-ph">Screenshot placeholder — drop file at assets/screens/chat.png</div></div></div><div class="trust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Your key never leaves the browser</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><b id="tCount">300+</b>&nbsp;models, live list</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>Images, documents &amp; voice</span></div></div>
+<div class="marquee" aria-hidden="true"><div class="mq-track" id="mqTrack"></div></div>
+<section class="sect" id="how"><h2>How it works</h2><div class="steps"><div class="step-card"><span class="step-n">1</span><h3>Get your key</h3><p>Create a free account at OpenRouter and generate an API key. Top up from $5, or start with free models.</p><a class="btn-outline" href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer">Get a key on OpenRouter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><details class="howtopup"><summary>How do I top up?</summary><p>Log in at openrouter.ai, open Credits and add from $5 (card payment). Model usage is deducted from that balance at their published rates.</p></details></div><div class="step-card"><span class="step-n">2</span><h3>Paste it in</h3><p>One tap in Settings. The key is saved in your browser only — never uploaded anywhere.</p><!-- REPLACE: assets/screens/step2.png --><div class="shot-ph2">Screenshot placeholder — drop file at assets/screens/chat.png</div></div><div class="step-card"><span class="step-n">3</span><h3>Start chatting</h3><p>Switch between models anytime — even mid-conversation.</p><!-- REPLACE: assets/screens/step3.png --><div class="shot-ph2">Screenshot placeholder — drop file at assets/screens/chat.png</div></div></div></section>
+<section class="sect" id="features"><h2>Why OnePass Chat</h2><div class="feat"><div class="feat-txt"><h3>Switch any model, anytime</h3><p>Change models mid-conversation and keep the context going.</p></div><!-- REPLACE: assets/screens/feat1.png --><div class="shot-ph2">Screenshot placeholder — drop file at assets/screens/chat.png</div></div><div class="feat rev"><div class="feat-txt"><h3>Images, files &amp; voice</h3><p>Send pictures and documents, or just talk instead of typing.</p></div><!-- REPLACE: assets/screens/feat2.png --><div class="shot-ph2">Screenshot placeholder — drop file at assets/screens/chat.png</div></div><div class="feat"><div class="feat-txt"><h3>Live model list</h3><p>Models and prices refresh automatically — new models appear as they launch.</p></div><!-- REPLACE: assets/screens/feat3.png --><div class="shot-ph2">Screenshot placeholder — drop file at assets/screens/chat.png</div></div></section>
+<section class="sect" id="models"><h2>Popular models</h2><div class="pm-grid" id="pmGrid"><div class="empty">…</div></div></section>
+<section class="sect" id="pricing"><div class="price-card"><span class="badge2">One-time purchase · Lifetime</span><div class="price-num">$10</div><ul class="inc"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>All 300+ models, including free ones</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Interface in 10 languages</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Multi-chat history, stored locally</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Image, document &amp; voice input</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>All future updates included</span></li></ul><a class="btn btn-primary" style="width:100%" href="https://fyuvision.gumroad.com/l/ovygbq" target="_blank" rel="noopener noreferrer">Buy license — $10</a><a class="refund" href="../refund.html" target="_blank" rel="noopener">Refund policy</a></div><p class="price-note">Model usage is billed directly by OpenRouter at their published rates. We add no markup, and your traffic never passes through our servers.</p><div class="estim"><label>Messages per month:<b id="estN">100</b></label><input type="range" min="10" max="2000" step="10" value="100" aria-label="Messages per month:" oninput="estCalc(this.value)"><p id="estOut"></p><p class="est-note">Estimate only — assumes ~$0.008 per message, December 2026 rates. Actual cost depends on the models you use.</p></div></section>
+<section class="sect" id="faq"><h2>FAQ</h2><div class="acc"><div class="acc-i"><button class="acc-q" aria-expanded="false">Do I need a subscription? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><div class="acc-a"><p>No. OnePass Chat is a one-time $10 purchase, forever. Model usage is billed separately by OpenRouter at their rates.</p></div></div><div class="acc-i"><button class="acc-q" aria-expanded="false">Is my API key safe? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><div class="acc-a"><p>Your key is stored only in your browser and is sent only to openrouter.ai. It never touches our servers — we can't see or store it.</p></div></div><div class="acc-i"><button class="acc-q" aria-expanded="false">Are free models really free? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><div class="acc-a"><p>Yes — $0 per token. OpenRouter applies per-minute and daily limits to free models (see their site for current numbers). Hit the limit and you can wait or switch to a paid model.</p></div></div><div class="acc-i"><button class="acc-q" aria-expanded="false">How do I top up? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><div class="acc-a"><p>Add credits to your OpenRouter account (from $5) at openrouter.ai. Usage is deducted from that balance — we never handle your money.</p></div></div><div class="acc-i"><button class="acc-q" aria-expanded="false">Does it work on my phone? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><div class="acc-a"><p>Yes — mobile-first, works in any modern browser. Nothing to install; you can also add it to your home screen.</p></div></div><div class="acc-i"><button class="acc-q" aria-expanded="false">Where are my chats stored? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><div class="acc-a"><p>In your browser's local storage on this device. Chats don't sync between devices.</p></div></div></div></section>
+<section class="sect" id="gal"><h2>Examples</h2><div class="galscroll"><figure><img src="img/ai1.jpg" alt="AI-generated example" loading="lazy" width="600" height="600"><figcaption>AI-generated example <!-- TODO: 标注模型与提示词 --></figcaption></figure><figure><img src="img/ai2.jpg" alt="AI-generated example" loading="lazy" width="600" height="600"><figcaption>AI-generated example <!-- TODO: 标注模型与提示词 --></figcaption></figure><figure><img src="img/ai3.jpg" alt="AI-generated example" loading="lazy" width="600" height="600"><figcaption>AI-generated example <!-- TODO: 标注模型与提示词 --></figcaption></figure></div></section><section class="sect final"><h2>Start with every model today.</h2><button class="btn btn-primary" onclick="enterApp()">Start chatting</button></section>
+<footer class="foot2"><div class="brand" style="justify-content:center;margin-bottom:8px"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" width="26" height="26" aria-hidden="true"><defs><linearGradient id="lgN" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lgN)"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3.4"/><ellipse cx="24" cy="24" rx="16" ry="6.6" fill="none" stroke="#fff" stroke-width="2" transform="rotate(-22 24 24)"/><circle cx="37.5" cy="16.5" r="2.8" fill="#fff"/></svg><b>OnePass Chat</b></div><div><a href="../privacy.html">Privacy Policy</a>·<a href="../terms.html">Terms of Service</a>·<a href="../refund.html">Refund Policy</a>·<!-- TODO: 替换为你的联系邮箱 --><a href="https://github.com/Fishbone67/onepass-ai" target="_blank" rel="noopener">Contact us</a></div><div style="margin-top:8px"><details class="lang-sw"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> <bdi>Language</bdi></summary><div class="lang-menu"><a href="index.html" class="cur">English</a><a href="zh.html">中文</a><a href="ja.html">日本語</a><a href="ko.html">한국어</a><a href="de.html">Deutsch</a><a href="fr.html">Français</a><a href="es.html">Español</a><a href="pt.html">Português</a><a href="ru.html">Русский</a><a href="ar.html">العربية</a></div></details></div><p class="f2-note">© 2026 OnePass AI. All trademarks belong to their respective owners. OnePass is not affiliated with these companies.</p></footer>
+<div class="mcta" id="mcta"><button class="btn btn-primary" onclick="enterApp()">Start</button></div><div id="lbx" style="display:none;position:fixed;inset:0;background:rgba(15,15,20,.85);z-index:80;align-items:center;justify-content:center;padding:20px;cursor:zoom-out" onclick="this.style.display='none'"><img src="" alt="" style="max-width:100%;max-height:100%;border-radius:16px"></div></div>
 
 <div id="app">
   <div class="topbar">
-    <div class="logo"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lg2)"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3.4"/><ellipse cx="24" cy="24" rx="16" ry="6.6" fill="none" stroke="#fff" stroke-width="2" transform="rotate(-22 24 24)"/><circle cx="37.5" cy="16.5" r="2.8" fill="#fff"/></svg></div>
-    <button class="model-btn" onclick="openModels()"><span id="mIcon">🧠</span> <small id="curModel">DeepSeek V4</small></button>
-    <button class="icon-btn" onclick="openSettings()" title="API key">🔑</button>
-    <button class="icon-btn" onclick="openCmp()" title="Compare">⚔️</button><button class="icon-btn" onclick="openSessions()" title="Chats">💬</button><button class="icon-btn" onclick="newChat()" title="New chat">＋</button>
+    <a class="logo" href="./" aria-label="Home"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lg2)"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3.4"/><ellipse cx="24" cy="24" rx="16" ry="6.6" fill="none" stroke="#fff" stroke-width="2" transform="rotate(-22 24 24)"/><circle cx="37.5" cy="16.5" r="2.8" fill="#fff"/></svg></a>
+    <button class="model-btn" onclick="openModels()" aria-label="Model"><span id="mIcon"></span> <small id="curModel">…</small><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="tb-actions">
+      <button class="icon-btn" onclick="openSessions()" aria-label="History"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>
+      <button class="icon-btn" onclick="openSettings()" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      <button class="icon-btn" onclick="newChat()" aria-label="New chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.4 2.6a2.1 2.1 0 0 1 3 3L13 14l-4 1 1-4Z"/></svg></button>
+    </div>
   </div>
   <div id="chat"></div>
   <div id="atts"></div>
-  <div class="composer">
-    <button class="soft-btn" onclick="document.getElementById('fileIn').click()" title="Attach">＋</button>
-    <button class="soft-btn" id="micBtn" onclick="toggleMic()" title="Voice">🎤</button>
-    <textarea id="input" rows="1" placeholder="Type a message…"></textarea>
-    <button onclick="send()">↑</button>
+    <div class="composer">
+    <div class="att-menu" id="attMenu"></div>
+    <div class="comp-row">
+      <button class="soft-btn" id="attBtn" onclick="toggleAtt()" aria-label="Attach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="19" height="19" aria-hidden="true"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
+      <textarea id="input" rows="1" placeholder="Type a message…"></textarea>
+      <button class="soft-btn" id="micBtn" onclick="toggleMic()" aria-label="Voice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="19" height="19" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/></svg></button>
+      <button class="send-btn" id="sendBtn" onclick="onSendClick()" aria-label="Send" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="19" height="19" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+    </div>
     <input type="file" id="fileIn" accept="image/*,.txt,.md,.csv,.json,.js,.py,.html,.css" multiple style="display:none" onchange="addFiles(this)">
+    <input type="file" id="camIn" accept="image/*" capture="environment" style="display:none" onchange="addFiles(this)">
+    <input type="file" id="galIn" accept="image/*" multiple style="display:none" onchange="addFiles(this)">
   </div>
+  <button id="backbtm" type="button"></button>
+</div>
+
+<div class="overlay" id="ovP" onclick="closePreview()"></div>
+<div class="modal" id="mP">
+  <header><b id="pvT">Preview</b><button onclick="closePreview()" aria-label="Close">✕</button></header>
+  <div class="pv-bar" id="pvBar"></div>
+  <iframe id="pvFrame" sandbox="allow-scripts allow-pointer-lock allow-modals" title="HTML preview"></iframe>
 </div>
 
 <div class="overlay" id="ov5" onclick="closeCmp()"></div>
@@ -262,7 +428,7 @@ html.dark #licGate>div{background:#1a1a24!important}
 
 <div class="overlay" id="ov1" onclick="closeModels()"></div>
 <div class="modal" id="m1">
-  <header><b>Choose a model <span id="mcount" style="color:var(--gray);font-weight:500;font-size:13px"></span></b><button onclick="closeModels()">✕</button></header>
+  <header><b>Choose a model <span id="mcount" style="color:var(--gray);font-weight:500;font-size:13px"></span></b><span style="display:flex;gap:6px"><button class="icon-btn" id="cmpBtn" onclick="closeModels();setTimeout(openCmp,60)" style="width:38px;height:38px;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="17" height="17" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg></button><button onclick="closeModels()">✕</button></span></header>
   <div class="search-wrap"><input id="msearch" placeholder="Search 300+ models…" oninput="renderModels()"></div><div class="chips" id="chips"><span class="chip" data-f="code" onclick="setMF('code')">Coding</span><span class="chip" data-f="vision" onclick="setMF('vision')">Vision</span><span class="chip" data-f="long" onclick="setMF('long')">Long</span><span class="chip" data-f="cheap" onclick="setMF('cheap')">Cheap</span></div><div id="mreason"></div><label style="display:flex;align-items:center;gap:6px;font-size:13px;color:#6b7280;padding:8px 14px 0"><input type="checkbox" id="freeOnly" onchange="renderModels()">Free only</label>
   <div id="mlist"><div class="empty">Loading live model list…</div></div>
 </div>
@@ -275,7 +441,7 @@ html.dark #licGate>div{background:#1a1a24!important}
     <input id="keyInput" type="password" placeholder="sk-or-…">
     <p class="hint">Stored only in this browser (localStorage). Never uploaded anywhere. Get one at openrouter.ai/keys — top up from $5, pay per use.</p>
     <p class="hint" id="balLine"></p>
-    <button class="btn btn-primary" onclick="saveKey()">Save key</button><button class="btn btn-ghost" style="width:100%;margin-top:10px" onclick="openUsage()">📊 Usage</button>
+    <button class="btn btn-primary" onclick="saveKey()">Save key</button><button class="btn btn-ghost" style="width:100%;margin-top:10px" onclick="openUsage()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true" style="vertical-align:-2px"><path d="M3 3v18h18"/><path d="M8 17v-6"/><path d="M13 17V7"/><path d="M18 17v-3"/></svg> Usage</button>
   </div>
 </div>
 
@@ -287,12 +453,13 @@ html.dark #licGate>div{background:#1a1a24!important}
 <div class="overlay" id="ov4" onclick="closeSessions()"></div>
 <div class="modal" id="m4">
   <header><b>Chats</b><button onclick="closeSessions()">✕</button></header>
-  <div style="padding:0 14px 10px"><button class="btn btn-primary" style="width:100%" onclick="newChat();closeSessions()">＋ New chat</button></div>
+  <div style="padding:0 14px 10px"><button class="btn btn-primary" style="width:100%" onclick="newChat();closeSessions()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true" style="vertical-align:-2px"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span id="ncLbl">New chat</span></button></div>
   <div id="slist" style="flex:1;overflow-y:auto;padding:0 10px 30px"></div>
 </div>
 
 <script>
 window.LIC_I18N={'err_invalid':"This license key doesn't work. Check it and try again.",'err_net':"Can't reach the license server. Check your connection and try again.",'free':'Free','region':'Needs intl card','c0':'Vision','c1':'Image gen','c2':'Audio','c3':'Long context','c4':'Reasoning','c5':'Agents','ctx':'Context','price':'Input','perM':'/M tokens','onlyFree':'Free only','c6':'Video','c7':'Coding','outp':'Output','cache':'Cache read','ph':'Type a message…','srch':'Search','loading':'Loading live model list…','nomatch':'No match.','loaderr':'Could not load models. Check connection.','bal':'Balance','mic':'Voice input is not supported in this browser','imgerr':'Tip: this model may not accept images — pick one tagged Vision, or send text only.','newsess':"New chat",'sess_h':"Chats",'nosess':"No chats yet.",'delq':"Delete this chat?",'renq':"Chat name:",'usage':"Usage",'noact':"No activity yet.",'loading2':"Loading…",'imgno':"This model doesn't accept images — pick one tagged Vision, or send text only.",'ch':"chars",'refresh':"Refresh",'acthint':"Activity can take a few minutes to show up.",'pill':" models · live list",'upd':"New version available — tap to update",sm:"Models",sp:"Providers",sf:"Free",nav_m:"Models",nav_f:"Features",nav_p:"Pricing",nav_l:"Launch",btn_open:"Open workspace",btn_models:"Browse all models",p_h2:"Simple pricing",p_l1:"One $10 lifetime license — no subscription, ever.",p_l2:"AI usage is billed by OpenRouter at raw price — zero markup.",p_l3:"Models tagged FREE cost nothing — try them without a license.",cmp_t:"Compare models",cmp_ph:"Ask one question, up to 4 models answer in parallel…",cmp_run:"Run comparison",cmp_add:"Add model",cmp_copy:"Copy",cmp_best:"Use this answer",cmp_hint:"Pick up to 4 models. Answers stream in parallel, with time, tokens and cost.",cheap:"Cheap",mf_code:"Filtered: strong at coding (Coding tag).",mf_vision:"Filtered: accepts images (Vision tag).",mf_long:"Filtered: context 200K+ tokens.",mf_cheap:"Filtered: free or input under $0.5/M tokens."};
+Object.assign(window.LIC_I18N,{"stop": "Stop", "copy": "Copy", "copied": "Copied", "regen": "Regenerate", "remdl": "Retry with another model", "backbtm": "Back to bottom", "preview": "Preview", "close2": "Close", "refresh2": "Refresh", "fullscr": "Fullscreen", "download": "Download .html", "attach": "Attachment", "camera": "Take photo", "photos": "Photo library", "files": "Choose file", "novis": "This model can’t see images — tap to pick another model", "welcome": "What can I help you with?", "chip1": "Write code", "chip2": "Translate", "chip3": "Summarize a document", "chip4": "Build a mini game", "nokey_t": "Add your OpenRouter key first", "nokey_d": "OnePass Chat needs your own OpenRouter API key. It stays in your browser and is sent only to openrouter.ai.", "getkey": "Get a key", "havekey": "I already have a key", "keycheck": "Checking key…", "keyok": "Key valid", "keybad": "Invalid key — check and try again", "e401": "Key invalid or expired.", "e402": "Out of credits — top up your OpenRouter balance.", "e429": "Too many requests or free-model limit reached. Wait a moment or switch models.", "e404": "This model is unavailable right now.", "enet": "Network error — check your connection.", "fixkey": "Check key", "topup": "Top up", "retry": "Retry", "switchm": "Switch model", "cost": "~$", "hist": "History", "set": "Settings", "newchat": "New chat", "home": "Home", "cmp": "Compare", "you": "You", "think": "Thinking…", "err": "Something went wrong", "stopgen": "Stop generating"});
 const API='https://openrouter.ai/api/v1/chat/completions';
 const LIST='https://openrouter.ai/api/v1/models';
 const ICON='https://unpkg.com/@lobehub/icons-static-svg@latest/icons/';
@@ -303,8 +470,8 @@ let CMP=[],CMP_RES={},CMP_PICK=false;
 /* ---- brand icons ---- */
 const VICON={openai:'openai',anthropic:'claude-color',google:'gemini-color',meta:'meta-color',deepseek:'deepseek-color',qwen:'qwen',zhipu:'zhipu-color','z-ai':'zai-color',mistralai:'mistral-color',moonshotai:'kimi-color',moonshot:'moonshot','x-ai':'grok',xai:'grok',minimax:'minimax-color',nvidia:'nvidia',groq:'groq',perplexity:'perplexity-color',cohere:'cohere',microsoft:'microsoft',amazon:'amazon',ai21:'ai21',thudm:'thudm',featherless:'featherless',inception:'inception',liquid:'liquid',databricks:'databricks',reka:'reka',tngtech:'tngtech',baidu:'wenxin-color',bytedance:'doubao-color',tencent:'hunyuan-color',stepfun:'stepfun-color',baichuan:'baichuan-color',internlm:'internlm-color',yi:'yi-color',openrouter:'openrouter',together:'together',cerebras:'cerebras-color',sambanova:'sambanova-color',fireworks:'fireworks',allenai:'allenai',arcee:'arcee',gryphe:'gryphe',undi95:'undi95',sao10k:'sao10k'};
 function iconOf(id){const p=id.split('/')[0];return VICON[p]?ICON+VICON[p]+'.svg':null}
-function setMIcon(){const el=document.getElementById('mIcon');if(!el)return;const u=iconOf(model);el.innerHTML=u?'<img src="'+u+'" alt="" style="width:18px;height:18px;border-radius:5px;vertical-align:-3px">':'\uD83E\uDDE0'}
-const OP_VER='v20261204-3';
+function setMIcon(){const el=document.getElementById('mIcon');if(!el)return;const u=iconOf(model);el.innerHTML=u?'<img src="'+u+'" alt="" style="width:18px;height:18px;border-radius:5px;vertical-align:-3px">':'<span class="fb">AI</span>';if(typeof updAttVis==='function')updAttVis()}
+const OP_VER='v20261204-5';
 function checkVer(){fetch(location.href,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/OP_VER='([^']+)'/);if(m&&m[1]!==OP_VER&&!document.getElementById('updbar')){const b=document.createElement('div');b.id='updbar';b.className='updbar';b.textContent=window.LIC_I18N.upd;b.onclick=function(){location.reload()};document.body.appendChild(b)}}).catch(()=>{})}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')checkVer()});
 setInterval(checkVer,15*60*1000);
@@ -347,7 +514,7 @@ async function loadModels(){
     models=models.filter(m=>m.id.indexOf(':batch')<0);
     if(models.length&&!models.some(m=>m.id===model)){model=DEFAULT_MODEL;localStorage.setItem('op_model',model);document.getElementById('curModel').textContent=model.split('/').pop();setMIcon();}
     if(!localStorage.getItem('op_model')&&models.length){var ff=models.find(m=>isFree(m)&&m.id.indexOf('deepseek/')===0)||models.find(m=>isFree(m));if(ff){model=ff.id;localStorage.setItem('op_model',model);document.getElementById('curModel').textContent=model.split('/').pop();setMIcon();}}
-    document.getElementById('pill').textContent=models.length+window.LIC_I18N.pill;
+    var pl=document.getElementById('pill');if(pl)pl.textContent=models.length+window.LIC_I18N.pill;
     document.getElementById('msearch').placeholder=window.LIC_I18N.srch+' '+models.length+'…';
     renderModels();fillStats();
   }catch(e){document.getElementById('mlist').innerHTML='<div class="empty">'+window.LIC_I18N.loaderr+'</div>'}
@@ -367,18 +534,22 @@ function renderModels(){
   });
   box.innerHTML=html||'<div class="empty">'+window.LIC_I18N.nomatch+'</div>';
 }
-function pick(id){if(CMP_PICK){CMP_PICK=false;if(CMP.length<4&&CMP.indexOf(id)<0)CMP.push(id);renderCmp();return}model=id;localStorage.setItem('op_model',id);document.getElementById('curModel').textContent=model.split('/').pop();setMIcon();closeModels();sessModel()}
-function enterApp(){document.getElementById('hero').style.display='none';const a=document.getElementById('app');a.style.display='flex';if(!localStorage.getItem('op_key'))openSettings()}
+function pick(id){if(CMP_PICK){CMP_PICK=false;if(CMP.length<4&&CMP.indexOf(id)<0)CMP.push(id);renderCmp();return}model=id;localStorage.setItem('op_model',id);document.getElementById('curModel').textContent=model.split('/').pop();setMIcon();closeModels();sessModel();if(window.REGEN){window.REGEN=false;for(var i=history.length-1;i>=0;i--){if(history[i].role==='assistant'){history.splice(i,1);break}}runCompletion()}}
+function enterApp(){document.getElementById('hero').style.display='none';var mc=document.getElementById('mcta');if(mc)mc.classList.remove('show');const a=document.getElementById('app');a.style.display='flex';if(!localStorage.getItem('op_key'))openSettings();showEmpty()}
 function openModels(){document.getElementById('ov1').style.display='block';document.getElementById('m1').style.display='flex';renderModels()}
 function closeModels(){document.getElementById('ov1').style.display='none';document.getElementById('m1').style.display='none'}
-function openSettings(){document.getElementById('ov2').style.display='block';document.getElementById('m2').style.display='flex';document.getElementById('keyInput').value=localStorage.getItem('op_key')||'';refreshBal()}
+function openSettings(){document.getElementById('ov2').style.display='block';document.getElementById('m2').style.display='flex';document.getElementById('keyInput').value=localStorage.getItem('op_key')||'';refreshBal();setTimeout(function(){var ki=document.getElementById('keyInput');if(ki)ki.focus()},80)}
 function closeSettings(){document.getElementById('ov2').style.display='none';document.getElementById('m2').style.display='none'}
 function saveKey(){const k=document.getElementById('keyInput').value.trim();if(k)localStorage.setItem('op_key',k);closeSettings()}
-function newChat(){history=[];pending=[];renderAtts();document.getElementById('chat').innerHTML='';SS.cur=null}
-function addMsg(cls,txt){const d=document.createElement('div');d.className='msg '+cls;d.textContent=txt;document.getElementById('chat').appendChild(d);document.getElementById('chat').scrollTop=1e9;return d}
+function newChat(){history=[];pending=[];renderAtts();document.getElementById('chat').innerHTML='';SS.cur=null;showEmpty()}
+function addMsg(cls,txt){const d=document.createElement('div');d.className='msg '+cls;if(cls.indexOf('bot')>=0){d.innerHTML='<div class="msg-md">'+mdRender(txt)+'</div>';enhanceCode(d.querySelector('.msg-md'));d._raw=txt}else{d.textContent=txt}document.getElementById('chat').appendChild(d);scrollBtm();return d}
 let pending=[];
 function addFiles(inp){[...inp.files].forEach(f=>{if(f.type.indexOf('image')===0){const rd=new FileReader();rd.onload=e=>{pending.push({kind:'img',url:e.target.result,name:f.name});renderAtts()};rd.readAsDataURL(f)}else{const rd=new FileReader();rd.onload=e=>{pending.push({kind:'txt',name:f.name,text:e.target.result});renderAtts()};rd.readAsText(f)}});inp.value=''}
-function renderAtts(){document.getElementById('atts').innerHTML=pending.map((a,i)=>a.kind==='img'?'<div class="att"><img src="'+a.url+'"><span class="rm" onclick="rmAtt('+i+')">✕</span></div>':'<div class="att"><span class="fchip" onclick="rmAtt('+i+')">📄 '+a.name+'</span><span class="rm" onclick="rmAtt('+i+')">✕</span></div>').join('')}
+function renderAtts(){document.getElementById('atts').innerHTML=pending.map((a,i)=>a.kind==='img'?'<div class="att"><img src="'+a.url+'"><span class="rm" onclick="rmAtt('+i+')">✕</span></div>':'<div class="att"><span class="fchip" onclick="rmAtt('+i+')">'+svgI('file',13)+' '+escH(a.name)+'</span><span class="rm" onclick="rmAtt('+i+')">✕</span></div>').join('')}
+/* ---- markdown & streaming ---- */
+var SVGI={copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',regen:'<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/>',swap:'<path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/>',pin:'<path d="M12 17v5"/><path d="M9 10.8V7a3 3 0 1 1 6 0v3.8l1.8 2.7a1 1 0 0 1-.83 1.5H8a1 1 0 0 1-.83-1.5z"/>',trash:'<path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6"/><path d="M14 11v6"/>',pen:'<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',alert:'<circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/>',stop:'<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" stroke="none"/>',send:'<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>',camera:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.35-4.35a1 1 0 0 0-1.42 0L5 21"/>'};
+function svgI(n,s){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="'+(s||16)+'" height="'+(s||16)+'" aria-hidden="true">'+SVGI[n]+'</svg>'}
+function escH(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function rmAtt(i){pending.splice(i,1);renderAtts()}
 const SR_LOCALE={en:'en-US',zh:'zh-CN',ja:'ja-JP',ko:'ko-KR',de:'de-DE',fr:'fr-FR',es:'es-ES',pt:'pt-BR',ru:'ru-RU',ar:'ar-SA'};
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,micOn=false;
@@ -392,41 +563,158 @@ function toggleMic(){
  rec.onerror=rec.onend;
  rec.start();micOn=true;document.getElementById('micBtn').style.background='#f1ebff';
 }
-async function refreshBal(){const k=localStorage.getItem('op_key');if(!k)return;try{const r=await fetch('https://openrouter.ai/api/v1/credits',{headers:{'Authorization':'Bearer '+k}});const j=await r.json();if(j&&j.data){const left=j.data.total_credits-j.data.total_usage;const el=document.getElementById('balLine');if(el)el.textContent='💰 '+window.LIC_I18N.bal+': $'+left.toFixed(2)}}catch(e){}}
+async function refreshBal(){const k=localStorage.getItem('op_key');if(!k)return;try{const r=await fetch('https://openrouter.ai/api/v1/credits',{headers:{'Authorization':'Bearer '+k}});const j=await r.json();if(j&&j.data){const left=j.data.total_credits-j.data.total_usage;const el=document.getElementById('balLine');if(el)el.textContent=window.LIC_I18N.bal+': $'+left.toFixed(2)}}catch(e){}}
 function fmtCost(c){return '$'+(c<0.01?c.toFixed(5):c.toFixed(4))}
+function mdRender(t){try{return DOMPurify.sanitize(marked.parse(t,{breaks:true}))}catch(e){return escH(t).replace(/\n/g,'<br>')}}
+function enhanceCode(root){var T=window.LIC_I18N;root.querySelectorAll('pre code').forEach(function(bl){
+  if(bl.dataset.enh)return;bl.dataset.enh='1';
+  try{hljs.highlightElement(bl)}catch(e){}
+  var lang=(bl.className.match(/language-([\w-]+)/)||[])[1]||'';
+  var bar=document.createElement('div');bar.className='codebar';
+  bar.innerHTML='<span>'+escH(lang||'code')+'</span><span class="cb-act"><button class="cb-btn" data-a="copy">'+T.copy+'</button>'+((lang==='html'||lang==='xml')?'<button class="cb-btn" data-a="prev">'+T.preview+'</button>':'')+'</span>';
+  var pre=bl.parentElement;pre.insertBefore(bar,bl);
+  bar.addEventListener('click',function(e){var b=e.target.closest('.cb-btn');if(!b)return;
+    if(b.dataset.a==='copy'){navigator.clipboard.writeText(bl.textContent).then(function(){b.textContent=T.copied;setTimeout(function(){b.textContent=T.copy},2000)})}
+    else{openPreview(bl.textContent)}
+  });
+})}
+var AB=null,STREAM=false,NEARBTM=true,RAF_P=false,RAF_TXT='';
+function scrollBtm(force){var c=document.getElementById('chat');if(force||NEARBTM)c.scrollTop=c.scrollHeight}
+function actBar(meta){var T=window.LIC_I18N;return '<div class="msg-act"><button class="ma-btn" data-a="copy">'+svgI('copy',14)+T.copy+'</button><button class="ma-btn" data-a="regen">'+svgI('regen',14)+T.regen+'</button><button class="ma-btn" data-a="switch">'+svgI('swap',14)+T.remdl+'</button>'+(meta?'<span class="msg-meta">'+escH(meta)+'</span>':'')+'</div>'}
+function setStream(on){STREAM=on;var b=document.getElementById('sendBtn');if(b){b.innerHTML=on?svgI('stop',18):svgI('send',18);b.disabled=on?false:!document.getElementById('input').value.trim()}var ab=document.getElementById('attBtn');if(ab)ab.disabled=on;var mb=document.getElementById('micBtn');if(mb)mb.disabled=on}
+function onSendClick(){if(STREAM){if(AB)AB.abort();return}send()}
+function botErr(msg){var c=document.getElementById('chat');var d=document.createElement('div');d.className='msg bot err';d.innerHTML='<div class="msg-md" style="display:flex;align-items:center;gap:8px">'+svgI('alert',16)+'<span>'+escH(msg)+'</span></div>';c.appendChild(d);scrollBtm(true)}
+async function runCompletion(){
+  var key=localStorage.getItem('op_key');if(!key){openSettings();return}
+  if(!localStorage.getItem('opc_lic')){var mm=models.find(function(x){return x.id===model});if(!mm||!isFree(mm)){openGate();return}}
+  var t0=Date.now();
+  var chat=document.getElementById('chat');
+  var bot=document.createElement('div');bot.className='msg bot';
+  bot.innerHTML='<div class="msg-md"><span style="color:var(--gray)">'+window.LIC_I18N.think+'</span></div>';
+  chat.appendChild(bot);scrollBtm(true);
+  setStream(true);AB=new AbortController();
+  var full='',us=null,ok=false,aborted=false,errSt=0,RAF_ID=0;
+  var tick=function(){RAF_P=false;if(RAF_TXT!==null){bot.querySelector('.msg-md').innerHTML=mdRender(RAF_TXT);scrollBtm()}};
+  var push=function(txt){RAF_TXT=txt;if(!RAF_P){RAF_P=true;RAF_ID=requestAnimationFrame(tick)}};
+  try{
+    var r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({model:model,messages:history,stream:true,usage:{include:true}}),signal:AB.signal});
+    if(!r.ok){errSt=r.status;var ej=await r.json().catch(function(){return{}});throw new Error((ej.error&&ej.error.message)||('HTTP '+r.status))}
+    var rd=r.body.getReader(),dec=new TextDecoder(),buf='';
+    while(true){var o=await rd.read();if(o.done)break;buf+=dec.decode(o.value,{stream:true});
+      var lines=buf.split('\n');buf=lines.pop();
+      for(var li=0;li<lines.length;li++){var l=lines[li];if(!l.startsWith('data:'))continue;var d=l.slice(5).trim();if(d==='[DONE]')continue;
+        try{var j=JSON.parse(d);var c=j.choices&&j.choices[0]&&j.choices[0].delta&&j.choices[0].delta.content;if(c){full+=c;push(full);bot._raw=full}if(j.usage)us=j.usage}catch(x){}}
+    }
+    ok=true;
+  }catch(e){if(e&&e.name==='AbortError'){aborted=true}else{bot._err=e}}
+  if(RAF_P)tick();
+  if(RAF_ID)cancelAnimationFrame(RAF_ID);
+  setStream(false);AB=null;
+  if((ok||aborted)&&full){
+    history.push({role:'assistant',content:full});
+    sessSave();
+    bot._raw=full;
+    var md=bot.querySelector('.msg-md');md.innerHTML=mdRender(full);enhanceCode(md);
+    var meta=model.split('/').pop();
+    if(us&&us.cost!=null)meta+='\u00b7 '+window.LIC_I18N.cost+fmtCost(us.cost).replace('$','');
+    else if(us&&us.total_tokens)meta+='\u00b7 '+us.total_tokens+' tok';
+    meta+='\u00b7 '+((Date.now()-t0)/1000).toFixed(1)+'s';
+    bot.insertAdjacentHTML('beforeend',actBar(meta));
+    scrollBtm();
+  }else if(aborted&&!full){bot.remove()}
+  else if(!ok){
+    var T=window.LIC_I18N;bot.className='msg bot err';
+    var m=T.enet,btns='<button class="ebtn" data-e="retry">'+T.retry+'</button>';
+    var e2=bot._err;
+    if(errSt===401){m=T.e401;btns='<button class="ebtn" data-e="key">'+T.fixkey+'</button>'}
+    else if(errSt===402){m=T.e402;btns='<button class="ebtn" data-e="top">'+T.topup+'</button>'}
+    else if(errSt===429){m=T.e429;btns='<button class="ebtn" data-e="retry">'+T.retry+'</button><button class="ebtn" data-e="switch">'+T.switchm+'</button>'}
+    else if(errSt===404){m=T.e404;btns='<button class="ebtn" data-e="switch">'+T.switchm+'</button>'}
+    bot.querySelector('.msg-md').innerHTML='<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'+svgI('alert',16)+'<span>'+escH(m)+'</span>'+btns+'</div>';
+  }
+}
 async function send(){
-  const t=document.getElementById('input').value.trim();if(!t)return;
-  const key=localStorage.getItem('op_key');
+  var inp=document.getElementById('input');
+  var t=inp.value.trim();if(!t)return;
+  var key=localStorage.getItem('op_key');
   if(!key){openSettings();return}
   if(!localStorage.getItem('opc_lic')){var mm=models.find(function(x){return x.id===model});if(!mm||!isFree(mm)){openGate();return}}
-  if(pending.some(a=>a.kind==='img')){var cm=models.find(function(x){return x.id===model});var imods=(cm&&cm.architecture&&cm.architecture.input_modalities)||[];if(cm&&imods.indexOf('image')<0){addMsg('bot err','⚠️ '+window.LIC_I18N.imgno);return}}
-  document.getElementById('input').value='';
-  const hadImg=pending.some(a=>a.kind==='img');
-  const um=addMsg('user',t);
+  if(pending.some(function(a){return a.kind==='img'})){var cm=models.find(function(x){return x.id===model});var imods=(cm&&cm.architecture&&cm.architecture.input_modalities)||[];if(cm&&imods.indexOf('image')<0){botErr(window.LIC_I18N.imgno);return}}
+  inp.value='';autoGrow();updSend();
+  var um=addMsg('user',t);
   if(pending.length){
-    const parts=[{type:'text',text:t}];
-    pending.forEach(a=>{if(a.kind==='img')parts.push({type:'image_url',image_url:{url:a.url}});else parts.push({type:'text',text:'['+a.name+']\n'+a.text})});
+    var parts=[{type:'text',text:t}];
+    pending.forEach(function(a){if(a.kind==='img')parts.push({type:'image_url',image_url:{url:a.url}});else parts.push({type:'text',text:'['+a.name+']\n'+a.text})});
     history.push({role:'user',content:parts});
-    pending.forEach(a=>{if(a.kind==='img'){const im=document.createElement('img');im.src=a.url;im.style.cssText='max-width:150px;border-radius:10px;margin-top:8px';um.appendChild(im)}else{const p=document.createElement('div');p.textContent='📄 '+a.name;p.style.cssText='font-size:12px;opacity:.85;margin-top:6px';um.appendChild(p)}});
+    pending.forEach(function(a){if(a.kind==='img'){var im=document.createElement('img');im.src=a.url;im.style.cssText='max-width:150px;border-radius:10px;margin-top:8px';um.appendChild(im)}else{var p=document.createElement('div');p.innerHTML=svgI('file',12)+' '+escH(a.name);p.style.cssText='font-size:12px;opacity:.85;margin-top:6px';um.appendChild(p)}});
   }else{history.push({role:'user',content:t})}
   sessBegin(t);
   pending=[];renderAtts();
-  const t0=Date.now();
-  const bot=addMsg('bot','…');
-  try{
-    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({model,messages:history,stream:true,usage:{include:true}})});
-    if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error((e.error&&e.error.message)||'HTTP '+r.status)}
-    const rd=r.body.getReader(),dec=new TextDecoder();let full='',buf='',us=null;
-    while(true){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});
-      const lines=buf.split('\n');buf=lines.pop();
-      for(const l of lines){if(!l.startsWith('data:'))continue;const d=l.slice(5).trim();if(d==='[DONE]')continue;
-        try{const j=JSON.parse(d);const c=j.choices&&j.choices[0]&&j.choices[0].delta&&j.choices[0].delta.content;if(c){full+=c;bot.textContent=full;document.getElementById('chat').scrollTop=1e9}if(j.usage)us=j.usage}catch(e){}}
-    }
-    history.push({role:'assistant',content:full});
-    sessSave();
-    if(us&&us.total_tokens){const u=document.createElement('div');u.className='usage';let s='⚡ '+(us.total_tokens>=1000?(us.total_tokens/1000).toFixed(1)+'K':us.total_tokens)+' tokens';if(us.cost!==undefined&&us.cost!==null)s+=' · '+fmtCost(us.cost);s+=' · '+((Date.now()-t0)/1000).toFixed(1)+'s · '+full.length+' '+window.LIC_I18N.ch;u.textContent=s;bot.after(u)}
-    document.getElementById('chat').scrollTop=1e9;
-  }catch(e){bot.className='msg bot err';let m='⚠️ '+(e.message||'Call failed')+' — check your key / balance in settings.';if(hadImg)m+=' '+window.LIC_I18N.imgerr;bot.textContent=m}
+  NEARBTM=true;
+  runCompletion();
+}
+/* ---- empty state ---- */
+function showEmpty(){var c=document.getElementById('chat');if(!c||c.children.length)return;var T=window.LIC_I18N;var k=localStorage.getItem('op_key');
+var h='<div class="empty2"><h3>'+escH(T.welcome)+'</h3><div class="echips">'+[T.chip1,T.chip2,T.chip3,T.chip4].map(function(x){return '<button class="echip">'+escH(x)+'</button>'}).join('')+'</div>';
+if(!k)h+='<div class="nokey"><b>'+escH(T.nokey_t)+'</b><p>'+escH(T.nokey_d)+'</p><div class="nk-row"><a class="btn btn-primary" href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener">'+escH(T.getkey)+'</a><button class="btn btn-ghost" id="nkHave">'+escH(T.havekey)+'</button></div><p class="nk-st" id="nkSt"></p></div>';
+h+='</div>';c.innerHTML=h;
+c.querySelectorAll('.echip').forEach(function(b){b.addEventListener('click',function(){var i=document.getElementById('input');i.value=b.textContent;i.focus();autoGrow();updSend()})});
+var hv=document.getElementById('nkHave');if(hv)hv.addEventListener('click',openSettings);
+if(k)checkKey();
+}
+function checkKey(){var st=document.getElementById('nkSt');if(!st)return;var k=localStorage.getItem('op_key');if(!k)return;st.textContent=window.LIC_I18N.keycheck;fetch('https://openrouter.ai/api/v1/credits',{headers:{'Authorization':'Bearer '+k}}).then(function(r){if(!st.isConnected)return;if(r.ok){st.textContent=window.LIC_I18N.keyok;st.className='nk-st ok';var e=document.getElementById('nkHave');if(e)e.remove()}else{st.textContent=window.LIC_I18N.keybad;st.className='nk-st bad'}}).catch(function(){if(st.isConnected)st.textContent=''})}
+/* ---- attach menu ---- */
+function toggleAtt(){var m=document.getElementById('attMenu');if(m)m.classList.toggle('open')}
+function closeAtt(){var m=document.getElementById('attMenu');if(m)m.classList.remove('open')}
+function pickFiles(){document.getElementById('fileIn').click();closeAtt()}
+function pickCam(){document.getElementById('camIn').click();closeAtt()}
+function pickGal(){document.getElementById('galIn').click();closeAtt()}
+function updAttVis(){var cm=models.find(function(x){return x.id===model});var im=(cm&&cm.architecture&&cm.architecture.input_modalities)||[];var ok=cm&&im.indexOf('image')>=0;['camBtn','galBtn'].forEach(function(id){var b=document.getElementById(id);if(!b)return;var dis=models.length>0&&!ok;b.classList.toggle('dis',dis);b.title=dis?window.LIC_I18N.novis:''})}
+function autoGrow(){var i=document.getElementById('input');if(!i)return;i.style.height='auto';i.style.height=Math.min(i.scrollHeight,160)+'px'}
+function updSend(){var i=document.getElementById('input');var b=document.getElementById('sendBtn');if(b&&!STREAM)b.disabled=!i.value.trim()}
+/* ---- html preview ---- */
+var PV_SRC='';
+function openPreview(src){PV_SRC=src;document.getElementById('ovP').style.display='block';document.getElementById('mP').style.display='flex';document.getElementById('pvFrame').srcdoc=src}
+function closePreview(){document.getElementById('ovP').style.display='none';document.getElementById('mP').style.display='none';document.getElementById('pvFrame').srcdoc=''}
+function pvRefresh(){document.getElementById('pvFrame').srcdoc=PV_SRC}
+function pvFull(){document.getElementById('mP').classList.toggle('full')}
+function pvCopy(){if(navigator.clipboard)navigator.clipboard.writeText(PV_SRC)}
+function pvDl(){var b=new Blob([PV_SRC],{type:'text/html'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='preview.html';a.click();URL.revokeObjectURL(a.href)}
+/* ---- chat init ---- */
+function initChatUI(){
+  var T=window.LIC_I18N;
+  var am=document.getElementById('attMenu');
+  if(am)am.innerHTML='<button id="camBtn" onclick="pickCam()">'+svgI('camera',17)+'<span>'+escH(T.camera)+'</span></button><button id="galBtn" onclick="pickGal()">'+svgI('image',17)+'<span>'+escH(T.photos)+'</span></button><button id="filBtn" onclick="pickFiles()">'+svgI('file',17)+'<span>'+escH(T.files)+'</span></button>';
+  var bb=document.getElementById('backbtm');
+  if(bb){bb.innerHTML=svgI('send',14)+'<span>'+escH(T.backbtm)+'</span>';bb.addEventListener('click',function(){NEARBTM=true;var c=document.getElementById('chat');c.scrollTop=c.scrollHeight;bb.classList.remove('show')})}
+  var pv=document.getElementById('pvBar');
+  if(pv)pv.innerHTML='<button class="cb-btn" onclick="pvRefresh()">'+escH(T.refresh2)+'</button><button class="cb-btn" onclick="pvFull()">'+escH(T.fullscr)+'</button><button class="cb-btn" onclick="pvCopy()">'+escH(T.copy)+'</button><button class="cb-btn" onclick="pvDl()">'+escH(T.download)+'</button>';
+  var pt=document.getElementById('pvT');if(pt)pt.textContent=T.preview;
+  var nc=document.getElementById('ncLbl');if(nc)nc.textContent=T.newsess;
+  var cb=document.getElementById('cmpBtn');if(cb)cb.title=T.cmp;
+  var c=document.getElementById('chat');
+  c.addEventListener('scroll',function(){NEARBTM=(c.scrollTop+c.clientHeight>=c.scrollHeight-90);if(bb)bb.classList.toggle('show',!NEARBTM&&c.scrollHeight>c.clientHeight+240)},{passive:true});
+  c.addEventListener('click',function(e){
+    var eb=e.target.closest('.ebtn');
+    if(eb){var act=eb.dataset.e;
+      if(act==='key')openSettings();
+      else if(act==='top')window.open('https://openrouter.ai/credits','_blank');
+      else if(act==='retry'){var m2=eb.closest('.msg.bot');if(m2)m2.remove();runCompletion()}
+      else if(act==='switch'){window.REGEN=true;openModels()}
+      return}
+    var b=e.target.closest('.ma-btn');if(!b)return;
+    var msg=b.closest('.msg.bot');if(!msg)return;
+    var a=b.dataset.a;
+    if(a==='copy'){var txt=msg._raw||'';if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){var o=b.innerHTML;b.innerHTML=svgI('copy',14)+' '+T.copied;setTimeout(function(){b.innerHTML=o},2000)})}
+    else if(a==='regen'){for(var i=history.length-1;i>=0;i--){if(history[i].role==='assistant'){history.splice(i,1);break}}msg.remove();runCompletion()}
+    else if(a==='switch'){window.REGEN=true;openModels()}
+  });
+  var inp=document.getElementById('input');
+  inp.addEventListener('input',function(){autoGrow();updSend()});
+  document.addEventListener('click',function(e){var am2=document.getElementById('attMenu');if(am2&&am2.classList.contains('open')&&!e.target.closest('#attMenu')&&!e.target.closest('#attBtn'))am2.classList.remove('open')});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeAtt();var mp=document.getElementById('mP');if(mp&&mp.style.display==='flex')closePreview()}});
+  if(window.visualViewport){var vv=window.visualViewport;var ap=function(){document.documentElement.style.setProperty('--vvh',vv.height+'px')};vv.addEventListener('resize',ap);ap()}
+  updAttVis();updSend();
 }
 /* ---- sessions ---- */
 let SS={list:[],cur:null};
@@ -438,25 +726,25 @@ function sessModel(){const s=SS.cur&&SS.list.find(x=>x.id===SS.cur);if(s){s.mode
 function renderHistory(){const c=document.getElementById('chat');c.innerHTML='';history.forEach(m=>{const txt=typeof m.content==='string'?m.content:m.content.filter(p=>p.type==='text').map(p=>p.text).join('\n');const d=addMsg(m.role==='user'?'user':'bot',txt);if(Array.isArray(m.content))m.content.forEach(p=>{if(p.type==='image_url'&&p.image_url&&p.image_url.url){const im=document.createElement('img');im.src=p.image_url.url;im.style.cssText='max-width:150px;border-radius:10px;margin-top:8px';d.appendChild(im)}})})}
 function openSessions(){document.getElementById('ov4').style.display='block';document.getElementById('m4').style.display='flex';renderSessions()}
 function closeSessions(){document.getElementById('ov4').style.display='none';document.getElementById('m4').style.display='none'}
-function renderSessions(){const box=document.getElementById('slist');const items=SS.list.slice().sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||b.ts-a.ts);box.innerHTML=items.map(s=>'<div class="mitem" onclick="loadSession(\''+s.id+'\')"><div class="mi"><b>'+((s.pin?'\uD83D\uDCCC ':'')+(s.title||window.LIC_I18N.newsess))+'</b><small>'+((s.model||'').split('/').pop())+'</small></div><span class="tag info" onclick="event.stopPropagation();pinSession(\''+s.id+'\')">'+(s.pin?'\uD83D\uDCCC':'\uD83D\uDCCD')+'</span><span class="tag info" onclick="event.stopPropagation();renSession(\''+s.id+'\')">\u270E</span><span class="tag info" onclick="event.stopPropagation();delSession(\''+s.id+'\')">\uD83D\uDDD1</span></div>').join('')||'<div class="empty">'+window.LIC_I18N.nosess+'</div>'}
+function renderSessions(){const box=document.getElementById('slist');const items=SS.list.slice().sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||b.ts-a.ts);box.innerHTML=items.map(s=>'<div class="mitem" onclick="loadSession(\''+s.id+'\')"><div class="mi"><b>'+((s.pin?svgI('pin',13)+' ':'')+(s.title||window.LIC_I18N.newsess))+'</b><small>'+((s.model||'').split('/').pop())+'</small></div><span class="tag info" onclick="event.stopPropagation();pinSession(\''+s.id+'\')">'+svgI('pin',14)+'</span><span class="tag info" onclick="event.stopPropagation();renSession(\''+s.id+'\')">\u270E</span><span class="tag info" onclick="event.stopPropagation();delSession(\''+s.id+'\')">\uD83D\uDDD1</span></div>').join('')||'<div class="empty">'+window.LIC_I18N.nosess+'</div>'}
 function pinSession(id){const s=SS.list.find(x=>x.id===id);if(!s)return;s.pin=!s.pin;sessPersist();renderSessions()}
-function loadSession(id){sessSave();const s=SS.list.find(x=>x.id===id);if(!s)return;SS.cur=id;history=s.history||[];if(s.model){model=s.model;localStorage.setItem('op_model',model);document.getElementById('curModel').textContent=model.split('/').pop();setMIcon()}renderHistory();closeSessions()}
+function loadSession(id){sessSave();const s=SS.list.find(x=>x.id===id);if(!s)return;SS.cur=id;history=s.history||[];if(s.model){model=s.model;localStorage.setItem('op_model',model);document.getElementById('curModel').textContent=model.split('/').pop();setMIcon()}renderHistory();if(!history.length)showEmpty();closeSessions()}
 function delSession(id){if(!confirm(window.LIC_I18N.delq))return;SS.list=SS.list.filter(x=>x.id!==id);if(SS.cur===id){SS.cur=null;history=[];document.getElementById('chat').innerHTML=''}sessPersist();renderSessions()}
 function renSession(id){const s=SS.list.find(x=>x.id===id);if(!s)return;const n=prompt(window.LIC_I18N.renq,s.title||'');if(n&&n.trim()){s.title=n.trim().slice(0,40);sessPersist();renderSessions()}}
 /* ---- usage panel ---- */
 function openUsage(){const k=localStorage.getItem('op_key');if(!k){openSettings();return}document.getElementById('ov3').style.display='block';document.getElementById('m3').style.display='flex';document.getElementById('uHint').innerHTML='<span class="tag info" style="cursor:pointer" onclick="loadAct()">'+window.LIC_I18N.refresh+'</span> '+window.LIC_I18N.acthint;loadAct();
-fetch('https://openrouter.ai/api/v1/credits',{headers:{'Authorization':'Bearer '+k}}).then(r=>r.json()).then(j=>{if(j&&j.data){document.getElementById('uBal').textContent='\uD83D\uDCB0 '+window.LIC_I18N.bal+': $'+(j.data.total_credits-j.data.total_usage).toFixed(2)+' / $'+j.data.total_credits.toFixed(2)}}).catch(()=>{});
+fetch('https://openrouter.ai/api/v1/credits',{headers:{'Authorization':'Bearer '+k}}).then(r=>r.json()).then(j=>{if(j&&j.data){document.getElementById('uBal').textContent=''+window.LIC_I18N.bal+': $'+(j.data.total_credits-j.data.total_usage).toFixed(2)+' / $'+j.data.total_credits.toFixed(2)}}).catch(()=>{});
 function loadAct(){const k=localStorage.getItem('op_key');if(!k)return;const ul=document.getElementById('uList');ul.innerHTML='<div class="empty">'+window.LIC_I18N.loading2+'</div>';fetch('https://openrouter.ai/api/v1/activity',{headers:{'Authorization':'Bearer '+k}}).then(r=>r.json()).then(j=>{const rows=(j.data||[]).slice(0,30);if(!rows.length){ul.innerHTML='<div class="empty">'+window.LIC_I18N.noact+'</div>';return}ul.innerHTML='<table class="utab">'+rows.map(a=>{const d=new Date(a.created*1000);const tk=a.total_tokens||((a.tokens_prompt||0)+(a.tokens_completion||0));return '<tr><td>'+(d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+'</td><td>'+((a.model||'').split('/').pop())+'</td><td>'+tk+'</td><td>'+(a.cost!=null?'$'+a.cost.toFixed(4):'\u2014')+'</td></tr>'}).join('')+'</table>'}).catch(()=>{ul.innerHTML='<div class="empty">'+window.LIC_I18N.loaderr+'</div>'})}}
 function closeUsage(){document.getElementById('ov3').style.display='none';document.getElementById('m3').style.display='none'}
 
 /* ---- theme ---- */
-function toggleTheme(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('op_theme',d?'dark':'light')}catch(e){}var b=document.getElementById('themeBtn');if(b)b.textContent=d?'\u2600\uFE0F':'\u{1F319}'}
-function initThemeBtn(){var b=document.getElementById('themeBtn');if(b)b.textContent=document.documentElement.classList.contains('dark')?'\u2600\uFE0F':'\u{1F319}'}
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('op_theme',d?'dark':'light')}catch(e){}var b=document.getElementById('themeBtn');if(b)b.innerHTML=d?"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"17\" height=\"17\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/></svg>":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"17\" height=\"17\" aria-hidden=\"true\"><path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/></svg>"}
+function initThemeBtn(){var b=document.getElementById('themeBtn');if(b)b.innerHTML=document.documentElement.classList.contains('dark')?"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"17\" height=\"17\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/></svg>":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"17\" height=\"17\" aria-hidden=\"true\"><path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/></svg>"}
 /* ---- smart filters ---- */
 let MF=null;
 function mfOK(m){if(!MF)return true;if(MF==='code')return capTags(m).indexOf('c7')>=0;if(MF==='vision')return capTags(m).indexOf('c0')>=0;if(MF==='long')return (m.context_length||0)>=200000;if(MF==='cheap'){var p=m.pricing||{};return isFree(m)||(parseFloat(p.prompt||'0')*1e6)<0.5}return true}
 function setMF(f){MF=(MF===f)?null:f;var cs=document.querySelectorAll('#chips .chip');for(var i=0;i<cs.length;i++)cs[i].classList.toggle('on',cs[i].getAttribute('data-f')===MF);var r=document.getElementById('mreason');if(r)r.textContent=MF?(window.LIC_I18N['mf_'+MF]||''):'';renderModels()}
-function fillStats(){if(!models.length)return;var pv={};models.forEach(function(m){pv[m.id.split('/')[0]]=1});var fr=0;models.forEach(function(m){if(isFree(m))fr++});var T=window.LIC_I18N;var s=document.getElementById('stats');if(s)s.innerHTML='<span><b>'+models.length+'</b> '+T.sm+'</span><span><b>'+Object.keys(pv).length+'</b> '+T.sp+'</span><span><b>'+fr+'</b> '+T.sf+'</span>'}
+function fillStats(){if(!models.length)return;var pv={};models.forEach(function(m){pv[m.id.split('/')[0]]=1});var fr=0;models.forEach(function(m){if(isFree(m))fr++});var T=window.LIC_I18N;var s=document.getElementById('stats');if(s)s.innerHTML='<span><b>'+models.length+'</b> '+T.sm+'</span><span><b>'+Object.keys(pv).length+'</b> '+T.sp+'</span><span><b>'+fr+'</b> '+T.sf+'</span>';var tc=document.getElementById('tCount');if(tc)tc.textContent=models.length;popModels();}
 /* ---- multi-model compare ---- */
 function openCmp(){if(!models.length){setTimeout(openCmp,500);return}if(!CMP.length){CMP=[model];var fs=models.filter(function(m){return isFree(m)&&m.id!==model}).slice(0,2);fs.forEach(function(m){if(CMP.length<4&&CMP.indexOf(m.id)<0)CMP.push(m.id)})}document.getElementById('ov5').style.display='block';document.getElementById('m5').style.display='flex';renderCmp()}
 function closeCmp(){document.getElementById('ov5').style.display='none';document.getElementById('m5').style.display='none'}
@@ -467,15 +755,35 @@ async function cmpRun(){var q=(document.getElementById('cmpQ').value||'').trim()
 async function cmpCall(i,id,q,key){var t0=Date.now();var el=document.getElementById('cb'+i),st=document.getElementById('cs'+i);var full='',us=null;try{var r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({model:id,messages:[{role:'user',content:q}],stream:true,usage:{include:true}})});if(!r.ok){var e=await r.json().catch(function(){return{}});throw new Error((e.error&&e.error.message)||'HTTP '+r.status)}var rd=r.body.getReader(),dec=new TextDecoder(),buf='';while(true){var o=await rd.read();if(o.done)break;buf+=dec.decode(o.value,{stream:true});var lines=buf.split('\n');buf=lines.pop();for(var li=0;li<lines.length;li++){var l=lines[li];if(!l.startsWith('data:'))continue;var d=l.slice(5).trim();if(d==='[DONE]')continue;try{var j=JSON.parse(d);var c=j.choices&&j.choices[0]&&j.choices[0].delta&&j.choices[0].delta.content;if(c){full+=c;el.textContent=full;el.scrollTop=el.scrollHeight}if(j.usage)us=j.usage}catch(x){}}}var s=((Date.now()-t0)/1000).toFixed(1)+'s';if(us){if(us.total_tokens)s+=' \u00b7 '+us.total_tokens+' tok';if(us.cost!=null)s+=' \u00b7 '+fmtCost(us.cost)}st.textContent=s;CMP_RES[i]={id:id,text:full,q:q}}catch(e){el.innerHTML='<span style="color:#ef4444">\u26a0\uFE0F '+(e.message||'fail')+'</span>';st.textContent='\u2014'}}
 function cmpCopy(i){if(CMP_RES[i]&&navigator.clipboard)navigator.clipboard.writeText(CMP_RES[i].text)}
 function cmpBest(i){var c=CMP_RES[i];if(!c)return;model=c.id;localStorage.setItem('op_model',model);document.getElementById('curModel').textContent=model.split('/').pop();setMIcon();history=[{role:'user',content:c.q},{role:'assistant',content:c.text}];closeCmp();enterApp();renderHistory()}
+
+/* ---- homepage v2 ---- */
+function mqBuild(){var t=document.getElementById('mqTrack');if(!t)return;var h='';for(var i=0;i<2;i++)GALAXY.forEach(function(gname){h+='<img src="'+ICON+gname+'.svg" alt="" loading="lazy">'});t.innerHTML=h}
+mqBuild();
+var PM_TAG=null;
+function popModels(){var box=document.getElementById('pmGrid');if(!box||!models.length)return;var T=window.LIC_I18N;var pats=['deepseek','gpt','claude','gemini','llama','qwen'];var picks=[],used={};pats.forEach(function(p){var m=models.find(function(x){return !used[x.id]&&x.id.indexOf(p)>=0&&x.id.indexOf(':batch')<0});if(m){used[m.id]=1;picks.push(m)}});
+if(!picks.length)return;
+box.innerHTML=picks.map(function(m){var p=m.pricing||{};var ip=parseFloat(p.prompt||'0')*1e6;var pr=ip===0?'<span class="tag free">'+T.free+'</span>':'$'+(ip<0.01?ip.toFixed(3):ip.toFixed(2))+' '+T.perM;var ld=(window.LDESC||{})[m.id.split('/')[0]+'/']||'';ld=ld.replace(/</g,'&lt;').slice(0,90);
+return '<div class="pm-card"><div class="pm-top">'+iconImg(m.id,'micon')+'<b>'+m.name.replace(/</g,'&lt;')+'</b></div>'
++'<div class="pm-d">'+ld+'</div>'
++'<div class="pm-meta"><span>'+T.ctx+': '+Math.round((m.context_length||0)/1000)+'K</span><span>'+pr+'</span>'
++'<button class="pm-try" onclick="tryModel(\''+m.id+'\')">'+T.pm_try+'</button></div></div>'}).join('')}
+function tryModel(id){pick(id);enterApp()}
+function estCalc(n){n=+n;var el=document.getElementById('estN');if(el)el.textContent=n;var out=document.getElementById('estOut');if(out)out.textContent='\u2248 $'+(n*0.008).toFixed(2)+' '+window.LIC_I18N.mo+' \u00b7 '+window.LIC_I18N.est_vs}
+document.addEventListener('click',function(e){var q=e.target.closest?e.target.closest('.acc-q'):null;if(q){var ex=q.getAttribute('aria-expanded')==='true';q.setAttribute('aria-expanded',ex?'false':'true');var a=q.nextElementSibling;if(a)a.style.maxHeight=ex?'0':a.scrollHeight+'px'}});
+document.querySelectorAll('.galscroll img').forEach(function(im){im.addEventListener('click',function(){var lb=document.getElementById('lbx');if(!lb)return;lb.querySelector('img').src=im.src;lb.style.display='flex'})});
+document.querySelectorAll('.lang-menu a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('op_lang','1')}catch(e){}})});
+window.addEventListener('scroll',function(){var m=document.getElementById('mcta');if(!m)return;var app=document.getElementById('app');var hero=document.getElementById('hero');var show=app.style.display!=='flex'&&window.scrollY>(hero?hero.offsetHeight*0.8:400);m.classList.toggle('show',show)},{passive:true});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeModels();closeSettings();closeUsage();closeSessions();if(typeof closeCmp==='function')closeCmp();var lb=document.getElementById('lbx');if(lb)lb.style.display='none'}});
+(function(){try{var l=(navigator.language||'').slice(0,2).toLowerCase();var map={zh:'zh',ja:'ja',ko:'ko',de:'de',fr:'fr',es:'es',pt:'pt',ru:'ru',ar:'ar'};if(!localStorage.getItem('op_lang')&&map[l]&&document.documentElement.lang.slice(0,2)!==l){location.replace(map[l]+'.html')}}catch(e){}})();
 document.getElementById('input').placeholder=window.LIC_I18N.ph;
-document.getElementById('input').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+document.getElementById('input').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&matchMedia('(pointer:fine)').matches){e.preventDefault();send()}});
 document.getElementById('curModel').textContent=model.split('/').pop();setMIcon();
-sessLoad();initThemeBtn();
+sessLoad();initThemeBtn();initChatUI();showEmpty();
 loadModels();
 </script>
 <div id="licGate" style="display:none;position:fixed;inset:0;background:rgba(15,15,20,.55);z-index:60;align-items:center;justify-content:center;padding:24px">
   <div style="background:#fff;border-radius:20px;max-width:420px;width:100%;padding:28px 24px;text-align:center;box-shadow:0 20px 60px rgba(20,10,50,.25)">
-    <div style="font-size:34px">🔓</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="34" height="34" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.9-.8"/></svg></div>
     <h2 style="font-size:21px;margin:10px 0 8px;color:#0f0f14">Activation required</h2>
     <p style="color:#6b7280;font-size:14.5px;line-height:1.7;margin-bottom:18px">Free models are unlimited — chat away. Paid models (GPT, Claude, Gemini…) need a one-time $10 lifetime license. Buy on Gumroad, the key arrives by email instantly.</p>
     <input id="licKey" type="text" placeholder="Paste your license key" style="width:100%;border:1px solid #e8e8ee;border-radius:14px;padding:13px 15px;font-size:15px;outline:none;margin-bottom:10px">
