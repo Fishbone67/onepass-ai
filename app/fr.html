@@ -379,6 +379,51 @@ html.dark .echip{background:#1a1a24}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .composer .att-menu button{width:auto;background:none;border:none;border-radius:9px;display:flex;align-items:center;gap:9px;padding:10px 12px;font-size:14px;color:var(--ink);cursor:pointer;text-align:left}
 .composer .att-menu button:hover{background:var(--soft)}
+
+/* ===== WORKSPACES ===== */
+.ws-tabs{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);background:#fff;overflow-x:auto;scrollbar-width:none;flex-shrink:0}
+.ws-tabs::-webkit-scrollbar{display:none}
+.ws-tab{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--soft);color:var(--gray);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit;transition:all .15s ease}
+.ws-tab svg{flex-shrink:0}
+.ws-tab.on{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(124,58,237,.3)}
+#wsPanel{flex:1;overflow-y:auto;padding:18px 14px 46px;-webkit-overflow-scrolling:touch}
+.ws-view{max-width:760px;margin:0 auto}
+.ws-hero{margin:4px 0 16px}
+.ws-hero h2{font-size:22px;letter-spacing:-.4px;font-weight:800}
+.ws-hero h2 b{background:linear-gradient(135deg,#8b5cf6,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ws-hero p{color:var(--gray);font-size:13.5px;margin-top:5px;line-height:1.6}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
+.tool-card{text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;font-family:inherit;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.tool-card:hover{transform:translateY(-2px);border-color:#c4b5fd;box-shadow:0 10px 24px rgba(124,58,237,.14)}
+.tool-card:active{transform:scale(.98)}
+.tool-ic{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;background:linear-gradient(135deg,#f3eeff,#e7fbff);color:var(--purple)}
+.tool-card b{display:block;font-size:14px;margin-bottom:3px;color:var(--ink)}
+.tool-card span{display:block;font-size:12px;color:var(--gray);line-height:1.5}
+.tool-back{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--gray);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;margin-bottom:12px}
+.tool-run{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;max-width:760px;margin:0 auto}
+.tool-run h3{font-size:17px;margin-bottom:4px}
+.tr-desc{font-size:13px;color:var(--gray);margin-bottom:12px;line-height:1.6}
+.tool-run textarea{width:100%;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14.5px;resize:vertical;outline:none;font-family:inherit;min-height:110px;background:var(--soft);color:var(--ink)}
+.tool-run textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(124,58,237,.15)}
+.tr-row{display:flex;align-items:center;gap:8px;margin:12px 0;flex-wrap:wrap}
+.tr-row label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gray);font-weight:600}
+.tr-row select{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13.5px;font-family:inherit;background:#fff;color:var(--ink);outline:none}
+.tr-actions{display:flex;gap:8px;flex-wrap:wrap}
+.tr-actions .btn{padding:11px 22px;font-size:14.5px;border-radius:13px}
+.tr-status{font-size:13px;margin-top:10px;display:none;padding:9px 12px;border-radius:10px}
+.tr-status.ok{display:block;background:rgba(5,150,105,.08);color:#059669}
+.tr-status.err{display:block;background:rgba(225,29,72,.08);color:#e11d48}
+.tr-out{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;min-height:70px;font-size:14px;white-space:pre-wrap;word-break:break-word;line-height:1.7;display:none}
+.tr-out.show{display:block}
+@media(max-width:420px){.tool-grid{grid-template-columns:1fr 1fr}.ws-hero h2{font-size:19px}}
+html.dark .ws-tabs{background:#1a1a24}
+html.dark .tool-card{background:#1a1a24}
+html.dark .tool-card:hover{border-color:#6d28d9;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+html.dark .tool-ic{background:linear-gradient(135deg,#241b3a,#12303a)}
+html.dark .tool-run{background:#1a1a24}
+html.dark .tool-back{background:#1a1a24}
+html.dark .tr-row select{background:#1a1a24;color:var(--ink)}
+html.dark .tool-run textarea{background:#12121a}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/@highlightjs/cdn-assets@11.9.0/styles/github-dark.min.css">
 <script src="https://unpkg.com/marked@12.0.2/lib/marked.umd.js"></script>
@@ -394,7 +439,7 @@ html.dark .echip{background:#1a1a24}
 <section class="sect" id="how"><h2>Comment ça marche</h2><div class="steps"><div class="step-card"><span class="step-n">1</span><h3>Obtenez votre clé</h3><p>Créez un compte gratuit sur OpenRouter et générez une clé API. Rechargez à partir de 5 $ ou commencez avec les modèles gratuits.</p><a class="btn-outline" href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer">Obtenir une clé sur OpenRouter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><details class="howtopup"><summary>Comment recharger ?</summary><p>Connectez-vous sur openrouter.ai, ouvrez Credits et rechargez à partir de 5 $ (carte). L’usage est déduit du solde aux tarifs publiés.</p></details></div><div class="step-card"><span class="step-n">2</span><h3>Collez-la</h3><p>Un geste dans les réglages. La clé reste dans votre navigateur — jamais envoyée ailleurs.</p><img class="shot-img" src="assets/screens/step2.png" alt="Paste your OpenRouter key in settings" loading="lazy"></div><div class="step-card"><span class="step-n">3</span><h3>Discutez</h3><p>Changez de modèle à tout moment — même en pleine conversation.</p><img class="shot-img" src="assets/screens/step3.png" alt="Chat with any model" loading="lazy"></div></div></section>
 <section class="sect" id="features"><h2>Pourquoi OnePass Chat</h2><div class="feat"><div class="feat-txt"><h3>Changer de modèle, quand vous voulez</h3><p>Changez de modèle en pleine conversation, le contexte suit.</p></div><img class="shot-img" src="assets/screens/feat1.png" alt="Switch models mid-conversation" loading="lazy"></div><div class="feat rev"><div class="feat-txt"><h3>Images, fichiers &amp; voix</h3><p>Envoyez images et documents, ou parlez simplement.</p></div><img class="shot-img" src="assets/screens/feat2.png" alt="Photos, files and voice input" loading="lazy"></div><div class="feat"><div class="feat-txt"><h3>Liste de modèles en direct</h3><p>Modèles et prix se mettent à jour automatiquement — les nouveautés arrivent aussitôt.</p></div><img class="shot-img" src="assets/screens/feat3.png" alt="Live model list with prices" loading="lazy"></div></section>
 <section class="sect" id="models"><h2>Modèles populaires</h2><div class="pm-grid" id="pmGrid"><div class="empty">…</div></div></section>
-<section class="sect" id="pricing"><div class="price-card"><span class="badge2">Achat unique · À vie</span><div class="price-num">$10</div><ul class="inc"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Tous les 300+ modèles, gratuits inclus</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Interface en 10 langues</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Historique multi-conversations, stocké en local</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Entrée image, document &amp; voix</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Toutes les mises à jour futures incluses</span></li></ul><a class="btn btn-primary" style="width:100%" href="https://fyuvision.gumroad.com/l/ovygbq" target="_blank" rel="noopener noreferrer">Acheter la licence — 10 $</a><a class="refund" href="../refund.html" target="_blank" rel="noopener">Politique de remboursement</a></div><p class="price-note">L’usage des modèles est facturé directement par OpenRouter à ses tarifs publiés. Aucune majoration, et le trafic ne passe jamais par nos serveurs.</p><div class="estim"><label>Messages par mois :<b id="estN">100</b></label><input type="range" min="10" max="2000" step="10" value="100" aria-label="Messages par mois :" oninput="estCalc(this.value)"><p id="estOut"></p><p class="est-note">Estimation seule — environ 0,008 $ par message, tarifs de décembre 2026. Le coût réel dépend des modèles utilisés.</p></div></section>
+<section class="sect" id="pricing"><div class="price-card"><span class="badge2">Achat unique · À vie</span><div class="price-num">$10</div><ul class="inc"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Tous les 300+ modèles, gratuits inclus</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Interface en 10 langues</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Historique multi-conversations, stocké en local</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Entrée image, document &amp; voix</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Toutes les mises à jour futures incluses</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Espaces e-commerce et série courte IA inclus</span></li></ul><a class="btn btn-primary" style="width:100%" href="https://fyuvision.gumroad.com/l/ovygbq" target="_blank" rel="noopener noreferrer">Acheter la licence — 10 $</a><a class="refund" href="../refund.html" target="_blank" rel="noopener">Politique de remboursement</a></div><p class="price-note">L’usage des modèles est facturé directement par OpenRouter à ses tarifs publiés. Aucune majoration, et le trafic ne passe jamais par nos serveurs.</p><div class="estim"><label>Messages par mois :<b id="estN">100</b></label><input type="range" min="10" max="2000" step="10" value="100" aria-label="Messages par mois :" oninput="estCalc(this.value)"><p id="estOut"></p><p class="est-note">Estimation seule — environ 0,008 $ par message, tarifs de décembre 2026. Le coût réel dépend des modèles utilisés.</p></div></section>
 <section class="sect" id="faq"><h2>FAQ</h2><div class="acc"><div class="acc-i"><button class="acc-q" aria-expanded="false">Faut-il un abonnement ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><div class="acc-a"><p>Non. OnePass Chat coûte 10 $ une seule fois — à vie. L’usage des modèles est facturé séparément par OpenRouter.</p></div></div><div class="acc-i"><button class="acc-q" aria-expanded="false">Ma clé API est-elle sûre ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><div class="acc-a"><p>Votre clé reste dans votre navigateur et n’est envoyée qu’à openrouter.ai. Nos serveurs ne sont jamais impliqués.</p></div></div><div class="acc-i"><button class="acc-q" aria-expanded="false">Les modèles gratuits sont-ils vraiment gratuits ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><div class="acc-a"><p>Oui — 0 $ par token. OpenRouter applique des limites à la minute et au jour sur les modèles gratuits (chiffres à jour sur leur site). Au plafond : attendez ou passez à un modèle payant.</p></div></div><div class="acc-i"><button class="acc-q" aria-expanded="false">Comment recharger ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><div class="acc-a"><p>Créditez votre compte OpenRouter (à partir de 5 $) sur openrouter.ai. L’usage est déduit du solde — votre argent ne passe jamais par nous.</p></div></div><div class="acc-i"><button class="acc-q" aria-expanded="false">Ça marche sur mobile ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><div class="acc-a"><p>Oui — conçu pour mobile, fonctionne dans tout navigateur moderne. Rien à installer ; ajout possible à l’écran d’accueil.</p></div></div><div class="acc-i"><button class="acc-q" aria-expanded="false">Où sont stockées mes conversations ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><div class="acc-a"><p>Dans le stockage local de ce navigateur. Pas de synchronisation entre appareils.</p></div></div></div></section>
 <section class="sect" id="gal"><h2>Exemples</h2><div class="galscroll"><figure><img src="img/ai1.jpg" alt="Exemple généré par IA" loading="lazy" width="600" height="600"><figcaption>Exemple généré par IA · astronaute sur ville néon</figcaption></figcaption></figure><figure><img src="img/ai2.jpg" alt="Exemple généré par IA" loading="lazy" width="600" height="600"><figcaption>Exemple généré par IA · voiture volante cyberpunk</figcaption></figcaption></figure><figure><img src="img/ai3.jpg" alt="Exemple généré par IA" loading="lazy" width="600" height="600"><figcaption>Exemple généré par IA · personnages de SF</figcaption></figcaption></figure></div></section><section class="sect final"><h2>Tous les modèles, dès aujourd’hui.</h2><button class="btn btn-primary" onclick="enterApp()">Commencer</button></section>
 </main>
@@ -411,6 +456,7 @@ html.dark .echip{background:#1a1a24}
       <button class="icon-btn" onclick="newChat()" aria-label="New chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.4 2.6a2.1 2.1 0 0 1 3 3L13 14l-4 1 1-4Z"/></svg></button>
     </div>
   </div>
+  <div class="ws-tabs" id="wsTabs" role="tablist"><button class="ws-tab on" data-ws="chat" onclick="switchWS('chat')" aria-label="Chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span data-ws-i="ws_chat"></span></button><button class="ws-tab" data-ws="ecom" onclick="switchWS('ecom')" aria-label="E-commerce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span data-ws-i="ws_ecom"></span></button><button class="ws-tab" data-ws="drama" onclick="switchWS('drama')" aria-label="AI Short Drama"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20"/><path d="M7 4l3 5"/><path d="M13 4l3 5"/></svg><span data-ws-i="ws_drama"></span></button></div>
   <div id="chat"></div>
   <div id="atts"></div>
     <div class="composer">
@@ -425,6 +471,7 @@ html.dark .echip{background:#1a1a24}
     <input type="file" id="camIn" accept="image/*" capture="environment" style="display:none" onchange="addFiles(this)">
     <input type="file" id="galIn" accept="image/*" multiple style="display:none" onchange="addFiles(this)">
   </div>
+  <div id="wsPanel" style="display:none"><div id="ws-ecom" class="ws-view" hidden><div class="ws-hero"><h2 data-ws-i="ecom_h"></h2><p data-ws-i="ecom_sub"></p></div><div class="tool-grid" id="grid-ecom"></div></div><div id="ws-drama" class="ws-view" hidden><div class="ws-hero"><h2 data-ws-i="drama_h"></h2><p data-ws-i="drama_sub"></p></div><div class="tool-grid" id="grid-drama"></div></div><div id="toolRun" hidden style="max-width:760px;margin:0 auto"><button class="tool-back" onclick="wsBack()">&#8592; <span data-ws-i="tool_back"></span></button><div class="tool-run"><h3 id="trTitle"></h3><p class="tr-desc" id="trDesc"></p><textarea id="trInput" rows="5"></textarea><div class="tr-row"><label><span data-ws-i="tool_out"></span><select id="trLang"></select></label></div><div class="tr-actions"><button class="btn btn-primary" id="trGo" onclick="wsRun()"></button><button class="btn btn-ghost" id="trStop" onclick="wsStop()" style="display:none"></button><button class="btn btn-ghost" id="trCopy" onclick="wsCopy()"></button></div><div class="tr-status" id="trStatus"></div><div class="tr-out" id="trOut"></div></div></div></div>
   <button id="backbtm" type="button"></button>
 </div>
 
@@ -487,7 +534,7 @@ let CMP=[],CMP_RES={},CMP_PICK=false;
 const VICON={openai:'openai',anthropic:'claude-color',google:'gemini-color',meta:'meta-color',deepseek:'deepseek-color',qwen:'qwen',zhipu:'zhipu-color','z-ai':'zai-color',mistralai:'mistral-color',moonshotai:'kimi-color',moonshot:'moonshot','x-ai':'grok',xai:'grok',minimax:'minimax-color',nvidia:'nvidia',groq:'groq',perplexity:'perplexity-color',cohere:'cohere',microsoft:'microsoft',amazon:'amazon',ai21:'ai21',thudm:'thudm',featherless:'featherless',inception:'inception',liquid:'liquid',databricks:'databricks',reka:'reka',tngtech:'tngtech',baidu:'wenxin-color',bytedance:'doubao-color',tencent:'hunyuan-color',stepfun:'stepfun-color',baichuan:'baichuan-color',internlm:'internlm-color',yi:'yi-color',openrouter:'openrouter',together:'together',cerebras:'cerebras-color',sambanova:'sambanova-color',fireworks:'fireworks',allenai:'allenai',arcee:'arcee',gryphe:'gryphe',undi95:'undi95',sao10k:'sao10k'};
 function iconOf(id){const p=id.split('/')[0];return VICON[p]?ICON+VICON[p]+'.svg':null}
 function setMIcon(){const el=document.getElementById('mIcon');if(!el)return;const u=iconOf(model);el.innerHTML=u?'<img src="'+u+'" alt="" style="width:18px;height:18px;border-radius:5px;vertical-align:-3px">':'<span class="fb">AI</span>';if(typeof updAttVis==='function')updAttVis()}
-const OP_VER='v20261204-5';
+const OP_VER='v20261204-6';
 function checkVer(){fetch(location.href,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/OP_VER='([^']+)'/);if(m&&m[1]!==OP_VER&&!document.getElementById('updbar')){const b=document.createElement('div');b.id='updbar';b.className='updbar';b.textContent=window.LIC_I18N.upd;b.onclick=function(){location.reload()};document.body.appendChild(b)}}).catch(()=>{})}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')checkVer()});
 setInterval(checkVer,15*60*1000);
@@ -809,6 +856,133 @@ loadModels();
     <br><button id="licLater" class="btn btn-ghost" style="width:100%;margin-top:12px">Plus tard — essayer les modèles gratuits</button>
   </div>
 </div>
+
+<script>
+/* workspace boot */
+var WS_DEF_LANG="Français";
+Object.assign(window.LIC_I18N, {"ws_chat": "Chat", "ws_ecom": "E-commerce", "ws_drama": "Série courte IA", "ecom_h": "Suite e-commerce transfrontalière", "ecom_sub": "Fiches, pubs, visuels & traductions — avec votre propre clé.", "drama_h": "Studio de séries courtes IA", "drama_sub": "Scripts, storyboards, sous-titres & prompts vidéo — avec votre propre clé.", "tl_listing": "Rédaction de fiche", "dl_listing": "Titres, puces & description qui vendent", "tl_ad": "Scripts pub", "dl_ad": "Vidéos de 15–30 s avec accroche & CTA", "tl_photo": "Prompts photo", "dl_photo": "Prompts IA prêts à coller", "tl_trans": "Traduire la fiche", "dl_trans": "Localisation pour tous les marchés", "tl_script": "Générateur de script", "dl_script": "1 minute vertical avec twist", "tl_board": "Storyboard", "dl_board": "Liste de plans numérotée et minutée", "tl_dtrans": "Traduire le script", "dl_dtrans": "Noms et tonalité préservés", "tl_srt": "Sous-titres (SRT)", "dl_srt": "Timecodes inclus, prêts à l’emploi", "tl_vp": "Prompts vidéo", "dl_vp": "Pour Runway, Kling & Pika", "tool_run": "Générer", "tool_stop": "Arrêter", "tool_copy": "Copier le résultat", "tool_copied": "Copié !", "tool_back": "Retour", "tool_out": "Langue de sortie", "tool_needkey": "Enregistrez d’abord votre clé OpenRouter dans les réglages.", "tool_fail": "Échec de l’appel : ", "tool_running": "Appel du modèle (sur votre clé)…", "tool_done": "Terminé ! Facturé sur votre propre clé.", "inc_ws": "Espaces e-commerce et série courte IA inclus"});
+var ICONS={"listing": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"19\" height=\"19\" aria-hidden=\"true\"><path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><path d=\"M14 2v6h6\"/><path d=\"M8 13h8\"/><path d=\"M8 17h5\"/></svg>", "ad": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"19\" height=\"19\" aria-hidden=\"true\"><path d=\"M3 11l18-7-7 18-2.5-7.5z\"/></svg>", "photo": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"19\" height=\"19\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"m21 15-4.5-4.5L7 20\"/></svg>", "trans": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"19\" height=\"19\" aria-hidden=\"true\"><path d=\"m5 8 6 6\"/><path d=\"m4 14 6-6 2-3\"/><path d=\"M2 5h12\"/><path d=\"M7 2h1\"/><path d=\"m22 22-5-10-5 10\"/><path d=\"M14 18h6\"/></svg>", "script": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"19\" height=\"19\" aria-hidden=\"true\"><path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z\"/></svg>", "board": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"19\" height=\"19\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M9 21V9\"/></svg>", "srt": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"19\" height=\"19\" aria-hidden=\"true\"><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"3\"/><path d=\"M6 12h4\"/><path d=\"M6 15h8\"/><path d=\"M14 12h4\"/></svg>", "vp": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"19\" height=\"19\" aria-hidden=\"true\"><path d=\"m12 3 1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3z\"/></svg>"};
+(function(){
+  function boot(){wsApplyI18n()}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+
+/* ===== WORKSPACE TOOLS (BYOK, same key & model as chat) ===== */
+var WS_LANGS=['English','中文','日本語','한국어','Deutsch','Français','Español','Português','Русский','العربية'];
+var WS_TOOLS={
+ ecom:[
+  {id:'listing',ic:'listing',nm:'tl_listing',ds:'dl_listing',ph:'ph_listing',sys:'You are an expert cross-border e-commerce copywriter. From the user\'s product info write: 5 SEO-friendly title options, 5 bullet selling points, and a persuasive product description of 120-180 words. Adapt tone to the target marketplace (Amazon, Shopee, independent site). Use clean headings.'},
+  {id:'ad',ic:'ad',nm:'tl_ad',ds:'dl_ad',ph:'ph_ad',sys:'You are a senior short-video ad creator for e-commerce. Turn the user\'s product info into 3 video ad scripts of 15-30 seconds each: hook (first 2 seconds), scene-by-scene shots, on-screen text, voiceover lines, and a CTA. Then add 3 caption options with hashtags.'},
+  {id:'photo',ic:'photo',nm:'tl_photo',ds:'dl_photo',ph:'ph_photo',sys:'You are an AI image prompt engineer for product photography. Turn the user\'s product description into 5 detailed English prompts for AI image tools (Midjourney, Flux, etc.): scene, model or flat-lay, lighting, lens, mood, aspect ratio. Number them. Keep the prompts themselves in English; explanations in the requested language.'},
+  {id:'trans',ic:'trans',nm:'tl_trans',ds:'dl_trans',ph:'ph_trans',sys:'You are a professional e-commerce translator. Translate the user\'s product listing into the requested output language. Keep measurements, model numbers and brand names intact; adapt idioms for local shoppers. Output only the translation.'}
+ ],
+ drama:[
+  {id:'script',ic:'script',nm:'tl_script',ds:'dl_script',ph:'ph_script',sys:'You are an expert vertical short-drama (1-minute episode) writer. Write a complete episode script from the user idea in the requested output language. Structure: hook in first 3 seconds, escalating beats, ending twist or cliffhanger. Format with scene headings, character names, dialogue and brief action lines. Keep it shootable and punchy.'},
+  {id:'board',ic:'board',nm:'tl_board',ds:'dl_board',ph:'ph_board',sys:'You are a short-drama director. Break the user\'s story or script into a numbered shot list. For each shot give: shot number, duration in seconds, shot type (close-up/wide/POV...), visual description, and any on-screen text. Output in the requested language as a clean list.'},
+  {id:'dtrans',ic:'trans',nm:'tl_dtrans',ds:'dl_dtrans',ph:'ph_dtrans',sys:'You are a professional subtitle and script translator for short dramas. Translate the user\'s text into the requested output language. Keep character names consistent, keep the punchy tone, and preserve line breaks. Output only the translation.'},
+  {id:'srt',ic:'srt',nm:'tl_srt',ds:'dl_srt',ph:'ph_srt',sys:'Convert the user\'s script or dialogue into valid SRT subtitle format in the requested output language. Number each cue, use realistic timings starting at 00:00:00,000 assuming roughly 1 minute total, max ~42 characters per line, one or two lines per cue. Output only the SRT.'},
+  {id:'vp',ic:'vp',nm:'tl_vp',ds:'dl_vp',ph:'ph_vp',sys:'You are an AI video generation prompt engineer. Turn the user\'s scene description into 3-5 detailed English prompts suitable for AI video tools (Runway, Kling, Pika): subject, action, camera move, lighting, style, aspect ratio 9:16. Number them. Explanations in the requested language, prompts kept in English.'}
+ ]
+};
+var WS_CUR='chat', WS_TOOL=null, WS_AB=null;
+function wsT(){return window.LIC_I18N}
+function wsApplyI18n(){
+  var T=wsT();
+  document.querySelectorAll('[data-ws-i]').forEach(function(el){var k=el.getAttribute('data-ws-i');if(T[k])el.textContent=T[k]});
+  var go=document.getElementById('trGo');if(go)go.textContent=T.tool_run;
+  var st2=document.getElementById('trStop');if(st2)st2.textContent=T.tool_stop;
+  var cp=document.getElementById('trCopy');if(cp)cp.textContent=T.tool_copy;
+}
+function switchWS(w){
+  WS_CUR=w;
+  document.querySelectorAll('.ws-tab').forEach(function(b){b.classList.toggle('on',b.dataset.ws===w)});
+  var chat=w==='chat';
+  document.getElementById('chat').style.display=chat?'':'none';
+  var at=document.getElementById('atts');if(at)at.style.display=chat?'':'none';
+  document.querySelector('#app .composer').style.display=chat?'':'none';
+  var bb=document.getElementById('backbtm');if(bb)bb.style.display=chat?'':'none';
+  document.getElementById('wsPanel').style.display=chat?'none':'block';
+  if(!chat){
+    document.getElementById('ws-ecom').hidden=w!=='ecom';
+    document.getElementById('ws-drama').hidden=w!=='drama';
+    document.getElementById('toolRun').hidden=true;
+    wsRenderCards(w);
+    document.getElementById('wsPanel').scrollTop=0;
+  }
+}
+function wsRenderCards(w){
+  var T=wsT(),grid=document.getElementById('grid-'+w);if(!grid)return;
+  grid.innerHTML=WS_TOOLS[w].map(function(t){
+    return '<button class="tool-card" onclick="openTool(\''+w+'\',\''+t.id+'\')">'
+      +'<span class="tool-ic">'+ICONS[t.ic]+'</span><b>'+T[t.nm]+'</b><span>'+T[t.ds]+'</span></button>'}).join('');
+}
+function openTool(w,id){
+  var T=wsT();var t=WS_TOOLS[w].find(function(x){return x.id===id});if(!t)return;
+  WS_TOOL=t;
+  document.getElementById('ws-ecom').hidden=true;
+  document.getElementById('ws-drama').hidden=true;
+  var run=document.getElementById('toolRun');run.hidden=false;
+  document.getElementById('trTitle').textContent=T[t.nm];
+  document.getElementById('trDesc').textContent=T[t.ds];
+  var inp=document.getElementById('trInput');inp.value='';inp.placeholder=T[t.ph]||'';
+  var sel=document.getElementById('trLang');
+  sel.innerHTML=WS_LANGS.map(function(l){return '<option'+(l===WS_DEF_LANG?' selected':'')+'>'+l+'</option>'}).join('');
+  var st=document.getElementById('trStatus');st.className='tr-status';st.style.display='none';
+  var out=document.getElementById('trOut');out.textContent='';out.classList.remove('show');
+  document.getElementById('wsPanel').scrollTop=0;
+  inp.focus();
+}
+function wsBack(){
+  document.getElementById('toolRun').hidden=true;
+  document.getElementById('ws-'+WS_CUR).hidden=false;
+  if(WS_AB){try{WS_AB.abort()}catch(e){}WS_AB=null}
+}
+function wsSetStatus(cls,msg){var st=document.getElementById('trStatus');st.className='tr-status '+cls;st.style.display='block';st.textContent=msg}
+async function wsRun(){
+  var T=wsT();
+  var key=localStorage.getItem('op_key');
+  if(!key){wsSetStatus('err',T.tool_needkey);openSettings();return}
+  if(!localStorage.getItem('opc_lic')){var mm=models.find(function(x){return x.id===model});if(!isFree(mm)){openGate();return}}
+  var p=document.getElementById('trInput').value.trim();
+  if(!p){document.getElementById('trInput').focus();return}
+  var out=document.getElementById('trOut');out.textContent='';out.classList.add('show');
+  var go=document.getElementById('trGo'),stop=document.getElementById('trStop');
+  go.disabled=true;stop.style.display='';
+  wsSetStatus('ok',T.tool_running);
+  WS_AB=new AbortController();
+  var lang=document.getElementById('trLang').value;
+  var full='';
+  try{
+    var r=await fetch(API,{method:'POST',signal:WS_AB.signal,headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
+      body:JSON.stringify({model:model,messages:[{role:'system',content:WS_TOOL.sys+' Respond in '+lang+'.'},{role:'user',content:p}],stream:true})});
+    if(!r.ok){var e=await r.json().catch(function(){return{}});throw new Error((e.error&&e.error.message)||'HTTP '+r.status)}
+    var rd=r.body.getReader(),dec=new TextDecoder(),buf='';
+    while(true){
+      var o=await rd.read();if(o.done)break;
+      buf+=dec.decode(o.value,{stream:true});
+      var lines=buf.split('\n');buf=lines.pop();
+      for(var i=0;i<lines.length;i++){
+        var l=lines[i];if(!l.startsWith('data:'))continue;
+        var d=l.slice(5).trim();if(d==='[DONE]')continue;
+        try{var j=JSON.parse(d);var c=j.choices&&j.choices[0]&&j.choices[0].delta&&j.choices[0].delta.content;if(c){full+=c;out.textContent=full;out.scrollTop=out.scrollHeight}}catch(x){}
+      }
+    }
+    if(!full)out.textContent='—';
+    wsSetStatus('ok',T.tool_done);
+  }catch(e){
+    if(e&&e.name==='AbortError'){wsSetStatus('ok',T.tool_stop)}
+    else{out.textContent='';out.classList.remove('show');wsSetStatus('err',T.tool_fail+(e.message||'fail'))}
+  }finally{
+    go.disabled=false;stop.style.display='none';WS_AB=null;
+  }
+}
+function wsStop(){if(WS_AB){try{WS_AB.abort()}catch(e){}}}
+function wsCopy(){
+  var t=document.getElementById('trOut').textContent;
+  if(t&&navigator.clipboard)navigator.clipboard.writeText(t).then(function(){wsSetStatus('ok',wsT().tool_copied)});
+}
+
+</script>
 <script>
 function openGate(){document.getElementById('licGate').style.display='flex'}
 function closeGate(){document.getElementById('licGate').style.display='none'}
