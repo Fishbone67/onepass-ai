@@ -142,6 +142,11 @@ img{display:block}
 .plist{list-style:none;padding:0!important}
 .plist li{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--gray);line-height:1.7}
 .plist b{color:var(--ink)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.gal figure{margin:0}
+.gal img{width:100%;border-radius:14px;box-shadow:0 10px 30px rgba(20,10,50,.14);display:block;aspect-ratio:1/1;object-fit:cover}
+.gal figcaption{font-size:12px;color:var(--gray);margin-top:6px;text-align:center;line-height:1.5}
+@media(max-width:520px){.gal{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -180,6 +185,8 @@ img{display:block}
   
   <div class="srow rev"><img src="img/robot.jpg" alt="あなたのAIアシスタント" loading="lazy"><div class="stxt"><h2>必要なものだけ、全部入り</h2><ul class="fgrid"><li><b>🔒 プライバシー第一</b>キーはブラウザから出ません。こちらからは見えません。</li><li><b>💸 一度の支払いで永久</b>$10の買い切り。サブスクなし、利用料の上乗せなし。</li><li><b>🧠 460以上のモデル</b>リストは毎時更新。無料モデルもあり。</li><li><b>🖼️ 画像・ファイル対応</b>ビジョンモデルに画像や文書を送信。</li><li><b>🎙️ 音声入力</b>入力は話すだけでOK。</li><li><b>🌐 10言語対応</b>インターフェースはあなたの言語で。</li></ul></div></div>
   <div class="srow"><img src="img/key.jpg" alt="あなたのキー、あなたの管理" loading="lazy"><div class="stxt faq"><h2>よくある質問</h2><details><summary>サブスクは必要？</summary><p>不要です。$10の買い切りで永久利用可。AI利用料はOpenRouterに直接、定価で支払います。</p></details><details><summary>APIキーは安全？</summary><p>ブラウザ（localStorage）から出ません。当方は見ることも保存することもできません。</p></details><details><summary>どのモデルが使える？</summary><p>OpenRouter上の全モデル。460以上、無料モデルも含みます。</p></details><details><summary>無料モデルは本当に無料？</summary><p>はい。「無料」タグのモデルは無制限で無料です。</p></details><details><summary>スマホで使える？</summary><p>はい。モバイルファースト設計で、最新ブラウザなら動きます。インストール不要。</p></details></div></div>
+  <div class="srow sblock"><div class="stxt"><h2>AI制作 · ものの一分で生成</h2><div class="gal"><figure><img src="img/ai1.jpg" alt="未来都市を見下ろす宇宙飛行士" loading="lazy"><figcaption>未来都市を見下ろす宇宙飛行士</figcaption></figure><figure><img src="img/ai2.jpg" alt="ネオンと空飛ぶクルマ" loading="lazy"><figcaption>ネオンと空飛ぶクルマ</figcaption></figure><figure><img src="img/ai3.jpg" alt="映画のようなキャラクターアート" loading="lazy"><figcaption>映画のようなキャラクターアート</figcaption></figure></div></div></div>
+  
 </div>
   <div class="foot">© 2026 OnePass AI · All rights reserved<br><a href="../privacy.html">プライバシーポリシー</a> · <a href="../terms.html">利用規約</a> · <a href="../refund.html">返金ポリシー</a></div>
 </section>

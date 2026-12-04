@@ -142,6 +142,11 @@ img{display:block}
 .plist{list-style:none;padding:0!important}
 .plist li{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--gray);line-height:1.7}
 .plist b{color:var(--ink)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.gal figure{margin:0}
+.gal img{width:100%;border-radius:14px;box-shadow:0 10px 30px rgba(20,10,50,.14);display:block;aspect-ratio:1/1;object-fit:cover}
+.gal figcaption{font-size:12px;color:var(--gray);margin-top:6px;text-align:center;line-height:1.5}
+@media(max-width:520px){.gal{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -180,6 +185,8 @@ img{display:block}
   
   <div class="srow rev"><img src="img/robot.jpg" alt="Tu asistente de IA" loading="lazy"><div class="stxt"><h2>Todo lo que necesitas, nada de más</h2><ul class="fgrid"><li><b>🔒 Privado por diseño</b>Tu clave nunca sale de tu navegador.</li><li><b>💸 Un precio, para siempre</b>$10 una vez. Sin suscripción, sin recargos.</li><li><b>🧠 460+ modelos</b>Lista en vivo, actualizada cada hora.</li><li><b>🖼️ Imágenes y archivos</b>Envía imágenes y documentos a modelos de visión.</li><li><b>🎙️ Entrada por voz</b>Habla en vez de escribir.</li><li><b>🌐 10 idiomas</b>Interfaz en tu idioma.</li></ul></div></div>
   <div class="srow"><img src="img/key.jpg" alt="Tu clave, tu control" loading="lazy"><div class="stxt faq"><h2>Preguntas frecuentes</h2><details><summary>¿Necesito una suscripción?</summary><p>No — pagas $10 una vez, para siempre. El uso de IA lo cobra OpenRouter directamente, a su precio original.</p></details><details><summary>¿Es segura mi clave API?</summary><p>Nunca sale de tu navegador (localStorage). No podemos verla, guardarla ni restablecerla.</p></details><details><summary>¿Qué modelos puedo usar?</summary><p>Todos los de OpenRouter — más de 460, incluidos los gratuitos.</p></details><details><summary>¿Los modelos gratis son realmente gratis?</summary><p>Sí. Los modelos con etiqueta FREE no cuestan nada, sin límites.</p></details><details><summary>¿Funciona en el móvil?</summary><p>Sí — diseñado para móvil, funciona en cualquier navegador moderno. Nada que instalar.</p></details></div></div>
+  <div class="srow sblock"><div class="stxt"><h2>Creado con IA – en un minuto</h2><div class="gal"><figure><img src="img/ai1.jpg" alt="Un astronauta sobre una ciudad del futuro" loading="lazy"><figcaption>Un astronauta sobre una ciudad del futuro</figcaption></figure><figure><img src="img/ai2.jpg" alt="Calles de neón y coches voladores" loading="lazy"><figcaption>Calles de neón y coches voladores</figcaption></figure><figure><img src="img/ai3.jpg" alt="Arte de personajes cinematográfico" loading="lazy"><figcaption>Arte de personajes cinematográfico</figcaption></figure></div></div></div>
+  
 </div>
   <div class="foot">© 2026 OnePass AI · Todos los derechos reservados<br><a href="../privacy.html">Privacidad</a> · <a href="../terms.html">Términos de servicio</a> · <a href="../refund.html">Reembolso</a></div>
 </section>

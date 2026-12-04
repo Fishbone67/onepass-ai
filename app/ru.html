@@ -142,6 +142,11 @@ img{display:block}
 .plist{list-style:none;padding:0!important}
 .plist li{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--gray);line-height:1.7}
 .plist b{color:var(--ink)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.gal figure{margin:0}
+.gal img{width:100%;border-radius:14px;box-shadow:0 10px 30px rgba(20,10,50,.14);display:block;aspect-ratio:1/1;object-fit:cover}
+.gal figcaption{font-size:12px;color:var(--gray);margin-top:6px;text-align:center;line-height:1.5}
+@media(max-width:520px){.gal{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -180,6 +185,8 @@ img{display:block}
   
   <div class="srow rev"><img src="img/robot.jpg" alt="Ваш ИИ-помощник" loading="lazy"><div class="stxt"><h2>Всё нужное, ничего лишнего</h2><ul class="fgrid"><li><b>🔒 Приватность прежде всего</b>Ключ не покидает ваш браузер.</li><li><b>💸 Одна цена — навсегда</b>$10 один раз. Без подписки и наценок.</li><li><b>🧠 460+ моделей</b>Живой список, обновляется ежечасно.</li><li><b>🖼️ Картинки и файлы</b>Отправляйте изображения и документы моделям со зрением.</li><li><b>🎙️ Голосовой ввод</b>Говорите вместо печати.</li><li><b>🌐 10 языков</b>Интерфейс на вашем языке.</li></ul></div></div>
   <div class="srow"><img src="img/key.jpg" alt="Ваш ключ — ваш контроль" loading="lazy"><div class="stxt faq"><h2>Вопросы и ответы</h2><details><summary>Нужна ли подписка?</summary><p>Нет — $10 один раз, навсегда. За использование ИИ платите напрямую OpenRouter по их цене.</p></details><details><summary>Безопасен ли мой API-ключ?</summary><p>Он никогда не покидает браузер (localStorage). Мы не можем его увидеть или сохранить.</p></details><details><summary>Какие модели доступны?</summary><p>Все модели OpenRouter — более 460, включая бесплатные.</p></details><details><summary>Бесплатные модели правда бесплатные?</summary><p>Да. Модели с меткой FREE бесплатны и без лимитов.</p></details><details><summary>Работает на телефоне?</summary><p>Да — mobile-first, работает в любом современном браузере. Устанавливать ничего не нужно.</p></details></div></div>
+  <div class="srow sblock"><div class="stxt"><h2>Создано с ИИ – за минуту</h2><div class="gal"><figure><img src="img/ai1.jpg" alt="Космонавт над городом будущего" loading="lazy"><figcaption>Космонавт над городом будущего</figcaption></figure><figure><img src="img/ai2.jpg" alt="Неоновые улицы и летающие машины" loading="lazy"><figcaption>Неоновые улицы и летающие машины</figcaption></figure><figure><img src="img/ai3.jpg" alt="Кинематографичные персонажи" loading="lazy"><figcaption>Кинематографичные персонажи</figcaption></figure></div></div></div>
+  
 </div>
   <div class="foot">© 2026 OnePass AI · Все права защищены<br><a href="../privacy.html">Конфиденциальность</a> · <a href="../terms.html">Условия использования</a> · <a href="../refund.html">Возврат</a></div>
 </section>

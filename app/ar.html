@@ -142,6 +142,11 @@ img{display:block}
 .plist{list-style:none;padding:0!important}
 .plist li{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--gray);line-height:1.7}
 .plist b{color:var(--ink)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.gal figure{margin:0}
+.gal img{width:100%;border-radius:14px;box-shadow:0 10px 30px rgba(20,10,50,.14);display:block;aspect-ratio:1/1;object-fit:cover}
+.gal figcaption{font-size:12px;color:var(--gray);margin-top:6px;text-align:center;line-height:1.5}
+@media(max-width:520px){.gal{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -180,6 +185,8 @@ img{display:block}
   
   <div class="srow rev"><img src="img/robot.jpg" alt="مساعدك الذكي" loading="lazy"><div class="stxt"><h2>كل ما تحتاجه، بلا زيادات</h2><ul class="fgrid"><li><b>🔒 الخصوصية أولاً</b>مفتاحك لا يترك متصفحك أبدًا.</li><li><b>💸 سعر واحد، للأبد</b>10$ مرة واحدة. بلا اشتراك وبلا ربح إضافي.</li><li><b>🧠 أكثر من 460 نموذجًا</b>قائمة حية تُحدَّث كل ساعة.</li><li><b>🖼️ صور وملفات</b>أرسل الصور والمستندات إلى نماذج الرؤية.</li><li><b>🎙️ إدخال صوتي</b>تحدث بدل الكتابة.</li><li><b>🌐 10 لغات</b>واجهة بلغتك.</li></ul></div></div>
   <div class="srow"><img src="img/key.jpg" alt="مفتاحك، تحكّمك" loading="lazy"><div class="stxt faq"><h2>الأسئلة الشائعة</h2><details><summary>هل أحتاج اشتراكًا؟</summary><p>لا — 10$ مرة واحدة وللأبد. استخدام الذكاء الاصطناعي تُحاسبه OpenRouter مباشرة بسعرها الأصلي.</p></details><details><summary>هل مفتاحي آمن؟</summary><p>لا يترك متصفحك أبدًا (localStorage). لا نستطيع رؤيته أو تخزينه أو استعادته.</p></details><details><summary>ما النماذج المتاحة؟</summary><p>كل نماذج OpenRouter — أكثر من 460، بما فيها المجانية.</p></details><details><summary>هل النماذج المجانية مجانية فعلًا؟</summary><p>نعم. النماذج الموسومة بـ FREE مجانية بلا حدود.</p></details><details><summary>هل يعمل على الهاتف؟</summary><p>نعم — مصمم للهاتف أولًا، يعمل في أي متصفح حديث. بلا تثبيت.</p></details></div></div>
+  <div class="srow sblock"><div class="stxt"><h2>أُنشئ بالذكاء الاصطناعي – في دقيقة</h2><div class="gal"><figure><img src="img/ai1.jpg" alt="رائد فضاء يطل على مدينة المستقبل" loading="lazy"><figcaption>رائد فضاء يطل على مدينة المستقبل</figcaption></figure><figure><img src="img/ai2.jpg" alt="شوارع نيون وسيارات طائرة" loading="lazy"><figcaption>شوارع نيون وسيارات طائرة</figcaption></figure><figure><img src="img/ai3.jpg" alt="فن شخصيات سينمائي" loading="lazy"><figcaption>فن شخصيات سينمائي</figcaption></figure></div></div></div>
+  
 </div>
   <div class="foot">© 2026 OnePass AI · جميع الحقوق محفوظة<br><a href="../privacy.html">سياسة الخصوصية</a> · <a href="../terms.html">شروط الخدمة</a> · <a href="../refund.html">سياسة الاسترداد</a></div>
 </section>

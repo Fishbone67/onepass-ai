@@ -139,6 +139,11 @@ img{display:block}
 .plist{list-style:none;padding:0!important}
 .plist li{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--gray);line-height:1.7}
 .plist b{color:var(--ink)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.gal figure{margin:0}
+.gal img{width:100%;border-radius:14px;box-shadow:0 10px 30px rgba(20,10,50,.14);display:block;aspect-ratio:1/1;object-fit:cover}
+.gal figcaption{font-size:12px;color:var(--gray);margin-top:6px;text-align:center;line-height:1.5}
+@media(max-width:520px){.gal{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -177,6 +182,8 @@ img{display:block}
   
   <div class="srow rev"><img src="img/robot.jpg" alt="你的 AI 助手" loading="lazy"><div class="stxt"><h2>该有的都有，没有多余的</h2><ul class="fgrid"><li><b>🔒 隐私优先</b>钥匙不出浏览器，我们看不到。</li><li><b>💸 一次付费，终身使用</b>$10 买断，无订阅，用量不加价。</li><li><b>🧠 460+ 模型</b>清单每小时更新，含免费模型。</li><li><b>🖼️ 识图与文件</b>给识图模型发图片和文档。</li><li><b>🎙️ 语音输入</b>动口不动手。</li><li><b>🌐 10 种语言</b>界面说你的语言。</li></ul></div></div>
   <div class="srow"><img src="img/key.jpg" alt="你的钥匙，你做主" loading="lazy"><div class="stxt faq"><h2>常见问题</h2><details><summary>要订阅吗？</summary><p>不用——$10 一次买断，终身使用。AI 用量由 OpenRouter 按原价直接扣。</p></details><details><summary>我的钥匙安全吗？</summary><p>它只存在你的浏览器里（localStorage），我们看不到、存不了、也改不了。</p></details><details><summary>能用哪些模型？</summary><p>OpenRouter 上的全部模型，460+ 还在增加，含免费模型。</p></details><details><summary>免费模型真免费吗？</summary><p>真免费。带「免费」标签的模型随便用，不限量。</p></details><details><summary>手机上能用吗？</summary><p>能——专为手机设计，任何现代浏览器打开就行，无需安装。</p></details></div></div>
+  <div class="srow sblock"><div class="stxt"><h2>AI 创作 · 一分钟出图</h2><div class="gal"><figure><img src="img/ai1.jpg" alt="宇航员俯瞰未来城市" loading="lazy"><figcaption>宇航员俯瞰未来城市</figcaption></figure><figure><img src="img/ai2.jpg" alt="霓虹都市与飞行器" loading="lazy"><figcaption>霓虹都市与飞行器</figcaption></figure><figure><img src="img/ai3.jpg" alt="电影感角色原画" loading="lazy"><figcaption>电影感角色原画</figcaption></figure></div></div></div>
+  
 </div>
   <div class="foot">© 2026 OnePass AI · 保留所有权利<br><a href="../privacy.html">隐私政策</a> · <a href="../terms.html">服务条款</a> · <a href="../refund.html">退款政策</a></div>
 </section>

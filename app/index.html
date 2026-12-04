@@ -142,6 +142,11 @@ img{display:block}
 .plist{list-style:none;padding:0!important}
 .plist li{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--gray);line-height:1.7}
 .plist b{color:var(--ink)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.gal figure{margin:0}
+.gal img{width:100%;border-radius:14px;box-shadow:0 10px 30px rgba(20,10,50,.14);display:block;aspect-ratio:1/1;object-fit:cover}
+.gal figcaption{font-size:12px;color:var(--gray);margin-top:6px;text-align:center;line-height:1.5}
+@media(max-width:520px){.gal{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -180,6 +185,8 @@ img{display:block}
   
   <div class="srow rev"><img src="img/robot.jpg" alt="Your AI assistant" loading="lazy"><div class="stxt"><h2>Everything you need, nothing you don’t</h2><ul class="fgrid"><li><b>🔒 Private by design</b>Your key never leaves your browser. We can’t see it.</li><li><b>💸 One price, forever</b>$10 once. No subscription, no markup on usage.</li><li><b>🧠 460+ models</b>Live list updated hourly, including free models.</li><li><b>🖼️ Vision & files</b>Send images and documents to vision models.</li><li><b>🎙️ Voice input</b>Talk instead of typing.</li><li><b>🌐 10 languages</b>Interface in your language.</li></ul></div></div>
   <div class="srow"><img src="img/key.jpg" alt="Your key, your control" loading="lazy"><div class="stxt faq"><h2>FAQ</h2><details><summary>Do I need a subscription?</summary><p>No — pay once ($10), use forever. AI usage is billed by OpenRouter directly, at their raw price.</p></details><details><summary>Is my API key safe?</summary><p>It never leaves your browser (localStorage). We can’t see, store or reset it.</p></details><details><summary>Which models can I use?</summary><p>Every model on OpenRouter — 460+ and counting, including free ones.</p></details><details><summary>Are free models really free?</summary><p>Yes. Models tagged FREE cost nothing, no limits.</p></details><details><summary>Does it work on my phone?</summary><p>Yes — mobile-first, works in any modern browser. Nothing to install.</p></details></div></div>
+  <div class="srow sblock"><div class="stxt"><h2>Made with AI — a glimpse of what it can create</h2><div class="gal"><figure><img src="img/ai1.jpg" alt="An astronaut overlooking a future city" loading="lazy"><figcaption>An astronaut overlooking a future city</figcaption></figure><figure><img src="img/ai2.jpg" alt="Neon streets and flying cars" loading="lazy"><figcaption>Neon streets and flying cars</figcaption></figure><figure><img src="img/ai3.jpg" alt="Cinematic character art" loading="lazy"><figcaption>Cinematic character art</figcaption></figure></div></div></div>
+  
 </div>
   <div class="foot">© 2026 OnePass AI · All rights reserved<br><a href="../privacy.html">Privacy Policy</a> · <a href="../terms.html">Terms of Service</a> · <a href="../refund.html">Refund Policy</a></div>
 </section>

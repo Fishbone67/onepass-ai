@@ -142,6 +142,11 @@ img{display:block}
 .plist{list-style:none;padding:0!important}
 .plist li{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--gray);line-height:1.7}
 .plist b{color:var(--ink)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.gal figure{margin:0}
+.gal img{width:100%;border-radius:14px;box-shadow:0 10px 30px rgba(20,10,50,.14);display:block;aspect-ratio:1/1;object-fit:cover}
+.gal figcaption{font-size:12px;color:var(--gray);margin-top:6px;text-align:center;line-height:1.5}
+@media(max-width:520px){.gal{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -180,6 +185,8 @@ img{display:block}
   
   <div class="srow rev"><img src="img/robot.jpg" alt="당신의 AI 어시스턴트" loading="lazy"><div class="stxt"><h2>필요한 것만, 전부 갖춰서</h2><ul class="fgrid"><li><b>🔒 프라이버시 우선</b>키는 브라우저를 벗어나지 않습니다.</li><li><b>💸 한 번 결제, 평생 사용</b>$10 영구 이용권. 구독 없음, 사용료 마진 없음.</li><li><b>🧠 460개 이상 모델</b>목록은 매시간 업데이트, 무료 모델 포함.</li><li><b>🖼️ 이미지·파일 지원</b>비전 모델에 이미지와 문서 전송.</li><li><b>🎙️ 음성 입력</b>타이핑 대신 말하세요.</li><li><b>🌐 10개 언어</b>내 언어로 된 인터페이스.</li></ul></div></div>
   <div class="srow"><img src="img/key.jpg" alt="당신의 키, 당신의 권한" loading="lazy"><div class="stxt faq"><h2>자주 묻는 질문</h2><details><summary>구독이 필요한가요?</summary><p>아니요. $10 일회성 결제로 평생 사용. AI 사용료는 OpenRouter에 원가 그대로 지불됩니다.</p></details><details><summary>API 키는 안전한가요?</summary><p>브라우저(localStorage)를 벗어나지 않습니다. 우리는 볼 수도, 저장할 수도 없습니다.</p></details><details><summary>어떤 모델을 쓸 수 있나요?</summary><p>OpenRouter의 모든 모델. 460개 이상, 무료 모델 포함.</p></details><details><summary>무료 모델도 진짜 무료인가요?</summary><p>네. '무료' 태그가 붙은 모델은 무제한 무료입니다.</p></details><details><summary>폰에서도 되나요?</summary><p>네. 모바일 우선 설계로 최신 브라우저면 바로 동작. 설치 불필요.</p></details></div></div>
+  <div class="srow sblock"><div class="stxt"><h2>AI 창작 · 1분이면 완성</h2><div class="gal"><figure><img src="img/ai1.jpg" alt="미래 도시를 내려다보는 우주인" loading="lazy"><figcaption>미래 도시를 내려다보는 우주인</figcaption></figure><figure><img src="img/ai2.jpg" alt="네온 도시와 플라잉 카" loading="lazy"><figcaption>네온 도시와 플라잉 카</figcaption></figure><figure><img src="img/ai3.jpg" alt="영화 같은 캐릭터 아트" loading="lazy"><figcaption>영화 같은 캐릭터 아트</figcaption></figure></div></div></div>
+  
 </div>
   <div class="foot">© 2026 OnePass AI · All rights reserved<br><a href="../privacy.html">개인정보 처리방침</a> · <a href="../terms.html">서비스 약관</a> · <a href="../refund.html">환불 정책</a></div>
 </section>
