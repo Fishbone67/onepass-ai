@@ -148,6 +148,7 @@ h2{letter-spacing:-.01em}
 .plist li:last-child{border-bottom:0}
 .gal img{transition:transform .25s ease}
 .gal figure:hover img{transform:scale(1.02)}
+.updbar{position:fixed;top:0;left:0;right:0;z-index:9999;background:linear-gradient(90deg,#7c3aed,#4f46e5);color:#fff;text-align:center;padding:11px 14px;font-size:13.5px;cursor:pointer;box-shadow:0 4px 16px rgba(80,40,180,.35)}
 </style>
 </head>
 <body>
@@ -242,7 +243,7 @@ h2{letter-spacing:-.01em}
 </div>
 
 <script>
-window.LIC_I18N={'err_invalid':'激活码无效，请核对后重试。','err_net':'连不上激活服务器，请检查网络后重试。','free':'免费','region':'需海外卡','c0':'识图','c1':'画图','c2':'语音','c3':'长文本','c4':'推理','c5':'智能体','ctx':'上下文','price':'输入价','perM':'百万tokens','onlyFree':'只看免费','c6':'视频','c7':'编程','outp':'输出','cache':'缓存读','ph':'输入消息…','srch':'搜索','loading':'正在加载模型列表…','nomatch':'没有匹配的模型。','loaderr':'模型列表加载失败，请检查网络。','bal':'余额','mic':'当前浏览器不支持语音输入','imgerr':'提示：这个模型可能不支持看图，换一个带「识图」标签的模型，或只发文字试试。','newsess':"新对话",'sess_h':"聊天记录",'nosess':"还没有聊天记录。",'delq':"删除这条聊天记录？",'renq':"聊天名称：",'usage':"用量明细",'noact':"还没有消费记录。",'loading2':"加载中…",'imgno':"这个模型不支持看图——换一个带「识图」标签的模型，或只发文字。",'ch':"字",'refresh':"刷新",'acthint':"消费记录同步可能有几分钟延迟，稍等再点刷新。",'pill':" 个模型 · 实时列表"};
+window.LIC_I18N={'err_invalid':'激活码无效，请核对后重试。','err_net':'连不上激活服务器，请检查网络后重试。','free':'免费','region':'需海外卡','c0':'识图','c1':'画图','c2':'语音','c3':'长文本','c4':'推理','c5':'智能体','ctx':'上下文','price':'输入价','perM':'百万tokens','onlyFree':'只看免费','c6':'视频','c7':'编程','outp':'输出','cache':'缓存读','ph':'输入消息…','srch':'搜索','loading':'正在加载模型列表…','nomatch':'没有匹配的模型。','loaderr':'模型列表加载失败，请检查网络。','bal':'余额','mic':'当前浏览器不支持语音输入','imgerr':'提示：这个模型可能不支持看图，换一个带「识图」标签的模型，或只发文字试试。','newsess':"新对话",'sess_h':"聊天记录",'nosess':"还没有聊天记录。",'delq':"删除这条聊天记录？",'renq':"聊天名称：",'usage':"用量明细",'noact':"还没有消费记录。",'loading2':"加载中…",'imgno':"这个模型不支持看图——换一个带「识图」标签的模型，或只发文字。",'ch':"字",'refresh':"刷新",'acthint':"消费记录同步可能有几分钟延迟，稍等再点刷新。",'pill':" 个模型 · 实时列表",'upd':"新版本已发布，点这里更新"};
 const API='https://openrouter.ai/api/v1/chat/completions';
 const LIST='https://openrouter.ai/api/v1/models';
 const ICON='https://unpkg.com/@lobehub/icons-static-svg@latest/icons/';
@@ -252,6 +253,10 @@ let models=[],model=localStorage.getItem('op_model')||DEFAULT_MODEL,history=[];
 const VICON={openai:'openai',anthropic:'claude-color',google:'gemini-color',meta:'meta-color',deepseek:'deepseek-color',qwen:'qwen',zhipu:'zhipu-color','z-ai':'zai-color',mistralai:'mistral-color',moonshotai:'kimi-color',moonshot:'moonshot','x-ai':'grok',xai:'grok',minimax:'minimax-color',nvidia:'nvidia',groq:'groq',perplexity:'perplexity-color',cohere:'cohere',microsoft:'microsoft',amazon:'amazon',ai21:'ai21',thudm:'thudm',featherless:'featherless',inception:'inception',liquid:'liquid',databricks:'databricks',reka:'reka',tngtech:'tngtech',baidu:'wenxin-color',bytedance:'doubao-color',tencent:'hunyuan-color',stepfun:'stepfun-color',baichuan:'baichuan-color',internlm:'internlm-color',yi:'yi-color',openrouter:'openrouter',together:'together',cerebras:'cerebras-color',sambanova:'sambanova-color',fireworks:'fireworks',allenai:'allenai',arcee:'arcee',gryphe:'gryphe',undi95:'undi95',sao10k:'sao10k'};
 function iconOf(id){const p=id.split('/')[0];return VICON[p]?ICON+VICON[p]+'.svg':null}
 function setMIcon(){const el=document.getElementById('mIcon');if(!el)return;const u=iconOf(model);el.innerHTML=u?'<img src="'+u+'" alt="" style="width:18px;height:18px;border-radius:5px;vertical-align:-3px">':'\uD83E\uDDE0'}
+const OP_VER='v20261204-2';
+function checkVer(){fetch(location.href,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/OP_VER='([^']+)'/);if(m&&m[1]!==OP_VER&&!document.getElementById('updbar')){const b=document.createElement('div');b.id='updbar';b.className='updbar';b.textContent=window.LIC_I18N.upd;b.onclick=function(){location.reload()};document.body.appendChild(b)}}).catch(()=>{})}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')checkVer()});
+setInterval(checkVer,15*60*1000);
 function iconImg(id,cls){const s=iconOf(id);if(s)return '<img class="'+cls+'" src="'+s+'" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;'+cls+' fb&quot;>'+id.split('/')[0].slice(0,2).toUpperCase()+'</span>\'">';return '<span class="'+cls+' fb">'+id.split('/')[0].slice(0,2).toUpperCase()+'</span>'}
 
 const GALAXY=['openai','claude-color','gemini-color','deepseek-color','kimi-color','grok','meta-color','qwen','zhipu-color','mistral-color','minimax-color','groq','nvidia','perplexity-color','cohere','huggingface-color','moonshot','xai','doubao-color','wenxin-color','midjourney','stability-color','ideogram','stepfun-color','hunyuan-color','spark-color'];

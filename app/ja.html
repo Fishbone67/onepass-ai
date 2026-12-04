@@ -151,6 +151,7 @@ h2{letter-spacing:-.01em}
 .plist li:last-child{border-bottom:0}
 .gal img{transition:transform .25s ease}
 .gal figure:hover img{transform:scale(1.02)}
+.updbar{position:fixed;top:0;left:0;right:0;z-index:9999;background:linear-gradient(90deg,#7c3aed,#4f46e5);color:#fff;text-align:center;padding:11px 14px;font-size:13.5px;cursor:pointer;box-shadow:0 4px 16px rgba(80,40,180,.35)}
 </style>
 </head>
 <body>
@@ -245,7 +246,7 @@ h2{letter-spacing:-.01em}
 </div>
 
 <script>
-window.LIC_I18N={'err_invalid':'ライセンスキーが無効です。確認して再試行してください。','err_net':'ライセンスサーバーに接続できません。ネットワークを確認してください。','free':'無料','region':'海外カード必須','c0':'画像認識','c1':'画像生成','c2':'音声','c3':'長文','c4':'推論','c5':'エージェント','ctx':'コンテキスト','price':'入力','perM':'/100万トークン','onlyFree':'無料のみ','c6':'動画','c7':'コーディング','outp':'出力','cache':'キャッシュ読','ph':'メッセージを入力…','srch':'検索','loading':'モデル一覧を読み込み中…','nomatch':'該当するモデルがありません。','loaderr':'モデル一覧を読み込めませんでした。接続を確認してください。','bal':'残高','mic':'このブラウザは音声入力に対応していません','imgerr':'ヒント：このモデルは画像に対応していない可能性があります。「画像認識」タグのモデルを選ぶか、文字だけで送してください。','newsess':"新しいチャット",'sess_h':"チャット履歴",'nosess':"まだチャットがありません。",'delq':"このチャットを削除しますか？",'renq':"チャット名：",'usage':"利用状況",'noact':"まだ利用記録がありません。",'loading2':"読み込み中…",'imgno':"このモデルは画像に対応していません。「ビジョン」タグ付きのモデルを選ぶか、テキストのみで送信してください。",'ch':"文字",'refresh':"更新",'acthint':"利用記録の反映に数分かかることがあります。",'pill':" モデル · リアルタイムリスト"};
+window.LIC_I18N={'err_invalid':'ライセンスキーが無効です。確認して再試行してください。','err_net':'ライセンスサーバーに接続できません。ネットワークを確認してください。','free':'無料','region':'海外カード必須','c0':'画像認識','c1':'画像生成','c2':'音声','c3':'長文','c4':'推論','c5':'エージェント','ctx':'コンテキスト','price':'入力','perM':'/100万トークン','onlyFree':'無料のみ','c6':'動画','c7':'コーディング','outp':'出力','cache':'キャッシュ読','ph':'メッセージを入力…','srch':'検索','loading':'モデル一覧を読み込み中…','nomatch':'該当するモデルがありません。','loaderr':'モデル一覧を読み込めませんでした。接続を確認してください。','bal':'残高','mic':'このブラウザは音声入力に対応していません','imgerr':'ヒント：このモデルは画像に対応していない可能性があります。「画像認識」タグのモデルを選ぶか、文字だけで送してください。','newsess':"新しいチャット",'sess_h':"チャット履歴",'nosess':"まだチャットがありません。",'delq':"このチャットを削除しますか？",'renq':"チャット名：",'usage':"利用状況",'noact':"まだ利用記録がありません。",'loading2':"読み込み中…",'imgno':"このモデルは画像に対応していません。「ビジョン」タグ付きのモデルを選ぶか、テキストのみで送信してください。",'ch':"文字",'refresh':"更新",'acthint':"利用記録の反映に数分かかることがあります。",'pill':" モデル · リアルタイムリスト",'upd':"新しいバージョンがあります。タップして更新"};
 const API='https://openrouter.ai/api/v1/chat/completions';
 const LIST='https://openrouter.ai/api/v1/models';
 const ICON='https://unpkg.com/@lobehub/icons-static-svg@latest/icons/';
@@ -256,6 +257,10 @@ let models=[],model=localStorage.getItem('op_model')||DEFAULT_MODEL,history=[];
 const VICON={openai:'openai',anthropic:'claude-color',google:'gemini-color',meta:'meta-color',deepseek:'deepseek-color',qwen:'qwen',zhipu:'zhipu-color','z-ai':'zai-color',mistralai:'mistral-color',moonshotai:'kimi-color',moonshot:'moonshot','x-ai':'grok',xai:'grok',minimax:'minimax-color',nvidia:'nvidia',groq:'groq',perplexity:'perplexity-color',cohere:'cohere',microsoft:'microsoft',amazon:'amazon',ai21:'ai21',thudm:'thudm',featherless:'featherless',inception:'inception',liquid:'liquid',databricks:'databricks',reka:'reka',tngtech:'tngtech',baidu:'wenxin-color',bytedance:'doubao-color',tencent:'hunyuan-color',stepfun:'stepfun-color',baichuan:'baichuan-color',internlm:'internlm-color',yi:'yi-color',openrouter:'openrouter',together:'together',cerebras:'cerebras-color',sambanova:'sambanova-color',fireworks:'fireworks',allenai:'allenai',arcee:'arcee',gryphe:'gryphe',undi95:'undi95',sao10k:'sao10k'};
 function iconOf(id){const p=id.split('/')[0];return VICON[p]?ICON+VICON[p]+'.svg':null}
 function setMIcon(){const el=document.getElementById('mIcon');if(!el)return;const u=iconOf(model);el.innerHTML=u?'<img src="'+u+'" alt="" style="width:18px;height:18px;border-radius:5px;vertical-align:-3px">':'\uD83E\uDDE0'}
+const OP_VER='v20261204-2';
+function checkVer(){fetch(location.href,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/OP_VER='([^']+)'/);if(m&&m[1]!==OP_VER&&!document.getElementById('updbar')){const b=document.createElement('div');b.id='updbar';b.className='updbar';b.textContent=window.LIC_I18N.upd;b.onclick=function(){location.reload()};document.body.appendChild(b)}}).catch(()=>{})}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')checkVer()});
+setInterval(checkVer,15*60*1000);
 function iconImg(id,cls){const s=iconOf(id);if(s)return '<img class="'+cls+'" src="'+s+'" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;'+cls+' fb&quot;>'+id.split('/')[0].slice(0,2).toUpperCase()+'</span>\'">';return '<span class="'+cls+' fb">'+id.split('/')[0].slice(0,2).toUpperCase()+'</span>'}
 
 /* ---- galaxy: 26 real brand logos ---- */

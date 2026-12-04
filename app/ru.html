@@ -151,6 +151,7 @@ h2{letter-spacing:-.01em}
 .plist li:last-child{border-bottom:0}
 .gal img{transition:transform .25s ease}
 .gal figure:hover img{transform:scale(1.02)}
+.updbar{position:fixed;top:0;left:0;right:0;z-index:9999;background:linear-gradient(90deg,#7c3aed,#4f46e5);color:#fff;text-align:center;padding:11px 14px;font-size:13.5px;cursor:pointer;box-shadow:0 4px 16px rgba(80,40,180,.35)}
 </style>
 </head>
 <body>
@@ -245,7 +246,7 @@ h2{letter-spacing:-.01em}
 </div>
 
 <script>
-window.LIC_I18N={'err_invalid':'Неверный ключ лицензии. Проверьте и попробуйте снова.','err_net':'Не удаётся подключиться к серверу лицензий. Проверьте сеть.','free':'Бесплатно','region':'иностр. карта','c0':'Зрение','c1':'Картинки','c2':'Аудио','c3':'Длинный контекст','c4':'Рассуждения','c5':'Агенты','ctx':'Контекст','price':'Вход','perM':'/млн токенов','onlyFree':'Только бесплатные','c6':'Видео','c7':'Кодинг','outp':'Вывод','cache':'Чтение кэша','ph':'Введите сообщение…','srch':'Поиск','loading':'Загрузка списка моделей…','nomatch':'Ничего не найдено.','loaderr':'Не удалось загрузить список моделей. Проверьте соединение.','bal':'Баланс','mic':'Голосовой ввод не поддерживается в этом браузере','imgerr':'Совет: эта модель может не принимать изображения — выберите модель с тегом распознавания или отправьте только текст.','newsess':"Новый чат",'sess_h':"Чаты",'nosess':"Чатов пока нет.",'delq':"Удалить этот чат?",'renq':"Название чата:",'usage':"Использование",'noact':"Пока нет активности.",'loading2':"Загрузка…",'imgno':"Эта модель не принимает изображения — выберите модель с меткой «зрение» или отправьте только текст.",'ch':"симв.",'refresh':"Обновить",'acthint':"Записи могут появиться через несколько минут.",'pill':" моделей · живой список"};
+window.LIC_I18N={'err_invalid':'Неверный ключ лицензии. Проверьте и попробуйте снова.','err_net':'Не удаётся подключиться к серверу лицензий. Проверьте сеть.','free':'Бесплатно','region':'иностр. карта','c0':'Зрение','c1':'Картинки','c2':'Аудио','c3':'Длинный контекст','c4':'Рассуждения','c5':'Агенты','ctx':'Контекст','price':'Вход','perM':'/млн токенов','onlyFree':'Только бесплатные','c6':'Видео','c7':'Кодинг','outp':'Вывод','cache':'Чтение кэша','ph':'Введите сообщение…','srch':'Поиск','loading':'Загрузка списка моделей…','nomatch':'Ничего не найдено.','loaderr':'Не удалось загрузить список моделей. Проверьте соединение.','bal':'Баланс','mic':'Голосовой ввод не поддерживается в этом браузере','imgerr':'Совет: эта модель может не принимать изображения — выберите модель с тегом распознавания или отправьте только текст.','newsess':"Новый чат",'sess_h':"Чаты",'nosess':"Чатов пока нет.",'delq':"Удалить этот чат?",'renq':"Название чата:",'usage':"Использование",'noact':"Пока нет активности.",'loading2':"Загрузка…",'imgno':"Эта модель не принимает изображения — выберите модель с меткой «зрение» или отправьте только текст.",'ch':"симв.",'refresh':"Обновить",'acthint':"Записи могут появиться через несколько минут.",'pill':" моделей · живой список",'upd':"Доступна новая версия — нажмите, чтобы обновить"};
 const API='https://openrouter.ai/api/v1/chat/completions';
 const LIST='https://openrouter.ai/api/v1/models';
 const ICON='https://unpkg.com/@lobehub/icons-static-svg@latest/icons/';
@@ -256,6 +257,10 @@ let models=[],model=localStorage.getItem('op_model')||DEFAULT_MODEL,history=[];
 const VICON={openai:'openai',anthropic:'claude-color',google:'gemini-color',meta:'meta-color',deepseek:'deepseek-color',qwen:'qwen',zhipu:'zhipu-color','z-ai':'zai-color',mistralai:'mistral-color',moonshotai:'kimi-color',moonshot:'moonshot','x-ai':'grok',xai:'grok',minimax:'minimax-color',nvidia:'nvidia',groq:'groq',perplexity:'perplexity-color',cohere:'cohere',microsoft:'microsoft',amazon:'amazon',ai21:'ai21',thudm:'thudm',featherless:'featherless',inception:'inception',liquid:'liquid',databricks:'databricks',reka:'reka',tngtech:'tngtech',baidu:'wenxin-color',bytedance:'doubao-color',tencent:'hunyuan-color',stepfun:'stepfun-color',baichuan:'baichuan-color',internlm:'internlm-color',yi:'yi-color',openrouter:'openrouter',together:'together',cerebras:'cerebras-color',sambanova:'sambanova-color',fireworks:'fireworks',allenai:'allenai',arcee:'arcee',gryphe:'gryphe',undi95:'undi95',sao10k:'sao10k'};
 function iconOf(id){const p=id.split('/')[0];return VICON[p]?ICON+VICON[p]+'.svg':null}
 function setMIcon(){const el=document.getElementById('mIcon');if(!el)return;const u=iconOf(model);el.innerHTML=u?'<img src="'+u+'" alt="" style="width:18px;height:18px;border-radius:5px;vertical-align:-3px">':'\uD83E\uDDE0'}
+const OP_VER='v20261204-2';
+function checkVer(){fetch(location.href,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/OP_VER='([^']+)'/);if(m&&m[1]!==OP_VER&&!document.getElementById('updbar')){const b=document.createElement('div');b.id='updbar';b.className='updbar';b.textContent=window.LIC_I18N.upd;b.onclick=function(){location.reload()};document.body.appendChild(b)}}).catch(()=>{})}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')checkVer()});
+setInterval(checkVer,15*60*1000);
 function iconImg(id,cls){const s=iconOf(id);if(s)return '<img class="'+cls+'" src="'+s+'" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;'+cls+' fb&quot;>'+id.split('/')[0].slice(0,2).toUpperCase()+'</span>\'">';return '<span class="'+cls+' fb">'+id.split('/')[0].slice(0,2).toUpperCase()+'</span>'}
 
 /* ---- galaxy: 26 real brand logos ---- */
