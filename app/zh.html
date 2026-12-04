@@ -162,7 +162,7 @@ img{display:block}
 const API='https://openrouter.ai/api/v1/chat/completions';
 const LIST='https://openrouter.ai/api/v1/models';
 const ICON='https://unpkg.com/@lobehub/icons-static-svg@latest/icons/';
-const DEFAULT_MODEL='deepseek/deepseek-v4';
+const DEFAULT_MODEL='deepseek/deepseek-v4.1-flash';
 let models=[],model=localStorage.getItem('op_model')||DEFAULT_MODEL,history=[];
 
 const VICON={openai:'openai',anthropic:'claude-color',google:'gemini-color',meta:'meta-color',deepseek:'deepseek-color',qwen:'qwen',zhipu:'zhipu-color',mistralai:'mistral-color',moonshotai:'kimi-color',moonshot:'moonshot','x-ai':'grok',minimax:'minimax-color',nvidia:'nvidia',groq:'groq',perplexity:'perplexity-color',cohere:'cohere',microsoft:'microsoft',amazon:'amazon',ai21:'ai21',thudm:'thudm',featherless:'featherless',inception:'inception',liquid:'liquid',databricks:'databricks',reka:'reka',tngtech:'tngtech'};
@@ -199,6 +199,7 @@ async function loadModels(){
       const r=await fetch(LIST);const j=await r.json();models=j.data;
       localStorage.setItem('op_models',JSON.stringify({t:Date.now(),d:models}));
     }
+    if(models.length&&!models.some(m=>m.id===model)){model=DEFAULT_MODEL;localStorage.setItem('op_model',model);document.getElementById('curModel').textContent=model.split('/').pop();}
     document.getElementById('pill').textContent=models.length+' 个模型 · 实时清单';
     document.getElementById('msearch').placeholder='搜索 '+models.length+' 个模型…';
     renderModels();
