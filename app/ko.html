@@ -156,12 +156,13 @@ img{display:block}
   <div class="set-body">
     <label>OpenRouter API 키</label>
     <input id="keyInput" type="password" placeholder="sk-or-…">
-    <p class="hint">키는 이 브라우저(localStorage)에만 저장되며 어디에도 전송되지 않습니다. openrouter.ai/keys에서 만들고 5달러를 충전하면 모든 모델이 잠금 해제됩니다.</p>
+    <p class="hint">키는 이 브라우저(localStorage)에만 저장되며 어디에도 전송되지 않습니다. openrouter.ai/keys에서 만들고 5달러부터 충전하면 사용한 만큼만 결제됩니다.</p>
     <button class="btn btn-primary" onclick="saveKey()">키 저장</button>
   </div>
 </div>
 
 <script>
+window.LIC_I18N={'err_invalid':'라이선스 키가 유효하지 않습니다. 확인 후 다시 시도하세요.','err_net':'라이선스 서버에 연결할 수 없습니다. 네트워크를 확인하세요.'};
 const API='https://openrouter.ai/api/v1/chat/completions';
 const LIST='https://openrouter.ai/api/v1/models';
 const ICON='https://unpkg.com/@lobehub/icons-static-svg@latest/icons/';
@@ -198,6 +199,8 @@ const RESTRICTED=['openai/','anthropic/','google/'];
 function vendorOf(id){const p=id.split('/')[0];return VENDOR[p]||p.charAt(0).toUpperCase()+p.slice(1)}
 function isFree(m){return m.pricing&&m.pricing.prompt==='0'&&m.pricing.completion==='0'}
 function isRestricted(id){return RESTRICTED.some(r=>id.startsWith(r))}
+function capTags(m){var a=m.architecture||{};var inp=(a.input_modalities||(a.modality||'').split('->')[0]||'').toString();var out=a.output_modalities||[];var t=[];if(inp.indexOf('image')>=0)t.push('이미지 인식');if(out.indexOf('image')>=0)t.push('이미지 생성');if(out.indexOf('audio')>=0)t.push('음성');return t}
+
 async function loadModels(){
   try{
     const cache=JSON.parse(localStorage.getItem('op_models')||'null');
@@ -206,6 +209,7 @@ async function loadModels(){
       localStorage.setItem('op_models',JSON.stringify({t:Date.now(),d:models}));
     }
     if(models.length&&!models.some(m=>m.id===model)){model=DEFAULT_MODEL;localStorage.setItem('op_model',model);document.getElementById('curModel').textContent=model.split('/').pop();}
+    if(!localStorage.getItem('op_model')&&models.length){var ff=models.find(m=>isFree(m)&&m.id.indexOf('deepseek/')===0)||models.find(m=>isFree(m));if(ff){model=ff.id;localStorage.setItem('op_model',model);document.getElementById('curModel').textContent=model.split('/').pop();}}
     document.getElementById('pill').textContent=models.length+' models · live list';
     document.getElementById('msearch').placeholder='Search '+models.length+' models…';
     renderModels();
@@ -220,8 +224,8 @@ function renderModels(){
   Object.keys(groups).sort((a,b)=>groups[b].length-groups[a].length).forEach(v=>{
     html+='<div class="vgroup">'+v+' · '+groups[v].length+'</div>';
     groups[v].sort((a,b)=>a.name.localeCompare(b.name)).forEach(m=>{
-      const free=isFree(m),res=isRestricted(m.id);
-      html+='<div class="mitem" onclick="pick(\''+m.id+'\')">'+iconImg(m.id,'micon')+'<div class="mi"><b>'+m.name+'</b><small>'+m.id+'</small></div>'+(free?'<span class="tag free">FREE</span>':'')+(res?'<span class="tag region">intl pay</span>':'')+'</div>';
+      const free=isFree(m),res=isRestricted(m.id),cap=capTags(m).join('·');
+      html+='<div class="mitem" onclick="pick(\''+m.id+'\')">'+iconImg(m.id,'micon')+'<div class="mi"><b>'+m.name+'</b><small>'+m.id+'</small></div>'+(free?'<span class="tag free">'+window.LIC_I18N.free+'</span>':'')+(res?'<span class="tag region">'+window.LIC_I18N.region+'</span>':'')+(cap?'<span class="tag cap" style="background:#eef2ff;color:#4338ca">'+cap+'</span>':'')+'</div>';
     });
   });
   box.innerHTML=html||'<div class="empty">일치하는 모델이 없습니다.</div>';
@@ -239,6 +243,7 @@ async function send(){
   const t=document.getElementById('input').value.trim();if(!t)return;
   const key=localStorage.getItem('op_key');
   if(!key){openSettings();return}
+  if(!localStorage.getItem('opc_lic')){var mm=models.find(function(x){return x.id===model});if(!mm||!isFree(mm)){openGate();return}}
   document.getElementById('input').value='';
   addMsg('user',t);const bot=addMsg('bot','…');history.push({role:'user',content:t});
   try{
@@ -256,6 +261,40 @@ async function send(){
 document.getElementById('input').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
 document.getElementById('curModel').textContent=model.split('/').pop();
 loadModels();
+</script>
+<div id="licGate" style="display:none;position:fixed;inset:0;background:rgba(15,15,20,.55);z-index:60;align-items:center;justify-content:center;padding:24px">
+  <div style="background:#fff;border-radius:20px;max-width:420px;width:100%;padding:28px 24px;text-align:center;box-shadow:0 20px 60px rgba(20,10,50,.25)">
+    <div style="font-size:34px">🔓</div>
+    <h2 style="font-size:21px;margin:10px 0 8px;color:#0f0f14">활성화 필요</h2>
+    <p style="color:#6b7280;font-size:14.5px;line-height:1.7;margin-bottom:18px">무료 모델은 무제한으로 사용할 수 있습니다. GPT·Claude·Gemini 등 유료 모델은 10달러 평생 라이선스가 필요합니다. Gumroad에서 구매하면 키가 바로 이메일로 발송됩니다.</p>
+    <input id="licKey" type="text" placeholder="라이선스 키를 붙여넣기" style="width:100%;border:1px solid #e8e8ee;border-radius:14px;padding:13px 15px;font-size:15px;outline:none;margin-bottom:10px">
+    <button id="licGo" class="btn btn-primary" style="width:100%">활성화</button>
+    <p id="licErr" style="color:#b91c1c;font-size:13.5px;margin-top:10px;min-height:1.2em"></p>
+    <a id="licBuy" href="https://fyuvision.gumroad.com/l/ovygbq" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;color:#7c3aed;font-weight:700;font-size:14.5px;text-decoration:none">라이선스 구매 — $10</a>
+    <br><button id="licLater" class="btn btn-ghost" style="width:100%;margin-top:12px">나중에 — 무료 모델 사용</button>
+  </div>
+</div>
+<script>
+window.LIC_I18N={'err_invalid':'라이선스 키가 유효하지 않습니다. 확인 후 다시 시도하세요.','err_net':'라이선스 서버에 연결할 수 없습니다. 네트워크를 확인하세요.'};
+function openGate(){document.getElementById('licGate').style.display='flex'}
+function closeGate(){document.getElementById('licGate').style.display='none'}
+(function(){
+  var PID='''';
+  document.getElementById('licLater').addEventListener('click',closeGate);
+  document.getElementById('licGo').addEventListener('click',async function(){
+    var b=this,e=document.getElementById('licErr');
+    var k=document.getElementById('licKey').value.trim();
+    if(!k){e.textContent=window.LIC_I18N.err_invalid;return}
+    b.disabled=true;e.textContent='';
+    try{
+      var r=await fetch('https://api.gumroad.com/v2/licenses/verify',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({product_id:PID,license_key:k,increment_uses_count:'false'})});
+      var d=await r.json().catch(function(){return{}});
+      if(r.ok&&d.success&&d.purchase&&!d.purchase.refunded&&!d.purchase.chargebacked){localStorage.setItem('opc_lic',k);closeGate();return}
+      e.textContent=window.LIC_I18N.err_invalid;
+    }catch(x){e.textContent=window.LIC_I18N.err_net}
+    b.disabled=false;
+  });
+})();
 </script>
 </body>
 </html>
