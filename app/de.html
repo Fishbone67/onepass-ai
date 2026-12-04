@@ -290,7 +290,7 @@ function closeGate(){document.getElementById('licGate').style.display='none'}
     if(!k){e.textContent=window.LIC_I18N.err_invalid;return}
     b.disabled=true;e.textContent='';
     try{
-      var r=await fetch('https://api.gumroad.com/v2/licenses/verify',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({product_perma_link:'ovygbq',license_key:k,increment_uses_count:'false'})});
+      var r=await fetch('https://api.gumroad.com/v2/licenses/verify',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({product_id:PID,license_key:k,increment_uses_count:'false'})});
       var d=await r.json().catch(function(){return{}});
       if(r.ok&&d.success&&d.purchase&&!d.purchase.refunded&&!d.purchase.chargebacked){localStorage.setItem('opc_lic',k);closeGate();return}
       e.textContent=window.LIC_I18N.err_invalid+(d&&d.message?" ("+d.message+")":"");
