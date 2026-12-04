@@ -188,7 +188,7 @@ img{display:block}
 </div>
 
 <script>
-window.LIC_I18N={'err_invalid':"This license key doesn't work. Check it and try again.",'err_net':"Can't reach the license server. Check your connection and try again.",'free':'Free','region':'Needs intl card','c0':'Vision','c1':'Image gen','c2':'Audio','c3':'Long context','c4':'Reasoning','c5':'Agents','ctx':'Context','price':'Input','perM':'/M tokens','onlyFree':'Free only','c6':'Video','c7':'Coding','outp':'Output','cache':'Cache read','ph':'Type a message…','srch':'Search','loading':'Loading live model list…','nomatch':'No match.','loaderr':'Could not load models. Check connection.','bal':'Balance','mic':'Voice input is not supported in this browser'};
+window.LIC_I18N={'err_invalid':"This license key doesn't work. Check it and try again.",'err_net':"Can't reach the license server. Check your connection and try again.",'free':'Free','region':'Needs intl card','c0':'Vision','c1':'Image gen','c2':'Audio','c3':'Long context','c4':'Reasoning','c5':'Agents','ctx':'Context','price':'Input','perM':'/M tokens','onlyFree':'Free only','c6':'Video','c7':'Coding','outp':'Output','cache':'Cache read','ph':'Type a message…','srch':'Search','loading':'Loading live model list…','nomatch':'No match.','loaderr':'Could not load models. Check connection.','bal':'Balance','mic':'Voice input is not supported in this browser','imgerr':'Tip: this model may not accept images — pick one tagged Vision, or send text only.'};
 const API='https://openrouter.ai/api/v1/chat/completions';
 const LIST='https://openrouter.ai/api/v1/models';
 const ICON='https://unpkg.com/@lobehub/icons-static-svg@latest/icons/';
@@ -289,6 +289,7 @@ async function send(){
   if(!key){openSettings();return}
   if(!localStorage.getItem('opc_lic')){var mm=models.find(function(x){return x.id===model});if(!mm||!isFree(mm)){openGate();return}}
   document.getElementById('input').value='';
+  const hadImg=pending.some(a=>a.kind==='img');
   const um=addMsg('user',t);
   if(pending.length){
     const parts=[{type:'text',text:t}];
@@ -310,7 +311,7 @@ async function send(){
     history.push({role:'assistant',content:full});
     if(us&&us.total_tokens){const u=document.createElement('div');u.className='usage';let s='⚡ '+(us.total_tokens>=1000?(us.total_tokens/1000).toFixed(1)+'K':us.total_tokens)+' tokens';if(us.cost!==undefined&&us.cost!==null)s+=' · '+fmtCost(us.cost);u.textContent=s;bot.after(u)}
     document.getElementById('chat').scrollTop=1e9;
-  }catch(e){bot.className='msg bot err';bot.textContent='⚠️ '+(e.message||'Call failed')+' — check your key / balance in settings.'}
+  }catch(e){bot.className='msg bot err';let m='⚠️ '+(e.message||'Call failed')+' — check your key / balance in settings.';if(hadImg)m+=' '+window.LIC_I18N.imgerr;bot.textContent=m}
 }
 document.getElementById('input').placeholder=window.LIC_I18N.ph;
 document.getElementById('input').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});

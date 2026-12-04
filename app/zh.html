@@ -185,7 +185,7 @@ img{display:block}
 </div>
 
 <script>
-window.LIC_I18N={'err_invalid':'激活码无效，请核对后重试。','err_net':'连不上激活服务器，请检查网络后重试。','free':'免费','region':'需海外卡','c0':'识图','c1':'画图','c2':'语音','c3':'长文本','c4':'推理','c5':'智能体','ctx':'上下文','price':'输入价','perM':'百万tokens','onlyFree':'只看免费','c6':'视频','c7':'编程','outp':'输出','cache':'缓存读','ph':'输入消息…','srch':'搜索','loading':'正在加载模型列表…','nomatch':'没有匹配的模型。','loaderr':'模型列表加载失败，请检查网络。','bal':'余额','mic':'当前浏览器不支持语音输入'};
+window.LIC_I18N={'err_invalid':'激活码无效，请核对后重试。','err_net':'连不上激活服务器，请检查网络后重试。','free':'免费','region':'需海外卡','c0':'识图','c1':'画图','c2':'语音','c3':'长文本','c4':'推理','c5':'智能体','ctx':'上下文','price':'输入价','perM':'百万tokens','onlyFree':'只看免费','c6':'视频','c7':'编程','outp':'输出','cache':'缓存读','ph':'输入消息…','srch':'搜索','loading':'正在加载模型列表…','nomatch':'没有匹配的模型。','loaderr':'模型列表加载失败，请检查网络。','bal':'余额','mic':'当前浏览器不支持语音输入','imgerr':'提示：这个模型可能不支持看图，换一个带「识图」标签的模型，或只发文字试试。'};
 const API='https://openrouter.ai/api/v1/chat/completions';
 const LIST='https://openrouter.ai/api/v1/models';
 const ICON='https://unpkg.com/@lobehub/icons-static-svg@latest/icons/';
@@ -283,6 +283,7 @@ async function send(){
   if(!key){openSettings();return}
   if(!localStorage.getItem('opc_lic')){var mm=models.find(function(x){return x.id===model});if(!mm||!isFree(mm)){openGate();return}}
   document.getElementById('input').value='';
+  const hadImg=pending.some(a=>a.kind==='img');
   const um=addMsg('user',t);
   if(pending.length){
     const parts=[{type:'text',text:t}];
@@ -304,7 +305,7 @@ async function send(){
     history.push({role:'assistant',content:full});
     if(us&&us.total_tokens){const u=document.createElement('div');u.className='usage';let s='⚡ '+(us.total_tokens>=1000?(us.total_tokens/1000).toFixed(1)+'K':us.total_tokens)+' tokens';if(us.cost!==undefined&&us.cost!==null)s+=' · '+fmtCost(us.cost);u.textContent=s;bot.after(u)}
     document.getElementById('chat').scrollTop=1e9;
-  }catch(e){bot.className='msg bot err';bot.textContent='⚠️ '+(e.message||'Call failed')+' — check your key / balance in settings.'}
+  }catch(e){bot.className='msg bot err';let m='⚠️ '+(e.message||'Call failed')+' — check your key / balance in settings.';if(hadImg)m+=' '+window.LIC_I18N.imgerr;bot.textContent=m}
 }
 document.getElementById('input').placeholder=window.LIC_I18N.ph;
 document.getElementById('input').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});

@@ -188,7 +188,7 @@ img{display:block}
 </div>
 
 <script>
-window.LIC_I18N={'err_invalid':'라이선스 키가 유효하지 않습니다. 확인 후 다시 시도하세요.','err_net':'라이선스 서버에 연결할 수 없습니다. 네트워크를 확인하세요.','free':'무료','region':'해외카드 필요','c0':'이미지 인식','c1':'이미지 생성','c2':'음성','c3':'긴 컨텍스트','c4':'추론','c5':'에이전트','ctx':'컨텍스트','price':'입력','perM':'/백만 토큰','onlyFree':'무료만','c6':'비디오','c7':'코딩','outp':'출력','cache':'캐시 읽기','ph':'메시지 입력…','srch':'검색','loading':'모델 목록 불러오는 중…','nomatch':'일치하는 모델이 없습니다.','loaderr':'모델 목록을 불러올 수 없습니다. 연결을 확인하세요.','bal':'잔액','mic':'이 브라우저는 음성 입력을 지원하지 않습니다'};
+window.LIC_I18N={'err_invalid':'라이선스 키가 유효하지 않습니다. 확인 후 다시 시도하세요.','err_net':'라이선스 서버에 연결할 수 없습니다. 네트워크를 확인하세요.','free':'무료','region':'해외카드 필요','c0':'이미지 인식','c1':'이미지 생성','c2':'음성','c3':'긴 컨텍스트','c4':'추론','c5':'에이전트','ctx':'컨텍스트','price':'입력','perM':'/백만 토큰','onlyFree':'무료만','c6':'비디오','c7':'코딩','outp':'출력','cache':'캐시 읽기','ph':'메시지 입력…','srch':'검색','loading':'모델 목록 불러오는 중…','nomatch':'일치하는 모델이 없습니다.','loaderr':'모델 목록을 불러올 수 없습니다. 연결을 확인하세요.','bal':'잔액','mic':'이 브라우저는 음성 입력을 지원하지 않습니다','imgerr':'참고: 이 모델은 이미지를 지원하지 않을 수 있습니다. 이미지 인식 태그가 있는 모델을 선택하거나 텍스트만 보내세요.'};
 const API='https://openrouter.ai/api/v1/chat/completions';
 const LIST='https://openrouter.ai/api/v1/models';
 const ICON='https://unpkg.com/@lobehub/icons-static-svg@latest/icons/';
@@ -289,6 +289,7 @@ async function send(){
   if(!key){openSettings();return}
   if(!localStorage.getItem('opc_lic')){var mm=models.find(function(x){return x.id===model});if(!mm||!isFree(mm)){openGate();return}}
   document.getElementById('input').value='';
+  const hadImg=pending.some(a=>a.kind==='img');
   const um=addMsg('user',t);
   if(pending.length){
     const parts=[{type:'text',text:t}];
@@ -310,7 +311,7 @@ async function send(){
     history.push({role:'assistant',content:full});
     if(us&&us.total_tokens){const u=document.createElement('div');u.className='usage';let s='⚡ '+(us.total_tokens>=1000?(us.total_tokens/1000).toFixed(1)+'K':us.total_tokens)+' tokens';if(us.cost!==undefined&&us.cost!==null)s+=' · '+fmtCost(us.cost);u.textContent=s;bot.after(u)}
     document.getElementById('chat').scrollTop=1e9;
-  }catch(e){bot.className='msg bot err';bot.textContent='⚠️ '+(e.message||'Call failed')+' — check your key / balance in settings.'}
+  }catch(e){bot.className='msg bot err';let m='⚠️ '+(e.message||'Call failed')+' — check your key / balance in settings.';if(hadImg)m+=' '+window.LIC_I18N.imgerr;bot.textContent=m}
 }
 document.getElementById('input').placeholder=window.LIC_I18N.ph;
 document.getElementById('input').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});

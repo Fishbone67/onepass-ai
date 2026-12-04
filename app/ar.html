@@ -188,7 +188,7 @@ img{display:block}
 </div>
 
 <script>
-window.LIC_I18N={'err_invalid':'مفتاح الترخيص غير صالح. تحقق منه وحاول مجددًا.','err_net':'لا يمكن الاتصال بخادم التراخيص. تحقق من الشبكة.','free':'مجاني','region':'بطاقة أجنبية','c0':'رؤية','c1':'توليد صور','c2':'صوت','c3':'سياق طويل','c4':'استدلال','c5':'وكلاء','ctx':'السياق','price':'الإدخال','perM':'/مليون رمز','onlyFree':'المجانية فقط','c6':'فيديو','c7':'برمجة','outp':'الإخراج','cache':'قراءة الكاش','ph':'اكتب رسالة…','srch':'بحث','loading':'جارٍ تحميل قائمة النماذج…','nomatch':'لا نتائج.','loaderr':'تعذر تحميل قائمة النماذج. تحقق من الاتصال.','bal':'الرصيد','mic':'هذا المتصفح لا يدعم الإدخال الصوتي'};
+window.LIC_I18N={'err_invalid':'مفتاح الترخيص غير صالح. تحقق منه وحاول مجددًا.','err_net':'لا يمكن الاتصال بخادم التراخيص. تحقق من الشبكة.','free':'مجاني','region':'بطاقة أجنبية','c0':'رؤية','c1':'توليد صور','c2':'صوت','c3':'سياق طويل','c4':'استدلال','c5':'وكلاء','ctx':'السياق','price':'الإدخال','perM':'/مليون رمز','onlyFree':'المجانية فقط','c6':'فيديو','c7':'برمجة','outp':'الإخراج','cache':'قراءة الكاش','ph':'اكتب رسالة…','srch':'بحث','loading':'جارٍ تحميل قائمة النماذج…','nomatch':'لا نتائج.','loaderr':'تعذر تحميل قائمة النماذج. تحقق من الاتصال.','bal':'الرصيد','mic':'هذا المتصفح لا يدعم الإدخال الصوتي','imgerr':'نصيحة: قد لا يقبل هذا النموذج الصور — اختر نموذجًا بوسام التعرف على الصور أو أرسل نصًا فقط.'};
 const API='https://openrouter.ai/api/v1/chat/completions';
 const LIST='https://openrouter.ai/api/v1/models';
 const ICON='https://unpkg.com/@lobehub/icons-static-svg@latest/icons/';
@@ -289,6 +289,7 @@ async function send(){
   if(!key){openSettings();return}
   if(!localStorage.getItem('opc_lic')){var mm=models.find(function(x){return x.id===model});if(!mm||!isFree(mm)){openGate();return}}
   document.getElementById('input').value='';
+  const hadImg=pending.some(a=>a.kind==='img');
   const um=addMsg('user',t);
   if(pending.length){
     const parts=[{type:'text',text:t}];
@@ -310,7 +311,7 @@ async function send(){
     history.push({role:'assistant',content:full});
     if(us&&us.total_tokens){const u=document.createElement('div');u.className='usage';let s='⚡ '+(us.total_tokens>=1000?(us.total_tokens/1000).toFixed(1)+'K':us.total_tokens)+' tokens';if(us.cost!==undefined&&us.cost!==null)s+=' · '+fmtCost(us.cost);u.textContent=s;bot.after(u)}
     document.getElementById('chat').scrollTop=1e9;
-  }catch(e){bot.className='msg bot err';bot.textContent='⚠️ '+(e.message||'Call failed')+' — check your key / balance in settings.'}
+  }catch(e){bot.className='msg bot err';let m='⚠️ '+(e.message||'Call failed')+' — check your key / balance in settings.';if(hadImg)m+=' '+window.LIC_I18N.imgerr;bot.textContent=m}
 }
 document.getElementById('input').placeholder=window.LIC_I18N.ph;
 document.getElementById('input').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
