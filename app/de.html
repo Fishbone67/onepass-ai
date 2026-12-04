@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#7c3aed">
+<meta name="theme-color" content="#7c3aed"><script>try{if(localStorage.getItem('op_theme')!=='light')document.documentElement.classList.add('dark')}catch(e){document.documentElement.classList.add('dark')}</script>
 <meta property="og:image" content="https://fishbone67.github.io/onepass-ai/app/img/hero.jpg">
 <style>
 :root{--purple:#7c3aed;--purple-dark:#6d28d9;--ink:#0f0f14;--gray:#6b7280;--line:#e8e8ee;--bg:#fff;--soft:#f6f5fb}
@@ -84,7 +84,7 @@ img{display:block}
 .set-body .hint{font-size:12.5px;color:var(--gray);margin-top:8px;line-height:1.65}
 .set-body .btn-primary{width:100%;margin-top:20px}
 .icon-btn{width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:#fff;font-size:16px;cursor:pointer;flex-shrink:0}
-.lang-sw{position:absolute;top:18px;right:20px;z-index:6}
+.lang-sw{position:absolute;top:18px;right:76px;z-index:6}
 .lang-sw summary{list-style:none;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:13px;font-weight:700;color:var(--ink);display:inline-block}
 .lang-sw summary::-webkit-details-marker{display:none}
 .lang-menu{position:absolute;right:0;top:42px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(20,10,50,.14);padding:6px;min-width:140px}
@@ -152,22 +152,59 @@ h2{letter-spacing:-.01em}
 .gal img{transition:transform .25s ease}
 .gal figure:hover img{transform:scale(1.02)}
 .updbar{position:fixed;top:0;left:0;right:0;z-index:9999;background:linear-gradient(90deg,#7c3aed,#4f46e5);color:#fff;text-align:center;padding:11px 14px;font-size:13.5px;cursor:pointer;box-shadow:0 4px 16px rgba(80,40,180,.35)}
+
+html{scroll-behavior:smooth}
+.hnav{display:flex;gap:20px;justify-content:center;margin:0 0 36px;font-size:14px;font-weight:600;flex-wrap:wrap}
+.hnav a{color:var(--gray);text-decoration:none}
+.hnav a.hna{color:var(--purple);font-weight:700}
+.stats{display:flex;gap:30px;justify-content:center;margin:28px 0 4px;font-size:11.5px;color:var(--gray);letter-spacing:.6px;text-transform:uppercase}
+.stats b{display:block;font-size:22px;color:var(--ink);letter-spacing:0}
+.chips{display:flex;gap:8px;padding:0 18px 10px;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:99px;padding:6px 12px;cursor:pointer;color:var(--gray);background:var(--soft)}
+.chip.on{background:var(--purple);color:#fff;border-color:var(--purple)}
+#mreason{padding:0 18px 8px;font-size:12px;color:var(--gray)}
+.cmpcard{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.cmphead{display:flex;align-items:center;gap:8px;font-size:14px}
+.cmphead b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cstat{font-size:11.5px;color:var(--gray);white-space:nowrap}
+.cmpbody{font-size:13.5px;line-height:1.65;color:var(--ink);white-space:pre-wrap;word-break:break-word;margin-top:8px;max-height:260px;overflow-y:auto}
+.cmpact{display:flex;gap:8px;margin-top:8px}
+html.dark{--ink:#f0f0f5;--gray:#9ca3af;--line:#2a2a35;--bg:#0f0f14;--soft:#1a1a24}
+html.dark body{background:var(--bg);color:var(--ink)}
+html.dark #hero{background:radial-gradient(ellipse at 50% -8%,#1d1430 0%,#0f0f14 62%)}
+html.dark .topbar,html.dark .composer,html.dark .modal,html.dark .icon-btn,html.dark .btn-ghost,html.dark .lang-sw summary,html.dark .search-wrap input,html.dark .msg.bot,html.dark .orb,html.dark .count-pill,html.dark .soft-btn,html.dark .lang-menu,html.dark .att .fchip,html.dark .set-body input,html.dark .composer textarea{background:#1a1a24}
+html.dark .composer textarea,html.dark .set-body input,html.dark .search-wrap input{color:var(--ink)}
+html.dark .tag.free{background:#14301f;color:#4ade80}
+html.dark .tag.region{background:#33240e;color:#fbbf24}
+html.dark .count-pill{background:#241a3d;color:#c4b5fd}
+html.dark .lang-menu a.cur{color:#c4b5fd;background:#2a2a3d}
+html.dark .lang-menu a:hover{background:#26262f}
+html.dark .msg.bot.err{background:#2a1518;border-color:#5b2025;color:#f87171}
+html.dark .mdesc{color:#9ca3af}
+html.dark .fgrid li,html.dark .faq details{background:#16161f}
+html.dark .mitem:active{background:#22222e}
+html.dark .ring{border-color:#2e2a45}
+html.dark .gal img,html.dark .srow img{box-shadow:0 10px 30px rgba(0,0,0,.55)}
+html.dark #licGate>div{background:#1a1a24!important}
 </style>
 </head>
 <body>
 
 <section id="hero">
+  <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" style="position:absolute;top:18px;right:20px;z-index:6" aria-label="Theme">🌙</button>
+  <nav class="hnav"><a href="#models">Modelle</a><a href="#features">Funktionen</a><a href="#pricing">Preise</a><a href="javascript:void(0)" onclick="enterApp()" class="hna">Starten</a></nav>
   <details class="lang-sw"><summary>🌐 Deutsch</summary><div class="lang-menu"><a href="index.html">English</a><a href="zh.html">中文</a><a href="ja.html">日本語</a><a href="ko.html">한국어</a><a href="de.html" class="cur">Deutsch</a><a href="fr.html">Français</a><a href="es.html">Español</a><a href="pt.html">Português</a><a href="ru.html">Русский</a><a href="ar.html">العربية</a></div></details>
   <div class="galaxy" id="galaxy">
     <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
     <div class="core"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lg)"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3.4"/><ellipse cx="24" cy="24" rx="16" ry="6.6" fill="none" stroke="#fff" stroke-width="2" transform="rotate(-22 24 24)"/><circle cx="37.5" cy="16.5" r="2.8" fill="#fff"/></svg></div>
   </div>
   <span class="count-pill" id="pill">300+ Modelle · Live-Liste</span>
-  <h1>Die Zukunft ist<br>multi-modell</h1>
+  <div class="stats" id="stats"><span><b>—</b> Modelle</span><span><b>—</b> Anbieter</span><span><b>—</b> Gratis</span></div>
+  <h1>Ein Workspace.<br>Alle führenden KI.</h1>
   <p class="sub">Eigener API-Schlüssel. Chatte mit jedem Modell auf OpenRouter —<span style="color:#D97757;font-weight:700">Claude</span>, <span style="color:#10A37F;font-weight:700">GPT</span>, <span style="color:#4285F4;font-weight:700">Gemini</span>, <span style="color:#4D6BFE;font-weight:700">DeepSeek</span>, <span style="color:#0F0F14;font-weight:700">Kimi</span>, <span style="color:#7C3AED;font-weight:700">Qwen</span>, <span style="color:#3859FF;font-weight:700">GLM</span> und mehr.</p>
   <div class="cta-row">
-    <button class="btn btn-primary" onclick="enterApp()">Jetzt starten</button>
-    <button class="btn btn-ghost" onclick="openSettings()">API-Schlüssel hinzufügen</button>
+    <button class="btn btn-primary" onclick="enterApp()">Workspace öffnen</button>
+    <button class="btn btn-ghost" onclick="document.getElementById('models').scrollIntoView({behavior:'smooth'})">Alle Modelle ansehen</button>
   </div>
     <div class="seo">
     <h2>Eine App für alle Modelle</h2>
@@ -185,14 +222,16 @@ h2{letter-spacing:-.01em}
   </div>
 <div class="story">
   <div class="srow"><img src="img/galaxy.jpg" alt="300+ KI-Modelle in einer App" loading="lazy"><div class="stxt"><h2>So funktioniert’s</h2><ol><li><b>Key holen</b> — Kostenloses Konto bei openrouter.ai — ab $5 aufladen oder mit kostenlosen Modellen starten.</li><li><b>Einfügen</b> — Ein Tipp in den Einstellungen. Dein Key bleibt nur im Browser — wird nie hochgeladen.</li><li><b>Mit 300+ Modellen chatten</b> — Zwischen GPT, Claude, DeepSeek, Qwen und mehr wechseln — auch mitten im Gespräch.</li></ol></div></div>
-  <div class="srow sblock"><div class="stxt"><div class="srow sblock"><div class="stxt"><h2>Beliebte Modelle auf OnePass</h2><ul class="plist"><li><b>DeepSeek</b> — Sehr stark bei Code und Schlussfolgerungen, günstig.</li><li><b>Qwen (Alibaba)</b> — Alibabas Familie: Bilder, Code, lange Dokumente.</li><li><b>GPT (OpenAI)</b> — OpenAIs Hauptfamilie, rundum solide.</li><li><b>Claude (Anthropic)</b> — Starkes Schreiben und Codieren, konstante Qualität.</li><li><b>Gemini (Google)</b> — Googles multimodale Familie mit langem Kontext.</li><li><b>Llama (Meta)</b> — Die meistgenutzte Open-Weight-Familie.</li><li><b>Kimi (Moonshot)</b> — Gut bei langen Dokumenten und Chinesisch.</li><li><b>GLM (Zhipu)</b> — Solider zweisprachiger Assistent, kostenlose Versionen.</li><li><b>Grok (xAI)</b> — Holt Echtzeitinfos von X.</li><li><b>Mistral</b> — Schnelle, leichte Modelle aus Europa.</li></ul></div></div>
+  <span id="models"></span><div class="srow sblock"><div class="stxt"><div class="srow sblock"><div class="stxt"><h2>Beliebte Modelle auf OnePass</h2><ul class="plist"><li><b>DeepSeek</b> — Sehr stark bei Code und Schlussfolgerungen, günstig.</li><li><b>Qwen (Alibaba)</b> — Alibabas Familie: Bilder, Code, lange Dokumente.</li><li><b>GPT (OpenAI)</b> — OpenAIs Hauptfamilie, rundum solide.</li><li><b>Claude (Anthropic)</b> — Starkes Schreiben und Codieren, konstante Qualität.</li><li><b>Gemini (Google)</b> — Googles multimodale Familie mit langem Kontext.</li><li><b>Llama (Meta)</b> — Die meistgenutzte Open-Weight-Familie.</li><li><b>Kimi (Moonshot)</b> — Gut bei langen Dokumenten und Chinesisch.</li><li><b>GLM (Zhipu)</b> — Solider zweisprachiger Assistent, kostenlose Versionen.</li><li><b>Grok (xAI)</b> — Holt Echtzeitinfos von X.</li><li><b>Mistral</b> — Schnelle, leichte Modelle aus Europa.</li></ul></div></div>
   <div class="srow sblock"><div class="stxt"><div class="srow sblock"><div class="stxt"><h2>Wofür kannst du es nutzen?</h2><ul class="plist"><li><b>Schreiben &amp; Übersetzen</b> — E-Mails, Posts, Verträge — in über 10 Sprachen.</li><li><b>Code</b> — Problem beschreiben, Skripte, Websites und Fixes bekommen.</li><li><b>Lernen &amp; Zusammenfassen</b> — Papers, Berichte, lange PDFs — auf den Punkt.</li><li><b>Alltägliches</b> — Namen, Bilder, Pläne, kurze Fragen.</li></ul></div></div>
   
-  <div class="srow rev"><img src="img/robot.jpg" alt="Dein KI-Assistent" loading="lazy"><div class="stxt"><h2>Alles was du brauchst, nichts Überflüssiges</h2><ul class="fgrid"><li><b>🔒 Privat by design</b>Dein Key verlässt nie den Browser.</li><li><b>💸 Ein Preis, für immer</b>$10 einmalig. Kein Abo, kein Aufpreis.</li><li><b>🧠 300+ Modelle</b>Live-Liste, stündlich aktualisiert.</li><li><b>🖼️ Bilder & Dateien</b>Bilder und Dokumente an Vision-Modelle senden.</li><li><b>🎙️ Spracheingabe</b>Sprechen statt tippen.</li><li><b>🌐 10 Sprachen</b>Oberfläche in deiner Sprache.</li></ul></div></div>
-  <div class="srow"><img src="img/key.jpg" alt="Dein Key, deine Kontrolle" loading="lazy"><div class="stxt faq"><h2>FAQ</h2><details><summary>Brauche ich ein Abo?</summary><p>Nein — einmal $10, für immer. Die KI-Nutzung zahlst du direkt und zum Originalpreis an OpenRouter.</p></details><details><summary>Ist mein API-Key sicher?</summary><p>Er verlässt nie deinen Browser (localStorage). Wir können ihn weder sehen noch speichern.</p></details><details><summary>Welche Modelle kann ich nutzen?</summary><p>Alle Modelle auf OpenRouter — über 460, inklusive kostenloser.</p></details><details><summary>Sind kostenlose Modelle wirklich gratis?</summary><p>Ja. Modelle mit FREE-Tag kosten nichts, unbegrenzt.</p></details><details><summary>Funktioniert das auf dem Handy?</summary><p>Ja — Mobile-first, läuft in jedem modernen Browser. Keine Installation.</p></details></div></div>
+  <span id="features"></span><div class="srow rev"><img src="img/feat.jpg" alt="Dein KI-Assistent" loading="lazy"><div class="stxt"><h2>Alles was du brauchst, nichts Überflüssiges</h2><ul class="fgrid"><li><b>🔒 Privat by design</b>Dein Key verlässt nie den Browser.</li><li><b>💸 Ein Preis, für immer</b>$10 einmalig. Kein Abo, kein Aufpreis.</li><li><b>🧠 300+ Modelle</b>Live-Liste, stündlich aktualisiert.</li><li><b>🖼️ Bilder & Dateien</b>Bilder und Dokumente an Vision-Modelle senden.</li><li><b>🎙️ Spracheingabe</b>Sprechen statt tippen.</li><li><b>🌐 10 Sprachen</b>Oberfläche in deiner Sprache.</li></ul></div></div>
+  <div class="srow"><img src="img/key.jpg" alt="Dein Key, deine Kontrolle" loading="lazy"><div class="stxt faq"><h2>FAQ</h2><details><summary>Brauche ich ein Abo?</summary><p>Nein — einmal $10, für immer. Die KI-Nutzung zahlst du direkt und zum Originalpreis an OpenRouter.</p></details><details><summary>Ist mein API-Key sicher?</summary><p>Er verlässt nie deinen Browser (localStorage). Wir können ihn weder sehen noch speichern.</p></details><details><summary>Welche Modelle kann ich nutzen?</summary><p>Alle Modelle auf OpenRouter — über 300, inklusive kostenloser.</p></details><details><summary>Sind kostenlose Modelle wirklich gratis?</summary><p>Ja. Modelle mit FREE-Tag kosten nichts, unbegrenzt.</p></details><details><summary>Funktioniert das auf dem Handy?</summary><p>Ja — Mobile-first, läuft in jedem modernen Browser. Keine Installation.</p></details></div></div>
   <div class="srow sblock"><div class="stxt"><h2>Mit KI erstellt – in einer Minute</h2><div class="gal"><figure><img src="img/ai1.jpg" alt="Ein Astronaut über einer Zukunftsstadt" loading="lazy"><figcaption>Ein Astronaut über einer Zukunftsstadt</figcaption></figure><figure><img src="img/ai2.jpg" alt="Neonstraßen und Flugautos" loading="lazy"><figcaption>Neonstraßen und Flugautos</figcaption></figure><figure><img src="img/ai3.jpg" alt="Filmreife Charakterkunst" loading="lazy"><figcaption>Filmreife Charakterkunst</figcaption></figure></div></div></div>
   
 </div>
+  
+  <div class="srow sblock" id="pricing"><div class="stxt"><h2>Klare Preise</h2><ul class="plist"><li><b>$10</b> — Einmal 10 $ — lebenslang, kein Abo.</li><li><b>0%</b> — KI-Nutzung rechnet OpenRouter zum Originalpreis direkt ab — kein Aufschlag.</li><li><b>FREE</b> — Modelle mit Gratis-Tag kosten nichts — ohne Lizenz testbar.</li></ul></div></div>
   <div class="foot">© 2026 OnePass AI · Alle Rechte vorbehalten<br><a href="../privacy.html">Datenschutz</a> · <a href="../terms.html">Nutzungsbedingungen</a> · <a href="../refund.html">Rückerstattung</a></div>
 </section>
 
@@ -201,7 +240,7 @@ h2{letter-spacing:-.01em}
     <div class="logo"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lg2)"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3.4"/><ellipse cx="24" cy="24" rx="16" ry="6.6" fill="none" stroke="#fff" stroke-width="2" transform="rotate(-22 24 24)"/><circle cx="37.5" cy="16.5" r="2.8" fill="#fff"/></svg></div>
     <button class="model-btn" onclick="openModels()"><span id="mIcon">🧠</span> <small id="curModel">DeepSeek V4</small></button>
     <button class="icon-btn" onclick="openSettings()" title="API key">🔑</button>
-    <button class="icon-btn" onclick="openSessions()" title="Chats">💬</button><button class="icon-btn" onclick="newChat()" title="New chat">＋</button>
+    <button class="icon-btn" onclick="openCmp()" title="Compare">⚔️</button><button class="icon-btn" onclick="openSessions()" title="Chats">💬</button><button class="icon-btn" onclick="newChat()" title="New chat">＋</button>
   </div>
   <div id="chat"></div>
   <div id="atts"></div>
@@ -214,10 +253,17 @@ h2{letter-spacing:-.01em}
   </div>
 </div>
 
+<div class="overlay" id="ov5" onclick="closeCmp()"></div>
+<div class="modal" id="m5">
+  <header><b>Modelle vergleichen</b><button onclick="closeCmp()">✕</button></header>
+  <div style="padding:10px 14px 0"><textarea id="cmpQ" rows="2" placeholder="Eine Frage, bis zu 4 Modelle antworten parallel…" style="width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;outline:none;font-family:inherit;resize:none;background:var(--soft);color:var(--ink)"></textarea><button class="btn btn-primary" style="width:100%;margin-top:8px;padding:12px" onclick="cmpRun()">Vergleich starten</button><p style="font-size:12px;color:var(--gray);margin-top:8px;line-height:1.6">Bis zu 4 Modelle wählen. Antworten laufen parallel — mit Zeit, Tokens und Kosten.</p></div>
+  <div id="cmpList" style="flex:1;overflow-y:auto;padding:10px 14px 30px"></div>
+</div>
+
 <div class="overlay" id="ov1" onclick="closeModels()"></div>
 <div class="modal" id="m1">
   <header><b>Modell wählen <span id="mcount" style="color:var(--gray);font-weight:500;font-size:13px"></span></b><button onclick="closeModels()">✕</button></header>
-  <div class="search-wrap"><input id="msearch" placeholder="300+ Modelle durchsuchen…" oninput="renderModels()"></div><label style="display:flex;align-items:center;gap:6px;font-size:13px;color:#6b7280;padding:8px 14px 0"><input type="checkbox" id="freeOnly" onchange="renderModels()">Nur kostenlose</label>
+  <div class="search-wrap"><input id="msearch" placeholder="300+ Modelle durchsuchen…" oninput="renderModels()"></div><div class="chips" id="chips"><span class="chip" data-f="code" onclick="setMF('code')">Coding</span><span class="chip" data-f="vision" onclick="setMF('vision')">Vision</span><span class="chip" data-f="long" onclick="setMF('long')">Lang</span><span class="chip" data-f="cheap" onclick="setMF('cheap')">Günstig</span></div><div id="mreason"></div><label style="display:flex;align-items:center;gap:6px;font-size:13px;color:#6b7280;padding:8px 14px 0"><input type="checkbox" id="freeOnly" onchange="renderModels()">Nur kostenlose</label>
   <div id="mlist"><div class="empty">Modellliste wird geladen…</div></div>
 </div>
 
@@ -246,18 +292,19 @@ h2{letter-spacing:-.01em}
 </div>
 
 <script>
-window.LIC_I18N={'err_invalid':'Dieser Lizenzschlüssel ist ungültig. Bitte prüfen und erneut versuchen.','err_net':'Lizenzserver nicht erreichbar. Bitte Verbindung prüfen und erneut versuchen.','free':'Kostenlos','region':'intl. Karte','c0':'Vision','c1':'Bildgen.','c2':'Audio','c3':'Langer Kontext','c4':'Reasoning','c5':'Agenten','ctx':'Kontext','price':'Eingabe','perM':'/Mio. Tokens','onlyFree':'Nur kostenlose','c6':'Video','c7':'Coding','outp':'Ausgabe','cache':'Cache-Lese','ph':'Nachricht schreiben…','srch':'Suchen','loading':'Modellliste wird geladen…','nomatch':'Keine Treffer.','loaderr':'Modellliste konnte nicht geladen werden. Verbindung prüfen.','bal':'Guthaben','mic':'Spracheingabe wird in diesem Browser nicht unterstützt','imgerr':'Tipp: Dieses Modell akzeptiert vielleicht keine Bilder – wähle ein Modell mit Vision-Tag oder sende nur Text.','newsess':"Neuer Chat",'sess_h':"Chats",'nosess':"Noch keine Chats.",'delq':"Diesen Chat löschen?",'renq':"Chatname:",'usage':"Nutzung",'noact':"Noch keine Aktivität.",'loading2':"Lädt…",'imgno':"Dieses Modell akzeptiert keine Bilder — wähle eines mit Vision-Tag oder sende nur Text.",'ch':"Zeichen",'refresh':"Aktualisieren",'acthint':"Die Abrechnung kann einige Minuten dauern.",'pill':" Modelle · Live-Liste",'upd':"Neue Version verfügbar – zum Aktualisieren tippen"};
+window.LIC_I18N={'err_invalid':'Dieser Lizenzschlüssel ist ungültig. Bitte prüfen und erneut versuchen.','err_net':'Lizenzserver nicht erreichbar. Bitte Verbindung prüfen und erneut versuchen.','free':'Kostenlos','region':'intl. Karte','c0':'Vision','c1':'Bildgen.','c2':'Audio','c3':'Langer Kontext','c4':'Reasoning','c5':'Agenten','ctx':'Kontext','price':'Eingabe','perM':'/Mio. Tokens','onlyFree':'Nur kostenlose','c6':'Video','c7':'Coding','outp':'Ausgabe','cache':'Cache-Lese','ph':'Nachricht schreiben…','srch':'Suchen','loading':'Modellliste wird geladen…','nomatch':'Keine Treffer.','loaderr':'Modellliste konnte nicht geladen werden. Verbindung prüfen.','bal':'Guthaben','mic':'Spracheingabe wird in diesem Browser nicht unterstützt','imgerr':'Tipp: Dieses Modell akzeptiert vielleicht keine Bilder – wähle ein Modell mit Vision-Tag oder sende nur Text.','newsess':"Neuer Chat",'sess_h':"Chats",'nosess':"Noch keine Chats.",'delq':"Diesen Chat löschen?",'renq':"Chatname:",'usage':"Nutzung",'noact':"Noch keine Aktivität.",'loading2':"Lädt…",'imgno':"Dieses Modell akzeptiert keine Bilder — wähle eines mit Vision-Tag oder sende nur Text.",'ch':"Zeichen",'refresh':"Aktualisieren",'acthint':"Die Abrechnung kann einige Minuten dauern.",'pill':" Modelle · Live-Liste",'upd':"Neue Version verfügbar – zum Aktualisieren tippen",sm:"Modelle",sp:"Anbieter",sf:"Gratis",nav_m:"Modelle",nav_f:"Funktionen",nav_p:"Preise",nav_l:"Starten",btn_open:"Workspace öffnen",btn_models:"Alle Modelle ansehen",p_h2:"Klare Preise",p_l1:"Einmal 10 $ — lebenslang, kein Abo.",p_l2:"KI-Nutzung rechnet OpenRouter zum Originalpreis direkt ab — kein Aufschlag.",p_l3:"Modelle mit Gratis-Tag kosten nichts — ohne Lizenz testbar.",cmp_t:"Modelle vergleichen",cmp_ph:"Eine Frage, bis zu 4 Modelle antworten parallel…",cmp_run:"Vergleich starten",cmp_add:"Modell hinzufügen",cmp_copy:"Kopieren",cmp_best:"Diese Antwort nutzen",cmp_hint:"Bis zu 4 Modelle wählen. Antworten laufen parallel — mit Zeit, Tokens und Kosten.",cheap:"Günstig",mf_code:"Gefiltert: stark im Coding (Coding-Tag).",mf_vision:"Gefiltert: Bildinput möglich (Vision-Tag).",mf_long:"Gefiltert: Kontext ab 200K Tokens.",mf_cheap:"Gefiltert: gratis oder Input unter 0,5 $/Mio. Tokens."};
 const API='https://openrouter.ai/api/v1/chat/completions';
 const LIST='https://openrouter.ai/api/v1/models';
 const ICON='https://unpkg.com/@lobehub/icons-static-svg@latest/icons/';
 const DEFAULT_MODEL='deepseek/deepseek-v4.1-flash';
 let models=[],model=localStorage.getItem('op_model')||DEFAULT_MODEL,history=[];
+let CMP=[],CMP_RES={},CMP_PICK=false;
 
 /* ---- brand icons ---- */
 const VICON={openai:'openai',anthropic:'claude-color',google:'gemini-color',meta:'meta-color',deepseek:'deepseek-color',qwen:'qwen',zhipu:'zhipu-color','z-ai':'zai-color',mistralai:'mistral-color',moonshotai:'kimi-color',moonshot:'moonshot','x-ai':'grok',xai:'grok',minimax:'minimax-color',nvidia:'nvidia',groq:'groq',perplexity:'perplexity-color',cohere:'cohere',microsoft:'microsoft',amazon:'amazon',ai21:'ai21',thudm:'thudm',featherless:'featherless',inception:'inception',liquid:'liquid',databricks:'databricks',reka:'reka',tngtech:'tngtech',baidu:'wenxin-color',bytedance:'doubao-color',tencent:'hunyuan-color',stepfun:'stepfun-color',baichuan:'baichuan-color',internlm:'internlm-color',yi:'yi-color',openrouter:'openrouter',together:'together',cerebras:'cerebras-color',sambanova:'sambanova-color',fireworks:'fireworks',allenai:'allenai',arcee:'arcee',gryphe:'gryphe',undi95:'undi95',sao10k:'sao10k'};
 function iconOf(id){const p=id.split('/')[0];return VICON[p]?ICON+VICON[p]+'.svg':null}
 function setMIcon(){const el=document.getElementById('mIcon');if(!el)return;const u=iconOf(model);el.innerHTML=u?'<img src="'+u+'" alt="" style="width:18px;height:18px;border-radius:5px;vertical-align:-3px">':'\uD83E\uDDE0'}
-const OP_VER='v20261204-2';
+const OP_VER='v20261204-3';
 function checkVer(){fetch(location.href,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/OP_VER='([^']+)'/);if(m&&m[1]!==OP_VER&&!document.getElementById('updbar')){const b=document.createElement('div');b.id='updbar';b.className='updbar';b.textContent=window.LIC_I18N.upd;b.onclick=function(){location.reload()};document.body.appendChild(b)}}).catch(()=>{})}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')checkVer()});
 setInterval(checkVer,15*60*1000);
@@ -302,14 +349,14 @@ async function loadModels(){
     if(!localStorage.getItem('op_model')&&models.length){var ff=models.find(m=>isFree(m)&&m.id.indexOf('deepseek/')===0)||models.find(m=>isFree(m));if(ff){model=ff.id;localStorage.setItem('op_model',model);document.getElementById('curModel').textContent=model.split('/').pop();setMIcon();}}
     document.getElementById('pill').textContent=models.length+window.LIC_I18N.pill;
     document.getElementById('msearch').placeholder=window.LIC_I18N.srch+' '+models.length+'…';
-    renderModels();
+    renderModels();fillStats();
   }catch(e){document.getElementById('mlist').innerHTML='<div class="empty">Modellliste konnte nicht geladen werden. Verbindung prüfen.</div>'}
 }
 function renderModels(){
   const q=(document.getElementById('msearch').value||'').toLowerCase();const fo=document.getElementById('freeOnly')&&document.getElementById('freeOnly').checked;
   const box=document.getElementById('mlist');if(!models.length)return;
   const seen={},groups={};
-  models.filter(m=>!seen[m.id]&&(seen[m.id]=1)&&(!fo||isFree(m))&&(m.name+' '+m.id).toLowerCase().includes(q)).forEach(m=>{const v=vendorOf(m.id);(groups[v]=groups[v]||[]).push(m)});
+  models.filter(m=>!seen[m.id]&&(seen[m.id]=1)&&(!fo||isFree(m))&&mfOK(m)&&(m.name+' '+m.id).toLowerCase().includes(q)).forEach(m=>{const v=vendorOf(m.id);(groups[v]=groups[v]||[]).push(m)});
   let html='';
   Object.keys(groups).sort((a,b)=>groups[b].length-groups[a].length).forEach(v=>{
     html+='<div class="vgroup">'+v+' · '+groups[v].length+'</div>';
@@ -320,7 +367,7 @@ function renderModels(){
   });
   box.innerHTML=html||'<div class="empty">Keine Treffer.</div>';
 }
-function pick(id){model=id;localStorage.setItem('op_model',id);document.getElementById('curModel').textContent=model.split('/').pop();setMIcon();closeModels();sessModel()}
+function pick(id){if(CMP_PICK){CMP_PICK=false;if(CMP.length<4&&CMP.indexOf(id)<0)CMP.push(id);renderCmp();return}model=id;localStorage.setItem('op_model',id);document.getElementById('curModel').textContent=model.split('/').pop();setMIcon();closeModels();sessModel()}
 function enterApp(){document.getElementById('hero').style.display='none';const a=document.getElementById('app');a.style.display='flex';if(!localStorage.getItem('op_key'))openSettings()}
 function openModels(){document.getElementById('ov1').style.display='block';document.getElementById('m1').style.display='flex';renderModels()}
 function closeModels(){document.getElementById('ov1').style.display='none';document.getElementById('m1').style.display='none'}
@@ -401,10 +448,29 @@ function openUsage(){const k=localStorage.getItem('op_key');if(!k){openSettings(
 fetch('https://openrouter.ai/api/v1/credits',{headers:{'Authorization':'Bearer '+k}}).then(r=>r.json()).then(j=>{if(j&&j.data){document.getElementById('uBal').textContent='\uD83D\uDCB0 '+window.LIC_I18N.bal+': $'+(j.data.total_credits-j.data.total_usage).toFixed(2)+' / $'+j.data.total_credits.toFixed(2)}}).catch(()=>{});
 function loadAct(){const k=localStorage.getItem('op_key');if(!k)return;const ul=document.getElementById('uList');ul.innerHTML='<div class="empty">'+window.LIC_I18N.loading2+'</div>';fetch('https://openrouter.ai/api/v1/activity',{headers:{'Authorization':'Bearer '+k}}).then(r=>r.json()).then(j=>{const rows=(j.data||[]).slice(0,30);if(!rows.length){ul.innerHTML='<div class="empty">'+window.LIC_I18N.noact+'</div>';return}ul.innerHTML='<table class="utab">'+rows.map(a=>{const d=new Date(a.created*1000);const tk=a.total_tokens||((a.tokens_prompt||0)+(a.tokens_completion||0));return '<tr><td>'+(d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+'</td><td>'+((a.model||'').split('/').pop())+'</td><td>'+tk+'</td><td>'+(a.cost!=null?'$'+a.cost.toFixed(4):'\u2014')+'</td></tr>'}).join('')+'</table>'}).catch(()=>{ul.innerHTML='<div class="empty">'+window.LIC_I18N.loaderr+'</div>'})}}
 function closeUsage(){document.getElementById('ov3').style.display='none';document.getElementById('m3').style.display='none'}
+
+/* ---- theme ---- */
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('op_theme',d?'dark':'light')}catch(e){}var b=document.getElementById('themeBtn');if(b)b.textContent=d?'\u2600\uFE0F':'\u{1F319}'}
+function initThemeBtn(){var b=document.getElementById('themeBtn');if(b)b.textContent=document.documentElement.classList.contains('dark')?'\u2600\uFE0F':'\u{1F319}'}
+/* ---- smart filters ---- */
+let MF=null;
+function mfOK(m){if(!MF)return true;if(MF==='code')return capTags(m).indexOf('c7')>=0;if(MF==='vision')return capTags(m).indexOf('c0')>=0;if(MF==='long')return (m.context_length||0)>=200000;if(MF==='cheap'){var p=m.pricing||{};return isFree(m)||(parseFloat(p.prompt||'0')*1e6)<0.5}return true}
+function setMF(f){MF=(MF===f)?null:f;var cs=document.querySelectorAll('#chips .chip');for(var i=0;i<cs.length;i++)cs[i].classList.toggle('on',cs[i].getAttribute('data-f')===MF);var r=document.getElementById('mreason');if(r)r.textContent=MF?(window.LIC_I18N['mf_'+MF]||''):'';renderModels()}
+function fillStats(){if(!models.length)return;var pv={};models.forEach(function(m){pv[m.id.split('/')[0]]=1});var fr=0;models.forEach(function(m){if(isFree(m))fr++});var T=window.LIC_I18N;var s=document.getElementById('stats');if(s)s.innerHTML='<span><b>'+models.length+'</b> '+T.sm+'</span><span><b>'+Object.keys(pv).length+'</b> '+T.sp+'</span><span><b>'+fr+'</b> '+T.sf+'</span>'}
+/* ---- multi-model compare ---- */
+function openCmp(){if(!models.length){setTimeout(openCmp,500);return}if(!CMP.length){CMP=[model];var fs=models.filter(function(m){return isFree(m)&&m.id!==model}).slice(0,2);fs.forEach(function(m){if(CMP.length<4&&CMP.indexOf(m.id)<0)CMP.push(m.id)})}document.getElementById('ov5').style.display='block';document.getElementById('m5').style.display='flex';renderCmp()}
+function closeCmp(){document.getElementById('ov5').style.display='none';document.getElementById('m5').style.display='none'}
+function renderCmp(){var T=window.LIC_I18N;var chips=CMP.map(function(id,i){return '<span class="tag c3" style="cursor:pointer" onclick="rmCmp('+i+')">'+id.split('/').pop()+' \u2715</span>'}).join('');if(CMP.length<4)chips+='<span class="tag info" style="cursor:pointer" onclick="cmpPick()">+ '+T.cmp_add+'</span>';document.getElementById('cmpList').innerHTML='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">'+chips+'</div><div id="cmpCards"></div>'}
+function rmCmp(i){CMP.splice(i,1);renderCmp()}
+function cmpPick(){CMP_PICK=true;openModels()}
+async function cmpRun(){var q=(document.getElementById('cmpQ').value||'').trim();if(!q)return;var key=localStorage.getItem('op_key');if(!key){openSettings();return}var box=document.getElementById('cmpCards');box.innerHTML=CMP.map(function(id,i){return '<div class="cmpcard"><div class="cmphead">'+iconImg(id,'micon')+'<b>'+id.split('/').pop()+'</b><span class="cstat" id="cs'+i+'">\u2026</span></div><div class="cmpbody" id="cb'+i+'"></div><div class="cmpact"><span class="tag info" style="cursor:pointer" onclick="cmpCopy('+i+')">'+window.LIC_I18N.cmp_copy+'</span><span class="tag info" style="cursor:pointer" onclick="cmpBest('+i+')">'+window.LIC_I18N.cmp_best+'</span></div></div>'}).join('');CMP_RES={};CMP.forEach(function(id,i){cmpCall(i,id,q,key)})}
+async function cmpCall(i,id,q,key){var t0=Date.now();var el=document.getElementById('cb'+i),st=document.getElementById('cs'+i);var full='',us=null;try{var r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({model:id,messages:[{role:'user',content:q}],stream:true,usage:{include:true}})});if(!r.ok){var e=await r.json().catch(function(){return{}});throw new Error((e.error&&e.error.message)||'HTTP '+r.status)}var rd=r.body.getReader(),dec=new TextDecoder(),buf='';while(true){var o=await rd.read();if(o.done)break;buf+=dec.decode(o.value,{stream:true});var lines=buf.split('\n');buf=lines.pop();for(var li=0;li<lines.length;li++){var l=lines[li];if(!l.startsWith('data:'))continue;var d=l.slice(5).trim();if(d==='[DONE]')continue;try{var j=JSON.parse(d);var c=j.choices&&j.choices[0]&&j.choices[0].delta&&j.choices[0].delta.content;if(c){full+=c;el.textContent=full;el.scrollTop=el.scrollHeight}if(j.usage)us=j.usage}catch(x){}}}var s=((Date.now()-t0)/1000).toFixed(1)+'s';if(us){if(us.total_tokens)s+=' \u00b7 '+us.total_tokens+' tok';if(us.cost!=null)s+=' \u00b7 '+fmtCost(us.cost)}st.textContent=s;CMP_RES[i]={id:id,text:full,q:q}}catch(e){el.innerHTML='<span style="color:#ef4444">\u26a0\uFE0F '+(e.message||'fail')+'</span>';st.textContent='\u2014'}}
+function cmpCopy(i){if(CMP_RES[i]&&navigator.clipboard)navigator.clipboard.writeText(CMP_RES[i].text)}
+function cmpBest(i){var c=CMP_RES[i];if(!c)return;model=c.id;localStorage.setItem('op_model',model);document.getElementById('curModel').textContent=model.split('/').pop();setMIcon();history=[{role:'user',content:c.q},{role:'assistant',content:c.text}];closeCmp();enterApp();renderHistory()}
 document.getElementById('input').placeholder=window.LIC_I18N.ph;
 document.getElementById('input').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
 document.getElementById('curModel').textContent=model.split('/').pop();setMIcon();
-sessLoad();
+sessLoad();initThemeBtn();
 loadModels();
 </script>
 <div id="licGate" style="display:none;position:fixed;inset:0;background:rgba(15,15,20,.55);z-index:60;align-items:center;justify-content:center;padding:24px">

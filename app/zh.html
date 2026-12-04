@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#7c3aed">
+<meta name="theme-color" content="#7c3aed"><script>try{if(localStorage.getItem('op_theme')!=='light')document.documentElement.classList.add('dark')}catch(e){document.documentElement.classList.add('dark')}</script>
 <meta property="og:image" content="https://fishbone67.github.io/onepass-ai/app/img/hero.jpg">
 <style>
 :root{--purple:#7c3aed;--purple-dark:#6d28d9;--ink:#0f0f14;--gray:#6b7280;--line:#e8e8ee;--bg:#fff;--soft:#f6f5fb}
@@ -81,7 +81,7 @@ img{display:block}
 .set-body .hint{font-size:12.5px;color:var(--gray);margin-top:8px;line-height:1.65}
 .set-body .btn-primary{width:100%;margin-top:20px}
 .icon-btn{width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:#fff;font-size:16px;cursor:pointer;flex-shrink:0}
-.lang-sw{position:absolute;top:18px;right:20px;z-index:6}
+.lang-sw{position:absolute;top:18px;right:76px;z-index:6}
 .lang-sw summary{list-style:none;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:13px;font-weight:700;color:var(--ink);display:inline-block}
 .lang-sw summary::-webkit-details-marker{display:none}
 .lang-menu{position:absolute;right:0;top:42px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(20,10,50,.14);padding:6px;min-width:140px}
@@ -149,22 +149,59 @@ h2{letter-spacing:-.01em}
 .gal img{transition:transform .25s ease}
 .gal figure:hover img{transform:scale(1.02)}
 .updbar{position:fixed;top:0;left:0;right:0;z-index:9999;background:linear-gradient(90deg,#7c3aed,#4f46e5);color:#fff;text-align:center;padding:11px 14px;font-size:13.5px;cursor:pointer;box-shadow:0 4px 16px rgba(80,40,180,.35)}
+
+html{scroll-behavior:smooth}
+.hnav{display:flex;gap:20px;justify-content:center;margin:0 0 36px;font-size:14px;font-weight:600;flex-wrap:wrap}
+.hnav a{color:var(--gray);text-decoration:none}
+.hnav a.hna{color:var(--purple);font-weight:700}
+.stats{display:flex;gap:30px;justify-content:center;margin:28px 0 4px;font-size:11.5px;color:var(--gray);letter-spacing:.6px;text-transform:uppercase}
+.stats b{display:block;font-size:22px;color:var(--ink);letter-spacing:0}
+.chips{display:flex;gap:8px;padding:0 18px 10px;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:99px;padding:6px 12px;cursor:pointer;color:var(--gray);background:var(--soft)}
+.chip.on{background:var(--purple);color:#fff;border-color:var(--purple)}
+#mreason{padding:0 18px 8px;font-size:12px;color:var(--gray)}
+.cmpcard{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.cmphead{display:flex;align-items:center;gap:8px;font-size:14px}
+.cmphead b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cstat{font-size:11.5px;color:var(--gray);white-space:nowrap}
+.cmpbody{font-size:13.5px;line-height:1.65;color:var(--ink);white-space:pre-wrap;word-break:break-word;margin-top:8px;max-height:260px;overflow-y:auto}
+.cmpact{display:flex;gap:8px;margin-top:8px}
+html.dark{--ink:#f0f0f5;--gray:#9ca3af;--line:#2a2a35;--bg:#0f0f14;--soft:#1a1a24}
+html.dark body{background:var(--bg);color:var(--ink)}
+html.dark #hero{background:radial-gradient(ellipse at 50% -8%,#1d1430 0%,#0f0f14 62%)}
+html.dark .topbar,html.dark .composer,html.dark .modal,html.dark .icon-btn,html.dark .btn-ghost,html.dark .lang-sw summary,html.dark .search-wrap input,html.dark .msg.bot,html.dark .orb,html.dark .count-pill,html.dark .soft-btn,html.dark .lang-menu,html.dark .att .fchip,html.dark .set-body input,html.dark .composer textarea{background:#1a1a24}
+html.dark .composer textarea,html.dark .set-body input,html.dark .search-wrap input{color:var(--ink)}
+html.dark .tag.free{background:#14301f;color:#4ade80}
+html.dark .tag.region{background:#33240e;color:#fbbf24}
+html.dark .count-pill{background:#241a3d;color:#c4b5fd}
+html.dark .lang-menu a.cur{color:#c4b5fd;background:#2a2a3d}
+html.dark .lang-menu a:hover{background:#26262f}
+html.dark .msg.bot.err{background:#2a1518;border-color:#5b2025;color:#f87171}
+html.dark .mdesc{color:#9ca3af}
+html.dark .fgrid li,html.dark .faq details{background:#16161f}
+html.dark .mitem:active{background:#22222e}
+html.dark .ring{border-color:#2e2a45}
+html.dark .gal img,html.dark .srow img{box-shadow:0 10px 30px rgba(0,0,0,.55)}
+html.dark #licGate>div{background:#1a1a24!important}
 </style>
 </head>
 <body>
 
 <section id="hero">
+  <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" style="position:absolute;top:18px;right:20px;z-index:6" aria-label="Theme">🌙</button>
+  <nav class="hnav"><a href="#models">模型</a><a href="#features">功能</a><a href="#pricing">价格</a><a href="javascript:void(0)" onclick="enterApp()" class="hna">开始使用</a></nav>
   <details class="lang-sw"><summary>🌐 中文</summary><div class="lang-menu"><a href="index.html">English</a><a href="zh.html" class="cur">中文</a><a href="ja.html">日本語</a><a href="ko.html">한국어</a><a href="de.html">Deutsch</a><a href="fr.html">Français</a><a href="es.html">Español</a><a href="pt.html">Português</a><a href="ru.html">Русский</a><a href="ar.html">العربية</a></div></details>
   <div class="galaxy" id="galaxy">
     <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
     <div class="core"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lg)"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3.4"/><ellipse cx="24" cy="24" rx="16" ry="6.6" fill="none" stroke="#fff" stroke-width="2" transform="rotate(-22 24 24)"/><circle cx="37.5" cy="16.5" r="2.8" fill="#fff"/></svg></div>
   </div>
   <span class="count-pill" id="pill">300+ 模型 · 实时清单</span>
-  <h1>未来，是多模型的时代</h1>
+  <div class="stats" id="stats"><span><b>—</b> 模型</span><span><b>—</b> 厂商</span><span><b>—</b> 免费</span></div>
+  <h1>一个工作台，<br>汇聚全球顶尖 AI</h1>
   <p class="sub">自带 API 钥匙，一个应用聊遍 OpenRouter 全部模型——<span style="color:#D97757;font-weight:700">Claude</span>、<span style="color:#10A37F;font-weight:700">GPT</span>、<span style="color:#4285F4;font-weight:700">Gemini</span>、<span style="color:#4D6BFE;font-weight:700">DeepSeek</span>、<span style="color:#0F0F14;font-weight:700">Kimi</span>、<span style="color:#7C3AED;font-weight:700">千问</span>、<span style="color:#3859FF;font-weight:700">GLM</span>……</p>
   <div class="cta-row">
-    <button class="btn btn-primary" onclick="enterApp()">开始使用</button>
-    <button class="btn btn-ghost" onclick="openSettings()">填我的钥匙</button>
+    <button class="btn btn-primary" onclick="enterApp()">打开工作台</button>
+    <button class="btn btn-ghost" onclick="document.getElementById('models').scrollIntoView({behavior:'smooth'})">看所有模型</button>
   </div>
   <div class="seo">
     <h2>一个应用，用遍所有大模型</h2>
@@ -182,14 +219,16 @@ h2{letter-spacing:-.01em}
   </div>
   <div class="story">
   <div class="srow"><img src="img/galaxy.jpg" alt="一个应用里的 300+ 个 AI 模型" loading="lazy"><div class="stxt"><h2>三步上手</h2><ol><li><b>拿到钥匙</b>：在 openrouter.ai 免费注册，充值 $5 起，或先用免费模型。</li><li><b>粘贴进去</b>：设置里粘贴一下就行。钥匙只存在你的浏览器里，绝不上传。</li><li><b>和 300+ 模型聊</b>：GPT、Claude、DeepSeek、Qwen 随时切换，聊到一半也能换。</li></ol></div></div>
-  <div class="srow sblock"><div class="stxt"><div class="srow sblock"><div class="stxt"><h2>大家常用的模型</h2><ul class="plist"><li><b>DeepSeek</b> — 写代码和推理很强，价格低。</li><li><b>Qwen（通义千问）</b> — 阿里出品：识图、编程、长文本都行。</li><li><b>GPT（OpenAI）</b> — OpenAI 的主力系列，综合能力均衡。</li><li><b>Claude（Anthropic）</b> — 写作和编程质量稳定。</li><li><b>Gemini（谷歌）</b> — 谷歌的多模态系列，上下文长。</li><li><b>Llama（Meta）</b> — 用得最多的开源模型系列。</li><li><b>Kimi（月之暗面）</b> — 长文档和中文文本见长。</li><li><b>GLM（智谱）</b> — 中英双语，有免费版本。</li><li><b>Grok（xAI）</b> — 能联网查 X 上的实时信息。</li><li><b>Mistral</b> — 法国团队出品，轻快省资源。</li></ul></div></div>
+  <span id="models"></span><div class="srow sblock"><div class="stxt"><div class="srow sblock"><div class="stxt"><h2>大家常用的模型</h2><ul class="plist"><li><b>DeepSeek</b> — 写代码和推理很强，价格低。</li><li><b>Qwen（通义千问）</b> — 阿里出品：识图、编程、长文本都行。</li><li><b>GPT（OpenAI）</b> — OpenAI 的主力系列，综合能力均衡。</li><li><b>Claude（Anthropic）</b> — 写作和编程质量稳定。</li><li><b>Gemini（谷歌）</b> — 谷歌的多模态系列，上下文长。</li><li><b>Llama（Meta）</b> — 用得最多的开源模型系列。</li><li><b>Kimi（月之暗面）</b> — 长文档和中文文本见长。</li><li><b>GLM（智谱）</b> — 中英双语，有免费版本。</li><li><b>Grok（xAI）</b> — 能联网查 X 上的实时信息。</li><li><b>Mistral</b> — 法国团队出品，轻快省资源。</li></ul></div></div>
   <div class="srow sblock"><div class="stxt"><div class="srow sblock"><div class="stxt"><h2>你能用它做什么？</h2><ul class="plist"><li><b>写作和翻译</b> — 邮件、文案、合同，十几种语言直接切。</li><li><b>写代码</b> — 把问题说清楚，脚本、网页、改 bug 都能聊出来。</li><li><b>学习和总结</b> — 论文、报告、长文档，几秒出要点。</li><li><b>日常琐事</b> — 起名、做图、列计划，想到就问。</li></ul></div></div>
   
-  <div class="srow rev"><img src="img/robot.jpg" alt="你的 AI 助手" loading="lazy"><div class="stxt"><h2>该有的都有，没有多余的</h2><ul class="fgrid"><li><b>🔒 隐私优先</b>钥匙不出浏览器，我们看不到。</li><li><b>💸 一次付费，终身使用</b>$10 买断，无订阅，用量不加价。</li><li><b>🧠 300+ 模型</b>清单每小时更新，含免费模型。</li><li><b>🖼️ 识图与文件</b>给识图模型发图片和文档。</li><li><b>🎙️ 语音输入</b>动口不动手。</li><li><b>🌐 10 种语言</b>界面说你的语言。</li></ul></div></div>
+  <span id="features"></span><div class="srow rev"><img src="img/feat.jpg" alt="你的 AI 助手" loading="lazy"><div class="stxt"><h2>该有的都有，没有多余的</h2><ul class="fgrid"><li><b>🔒 隐私优先</b>钥匙不出浏览器，我们看不到。</li><li><b>💸 一次付费，终身使用</b>$10 买断，无订阅，用量不加价。</li><li><b>🧠 300+ 模型</b>清单每小时更新，含免费模型。</li><li><b>🖼️ 识图与文件</b>给识图模型发图片和文档。</li><li><b>🎙️ 语音输入</b>动口不动手。</li><li><b>🌐 10 种语言</b>界面说你的语言。</li></ul></div></div>
   <div class="srow"><img src="img/key.jpg" alt="你的钥匙，你做主" loading="lazy"><div class="stxt faq"><h2>常见问题</h2><details><summary>要订阅吗？</summary><p>不用——$10 一次买断，终身使用。AI 用量由 OpenRouter 按原价直接扣。</p></details><details><summary>我的钥匙安全吗？</summary><p>它只存在你的浏览器里（localStorage），我们看不到、存不了、也改不了。</p></details><details><summary>能用哪些模型？</summary><p>OpenRouter 上的全部模型，300+ 还在增加，含免费模型。</p></details><details><summary>免费模型真免费吗？</summary><p>真免费。带「免费」标签的模型随便用，不限量。</p></details><details><summary>手机上能用吗？</summary><p>能——专为手机设计，任何现代浏览器打开就行，无需安装。</p></details></div></div>
   <div class="srow sblock"><div class="stxt"><h2>AI 创作 · 一分钟出图</h2><div class="gal"><figure><img src="img/ai1.jpg" alt="宇航员俯瞰未来城市" loading="lazy"><figcaption>宇航员俯瞰未来城市</figcaption></figure><figure><img src="img/ai2.jpg" alt="霓虹都市与飞行器" loading="lazy"><figcaption>霓虹都市与飞行器</figcaption></figure><figure><img src="img/ai3.jpg" alt="电影感角色原画" loading="lazy"><figcaption>电影感角色原画</figcaption></figure></div></div></div>
   
 </div>
+  
+  <div class="srow sblock" id="pricing"><div class="stxt"><h2>价格一目了然</h2><ul class="plist"><li><b>$10</b> — 一次 $10 终身买断，没有订阅。</li><li><b>0%</b> — AI 用量由 OpenRouter 按官方原价直接计费，零加价。</li><li><b>FREE</b> — 带「免费」标签的模型分文不收，无需激活码即可体验。</li></ul></div></div>
   <div class="foot">© 2026 OnePass AI · 保留所有权利<br><a href="../privacy.html">隐私政策</a> · <a href="../terms.html">服务条款</a> · <a href="../refund.html">退款政策</a></div>
 </section>
 
@@ -198,7 +237,7 @@ h2{letter-spacing:-.01em}
     <div class="logo"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lg2)"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3.4"/><ellipse cx="24" cy="24" rx="16" ry="6.6" fill="none" stroke="#fff" stroke-width="2" transform="rotate(-22 24 24)"/><circle cx="37.5" cy="16.5" r="2.8" fill="#fff"/></svg></div>
     <button class="model-btn" onclick="openModels()"><span id="mIcon">🧠</span> <small id="curModel">DeepSeek V4</small></button>
     <button class="icon-btn" onclick="openSettings()" title="API 钥匙">🔑</button>
-    <button class="icon-btn" onclick="openSessions()" title="Chats">💬</button><button class="icon-btn" onclick="newChat()" title="New chat">＋</button>
+    <button class="icon-btn" onclick="openCmp()" title="Compare">⚔️</button><button class="icon-btn" onclick="openSessions()" title="Chats">💬</button><button class="icon-btn" onclick="newChat()" title="New chat">＋</button>
   </div>
   <div id="chat"></div>
   <div id="atts"></div>
@@ -211,10 +250,17 @@ h2{letter-spacing:-.01em}
   </div>
 </div>
 
+<div class="overlay" id="ov5" onclick="closeCmp()"></div>
+<div class="modal" id="m5">
+  <header><b>多模型对比</b><button onclick="closeCmp()">✕</button></header>
+  <div style="padding:10px 14px 0"><textarea id="cmpQ" rows="2" placeholder="输入同一个问题，最多 4 个模型并行作答…" style="width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;outline:none;font-family:inherit;resize:none;background:var(--soft);color:var(--ink)"></textarea><button class="btn btn-primary" style="width:100%;margin-top:8px;padding:12px" onclick="cmpRun()">开始对比</button><p style="font-size:12px;color:var(--gray);margin-top:8px;line-height:1.6">最多选 4 个模型，回答并行生成，显示耗时、token 和费用。</p></div>
+  <div id="cmpList" style="flex:1;overflow-y:auto;padding:10px 14px 30px"></div>
+</div>
+
 <div class="overlay" id="ov1" onclick="closeModels()"></div>
 <div class="modal" id="m1">
   <header><b>选择模型 <span id="mcount" style="color:var(--gray);font-weight:500;font-size:13px"></span></b><button onclick="closeModels()">✕</button></header>
-  <div class="search-wrap"><input id="msearch" placeholder="搜索 300+ 个模型…" oninput="renderModels()"></div><label style="display:flex;align-items:center;gap:6px;font-size:13px;color:#6b7280;padding:8px 14px 0"><input type="checkbox" id="freeOnly" onchange="renderModels()">只看免费</label>
+  <div class="search-wrap"><input id="msearch" placeholder="搜索 300+ 个模型…" oninput="renderModels()"></div><div class="chips" id="chips"><span class="chip" data-f="code" onclick="setMF('code')">编程</span><span class="chip" data-f="vision" onclick="setMF('vision')">识图</span><span class="chip" data-f="long" onclick="setMF('long')">长文本</span><span class="chip" data-f="cheap" onclick="setMF('cheap')">低价</span></div><div id="mreason"></div><label style="display:flex;align-items:center;gap:6px;font-size:13px;color:#6b7280;padding:8px 14px 0"><input type="checkbox" id="freeOnly" onchange="renderModels()">只看免费</label>
   <div id="mlist"><div class="empty">正在加载实时模型清单…</div></div>
 </div>
 
@@ -243,17 +289,18 @@ h2{letter-spacing:-.01em}
 </div>
 
 <script>
-window.LIC_I18N={'err_invalid':'激活码无效，请核对后重试。','err_net':'连不上激活服务器，请检查网络后重试。','free':'免费','region':'需海外卡','c0':'识图','c1':'画图','c2':'语音','c3':'长文本','c4':'推理','c5':'智能体','ctx':'上下文','price':'输入价','perM':'百万tokens','onlyFree':'只看免费','c6':'视频','c7':'编程','outp':'输出','cache':'缓存读','ph':'输入消息…','srch':'搜索','loading':'正在加载模型列表…','nomatch':'没有匹配的模型。','loaderr':'模型列表加载失败，请检查网络。','bal':'余额','mic':'当前浏览器不支持语音输入','imgerr':'提示：这个模型可能不支持看图，换一个带「识图」标签的模型，或只发文字试试。','newsess':"新对话",'sess_h':"聊天记录",'nosess':"还没有聊天记录。",'delq':"删除这条聊天记录？",'renq':"聊天名称：",'usage':"用量明细",'noact':"还没有消费记录。",'loading2':"加载中…",'imgno':"这个模型不支持看图——换一个带「识图」标签的模型，或只发文字。",'ch':"字",'refresh':"刷新",'acthint':"消费记录同步可能有几分钟延迟，稍等再点刷新。",'pill':" 个模型 · 实时列表",'upd':"新版本已发布，点这里更新"};
+window.LIC_I18N={'err_invalid':'激活码无效，请核对后重试。','err_net':'连不上激活服务器，请检查网络后重试。','free':'免费','region':'需海外卡','c0':'识图','c1':'画图','c2':'语音','c3':'长文本','c4':'推理','c5':'智能体','ctx':'上下文','price':'输入价','perM':'百万tokens','onlyFree':'只看免费','c6':'视频','c7':'编程','outp':'输出','cache':'缓存读','ph':'输入消息…','srch':'搜索','loading':'正在加载模型列表…','nomatch':'没有匹配的模型。','loaderr':'模型列表加载失败，请检查网络。','bal':'余额','mic':'当前浏览器不支持语音输入','imgerr':'提示：这个模型可能不支持看图，换一个带「识图」标签的模型，或只发文字试试。','newsess':"新对话",'sess_h':"聊天记录",'nosess':"还没有聊天记录。",'delq':"删除这条聊天记录？",'renq':"聊天名称：",'usage':"用量明细",'noact':"还没有消费记录。",'loading2':"加载中…",'imgno':"这个模型不支持看图——换一个带「识图」标签的模型，或只发文字。",'ch':"字",'refresh':"刷新",'acthint':"消费记录同步可能有几分钟延迟，稍等再点刷新。",'pill':" 个模型 · 实时列表",'upd':"新版本已发布，点这里更新",sm:"模型",sp:"厂商",sf:"免费",nav_m:"模型",nav_f:"功能",nav_p:"价格",nav_l:"开始使用",btn_open:"打开工作台",btn_models:"看所有模型",p_h2:"价格一目了然",p_l1:"一次 $10 终身买断，没有订阅。",p_l2:"AI 用量由 OpenRouter 按官方原价直接计费，零加价。",p_l3:"带「免费」标签的模型分文不收，无需激活码即可体验。",cmp_t:"多模型对比",cmp_ph:"输入同一个问题，最多 4 个模型并行作答…",cmp_run:"开始对比",cmp_add:"加模型",cmp_copy:"复制",cmp_best:"采用这条回答",cmp_hint:"最多选 4 个模型，回答并行生成，显示耗时、token 和费用。",cheap:"低价",mf_code:"已筛选：编程能力强（带「编程」标签）的模型。",mf_vision:"已筛选：支持看图（带「识图」标签）的模型。",mf_long:"已筛选：上下文 20 万 token 以上的模型。",mf_cheap:"已筛选：免费或输入价低于 $0.5/百万 token 的模型。"};
 const API='https://openrouter.ai/api/v1/chat/completions';
 const LIST='https://openrouter.ai/api/v1/models';
 const ICON='https://unpkg.com/@lobehub/icons-static-svg@latest/icons/';
 const DEFAULT_MODEL='deepseek/deepseek-v4.1-flash';
 let models=[],model=localStorage.getItem('op_model')||DEFAULT_MODEL,history=[];
+let CMP=[],CMP_RES={},CMP_PICK=false;
 
 const VICON={openai:'openai',anthropic:'claude-color',google:'gemini-color',meta:'meta-color',deepseek:'deepseek-color',qwen:'qwen',zhipu:'zhipu-color','z-ai':'zai-color',mistralai:'mistral-color',moonshotai:'kimi-color',moonshot:'moonshot','x-ai':'grok',xai:'grok',minimax:'minimax-color',nvidia:'nvidia',groq:'groq',perplexity:'perplexity-color',cohere:'cohere',microsoft:'microsoft',amazon:'amazon',ai21:'ai21',thudm:'thudm',featherless:'featherless',inception:'inception',liquid:'liquid',databricks:'databricks',reka:'reka',tngtech:'tngtech',baidu:'wenxin-color',bytedance:'doubao-color',tencent:'hunyuan-color',stepfun:'stepfun-color',baichuan:'baichuan-color',internlm:'internlm-color',yi:'yi-color',openrouter:'openrouter',together:'together',cerebras:'cerebras-color',sambanova:'sambanova-color',fireworks:'fireworks',allenai:'allenai',arcee:'arcee',gryphe:'gryphe',undi95:'undi95',sao10k:'sao10k'};
 function iconOf(id){const p=id.split('/')[0];return VICON[p]?ICON+VICON[p]+'.svg':null}
 function setMIcon(){const el=document.getElementById('mIcon');if(!el)return;const u=iconOf(model);el.innerHTML=u?'<img src="'+u+'" alt="" style="width:18px;height:18px;border-radius:5px;vertical-align:-3px">':'\uD83E\uDDE0'}
-const OP_VER='v20261204-2';
+const OP_VER='v20261204-3';
 function checkVer(){fetch(location.href,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/OP_VER='([^']+)'/);if(m&&m[1]!==OP_VER&&!document.getElementById('updbar')){const b=document.createElement('div');b.id='updbar';b.className='updbar';b.textContent=window.LIC_I18N.upd;b.onclick=function(){location.reload()};document.body.appendChild(b)}}).catch(()=>{})}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')checkVer()});
 setInterval(checkVer,15*60*1000);
@@ -298,14 +345,14 @@ async function loadModels(){
     if(!localStorage.getItem('op_model')&&models.length){var ff=models.find(m=>isFree(m)&&m.id.indexOf('deepseek/')===0)||models.find(m=>isFree(m));if(ff){model=ff.id;localStorage.setItem('op_model',model);document.getElementById('curModel').textContent=model.split('/').pop();setMIcon();}}
     document.getElementById('pill').textContent=models.length+' 个模型 · 实时清单';
     document.getElementById('msearch').placeholder=window.LIC_I18N.srch+' '+models.length+'…';
-    renderModels();
+    renderModels();fillStats();
   }catch(e){document.getElementById('mlist').innerHTML='<div class="empty">模型清单加载失败，请检查网络。</div>'}
 }
 function renderModels(){
   const q=(document.getElementById('msearch').value||'').toLowerCase();const fo=document.getElementById('freeOnly')&&document.getElementById('freeOnly').checked;
   const box=document.getElementById('mlist');if(!models.length)return;
   const seen={},groups={};
-  models.filter(m=>!seen[m.id]&&(seen[m.id]=1)&&(!fo||isFree(m))&&(m.name+' '+m.id).toLowerCase().includes(q)).forEach(m=>{const v=vendorOf(m.id);(groups[v]=groups[v]||[]).push(m)});
+  models.filter(m=>!seen[m.id]&&(seen[m.id]=1)&&(!fo||isFree(m))&&mfOK(m)&&(m.name+' '+m.id).toLowerCase().includes(q)).forEach(m=>{const v=vendorOf(m.id);(groups[v]=groups[v]||[]).push(m)});
   let html='';
   Object.keys(groups).sort((a,b)=>groups[b].length-groups[a].length).forEach(v=>{
     html+='<div class="vgroup">'+v+' · '+groups[v].length+'</div>';
@@ -316,7 +363,7 @@ function renderModels(){
   });
   box.innerHTML=html||'<div class="empty">没有匹配的模型。</div>';
 }
-function pick(id){model=id;localStorage.setItem('op_model',id);document.getElementById('curModel').textContent=model.split('/').pop();setMIcon();closeModels();sessModel()}
+function pick(id){if(CMP_PICK){CMP_PICK=false;if(CMP.length<4&&CMP.indexOf(id)<0)CMP.push(id);renderCmp();return}model=id;localStorage.setItem('op_model',id);document.getElementById('curModel').textContent=model.split('/').pop();setMIcon();closeModels();sessModel()}
 function enterApp(){document.getElementById('hero').style.display='none';const a=document.getElementById('app');a.style.display='flex';if(!localStorage.getItem('op_key'))openSettings()}
 function openModels(){document.getElementById('ov1').style.display='block';document.getElementById('m1').style.display='flex';renderModels()}
 function closeModels(){document.getElementById('ov1').style.display='none';document.getElementById('m1').style.display='none'}
@@ -397,10 +444,29 @@ function openUsage(){const k=localStorage.getItem('op_key');if(!k){openSettings(
 fetch('https://openrouter.ai/api/v1/credits',{headers:{'Authorization':'Bearer '+k}}).then(r=>r.json()).then(j=>{if(j&&j.data){document.getElementById('uBal').textContent='\uD83D\uDCB0 '+window.LIC_I18N.bal+': $'+(j.data.total_credits-j.data.total_usage).toFixed(2)+' / $'+j.data.total_credits.toFixed(2)}}).catch(()=>{});
 function loadAct(){const k=localStorage.getItem('op_key');if(!k)return;const ul=document.getElementById('uList');ul.innerHTML='<div class="empty">'+window.LIC_I18N.loading2+'</div>';fetch('https://openrouter.ai/api/v1/activity',{headers:{'Authorization':'Bearer '+k}}).then(r=>r.json()).then(j=>{const rows=(j.data||[]).slice(0,30);if(!rows.length){ul.innerHTML='<div class="empty">'+window.LIC_I18N.noact+'</div>';return}ul.innerHTML='<table class="utab">'+rows.map(a=>{const d=new Date(a.created*1000);const tk=a.total_tokens||((a.tokens_prompt||0)+(a.tokens_completion||0));return '<tr><td>'+(d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+'</td><td>'+((a.model||'').split('/').pop())+'</td><td>'+tk+'</td><td>'+(a.cost!=null?'$'+a.cost.toFixed(4):'\u2014')+'</td></tr>'}).join('')+'</table>'}).catch(()=>{ul.innerHTML='<div class="empty">'+window.LIC_I18N.loaderr+'</div>'})}}
 function closeUsage(){document.getElementById('ov3').style.display='none';document.getElementById('m3').style.display='none'}
+
+/* ---- theme ---- */
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('op_theme',d?'dark':'light')}catch(e){}var b=document.getElementById('themeBtn');if(b)b.textContent=d?'\u2600\uFE0F':'\u{1F319}'}
+function initThemeBtn(){var b=document.getElementById('themeBtn');if(b)b.textContent=document.documentElement.classList.contains('dark')?'\u2600\uFE0F':'\u{1F319}'}
+/* ---- smart filters ---- */
+let MF=null;
+function mfOK(m){if(!MF)return true;if(MF==='code')return capTags(m).indexOf('c7')>=0;if(MF==='vision')return capTags(m).indexOf('c0')>=0;if(MF==='long')return (m.context_length||0)>=200000;if(MF==='cheap'){var p=m.pricing||{};return isFree(m)||(parseFloat(p.prompt||'0')*1e6)<0.5}return true}
+function setMF(f){MF=(MF===f)?null:f;var cs=document.querySelectorAll('#chips .chip');for(var i=0;i<cs.length;i++)cs[i].classList.toggle('on',cs[i].getAttribute('data-f')===MF);var r=document.getElementById('mreason');if(r)r.textContent=MF?(window.LIC_I18N['mf_'+MF]||''):'';renderModels()}
+function fillStats(){if(!models.length)return;var pv={};models.forEach(function(m){pv[m.id.split('/')[0]]=1});var fr=0;models.forEach(function(m){if(isFree(m))fr++});var T=window.LIC_I18N;var s=document.getElementById('stats');if(s)s.innerHTML='<span><b>'+models.length+'</b> '+T.sm+'</span><span><b>'+Object.keys(pv).length+'</b> '+T.sp+'</span><span><b>'+fr+'</b> '+T.sf+'</span>'}
+/* ---- multi-model compare ---- */
+function openCmp(){if(!models.length){setTimeout(openCmp,500);return}if(!CMP.length){CMP=[model];var fs=models.filter(function(m){return isFree(m)&&m.id!==model}).slice(0,2);fs.forEach(function(m){if(CMP.length<4&&CMP.indexOf(m.id)<0)CMP.push(m.id)})}document.getElementById('ov5').style.display='block';document.getElementById('m5').style.display='flex';renderCmp()}
+function closeCmp(){document.getElementById('ov5').style.display='none';document.getElementById('m5').style.display='none'}
+function renderCmp(){var T=window.LIC_I18N;var chips=CMP.map(function(id,i){return '<span class="tag c3" style="cursor:pointer" onclick="rmCmp('+i+')">'+id.split('/').pop()+' \u2715</span>'}).join('');if(CMP.length<4)chips+='<span class="tag info" style="cursor:pointer" onclick="cmpPick()">+ '+T.cmp_add+'</span>';document.getElementById('cmpList').innerHTML='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">'+chips+'</div><div id="cmpCards"></div>'}
+function rmCmp(i){CMP.splice(i,1);renderCmp()}
+function cmpPick(){CMP_PICK=true;openModels()}
+async function cmpRun(){var q=(document.getElementById('cmpQ').value||'').trim();if(!q)return;var key=localStorage.getItem('op_key');if(!key){openSettings();return}var box=document.getElementById('cmpCards');box.innerHTML=CMP.map(function(id,i){return '<div class="cmpcard"><div class="cmphead">'+iconImg(id,'micon')+'<b>'+id.split('/').pop()+'</b><span class="cstat" id="cs'+i+'">\u2026</span></div><div class="cmpbody" id="cb'+i+'"></div><div class="cmpact"><span class="tag info" style="cursor:pointer" onclick="cmpCopy('+i+')">'+window.LIC_I18N.cmp_copy+'</span><span class="tag info" style="cursor:pointer" onclick="cmpBest('+i+')">'+window.LIC_I18N.cmp_best+'</span></div></div>'}).join('');CMP_RES={};CMP.forEach(function(id,i){cmpCall(i,id,q,key)})}
+async function cmpCall(i,id,q,key){var t0=Date.now();var el=document.getElementById('cb'+i),st=document.getElementById('cs'+i);var full='',us=null;try{var r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({model:id,messages:[{role:'user',content:q}],stream:true,usage:{include:true}})});if(!r.ok){var e=await r.json().catch(function(){return{}});throw new Error((e.error&&e.error.message)||'HTTP '+r.status)}var rd=r.body.getReader(),dec=new TextDecoder(),buf='';while(true){var o=await rd.read();if(o.done)break;buf+=dec.decode(o.value,{stream:true});var lines=buf.split('\n');buf=lines.pop();for(var li=0;li<lines.length;li++){var l=lines[li];if(!l.startsWith('data:'))continue;var d=l.slice(5).trim();if(d==='[DONE]')continue;try{var j=JSON.parse(d);var c=j.choices&&j.choices[0]&&j.choices[0].delta&&j.choices[0].delta.content;if(c){full+=c;el.textContent=full;el.scrollTop=el.scrollHeight}if(j.usage)us=j.usage}catch(x){}}}var s=((Date.now()-t0)/1000).toFixed(1)+'s';if(us){if(us.total_tokens)s+=' \u00b7 '+us.total_tokens+' tok';if(us.cost!=null)s+=' \u00b7 '+fmtCost(us.cost)}st.textContent=s;CMP_RES[i]={id:id,text:full,q:q}}catch(e){el.innerHTML='<span style="color:#ef4444">\u26a0\uFE0F '+(e.message||'fail')+'</span>';st.textContent='\u2014'}}
+function cmpCopy(i){if(CMP_RES[i]&&navigator.clipboard)navigator.clipboard.writeText(CMP_RES[i].text)}
+function cmpBest(i){var c=CMP_RES[i];if(!c)return;model=c.id;localStorage.setItem('op_model',model);document.getElementById('curModel').textContent=model.split('/').pop();setMIcon();history=[{role:'user',content:c.q},{role:'assistant',content:c.text}];closeCmp();enterApp();renderHistory()}
 document.getElementById('input').placeholder=window.LIC_I18N.ph;
 document.getElementById('input').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
 document.getElementById('curModel').textContent=model.split('/').pop();setMIcon();
-sessLoad();
+sessLoad();initThemeBtn();
 loadModels();
 </script>
 <div id="licGate" style="display:none;position:fixed;inset:0;background:rgba(15,15,20,.55);z-index:60;align-items:center;justify-content:center;padding:24px">

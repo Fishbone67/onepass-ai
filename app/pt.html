@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>OnePass Chat — Todos os modelos. Um único app.</title>
-<meta name="description" content="Traga sua própria chave API. Converse com mais de 460 modelos de IA — DeepSeek, Qwen, Llama, GLM, Mistral e mais. Pague uma vez, use para sempre.">
+<meta name="description" content="Traga sua própria chave API. Converse com mais de 300 modelos de IA — DeepSeek, Qwen, Llama, GLM, Mistral e mais. Pague uma vez, use para sempre.">
 <meta name="keywords" content="AI chat, BYOK, OpenRouter, DeepSeek, Qwen, Llama, multi-model">
 <meta property="og:title" content="OnePass Chat — Every Model. One Clean App.">
 <meta property="og:description" content="Your own API key. 300+ models. One clean app.">
@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#7c3aed">
+<meta name="theme-color" content="#7c3aed"><script>try{if(localStorage.getItem('op_theme')!=='light')document.documentElement.classList.add('dark')}catch(e){document.documentElement.classList.add('dark')}</script>
 <meta property="og:image" content="https://fishbone67.github.io/onepass-ai/app/img/hero.jpg">
 <style>
 :root{--purple:#7c3aed;--purple-dark:#6d28d9;--ink:#0f0f14;--gray:#6b7280;--line:#e8e8ee;--bg:#fff;--soft:#f6f5fb}
@@ -84,7 +84,7 @@ img{display:block}
 .set-body .hint{font-size:12.5px;color:var(--gray);margin-top:8px;line-height:1.65}
 .set-body .btn-primary{width:100%;margin-top:20px}
 .icon-btn{width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:#fff;font-size:16px;cursor:pointer;flex-shrink:0}
-.lang-sw{position:absolute;top:18px;right:20px;z-index:6}
+.lang-sw{position:absolute;top:18px;right:76px;z-index:6}
 .lang-sw summary{list-style:none;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:13px;font-weight:700;color:var(--ink);display:inline-block}
 .lang-sw summary::-webkit-details-marker{display:none}
 .lang-menu{position:absolute;right:0;top:42px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(20,10,50,.14);padding:6px;min-width:140px}
@@ -152,22 +152,59 @@ h2{letter-spacing:-.01em}
 .gal img{transition:transform .25s ease}
 .gal figure:hover img{transform:scale(1.02)}
 .updbar{position:fixed;top:0;left:0;right:0;z-index:9999;background:linear-gradient(90deg,#7c3aed,#4f46e5);color:#fff;text-align:center;padding:11px 14px;font-size:13.5px;cursor:pointer;box-shadow:0 4px 16px rgba(80,40,180,.35)}
+
+html{scroll-behavior:smooth}
+.hnav{display:flex;gap:20px;justify-content:center;margin:0 0 36px;font-size:14px;font-weight:600;flex-wrap:wrap}
+.hnav a{color:var(--gray);text-decoration:none}
+.hnav a.hna{color:var(--purple);font-weight:700}
+.stats{display:flex;gap:30px;justify-content:center;margin:28px 0 4px;font-size:11.5px;color:var(--gray);letter-spacing:.6px;text-transform:uppercase}
+.stats b{display:block;font-size:22px;color:var(--ink);letter-spacing:0}
+.chips{display:flex;gap:8px;padding:0 18px 10px;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:99px;padding:6px 12px;cursor:pointer;color:var(--gray);background:var(--soft)}
+.chip.on{background:var(--purple);color:#fff;border-color:var(--purple)}
+#mreason{padding:0 18px 8px;font-size:12px;color:var(--gray)}
+.cmpcard{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.cmphead{display:flex;align-items:center;gap:8px;font-size:14px}
+.cmphead b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cstat{font-size:11.5px;color:var(--gray);white-space:nowrap}
+.cmpbody{font-size:13.5px;line-height:1.65;color:var(--ink);white-space:pre-wrap;word-break:break-word;margin-top:8px;max-height:260px;overflow-y:auto}
+.cmpact{display:flex;gap:8px;margin-top:8px}
+html.dark{--ink:#f0f0f5;--gray:#9ca3af;--line:#2a2a35;--bg:#0f0f14;--soft:#1a1a24}
+html.dark body{background:var(--bg);color:var(--ink)}
+html.dark #hero{background:radial-gradient(ellipse at 50% -8%,#1d1430 0%,#0f0f14 62%)}
+html.dark .topbar,html.dark .composer,html.dark .modal,html.dark .icon-btn,html.dark .btn-ghost,html.dark .lang-sw summary,html.dark .search-wrap input,html.dark .msg.bot,html.dark .orb,html.dark .count-pill,html.dark .soft-btn,html.dark .lang-menu,html.dark .att .fchip,html.dark .set-body input,html.dark .composer textarea{background:#1a1a24}
+html.dark .composer textarea,html.dark .set-body input,html.dark .search-wrap input{color:var(--ink)}
+html.dark .tag.free{background:#14301f;color:#4ade80}
+html.dark .tag.region{background:#33240e;color:#fbbf24}
+html.dark .count-pill{background:#241a3d;color:#c4b5fd}
+html.dark .lang-menu a.cur{color:#c4b5fd;background:#2a2a3d}
+html.dark .lang-menu a:hover{background:#26262f}
+html.dark .msg.bot.err{background:#2a1518;border-color:#5b2025;color:#f87171}
+html.dark .mdesc{color:#9ca3af}
+html.dark .fgrid li,html.dark .faq details{background:#16161f}
+html.dark .mitem:active{background:#22222e}
+html.dark .ring{border-color:#2e2a45}
+html.dark .gal img,html.dark .srow img{box-shadow:0 10px 30px rgba(0,0,0,.55)}
+html.dark #licGate>div{background:#1a1a24!important}
 </style>
 </head>
 <body>
 
 <section id="hero">
+  <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" style="position:absolute;top:18px;right:20px;z-index:6" aria-label="Theme">🌙</button>
+  <nav class="hnav"><a href="#models">Modelos</a><a href="#features">Funções</a><a href="#pricing">Preços</a><a href="javascript:void(0)" onclick="enterApp()" class="hna">Começar</a></nav>
   <details class="lang-sw"><summary>🌐 Português</summary><div class="lang-menu"><a href="index.html">English</a><a href="zh.html">中文</a><a href="ja.html">日本語</a><a href="ko.html">한국어</a><a href="de.html">Deutsch</a><a href="fr.html">Français</a><a href="es.html">Español</a><a href="pt.html" class="cur">Português</a><a href="ru.html">Русский</a><a href="ar.html">العربية</a></div></details>
   <div class="galaxy" id="galaxy">
     <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
     <div class="core"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lg)"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3.4"/><ellipse cx="24" cy="24" rx="16" ry="6.6" fill="none" stroke="#fff" stroke-width="2" transform="rotate(-22 24 24)"/><circle cx="37.5" cy="16.5" r="2.8" fill="#fff"/></svg></div>
   </div>
   <span class="count-pill" id="pill">300+ modelos · lista ao vivo</span>
-  <h1>O futuro é<br>multimodelo</h1>
+  <div class="stats" id="stats"><span><b>—</b> Modelos</span><span><b>—</b> Provedores</span><span><b>—</b> Grátis</span></div>
+  <h1>Um só espaço.<br>Todas as IAs líderes.</h1>
   <p class="sub">Traga sua própria chave API. Converse com todos os modelos do OpenRouter —<span style="color:#D97757;font-weight:700">Claude</span>, <span style="color:#10A37F;font-weight:700">GPT</span>, <span style="color:#4285F4;font-weight:700">Gemini</span>, <span style="color:#4D6BFE;font-weight:700">DeepSeek</span>, <span style="color:#0F0F14;font-weight:700">Kimi</span>, <span style="color:#7C3AED;font-weight:700">Qwen</span>, <span style="color:#3859FF;font-weight:700">GLM</span> e mais.</p>
   <div class="cta-row">
-    <button class="btn btn-primary" onclick="enterApp()">Começar agora</button>
-    <button class="btn btn-ghost" onclick="openSettings()">Adicionar minha chave</button>
+    <button class="btn btn-primary" onclick="enterApp()">Abrir o espaço de trabalho</button>
+    <button class="btn btn-ghost" onclick="document.getElementById('models').scrollIntoView({behavior:'smooth'})">Ver todos os modelos</button>
   </div>
     <div class="seo">
     <h2>Um app para todos os modelos</h2>
@@ -184,15 +221,17 @@ h2{letter-spacing:-.01em}
     <p>Há modelos grátis? Sim — os marcados como grátis não custam nada.</p>
   </div>
 <div class="story">
-  <div class="srow"><img src="img/galaxy.jpg" alt="Mais de 460 modelos de IA em um app" loading="lazy"><div class="stxt"><h2>Como funciona</h2><ol><li><b>Consiga sua chave</b> — Crie uma conta grátis em openrouter.ai — a partir de $5, ou comece com modelos gratuitos.</li><li><b>Cole aqui</b> — Um toque nas Configurações. Sua chave fica só no seu navegador — nunca é enviada.</li><li><b>Converse com 300+ modelos</b> — Alterne entre GPT, Claude, DeepSeek, Qwen e mais — até no meio da conversa.</li></ol></div></div>
-  <div class="srow sblock"><div class="stxt"><div class="srow sblock"><div class="stxt"><h2>Os modelos mais usados</h2><ul class="plist"><li><b>DeepSeek</b> — Muito forte em código e raciocínio, barato.</li><li><b>Qwen (Alibaba)</b> — A família do Alibaba: imagens, código, documentos longos.</li><li><b>GPT (OpenAI)</b> — A família principal da OpenAI, equilibrada.</li><li><b>Claude (Anthropic)</b> — Escrita e código de qualidade constante.</li><li><b>Gemini (Google)</b> — A família multimodal do Google, contexto longo.</li><li><b>Llama (Meta)</b> — A família aberta mais usada.</li><li><b>Kimi (Moonshot)</b> — Forte com documentos longos e chinês.</li><li><b>GLM (Zhipu)</b> — Assistente bilíngue sólido, há versões grátis.</li><li><b>Grok (xAI)</b> — Traz informações em tempo real do X.</li><li><b>Mistral</b> — Rápidos e leves, feitos na Europa.</li></ul></div></div>
+  <div class="srow"><img src="img/galaxy.jpg" alt="Mais de 300 modelos de IA em um app" loading="lazy"><div class="stxt"><h2>Como funciona</h2><ol><li><b>Consiga sua chave</b> — Crie uma conta grátis em openrouter.ai — a partir de $5, ou comece com modelos gratuitos.</li><li><b>Cole aqui</b> — Um toque nas Configurações. Sua chave fica só no seu navegador — nunca é enviada.</li><li><b>Converse com 300+ modelos</b> — Alterne entre GPT, Claude, DeepSeek, Qwen e mais — até no meio da conversa.</li></ol></div></div>
+  <span id="models"></span><div class="srow sblock"><div class="stxt"><div class="srow sblock"><div class="stxt"><h2>Os modelos mais usados</h2><ul class="plist"><li><b>DeepSeek</b> — Muito forte em código e raciocínio, barato.</li><li><b>Qwen (Alibaba)</b> — A família do Alibaba: imagens, código, documentos longos.</li><li><b>GPT (OpenAI)</b> — A família principal da OpenAI, equilibrada.</li><li><b>Claude (Anthropic)</b> — Escrita e código de qualidade constante.</li><li><b>Gemini (Google)</b> — A família multimodal do Google, contexto longo.</li><li><b>Llama (Meta)</b> — A família aberta mais usada.</li><li><b>Kimi (Moonshot)</b> — Forte com documentos longos e chinês.</li><li><b>GLM (Zhipu)</b> — Assistente bilíngue sólido, há versões grátis.</li><li><b>Grok (xAI)</b> — Traz informações em tempo real do X.</li><li><b>Mistral</b> — Rápidos e leves, feitos na Europa.</li></ul></div></div>
   <div class="srow sblock"><div class="stxt"><div class="srow sblock"><div class="stxt"><h2>Para que você pode usar?</h2><ul class="plist"><li><b>Escrever e traduzir</b> — E-mails, posts, contratos, em mais de 10 idiomas.</li><li><b>Programar</b> — Descreva o problema e receba scripts e correções.</li><li><b>Estudar e resumir</b> — Papers, relatórios e PDFs longos, sem enrolação.</li><li><b>Dia a dia</b> — Nomes, imagens, planos, dúvidas rápidas.</li></ul></div></div>
   
-  <div class="srow rev"><img src="img/robot.jpg" alt="Seu assistente de IA" loading="lazy"><div class="stxt"><h2>Tudo que você precisa, nada além</h2><ul class="fgrid"><li><b>🔒 Privado por design</b>Sua chave nunca sai do seu navegador.</li><li><b>💸 Um preço, para sempre</b>$10 uma vez. Sem assinatura, sem markup.</li><li><b>🧠 300+ modelos</b>Lista ao vivo, atualizada a cada hora.</li><li><b>🖼️ Imagens e arquivos</b>Envie imagens e documentos a modelos de visão.</li><li><b>🎙️ Entrada por voz</b>Fale em vez de digitar.</li><li><b>🌐 10 idiomas</b>Interface no seu idioma.</li></ul></div></div>
-  <div class="srow"><img src="img/key.jpg" alt="Sua chave, seu controle" loading="lazy"><div class="stxt faq"><h2>Perguntas frequentes</h2><details><summary>Preciso de assinatura?</summary><p>Não — pague $10 uma vez, para sempre. O uso de IA é cobrado diretamente pela OpenRouter, pelo preço original.</p></details><details><summary>Minha chave API está segura?</summary><p>Ela nunca sai do seu navegador (localStorage). Não podemos vê-la, armazená-la ou restaurá-la.</p></details><details><summary>Quais modelos posso usar?</summary><p>Todos os da OpenRouter — mais de 460, incluindo gratuitos.</p></details><details><summary>Modelos grátis são grátis mesmo?</summary><p>Sim. Modelos com etiqueta FREE não custam nada, sem limites.</p></details><details><summary>Funciona no celular?</summary><p>Sim — feito para celular, funciona em qualquer navegador moderno. Nada para instalar.</p></details></div></div>
+  <span id="features"></span><div class="srow rev"><img src="img/feat.jpg" alt="Seu assistente de IA" loading="lazy"><div class="stxt"><h2>Tudo que você precisa, nada além</h2><ul class="fgrid"><li><b>🔒 Privado por design</b>Sua chave nunca sai do seu navegador.</li><li><b>💸 Um preço, para sempre</b>$10 uma vez. Sem assinatura, sem markup.</li><li><b>🧠 300+ modelos</b>Lista ao vivo, atualizada a cada hora.</li><li><b>🖼️ Imagens e arquivos</b>Envie imagens e documentos a modelos de visão.</li><li><b>🎙️ Entrada por voz</b>Fale em vez de digitar.</li><li><b>🌐 10 idiomas</b>Interface no seu idioma.</li></ul></div></div>
+  <div class="srow"><img src="img/key.jpg" alt="Sua chave, seu controle" loading="lazy"><div class="stxt faq"><h2>Perguntas frequentes</h2><details><summary>Preciso de assinatura?</summary><p>Não — pague $10 uma vez, para sempre. O uso de IA é cobrado diretamente pela OpenRouter, pelo preço original.</p></details><details><summary>Minha chave API está segura?</summary><p>Ela nunca sai do seu navegador (localStorage). Não podemos vê-la, armazená-la ou restaurá-la.</p></details><details><summary>Quais modelos posso usar?</summary><p>Todos os da OpenRouter — mais de 300, incluindo gratuitos.</p></details><details><summary>Modelos grátis são grátis mesmo?</summary><p>Sim. Modelos com etiqueta FREE não custam nada, sem limites.</p></details><details><summary>Funciona no celular?</summary><p>Sim — feito para celular, funciona em qualquer navegador moderno. Nada para instalar.</p></details></div></div>
   <div class="srow sblock"><div class="stxt"><h2>Criado com IA – em um minuto</h2><div class="gal"><figure><img src="img/ai1.jpg" alt="Um astronauta sobre uma cidade do futuro" loading="lazy"><figcaption>Um astronauta sobre uma cidade do futuro</figcaption></figure><figure><img src="img/ai2.jpg" alt="Ruas de neon e carros voadores" loading="lazy"><figcaption>Ruas de neon e carros voadores</figcaption></figure><figure><img src="img/ai3.jpg" alt="Arte de personagens cinematográfica" loading="lazy"><figcaption>Arte de personagens cinematográfica</figcaption></figure></div></div></div>
   
 </div>
+  
+  <div class="srow sblock" id="pricing"><div class="stxt"><h2>Preços simples</h2><ul class="plist"><li><b>$10</b> — US$ 10 uma vez — vitalício, sem assinatura.</li><li><b>0%</b> — O uso de IA é cobrado pelo OpenRouter no preço original, sem margem.</li><li><b>FREE</b> — Modelos Grátis não custam nada — teste sem licença.</li></ul></div></div>
   <div class="foot">© 2026 OnePass AI · Todos os direitos reservados<br><a href="../privacy.html">Privacidade</a> · <a href="../terms.html">Termos de serviço</a> · <a href="../refund.html">Reembolso</a></div>
 </section>
 
@@ -201,7 +240,7 @@ h2{letter-spacing:-.01em}
     <div class="logo"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lg2)"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3.4"/><ellipse cx="24" cy="24" rx="16" ry="6.6" fill="none" stroke="#fff" stroke-width="2" transform="rotate(-22 24 24)"/><circle cx="37.5" cy="16.5" r="2.8" fill="#fff"/></svg></div>
     <button class="model-btn" onclick="openModels()"><span id="mIcon">🧠</span> <small id="curModel">DeepSeek V4</small></button>
     <button class="icon-btn" onclick="openSettings()" title="API key">🔑</button>
-    <button class="icon-btn" onclick="openSessions()" title="Chats">💬</button><button class="icon-btn" onclick="newChat()" title="New chat">＋</button>
+    <button class="icon-btn" onclick="openCmp()" title="Compare">⚔️</button><button class="icon-btn" onclick="openSessions()" title="Chats">💬</button><button class="icon-btn" onclick="newChat()" title="New chat">＋</button>
   </div>
   <div id="chat"></div>
   <div id="atts"></div>
@@ -214,10 +253,17 @@ h2{letter-spacing:-.01em}
   </div>
 </div>
 
+<div class="overlay" id="ov5" onclick="closeCmp()"></div>
+<div class="modal" id="m5">
+  <header><b>Comparar modelos</b><button onclick="closeCmp()">✕</button></header>
+  <div style="padding:10px 14px 0"><textarea id="cmpQ" rows="2" placeholder="Uma pergunta, até 4 modelos respondem em paralelo…" style="width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;outline:none;font-family:inherit;resize:none;background:var(--soft);color:var(--ink)"></textarea><button class="btn btn-primary" style="width:100%;margin-top:8px;padding:12px" onclick="cmpRun()">Iniciar comparação</button><p style="font-size:12px;color:var(--gray);margin-top:8px;line-height:1.6">Escolha até 4 modelos. As respostas chegam em paralelo — tempo, tokens e custo.</p></div>
+  <div id="cmpList" style="flex:1;overflow-y:auto;padding:10px 14px 30px"></div>
+</div>
+
 <div class="overlay" id="ov1" onclick="closeModels()"></div>
 <div class="modal" id="m1">
   <header><b>Escolher modelo <span id="mcount" style="color:var(--gray);font-weight:500;font-size:13px"></span></b><button onclick="closeModels()">✕</button></header>
-  <div class="search-wrap"><input id="msearch" placeholder="Buscar 300+ modelos…" oninput="renderModels()"></div><label style="display:flex;align-items:center;gap:6px;font-size:13px;color:#6b7280;padding:8px 14px 0"><input type="checkbox" id="freeOnly" onchange="renderModels()">Só grátis</label>
+  <div class="search-wrap"><input id="msearch" placeholder="Buscar 300+ modelos…" oninput="renderModels()"></div><div class="chips" id="chips"><span class="chip" data-f="code" onclick="setMF('code')">Código</span><span class="chip" data-f="vision" onclick="setMF('vision')">Visão</span><span class="chip" data-f="long" onclick="setMF('long')">Longo</span><span class="chip" data-f="cheap" onclick="setMF('cheap')">Barato</span></div><div id="mreason"></div><label style="display:flex;align-items:center;gap:6px;font-size:13px;color:#6b7280;padding:8px 14px 0"><input type="checkbox" id="freeOnly" onchange="renderModels()">Só grátis</label>
   <div id="mlist"><div class="empty">Carregando lista de modelos…</div></div>
 </div>
 
@@ -246,18 +292,19 @@ h2{letter-spacing:-.01em}
 </div>
 
 <script>
-window.LIC_I18N={'err_invalid':'Esta chave de licença é inválida. Verifique e tente novamente.','err_net':'Não foi possível conectar ao servidor de licenças. Verifique sua conexão.','free':'Grátis','region':'cartão intl.','c0':'Visão','c1':'Gera imagens','c2':'Áudio','c3':'Contexto longo','c4':'Raciocínio','c5':'Agentes','ctx':'Contexto','price':'Entrada','perM':'/M tokens','onlyFree':'Só grátis','c6':'Vídeo','c7':'Código','outp':'Saída','cache':'Leitura de cache','ph':'Digite uma mensagem…','srch':'Pesquisar','loading':'Carregando lista de modelos…','nomatch':'Nenhum resultado.','loaderr':'Não foi possível carregar a lista de modelos. Verifique a conexão.','bal':'Saldo','mic':'Este navegador não suporta entrada por voz','imgerr':'Dica: este modelo pode não aceitar imagens; escolha um com etiqueta Visão ou envie apenas texto.','newsess':"Novo chat",'sess_h':"Conversas",'nosess':"Ainda não há conversas.",'delq':"Excluir esta conversa?",'renq':"Nome da conversa:",'usage':"Uso",'noact':"Ainda sem atividade.",'loading2':"Carregando…",'imgno':"Este modelo não aceita imagens — escolha um com etiqueta Visão ou envie só texto.",'ch':"car.",'refresh':"Atualizar",'acthint':"O registro pode levar alguns minutos para aparecer.",'pill':" modelos · lista ao vivo",'upd':"Nova versão disponível — toque para atualizar"};
+window.LIC_I18N={'err_invalid':'Esta chave de licença é inválida. Verifique e tente novamente.','err_net':'Não foi possível conectar ao servidor de licenças. Verifique sua conexão.','free':'Grátis','region':'cartão intl.','c0':'Visão','c1':'Gera imagens','c2':'Áudio','c3':'Contexto longo','c4':'Raciocínio','c5':'Agentes','ctx':'Contexto','price':'Entrada','perM':'/M tokens','onlyFree':'Só grátis','c6':'Vídeo','c7':'Código','outp':'Saída','cache':'Leitura de cache','ph':'Digite uma mensagem…','srch':'Pesquisar','loading':'Carregando lista de modelos…','nomatch':'Nenhum resultado.','loaderr':'Não foi possível carregar a lista de modelos. Verifique a conexão.','bal':'Saldo','mic':'Este navegador não suporta entrada por voz','imgerr':'Dica: este modelo pode não aceitar imagens; escolha um com etiqueta Visão ou envie apenas texto.','newsess':"Novo chat",'sess_h':"Conversas",'nosess':"Ainda não há conversas.",'delq':"Excluir esta conversa?",'renq':"Nome da conversa:",'usage':"Uso",'noact':"Ainda sem atividade.",'loading2':"Carregando…",'imgno':"Este modelo não aceita imagens — escolha um com etiqueta Visão ou envie só texto.",'ch':"car.",'refresh':"Atualizar",'acthint':"O registro pode levar alguns minutos para aparecer.",'pill':" modelos · lista ao vivo",'upd':"Nova versão disponível — toque para atualizar",sm:"Modelos",sp:"Provedores",sf:"Grátis",nav_m:"Modelos",nav_f:"Funções",nav_p:"Preços",nav_l:"Começar",btn_open:"Abrir o espaço de trabalho",btn_models:"Ver todos os modelos",p_h2:"Preços simples",p_l1:"US$ 10 uma vez — vitalício, sem assinatura.",p_l2:"O uso de IA é cobrado pelo OpenRouter no preço original, sem margem.",p_l3:"Modelos Grátis não custam nada — teste sem licença.",cmp_t:"Comparar modelos",cmp_ph:"Uma pergunta, até 4 modelos respondem em paralelo…",cmp_run:"Iniciar comparação",cmp_add:"Adicionar modelo",cmp_copy:"Copiar",cmp_best:"Usar esta resposta",cmp_hint:"Escolha até 4 modelos. As respostas chegam em paralelo — tempo, tokens e custo.",cheap:"Barato",mf_code:"Filtrado: modelos fortes em código (etiqueta Código).",mf_vision:"Filtrado: aceita imagens (etiqueta Visão).",mf_long:"Filtrado: contexto de 200 mil tokens ou mais.",mf_cheap:"Filtrado: grátis ou entrada abaixo de US$ 0,5/M tokens."};
 const API='https://openrouter.ai/api/v1/chat/completions';
 const LIST='https://openrouter.ai/api/v1/models';
 const ICON='https://unpkg.com/@lobehub/icons-static-svg@latest/icons/';
 const DEFAULT_MODEL='deepseek/deepseek-v4.1-flash';
 let models=[],model=localStorage.getItem('op_model')||DEFAULT_MODEL,history=[];
+let CMP=[],CMP_RES={},CMP_PICK=false;
 
 /* ---- brand icons ---- */
 const VICON={openai:'openai',anthropic:'claude-color',google:'gemini-color',meta:'meta-color',deepseek:'deepseek-color',qwen:'qwen',zhipu:'zhipu-color','z-ai':'zai-color',mistralai:'mistral-color',moonshotai:'kimi-color',moonshot:'moonshot','x-ai':'grok',xai:'grok',minimax:'minimax-color',nvidia:'nvidia',groq:'groq',perplexity:'perplexity-color',cohere:'cohere',microsoft:'microsoft',amazon:'amazon',ai21:'ai21',thudm:'thudm',featherless:'featherless',inception:'inception',liquid:'liquid',databricks:'databricks',reka:'reka',tngtech:'tngtech',baidu:'wenxin-color',bytedance:'doubao-color',tencent:'hunyuan-color',stepfun:'stepfun-color',baichuan:'baichuan-color',internlm:'internlm-color',yi:'yi-color',openrouter:'openrouter',together:'together',cerebras:'cerebras-color',sambanova:'sambanova-color',fireworks:'fireworks',allenai:'allenai',arcee:'arcee',gryphe:'gryphe',undi95:'undi95',sao10k:'sao10k'};
 function iconOf(id){const p=id.split('/')[0];return VICON[p]?ICON+VICON[p]+'.svg':null}
 function setMIcon(){const el=document.getElementById('mIcon');if(!el)return;const u=iconOf(model);el.innerHTML=u?'<img src="'+u+'" alt="" style="width:18px;height:18px;border-radius:5px;vertical-align:-3px">':'\uD83E\uDDE0'}
-const OP_VER='v20261204-2';
+const OP_VER='v20261204-3';
 function checkVer(){fetch(location.href,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/OP_VER='([^']+)'/);if(m&&m[1]!==OP_VER&&!document.getElementById('updbar')){const b=document.createElement('div');b.id='updbar';b.className='updbar';b.textContent=window.LIC_I18N.upd;b.onclick=function(){location.reload()};document.body.appendChild(b)}}).catch(()=>{})}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')checkVer()});
 setInterval(checkVer,15*60*1000);
@@ -302,14 +349,14 @@ async function loadModels(){
     if(!localStorage.getItem('op_model')&&models.length){var ff=models.find(m=>isFree(m)&&m.id.indexOf('deepseek/')===0)||models.find(m=>isFree(m));if(ff){model=ff.id;localStorage.setItem('op_model',model);document.getElementById('curModel').textContent=model.split('/').pop();setMIcon();}}
     document.getElementById('pill').textContent=models.length+window.LIC_I18N.pill;
     document.getElementById('msearch').placeholder=window.LIC_I18N.srch+' '+models.length+'…';
-    renderModels();
+    renderModels();fillStats();
   }catch(e){document.getElementById('mlist').innerHTML='<div class="empty">Não foi possível carregar a lista. Verifique a conexão.</div>'}
 }
 function renderModels(){
   const q=(document.getElementById('msearch').value||'').toLowerCase();const fo=document.getElementById('freeOnly')&&document.getElementById('freeOnly').checked;
   const box=document.getElementById('mlist');if(!models.length)return;
   const seen={},groups={};
-  models.filter(m=>!seen[m.id]&&(seen[m.id]=1)&&(!fo||isFree(m))&&(m.name+' '+m.id).toLowerCase().includes(q)).forEach(m=>{const v=vendorOf(m.id);(groups[v]=groups[v]||[]).push(m)});
+  models.filter(m=>!seen[m.id]&&(seen[m.id]=1)&&(!fo||isFree(m))&&mfOK(m)&&(m.name+' '+m.id).toLowerCase().includes(q)).forEach(m=>{const v=vendorOf(m.id);(groups[v]=groups[v]||[]).push(m)});
   let html='';
   Object.keys(groups).sort((a,b)=>groups[b].length-groups[a].length).forEach(v=>{
     html+='<div class="vgroup">'+v+' · '+groups[v].length+'</div>';
@@ -320,7 +367,7 @@ function renderModels(){
   });
   box.innerHTML=html||'<div class="empty">Nenhum resultado.</div>';
 }
-function pick(id){model=id;localStorage.setItem('op_model',id);document.getElementById('curModel').textContent=model.split('/').pop();setMIcon();closeModels();sessModel()}
+function pick(id){if(CMP_PICK){CMP_PICK=false;if(CMP.length<4&&CMP.indexOf(id)<0)CMP.push(id);renderCmp();return}model=id;localStorage.setItem('op_model',id);document.getElementById('curModel').textContent=model.split('/').pop();setMIcon();closeModels();sessModel()}
 function enterApp(){document.getElementById('hero').style.display='none';const a=document.getElementById('app');a.style.display='flex';if(!localStorage.getItem('op_key'))openSettings()}
 function openModels(){document.getElementById('ov1').style.display='block';document.getElementById('m1').style.display='flex';renderModels()}
 function closeModels(){document.getElementById('ov1').style.display='none';document.getElementById('m1').style.display='none'}
@@ -401,10 +448,29 @@ function openUsage(){const k=localStorage.getItem('op_key');if(!k){openSettings(
 fetch('https://openrouter.ai/api/v1/credits',{headers:{'Authorization':'Bearer '+k}}).then(r=>r.json()).then(j=>{if(j&&j.data){document.getElementById('uBal').textContent='\uD83D\uDCB0 '+window.LIC_I18N.bal+': $'+(j.data.total_credits-j.data.total_usage).toFixed(2)+' / $'+j.data.total_credits.toFixed(2)}}).catch(()=>{});
 function loadAct(){const k=localStorage.getItem('op_key');if(!k)return;const ul=document.getElementById('uList');ul.innerHTML='<div class="empty">'+window.LIC_I18N.loading2+'</div>';fetch('https://openrouter.ai/api/v1/activity',{headers:{'Authorization':'Bearer '+k}}).then(r=>r.json()).then(j=>{const rows=(j.data||[]).slice(0,30);if(!rows.length){ul.innerHTML='<div class="empty">'+window.LIC_I18N.noact+'</div>';return}ul.innerHTML='<table class="utab">'+rows.map(a=>{const d=new Date(a.created*1000);const tk=a.total_tokens||((a.tokens_prompt||0)+(a.tokens_completion||0));return '<tr><td>'+(d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+'</td><td>'+((a.model||'').split('/').pop())+'</td><td>'+tk+'</td><td>'+(a.cost!=null?'$'+a.cost.toFixed(4):'\u2014')+'</td></tr>'}).join('')+'</table>'}).catch(()=>{ul.innerHTML='<div class="empty">'+window.LIC_I18N.loaderr+'</div>'})}}
 function closeUsage(){document.getElementById('ov3').style.display='none';document.getElementById('m3').style.display='none'}
+
+/* ---- theme ---- */
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('op_theme',d?'dark':'light')}catch(e){}var b=document.getElementById('themeBtn');if(b)b.textContent=d?'\u2600\uFE0F':'\u{1F319}'}
+function initThemeBtn(){var b=document.getElementById('themeBtn');if(b)b.textContent=document.documentElement.classList.contains('dark')?'\u2600\uFE0F':'\u{1F319}'}
+/* ---- smart filters ---- */
+let MF=null;
+function mfOK(m){if(!MF)return true;if(MF==='code')return capTags(m).indexOf('c7')>=0;if(MF==='vision')return capTags(m).indexOf('c0')>=0;if(MF==='long')return (m.context_length||0)>=200000;if(MF==='cheap'){var p=m.pricing||{};return isFree(m)||(parseFloat(p.prompt||'0')*1e6)<0.5}return true}
+function setMF(f){MF=(MF===f)?null:f;var cs=document.querySelectorAll('#chips .chip');for(var i=0;i<cs.length;i++)cs[i].classList.toggle('on',cs[i].getAttribute('data-f')===MF);var r=document.getElementById('mreason');if(r)r.textContent=MF?(window.LIC_I18N['mf_'+MF]||''):'';renderModels()}
+function fillStats(){if(!models.length)return;var pv={};models.forEach(function(m){pv[m.id.split('/')[0]]=1});var fr=0;models.forEach(function(m){if(isFree(m))fr++});var T=window.LIC_I18N;var s=document.getElementById('stats');if(s)s.innerHTML='<span><b>'+models.length+'</b> '+T.sm+'</span><span><b>'+Object.keys(pv).length+'</b> '+T.sp+'</span><span><b>'+fr+'</b> '+T.sf+'</span>'}
+/* ---- multi-model compare ---- */
+function openCmp(){if(!models.length){setTimeout(openCmp,500);return}if(!CMP.length){CMP=[model];var fs=models.filter(function(m){return isFree(m)&&m.id!==model}).slice(0,2);fs.forEach(function(m){if(CMP.length<4&&CMP.indexOf(m.id)<0)CMP.push(m.id)})}document.getElementById('ov5').style.display='block';document.getElementById('m5').style.display='flex';renderCmp()}
+function closeCmp(){document.getElementById('ov5').style.display='none';document.getElementById('m5').style.display='none'}
+function renderCmp(){var T=window.LIC_I18N;var chips=CMP.map(function(id,i){return '<span class="tag c3" style="cursor:pointer" onclick="rmCmp('+i+')">'+id.split('/').pop()+' \u2715</span>'}).join('');if(CMP.length<4)chips+='<span class="tag info" style="cursor:pointer" onclick="cmpPick()">+ '+T.cmp_add+'</span>';document.getElementById('cmpList').innerHTML='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">'+chips+'</div><div id="cmpCards"></div>'}
+function rmCmp(i){CMP.splice(i,1);renderCmp()}
+function cmpPick(){CMP_PICK=true;openModels()}
+async function cmpRun(){var q=(document.getElementById('cmpQ').value||'').trim();if(!q)return;var key=localStorage.getItem('op_key');if(!key){openSettings();return}var box=document.getElementById('cmpCards');box.innerHTML=CMP.map(function(id,i){return '<div class="cmpcard"><div class="cmphead">'+iconImg(id,'micon')+'<b>'+id.split('/').pop()+'</b><span class="cstat" id="cs'+i+'">\u2026</span></div><div class="cmpbody" id="cb'+i+'"></div><div class="cmpact"><span class="tag info" style="cursor:pointer" onclick="cmpCopy('+i+')">'+window.LIC_I18N.cmp_copy+'</span><span class="tag info" style="cursor:pointer" onclick="cmpBest('+i+')">'+window.LIC_I18N.cmp_best+'</span></div></div>'}).join('');CMP_RES={};CMP.forEach(function(id,i){cmpCall(i,id,q,key)})}
+async function cmpCall(i,id,q,key){var t0=Date.now();var el=document.getElementById('cb'+i),st=document.getElementById('cs'+i);var full='',us=null;try{var r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({model:id,messages:[{role:'user',content:q}],stream:true,usage:{include:true}})});if(!r.ok){var e=await r.json().catch(function(){return{}});throw new Error((e.error&&e.error.message)||'HTTP '+r.status)}var rd=r.body.getReader(),dec=new TextDecoder(),buf='';while(true){var o=await rd.read();if(o.done)break;buf+=dec.decode(o.value,{stream:true});var lines=buf.split('\n');buf=lines.pop();for(var li=0;li<lines.length;li++){var l=lines[li];if(!l.startsWith('data:'))continue;var d=l.slice(5).trim();if(d==='[DONE]')continue;try{var j=JSON.parse(d);var c=j.choices&&j.choices[0]&&j.choices[0].delta&&j.choices[0].delta.content;if(c){full+=c;el.textContent=full;el.scrollTop=el.scrollHeight}if(j.usage)us=j.usage}catch(x){}}}var s=((Date.now()-t0)/1000).toFixed(1)+'s';if(us){if(us.total_tokens)s+=' \u00b7 '+us.total_tokens+' tok';if(us.cost!=null)s+=' \u00b7 '+fmtCost(us.cost)}st.textContent=s;CMP_RES[i]={id:id,text:full,q:q}}catch(e){el.innerHTML='<span style="color:#ef4444">\u26a0\uFE0F '+(e.message||'fail')+'</span>';st.textContent='\u2014'}}
+function cmpCopy(i){if(CMP_RES[i]&&navigator.clipboard)navigator.clipboard.writeText(CMP_RES[i].text)}
+function cmpBest(i){var c=CMP_RES[i];if(!c)return;model=c.id;localStorage.setItem('op_model',model);document.getElementById('curModel').textContent=model.split('/').pop();setMIcon();history=[{role:'user',content:c.q},{role:'assistant',content:c.text}];closeCmp();enterApp();renderHistory()}
 document.getElementById('input').placeholder=window.LIC_I18N.ph;
 document.getElementById('input').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
 document.getElementById('curModel').textContent=model.split('/').pop();setMIcon();
-sessLoad();
+sessLoad();initThemeBtn();
 loadModels();
 </script>
 <div id="licGate" style="display:none;position:fixed;inset:0;background:rgba(15,15,20,.55);z-index:60;align-items:center;justify-content:center;padding:24px">
