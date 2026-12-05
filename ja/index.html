@@ -112,7 +112,6 @@ footer a:hover{color:var(--acc)}
   <div class="wrap">
     <div class="logo">OnePass <b>AI</b></div>
     <a href="#models">モデル</a>
-    <a href="#calc">計算機</a>
     <a href="#pricing">料金</a>
     <a href="#faq">よくある質問</a>
     <div class="nav-right">
@@ -139,7 +138,6 @@ footer a:hover{color:var(--acc)}
     <h1>登録作業やカード手配ともうお別れ。<br><span>ひとつのキーで、460以上のモデル。</span></h1>
     <p class="sub">OnePass AI は、DeepSeek、Qwen、Llama、GLM、Kimi など 200 以上のオープンモデルをひとつの API キーで呼び出せます。PayPal で支払えば数分でキーを取得でき、クレジットは無期限——国際カードは不要です。</p>
     <a href="#pricing" class="btn btn-grad">クレジット購入 — $10 から</a>
-    <a href="#calc" class="btn btn-ghost">利用量を見積もる</a>
   </div>
 </header>
 
@@ -149,24 +147,6 @@ footer a:hover{color:var(--acc)}
     <h2>ひとつのツール。すべてのモデル。支払いは一度だけ。</h2>
     <div class="models" id="modelChips"></div>
     <div class="minfo" id="modelInfo"></div>
-  </div>
-</section>
-
-<section id="calc" style="background:var(--panel)">
-  <div class="wrap">
-    <span class="kicker">コスト計算機</span>
-    <h2>月額コストを見積もる</h2>
-    <div class="calc">
-      <label>月間呼び出し数（万回単位）</label>
-      <input id="cVol" type="number" min="1" value="10">
-      <label>1 回あたりの平均入力+出力トークン（千単位）</label>
-      <input id="cTok" type="number" min="1" value="2">
-      <div class="out">
-        <div><b id="oDirect">$--</b><span>あなたの月間利用量</span></div>
-        <div><b id="oOne">$--</b><span>推定月額コスト</span></div>
-      </div>
-      <div class="save" id="oSave"></div>
-    </div>
   </div>
 </section>
 
@@ -208,14 +188,14 @@ footer a:hover{color:var(--acc)}
 <script>
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1600)}
 document.getElementById('langSel').addEventListener('change',function(){location.href='../'+''.concat(this.value==='en'?'':this.value+'/')});
-/* Model wall: vendor list prices checked 2026-12-04; shown in USD, subject to vendor live pricing */
+/* Model wall: vendor list prices checked 2026-12-05; shown in USD, subject to vendor live pricing */
 const MODELS=[
- {n:"DeepSeek V3.1",d:"コスパ最高峰",in:"入力 $0.25 / 100万",out:"出力 $0.95 / 100万",fit:"日常チャット、バッチ処理"},
- {n:"Qwen Plus",d:"安定の多言語性能",in:"入力 $0.26 / 100万",out:"出力 $0.78 / 100万",fit:"多言語対応、コンテンツ生成"},
- {n:"GLM 4.6",d:"エージェントとコードに強い",in:"入力 $0.30 / 100万",out:"出力 $0.90 / 100万",fit:"エージェント、ツール呼び出し、コード"},
- {n:"Llama 3.3 70B",d:"オープンソースの主力",in:"入力 $0.59 / 100万",out:"出力 $0.79 / 100万",fit:"汎用、セルフホスト同等"},
- {n:"Kimi K2",d:"長コンテキストのエージェント型",in:"入力 $0.63 / 100万",out:"出力 $3.50 / 100万",fit:"長文書、エージェント業務"},
- {n:"MiniMax M2",d:"高速で効率的な推論",in:"入力 $0.60 / 100万",out:"出力 $1.80 / 100万",fit:"チャット、下書き、要約"}
+ {n:"GPT-5.2",d:"OpenAIの旗艦、推論力が最強クラス",in:"$0.25 / 100万入力",out:"$2.00 / 100万出力",fit:"日常会話・執筆・複雑な推論"},
+ {n:"Claude Opus 4.6",d:"Anthropicの旗艦、コードとエージェント",in:"$5 / 100万入力",out:"$25 / 100万出力",fit:"コーディング・エージェント・長文"},
+ {n:"Gemini 3 Pro",d:"Googleのマルチモーダル、長文コンテキスト",in:"$1.25 / 100万入力",out:"$10 / 100万出力",fit:"画像+テキスト・超長文入力"},
+ {n:"DeepSeek V4",d:"コスパ最高峰",in:"$0.25 / 100万入力",out:"$0.95 / 100万出力",fit:"日常チャット・バッチ処理"},
+ {n:"Qwen 3 Max",d:"Alibabaの旗艦、多言語対応",in:"$0.26 / 100万入力",out:"$0.78 / 100万出力",fit:"多言語・コンテンツ生成"},
+ {n:"Kimi K2",d:"長文コンテキストのエージェント模型",in:"$0.63 / 100万入力",out:"$3.50 / 100万出力",fit:"長文書類・エージェント作業"}
 ];
 const chips=document.getElementById('modelChips'),info=document.getElementById('modelInfo');
 MODELS.forEach((m,i)=>{
@@ -225,19 +205,6 @@ MODELS.forEach((m,i)=>{
 });
 function show(i){const m=MODELS[i];info.innerHTML=`<b>${m.n}</b> — ${m.d}<div class="row"><span>入力価格</span><span>${m.in}</span></div><div class="row"><span>出力価格</span><span>${m.out}</span></div><div class="row"><span>こんな用途に</span><span>${m.fit}</span></div><div class="row"><span>課金方式</span><span>トークン単位の従量課金 ✓</span></div>`}
 show(0);
-/* Calculator: single-side estimate using DeepSeek-class rates ($0.25 in / $0.95 out per 1M tokens), 3:1 input-output mix */
-const IN_P=0.25, OUT_P=0.95;
-function calc(){
-  const t=+document.getElementById('cVol').value||0, k=+document.getElementById('cTok').value||0;
-  const tokens=t*10000*k*1000;
-  const cost=tokens*(0.75*IN_P+0.25*OUT_P)/1e6;
-  const usage=tokens>=1e6?(tokens/1e6).toLocaleString('en-US',{maximumFractionDigits:1})+'M':tokens.toLocaleString('en-US');
-  document.getElementById('oDirect').textContent=usage;
-  document.getElementById('oOne').textContent='$'+cost.toLocaleString('en-US',{maximumFractionDigits:2});
-  document.getElementById('oSave').textContent='DeepSeek クラスのレート（100万トークンあたり入力 $0.25 / 出力 $0.95）、入出力比 3:1 で試算。実際のコストは利用モデルにより異なります。';
-}
-['cVol','cTok'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
-calc();
 </script>
 </body>
 </html>

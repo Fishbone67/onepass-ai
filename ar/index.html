@@ -112,7 +112,6 @@ footer a:hover{color:var(--acc)}
   <div class="wrap">
     <div class="logo">OnePass <b>AI</b></div>
     <a href="#models">النماذج</a>
-    <a href="#calc">الحاسبة</a>
     <a href="#pricing">الأسعار</a>
     <a href="#faq">الأسئلة</a>
     <div class="nav-right">
@@ -139,7 +138,6 @@ footer a:hover{color:var(--acc)}
     <h1>كفّى عنك عن عناء التسجيلات والبطاقات.<br><span>مفتاح واحد. أكثر من 460 نموذج.</span></h1>
     <p class="sub">يمنحك OnePass AI مفتاح API واحدًا للاتصال بـ DeepSeek وQwen وLlama وGLM وKimi وأكثر من 460 نموذج مفتوح. ادفع عبر PayPal، واحصل على مفتاحك في دقائق، وأرصدتك لا تنتهي أبدًا — لا حاجة إلى بطاقة دولية.</p>
     <a href="#pricing" class="btn btn-grad">اشترِ رصيدًا — من $10</a>
-    <a href="#calc" class="btn btn-ghost">قدّر استهلاكك</a>
   </div>
 </header>
 
@@ -149,24 +147,6 @@ footer a:hover{color:var(--acc)}
     <h2>أداة واحدة. كل النماذج. دفعة واحدة.</h2>
     <div class="models" id="modelChips"></div>
     <div class="minfo" id="modelInfo"></div>
-  </div>
-</section>
-
-<section id="calc" style="background:var(--panel)">
-  <div class="wrap">
-    <span class="kicker">حاسبة التكاليف</span>
-    <h2>احسب تكلفتك الشهرية</h2>
-    <div class="calc">
-      <label>المكالمات الشهرية (بآلاف العشرة)</label>
-      <input id="cVol" type="number" min="1" value="10">
-      <label>متوسط التوكنات داخلة + خارجة لكل مكالمة (بآلاف)</label>
-      <input id="cTok" type="number" min="1" value="2">
-      <div class="out">
-        <div><b id="oDirect">$--</b><span>استهلاكك الشهري</span></div>
-        <div><b id="oOne">$--</b><span>التكلفة الشهرية التقديرية</span></div>
-      </div>
-      <div class="save" id="oSave"></div>
-    </div>
   </div>
 </section>
 
@@ -208,14 +188,14 @@ footer a:hover{color:var(--acc)}
 <script>
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1600)}
 document.getElementById('langSel').addEventListener('change',function(){location.href='../'+''.concat(this.value==='en'?'':this.value+'/')});
-/* Model wall: vendor list prices checked 2026-12-04; shown in USD, subject to vendor live pricing */
+/* Model wall: vendor list prices checked 2026-12-05; shown in USD, subject to vendor live pricing */
 const MODELS=[
- {n:"DeepSeek V3.1",d:"أفضل قيمة مقابل السعر",in:"$0.25 / مليون إدخال",out:"$0.95 / مليون إخراج",fit:"محادثة يومية، مهام دفعية"},
- {n:"Qwen Plus",d:"أداء متعدد اللغات موثوق",in:"$0.26 / مليون إدخال",out:"$0.78 / مليون إخراج",fit:"دعم متعدد اللغات، توليد المحتوى"},
- {n:"GLM 4.6",d:"قوي في الوكلاء والبرمجة",in:"$0.30 / مليون إدخال",out:"$0.90 / مليون إخراج",fit:"الوكلاء، استدعاء الأدوات، البرمجة"},
- {n:"Llama 3.3 70B",d:"حصان العمل مفتوح المصدر",in:"$0.59 / مليون إدخال",out:"$0.79 / مليون إخراج",fit:"استخدام عام، مكافئة الاستضافة الذاتية"},
- {n:"Kimi K2",d:"نموذج وكيل بسياق طويل",in:"$0.63 / مليون إدخال",out:"$3.50 / مليون إخراج",fit:"مستندات طويلة، مهام الوكلاء"},
- {n:"MiniMax M2",d:"استدلال سريع وفعال",in:"$0.60 / مليون إدخال",out:"$1.80 / مليون إخراج",fit:"دردشة، صياغة، تلخيص"}
+ {n:"GPT-5.2",d:"رائد OpenAI، الأقوى في الاستدلال",in:"$0.25 / مليون إدخال",out:"$2.00 / مليون إخراج",fit:"محادثة، كتابة، استدلال معقد"},
+ {n:"Claude Opus 4.6",d:"رائد Anthropic للبرمجة والوكلاء",in:"$5 / مليون إدخال",out:"$25 / مليون إخراج",fit:"برمجة، وكلاء، مستندات طويلة"},
+ {n:"Gemini 3 Pro",d:"جوجل متعدد الوسائط، سياق طويل",in:"$1.25 / مليون إدخال",out:"$10 / مليون إخراج",fit:"صورة+نص، مدخلات طويلة جداً"},
+ {n:"DeepSeek V4",d:"أفضل قيمة مقابل السعر",in:"$0.25 / مليون إدخال",out:"$0.95 / مليون إخراج",fit:"محادثة يومية، مهام دفعية"},
+ {n:"Qwen 3 Max",d:"رائد Alibaba، متعدد اللغات",in:"$0.26 / مليون إدخال",out:"$0.78 / مليون إخراج",fit:"دعم متعدد اللغات، توليد المحتوى"},
+ {n:"Kimi K2",d:"نموذج وكيل بسياق طويل",in:"$0.63 / مليون إدخال",out:"$3.50 / مليون إخراج",fit:"مستندات طويلة، مهام الوكلاء"}
 ];
 const chips=document.getElementById('modelChips'),info=document.getElementById('modelInfo');
 MODELS.forEach((m,i)=>{
@@ -225,19 +205,6 @@ MODELS.forEach((m,i)=>{
 });
 function show(i){const m=MODELS[i];info.innerHTML=`<b>${m.n}</b> — ${m.d}<div class="row"><span>سعر الإدخال</span><span>${m.in}</span></div><div class="row"><span>سعر الإخراج</span><span>${m.out}</span></div><div class="row"><span>الأفضل لـ</span><span>${m.fit}</span></div><div class="row"><span>الفوترة</span><span>دفع لكل رمز ✓</span></div>`}
 show(0);
-/* Calculator: single-side estimate using DeepSeek-class rates ($0.25 in / $0.95 out per 1M tokens), 3:1 input-output mix */
-const IN_P=0.25, OUT_P=0.95;
-function calc(){
-  const t=+document.getElementById('cVol').value||0, k=+document.getElementById('cTok').value||0;
-  const tokens=t*10000*k*1000;
-  const cost=tokens*(0.75*IN_P+0.25*OUT_P)/1e6;
-  const usage=tokens>=1e6?(tokens/1e6).toLocaleString('en-US',{maximumFractionDigits:1})+'M':tokens.toLocaleString('en-US');
-  document.getElementById('oDirect').textContent=usage;
-  document.getElementById('oOne').textContent='$'+cost.toLocaleString('en-US',{maximumFractionDigits:2});
-  document.getElementById('oSave').textContent='استنادًا إلى أسعار فئة DeepSeek ($0.25 إدخال / $0.95 إخراج لكل مليون رمز)، بنسبة 3:1 بين الإدخال والإخراج. التكلفة الفعلية تعتمد على النماذج التي تستخدمها.';
-}
-['cVol','cTok'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
-calc();
 </script>
 </body>
 </html>

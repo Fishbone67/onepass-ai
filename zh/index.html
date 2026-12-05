@@ -112,7 +112,6 @@ footer a:hover{color:var(--acc)}
   <div class="wrap">
     <div class="logo">OnePass <b>AI</b></div>
     <a href="#models">模型</a>
-    <a href="#calc">计算器</a>
     <a href="#pricing">价格</a>
     <a href="#faq">常见问题</a>
     <div class="nav-right">
@@ -139,7 +138,6 @@ footer a:hover{color:var(--acc)}
     <h1>别再折腾注册和国际卡了。<br><span>一个 Key，460+ 模型。</span></h1>
     <p class="sub">OnePass AI 为你提供一把 API Key，即可调用 DeepSeek、Qwen、Llama、GLM、Kimi 等 460+ 主流开源模型。PayPal 付款，几分钟拿到 Key，额度永不过期——不需要国际信用卡。</p>
     <a href="#pricing" class="btn btn-grad">购买额度 — $10 起</a>
-    <a href="#calc" class="btn btn-ghost">估算你的用量</a>
   </div>
 </header>
 
@@ -149,24 +147,6 @@ footer a:hover{color:var(--acc)}
     <h2>一个工具，所有模型，一次付清。</h2>
     <div class="models" id="modelChips"></div>
     <div class="minfo" id="modelInfo"></div>
-  </div>
-</section>
-
-<section id="calc" style="background:var(--panel)">
-  <div class="wrap">
-    <span class="kicker">成本计算器</span>
-    <h2>估算你的每月成本</h2>
-    <div class="calc">
-      <label>每月调用次数（万次）</label>
-      <input id="cVol" type="number" min="1" value="10">
-      <label>每次调用平均输入+输出 Token（千）</label>
-      <input id="cTok" type="number" min="1" value="2">
-      <div class="out">
-        <div><b id="oDirect">$--</b><span>你的每月用量</span></div>
-        <div><b id="oOne">$--</b><span>预计每月成本</span></div>
-      </div>
-      <div class="save" id="oSave"></div>
-    </div>
   </div>
 </section>
 
@@ -208,14 +188,14 @@ footer a:hover{color:var(--acc)}
 <script>
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1600)}
 document.getElementById('langSel').addEventListener('change',function(){location.href='../'+''.concat(this.value==='en'?'':this.value+'/')});
-/* Model wall: vendor list prices checked 2026-12-04; shown in USD, subject to vendor live pricing */
+/* Model wall: vendor list prices checked 2026-12-05; shown in USD, subject to vendor live pricing */
 const MODELS=[
- {n:"DeepSeek V3.1",d:"性价比之王",in:"$0.25 / 百万输入",out:"$0.95 / 百万输出",fit:"日常对话、批量任务"},
- {n:"Qwen Plus",d:"多语言表现稳定",in:"$0.26 / 百万输入",out:"$0.78 / 百万输出",fit:"多语言支持、内容生成"},
- {n:"GLM 4.6",d:"智能体与代码见长",in:"$0.30 / 百万输入",out:"$0.90 / 百万输出",fit:"智能体、工具调用、编程"},
- {n:"Llama 3.3 70B",d:"开源主力模型",in:"$0.59 / 百万输入",out:"$0.79 / 百万输出",fit:"通用场景、自托管对等"},
- {n:"Kimi K2",d:"长上下文智能体模型",in:"$0.63 / 百万输入",out:"$3.50 / 百万输出",fit:"长文档、智能体任务"},
- {n:"MiniMax M2",d:"快速高效推理",in:"$0.60 / 百万输入",out:"$1.80 / 百万输出",fit:"聊天、起草、摘要"}
+ {n:"GPT-5.2",d:"OpenAI 旗舰，综合推理最强",in:"$0.25 / 百万输入",out:"$2.00 / 百万输出",fit:"日常对话、写作、复杂推理"},
+ {n:"Claude Opus 4.6",d:"Anthropic 旗舰，编程与智能体",in:"$5 / 百万输入",out:"$25 / 百万输出",fit:"写代码、智能体、长文档"},
+ {n:"Gemini 3 Pro",d:"谷歌多模态，超长上下文",in:"$1.25 / 百万输入",out:"$10 / 百万输出",fit:"图文混合、超长输入"},
+ {n:"DeepSeek V4",d:"同价位性价比最高",in:"$0.25 / 百万输入",out:"$0.95 / 百万输出",fit:"日常对话、批量任务"},
+ {n:"Qwen 3 Max",d:"阿里旗舰，多语言均衡",in:"$0.26 / 百万输入",out:"$0.78 / 百万输出",fit:"多语言支持、内容生成"},
+ {n:"Kimi K2",d:"长上下文智能体模型",in:"$0.63 / 百万输入",out:"$3.50 / 百万输出",fit:"长文档、智能体任务"}
 ];
 const chips=document.getElementById('modelChips'),info=document.getElementById('modelInfo');
 MODELS.forEach((m,i)=>{
@@ -225,19 +205,6 @@ MODELS.forEach((m,i)=>{
 });
 function show(i){const m=MODELS[i];info.innerHTML=`<b>${m.n}</b> — ${m.d}<div class="row"><span>输入价格</span><span>${m.in}</span></div><div class="row"><span>输出价格</span><span>${m.out}</span></div><div class="row"><span>适用场景</span><span>${m.fit}</span></div><div class="row"><span>计费方式</span><span>按 Token 计费 ✓</span></div>`}
 show(0);
-/* Calculator: single-side estimate using DeepSeek-class rates ($0.25 in / $0.95 out per 1M tokens), 3:1 input-output mix */
-const IN_P=0.25, OUT_P=0.95;
-function calc(){
-  const t=+document.getElementById('cVol').value||0, k=+document.getElementById('cTok').value||0;
-  const tokens=t*10000*k*1000;
-  const cost=tokens*(0.75*IN_P+0.25*OUT_P)/1e6;
-  const usage=tokens>=1e6?(tokens/1e6).toLocaleString('en-US',{maximumFractionDigits:1})+'M':tokens.toLocaleString('en-US');
-  document.getElementById('oDirect').textContent=usage;
-  document.getElementById('oOne').textContent='$'+cost.toLocaleString('en-US',{maximumFractionDigits:2});
-  document.getElementById('oSave').textContent='基于 DeepSeek 级模型费率（百万 Token 输入 $0.25 / 输出 $0.95）、输入输出 3:1 估算。实际成本取决于你调用的模型。';
-}
-['cVol','cTok'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
-calc();
 </script>
 </body>
 </html>

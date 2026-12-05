@@ -112,7 +112,6 @@ footer a:hover{color:var(--acc)}
   <div class="wrap">
     <div class="logo">OnePass <b>AI</b></div>
     <a href="#models">모델</a>
-    <a href="#calc">계산기</a>
     <a href="#pricing">요금</a>
     <a href="#faq">FAQ</a>
     <div class="nav-right">
@@ -139,7 +138,6 @@ footer a:hover{color:var(--acc)}
     <h1>가입 절차와 카드 고민은 이제 그만.<br><span>하나의 키. 460개 이상의 모델.</span></h1>
     <p class="sub">OnePass AI는 DeepSeek, Qwen, Llama, GLM, Kimi 등 460개 이상의 오픈 모델을 하나의 API 키로 호출할 수 있게 해줍니다. PayPal로 결제하면 몇 분 안에 키를 받고, 크레딧은 무기한 — 국제 카드가 필요 없습니다.</p>
     <a href="#pricing" class="btn btn-grad">크레딧 구매 — $10부터</a>
-    <a href="#calc" class="btn btn-ghost">사용량 추정하기</a>
   </div>
 </header>
 
@@ -149,24 +147,6 @@ footer a:hover{color:var(--acc)}
     <h2>하나의 도구, 모든 모델, 한 번의 결제.</h2>
     <div class="models" id="modelChips"></div>
     <div class="minfo" id="modelInfo"></div>
-  </div>
-</section>
-
-<section id="calc" style="background:var(--panel)">
-  <div class="wrap">
-    <span class="kicker">비용 계산기</span>
-    <h2>월간 비용 추정하기</h2>
-    <div class="calc">
-      <label>월간 호출 수 (만 단위)</label>
-      <input id="cVol" type="number" min="1" value="10">
-      <label>호출당 평균 입력+출력 토큰 (천 단위)</label>
-      <input id="cTok" type="number" min="1" value="2">
-      <div class="out">
-        <div><b id="oDirect">$--</b><span>월간 사용량</span></div>
-        <div><b id="oOne">$--</b><span>추정 월간 비용</span></div>
-      </div>
-      <div class="save" id="oSave"></div>
-    </div>
   </div>
 </section>
 
@@ -208,14 +188,14 @@ footer a:hover{color:var(--acc)}
 <script>
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1600)}
 document.getElementById('langSel').addEventListener('change',function(){location.href='../'+''.concat(this.value==='en'?'':this.value+'/')});
-/* Model wall: vendor list prices checked 2026-12-04; shown in USD, subject to vendor live pricing */
+/* Model wall: vendor list prices checked 2026-12-05; shown in USD, subject to vendor live pricing */
 const MODELS=[
- {n:"DeepSeek V3.1",d:"가성비 최강",in:"입력 $0.25 / 100만",out:"출력 $0.95 / 100만",fit:"일상 채팅, 배치 작업"},
- {n:"Qwen Plus",d:"안정적인 다국어 성능",in:"입력 $0.26 / 100만",out:"출력 $0.78 / 100만",fit:"다국어 지원, 콘텐츠 생성"},
- {n:"GLM 4.6",d:"에이전트와 코드에 강함",in:"입력 $0.30 / 100만",out:"출력 $0.90 / 100만",fit:"에이전트, 도구 호출, 코드"},
- {n:"Llama 3.3 70B",d:"오픈소스의 주력",in:"입력 $0.59 / 100만",out:"출력 $0.79 / 100만",fit:"범용, 셀프호스팅 대등"},
- {n:"Kimi K2",d:"긴 컨텍스트 에이전트 모델",in:"입력 $0.63 / 100만",out:"출력 $3.50 / 100만",fit:"긴 문서, 에이전트 작업"},
- {n:"MiniMax M2",d:"빠르고 효율적인 추론",in:"입력 $0.60 / 100만",out:"출력 $1.80 / 100만",fit:"채팅, 초안 작성, 요약"}
+ {n:"GPT-5.2",d:"OpenAI 플래그십, 최강 추론",in:"$0.25 / 100만 입력",out:"$2.00 / 100만 출력",fit:"일상 대화, 글쓰기, 복잡한 추론"},
+ {n:"Claude Opus 4.6",d:"Anthropic 플래그십, 코딩·에이전트",in:"$5 / 100만 입력",out:"$25 / 100만 출력",fit:"코딩, 에이전트, 긴 문서"},
+ {n:"Gemini 3 Pro",d:"구글 멀티모달, 긴 컨텍스트",in:"$1.25 / 100만 입력",out:"$10 / 100만 출력",fit:"이미지+텍스트, 초장문 입력"},
+ {n:"DeepSeek V4",d:"가성비 최고",in:"$0.25 / 100만 입력",out:"$0.95 / 100만 출력",fit:"일상 채팅, 배치 작업"},
+ {n:"Qwen 3 Max",d:"알리바바 플래그십, 다국어",in:"$0.26 / 100만 입력",out:"$0.78 / 100만 출력",fit:"다국어 지원, 콘텐츠 생성"},
+ {n:"Kimi K2",d:"긴 컨텍스트 에이전트 모델",in:"$0.63 / 100만 입력",out:"$3.50 / 100만 출력",fit:"긴 문서, 에이전트 작업"}
 ];
 const chips=document.getElementById('modelChips'),info=document.getElementById('modelInfo');
 MODELS.forEach((m,i)=>{
@@ -225,19 +205,6 @@ MODELS.forEach((m,i)=>{
 });
 function show(i){const m=MODELS[i];info.innerHTML=`<b>${m.n}</b> — ${m.d}<div class="row"><span>입력 가격</span><span>${m.in}</span></div><div class="row"><span>출력 가격</span><span>${m.out}</span></div><div class="row"><span>추천 용도</span><span>${m.fit}</span></div><div class="row"><span>과금 방식</span><span>토큰 단위 과금 ✓</span></div>`}
 show(0);
-/* Calculator: single-side estimate using DeepSeek-class rates ($0.25 in / $0.95 out per 1M tokens), 3:1 input-output mix */
-const IN_P=0.25, OUT_P=0.95;
-function calc(){
-  const t=+document.getElementById('cVol').value||0, k=+document.getElementById('cTok').value||0;
-  const tokens=t*10000*k*1000;
-  const cost=tokens*(0.75*IN_P+0.25*OUT_P)/1e6;
-  const usage=tokens>=1e6?(tokens/1e6).toLocaleString('en-US',{maximumFractionDigits:1})+'M':tokens.toLocaleString('en-US');
-  document.getElementById('oDirect').textContent=usage;
-  document.getElementById('oOne').textContent='$'+cost.toLocaleString('en-US',{maximumFractionDigits:2});
-  document.getElementById('oSave').textContent='DeepSeek 급 요금 기준(100만 토큰당 입력 $0.25 / 출력 $0.95), 입력:출력 3:1 혼합으로 추산했습니다. 실제 비용은 사용 모델에 따라 달라집니다.';
-}
-['cVol','cTok'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
-calc();
 </script>
 </body>
 </html>

@@ -112,7 +112,6 @@ footer a:hover{color:var(--acc)}
   <div class="wrap">
     <div class="logo">OnePass <b>AI</b></div>
     <a href="#models">Modelos</a>
-    <a href="#calc">Calculadora</a>
     <a href="#pricing">Preços</a>
     <a href="#faq">Dúvidas</a>
     <div class="nav-right">
@@ -139,7 +138,6 @@ footer a:hover{color:var(--acc)}
     <h1>Pare de sofrer com cadastros e cartões.<br><span>Uma chave. Mais de 460 modelos.</span></h1>
     <p class="sub">A OnePass AI te dá uma única chave de API para DeepSeek, Qwen, Llama, GLM, Kimi e mais de 460 modelos abertos. Pague com PayPal, receba sua chave em minutos e os créditos nunca expiram — sem precisar de cartão internacional.</p>
     <a href="#pricing" class="btn btn-grad">Comprar créditos — a partir de $10</a>
-    <a href="#calc" class="btn btn-ghost">Estime seu consumo</a>
   </div>
 </header>
 
@@ -149,24 +147,6 @@ footer a:hover{color:var(--acc)}
     <h2>Uma ferramenta. Todos os modelos. Pague uma vez.</h2>
     <div class="models" id="modelChips"></div>
     <div class="minfo" id="modelInfo"></div>
-  </div>
-</section>
-
-<section id="calc" style="background:var(--panel)">
-  <div class="wrap">
-    <span class="kicker">Calculadora de custos</span>
-    <h2>Estime seu custo mensal</h2>
-    <div class="calc">
-      <label>Chamadas mensais (em 10 mil)</label>
-      <input id="cVol" type="number" min="1" value="10">
-      <label>Tokens médios de entrada + saída por chamada (milhares)</label>
-      <input id="cTok" type="number" min="1" value="2">
-      <div class="out">
-        <div><b id="oDirect">$--</b><span>Seu consumo mensal</span></div>
-        <div><b id="oOne">$--</b><span>Custo mensal estimado</span></div>
-      </div>
-      <div class="save" id="oSave"></div>
-    </div>
   </div>
 </section>
 
@@ -208,14 +188,14 @@ footer a:hover{color:var(--acc)}
 <script>
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1600)}
 document.getElementById('langSel').addEventListener('change',function(){location.href='../'+''.concat(this.value==='en'?'':this.value+'/')});
-/* Model wall: vendor list prices checked 2026-12-04; shown in USD, subject to vendor live pricing */
+/* Model wall: vendor list prices checked 2026-12-05; shown in USD, subject to vendor live pricing */
 const MODELS=[
- {n:"DeepSeek V3.1",d:"Melhor custo-benefício",in:"$0.25 / 1M de entrada",out:"$0.95 / 1M de saída",fit:"Conversas do dia a dia, tarefas em lote"},
- {n:"Qwen Plus",d:"Desempenho multilíngue confiável",in:"$0.26 / 1M de entrada",out:"$0.78 / 1M de saída",fit:"Suporte multilíngue, geração de conteúdo"},
- {n:"GLM 4.6",d:"Forte em agentes e código",in:"$0.30 / 1M de entrada",out:"$0.90 / 1M de saída",fit:"Agentes, chamadas de ferramentas, código"},
- {n:"Llama 3.3 70B",d:"O cavalo de batalha do código aberto",in:"$0.59 / 1M de entrada",out:"$0.79 / 1M de saída",fit:"Uso geral, paridade self-hosted"},
- {n:"Kimi K2",d:"Modelo agético de contexto longo",in:"$0.63 / 1M de entrada",out:"$3.50 / 1M de saída",fit:"Documentos longos, tarefas agéticas"},
- {n:"MiniMax M2",d:"Raciocínio rápido e eficiente",in:"$0.60 / 1M de entrada",out:"$1.80 / 1M de saída",fit:"Chat, redação, resumos"}
+ {n:"GPT-5.2",d:"Carro-chefe da OpenAI, raciocínio máximo",in:"$0.25 / 1M entrada",out:"$2.00 / 1M saída",fit:"Chat, redação, raciocínio complexo"},
+ {n:"Claude Opus 4.6",d:"Carro-chefe da Anthropic para código e agentes",in:"$5 / 1M entrada",out:"$25 / 1M saída",fit:"Código, agentes, documentos longos"},
+ {n:"Gemini 3 Pro",d:"Google multimodal, contexto longo",in:"$1.25 / 1M entrada",out:"$10 / 1M saída",fit:"Imagem+texto, entradas muito longas"},
+ {n:"DeepSeek V4",d:"Melhor custo-benefício",in:"$0.25 / 1M entrada",out:"$0.95 / 1M saída",fit:"Chat diário, tarefas em lote"},
+ {n:"Qwen 3 Max",d:"Carro-chefe da Alibaba, multilíngue",in:"$0.26 / 1M entrada",out:"$0.78 / 1M saída",fit:"Suporte multilíngue, geração de conteúdo"},
+ {n:"Kimi K2",d:"Modelo agente de contexto longo",in:"$0.63 / 1M entrada",out:"$3.50 / 1M saída",fit:"Documentos longos, tarefas de agente"}
 ];
 const chips=document.getElementById('modelChips'),info=document.getElementById('modelInfo');
 MODELS.forEach((m,i)=>{
@@ -225,19 +205,6 @@ MODELS.forEach((m,i)=>{
 });
 function show(i){const m=MODELS[i];info.innerHTML=`<b>${m.n}</b> — ${m.d}<div class="row"><span>Preço de entrada</span><span>${m.in}</span></div><div class="row"><span>Preço de saída</span><span>${m.out}</span></div><div class="row"><span>Ideal para</span><span>${m.fit}</span></div><div class="row"><span>Faturamento</span><span>Pagamento por token ✓</span></div>`}
 show(0);
-/* Calculator: single-side estimate using DeepSeek-class rates ($0.25 in / $0.95 out per 1M tokens), 3:1 input-output mix */
-const IN_P=0.25, OUT_P=0.95;
-function calc(){
-  const t=+document.getElementById('cVol').value||0, k=+document.getElementById('cTok').value||0;
-  const tokens=t*10000*k*1000;
-  const cost=tokens*(0.75*IN_P+0.25*OUT_P)/1e6;
-  const usage=tokens>=1e6?(tokens/1e6).toLocaleString('en-US',{maximumFractionDigits:1})+'M':tokens.toLocaleString('en-US');
-  document.getElementById('oDirect').textContent=usage;
-  document.getElementById('oOne').textContent='$'+cost.toLocaleString('en-US',{maximumFractionDigits:2});
-  document.getElementById('oSave').textContent='Com base nas tarifas de nível DeepSeek ($0.25 entrada / $0.95 saída por 1M de tokens), mistura 3:1 entrada-saída. O custo real depende dos modelos que você usar.';
-}
-['cVol','cTok'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
-calc();
 </script>
 </body>
 </html>
