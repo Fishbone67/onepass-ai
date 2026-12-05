@@ -150,17 +150,20 @@
     },
 
     signUpEmail: function (email, pass, name) {
+      email = String(email || '').trim().toLowerCase();
       if (SB_OK) return loadSupabase().then(function (c) {
         return c.auth.signUp({ email: email, password: pass, options: { data: { full_name: name || '' } } });
       }).then(function (r) { if (r.error) throw r.error; return r; });
-      return Local.signUp(String(email).toLowerCase(), pass, name);
+      return Local.signUp(email, pass, name);
     },
     signInEmail: function (email, pass) {
+      email = String(email || '').trim().toLowerCase();
       if (SB_OK) return loadSupabase().then(function (c) { return c.auth.signInWithPassword({ email: email, password: pass }); })
         .then(function (r) { if (r.error) throw r.error; return r; });
-      return Local.signIn(String(email).toLowerCase(), pass);
+      return Local.signIn(email, pass);
     },
     sendMagicLink: function (email) {
+      email = String(email || '').trim().toLowerCase();
       if (SB_OK) return loadSupabase().then(function (c) {
         return c.auth.signInWithOtp({ email: email, options: { emailRedirectTo: location.origin + location.pathname } });
       }).then(function (r) { if (r.error) throw r.error; return r; });
@@ -234,16 +237,16 @@
      the page's own live model stat (dispN / #mcount / #tCount / #pill),
      so it always matches whatever the landing page currently shows. */
   var FREE_NOTE = {
-    en: ['Free models — sign up free and add your own OpenRouter key.', 'Daily free quota comes from your own OpenRouter account — we never front the cost.'],
-    zh: ['免费模型 — 免费注册并填入你自己的 OpenRouter Key。', '每日免费额度由你自己的 OpenRouter 账号提供，平台不垫任何成本。'],
-    ja: ['無料モデル — 無料登録して自分の OpenRouter キーを追加。', '1日の無料枠はあなた自身の OpenRouter アカウントが提供し、当社は負担しません。'],
-    ko: ['무료 모델 — 무료 가입 후 자신의 OpenRouter 키를 추가하세요.', '일일 무료 한도는 자신의 OpenRouter 계정에서 제공되며, 당사는 비용을 대지 않습니다.'],
-    de: ['Kostenlose Modelle — gratis registrieren und eigenen OpenRouter-Key hinterlegen.', 'Das Tageskontingent stellt dein eigener OpenRouter-Account — wir übernehmen keine Kosten.'],
-    fr: ['Modèles gratuits — inscrivez-vous et ajoutez votre clé OpenRouter.', 'Le quota quotidien vient de votre propre compte OpenRouter — nous n\u2019avançons aucun coût.'],
-    es: ['Modelos gratis — regístrate y añade tu propia clave OpenRouter.', 'El cupo diario viene de tu propia cuenta OpenRouter — no adelantamos ningún costo.'],
-    pt: ['Modelos grátis — cadastre-se e adicione sua chave OpenRouter.', 'A cota diária vem da sua própria conta OpenRouter — não adiantamos nenhum custo.'],
-    ru: ['Бесплатные модели — зарегистрируйтесь и добавьте свой ключ OpenRouter.', 'Дневная квота — из вашего собственного аккаунта OpenRouter, мы ничего не оплачиваем.'],
-    ar: ['نماذج مجانية — سجّل مجانًا وأضف مفتاح OpenRouter الخاص بك.', 'الحصة اليومية من حسابك الخاص في OpenRouter — لا نتحمل أي تكلفة.']
+    en: ['Free models — sign up free and start using them.', 'Your daily free quota is provided by your own OpenRouter account.'],
+    zh: ['免费模型 — 免费注册，注册即可使用。', '每日免费额度由你自己的 OpenRouter 账号提供。'],
+    ja: ['無料モデル — 無料登録ですぐに使えます。', '1日の無料枠は、あなた自身の OpenRouter アカウントが提供します。'],
+    ko: ['무료 모델 — 무료 가입 후 바로 사용하세요.', '일일 무료 한도는 자신의 OpenRouter 계정에서 제공됩니다.'],
+    de: ['Kostenlose Modelle — gratis registrieren und sofort loslegen.', 'Das Tageskontingent stellt dein eigener OpenRouter-Account bereit.'],
+    fr: ['Modèles gratuits — inscrivez-vous gratuitement et commencez.', 'Le quota quotidien est fourni par votre propre compte OpenRouter.'],
+    es: ['Modelos gratis — regístrate gratis y empieza a usarlos.', 'El cupo diario lo proporciona tu propia cuenta de OpenRouter.'],
+    pt: ['Modelos grátis — cadastre-se grátis e comece a usar.', 'A cota diária é fornecida pela sua própria conta OpenRouter.'],
+    ru: ['Бесплатные модели — зарегистрируйтесь бесплатно и начните работу.', 'Дневная квота предоставляется вашим собственным аккаунтом OpenRouter.'],
+    ar: ['نماذج مجانية — سجّل مجانًا وابدأ الاستخدام فورًا.', 'الحصة اليومية يوفرها حسابك الخاص في OpenRouter.']
   };
   function modelCount() {
     try { if (typeof window.dispN === 'function') { var n = window.dispN(); if (n) return String(n); } } catch (e) {}
