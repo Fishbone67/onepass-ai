@@ -216,15 +216,16 @@
   function injectNav() {
     if (!document.querySelector('.nav-right')) return;
     if (document.getElementById('opAuthLink')) return;
+    var sess = null;
+    try { sess = Local.session(); } catch (e) {}
+    if (!sess) return; /* signed-in users only: visitors keep a clean header */
     var lang = navLang(), pair = L10N[lang] || L10N.en;
-    var sess = Local.session();
-    var label = sess ? pair[1] : pair[0];
     var a = document.createElement('a');
     a.id = 'opAuthLink';
-    a.className = 'op-authlink' + (sess ? ' op-authlink-in' : '');
+    a.className = 'op-authlink op-authlink-in';
     a.href = 'dashboard.html';
-    a.setAttribute('aria-label', label);
-    a.innerHTML = ICONS.key + '<span>' + esc(label) + '</span>';
+    a.setAttribute('aria-label', pair[1]);
+    a.innerHTML = '<span>' + esc(pair[1]) + '</span>';
     var anchor = document.querySelector('.nav-right .btn') || document.querySelector('.nav-right .lang-sw');
     if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(a, anchor);
     else document.querySelector('.nav-right').appendChild(a);
@@ -295,9 +296,17 @@
       + '@media(max-width:560px){#opFreeNote{margin:8px 12px 0;font-size:12.5px;flex-wrap:wrap}#opFreeNote a{white-space:normal}}';
     document.head.appendChild(st);
   }
-  /* injectNav removed (user decision): no key/auth icon in the landing
-     header. Sign-in lives behind the register prompt and the dashboard;
-     key management is dashboard-only after sign-in. */
+  /* injectNav restored (2026-12-06): signed-in users get a text-only
+     "Dashboard" entry in the landing header; visitors still see no
+     key/auth icon (user decision kept). */
+  function maybeNav() {
+    try { if (Local.session()) { injectNav(); return; } } catch (e) {}
+    if (window.OPAuth && typeof window.OPAuth.getSession === 'function') {
+      window.OPAuth.getSession().then(function (s) { if (s) injectNav(); }).catch(function () {});
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { maybeNav(); });
+  else { maybeNav(); }
   /* Free-note banner is for visitors only: signed-in users never see it
      (user decision 2026-12-06: no login reminder after signing in). */
   function maybeFreeNote() {
