@@ -251,7 +251,7 @@
     if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(so, anchor);
     else document.querySelector('.nav-right').appendChild(so);
     var st = document.createElement('style');
-    st.textContent = '.op-authlink{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:9px 14px;font-size:13.5px;font-weight:600;text-decoration:none;white-space:nowrap}.op-authlink:hover{border-color:var(--purple);color:var(--purple)}.op-authlink svg{flex:0 0 auto}.op-authlink-in{border-color:var(--purple);color:var(--purple)}@media(max-width:420px){.op-authlink span{display:none}.op-authlink{padding:9px;width:36px;justify-content:center}.nav-right .lang-sw summary bdi{display:none}}';
+    st.textContent = '.op-authlink{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:9px 14px;font-size:13.5px;font-weight:600;text-decoration:none;white-space:nowrap}.op-authlink:hover{border-color:var(--purple);color:var(--purple)}.op-authlink svg{flex:0 0 auto}.op-authlink-in{border-color:var(--purple);color:var(--purple)}@media(max-width:420px){.op-authlink{padding:8px 10px;font-size:12px;gap:4px}.nav-right .lang-sw summary bdi{display:none}}';
     document.head.appendChild(st);
   }
   /* ---------- free / paid rule notice (landing pages only) ----------
