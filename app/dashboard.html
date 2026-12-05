@@ -307,7 +307,7 @@ var T = {
     signin: 'Sign in', signup: 'Create account', welcome: 'One account for balance, usage records, assets and API keys.',
     overview: 'Overview', balance: 'Balance', usage: 'Usage', assets: 'Assets', history: 'History', keys: 'API Keys', settings: 'Settings',
     balance_k: 'Balance', month_k: 'This month', recent: 'Recent activity', bal_cur: 'Current balance', topup: 'Top up',
-    byok_k: 'Your API key balance', byok_live: 'Live balance read directly from your provider.', byok_est: 'Estimate — a live read is not available right now. Check your key in the API Keys tab to refresh.', byok_none: 'Add your own API key in the API Keys tab and its balance will show up here.',
+    byok_k: 'Your API key balance', byok_live: 'Live balance read directly from your provider.', byok_retry: 'Not available right now — <a href="javascript:OPD.retryByok()" style="text-decoration:underline">tap to retry</a>', byok_none: 'Add your own API key in the API Keys tab and its balance will show up here.',
     trans: '<b>Full transparency:</b> every single charge is recorded — nothing is hidden. If you ever want to verify us, just sign in to your API provider\'s own dashboard: every spend shown here matches the provider\'s records exactly, to the cent.',
     topup_note: 'Online payment is not connected yet — top-up opens soon.',
     txns: 'Balance changes', usage_h: 'Every call, on the record', export_csv: 'Export CSV',
@@ -332,7 +332,7 @@ var T = {
     signin: '登录', signup: '注册账号', welcome: '一个账号管理余额、消费明细、资产和 API Key。',
     overview: '总览', balance: '余额', usage: '消费明细', assets: '资产库', history: '生成历史', keys: 'API Key', settings: '设置',
     balance_k: '余额', month_k: '本月用量', recent: '最近动态', bal_cur: '当前余额', topup: '充值',
-    byok_k: '我的 API Key 余额', byok_live: '已从服务商接口实时读取。', byok_est: '估算值——暂时无法实时读取。可在「API Key」页测活后刷新。', byok_none: '在「API Key」页添加你自己的 Key 后，这里会显示其余额。',
+    byok_k: '我的 API Key 余额', byok_live: '已从服务商接口实时读取。', byok_retry: '暂时取不到，<a href="javascript:OPD.retryByok()" style="text-decoration:underline">点此重试</a>', byok_none: '在「API Key」页添加你自己的 Key 后，这里会显示其余额。',
     trans: '<b>消费完全透明：</b>每一笔消费都有记录，绝无隐瞒。如果你想核实，随时可以登录你的 API Key 服务商官网后台——本页显示的每一笔支出与服务商记录完全一致。',
     topup_note: '在线支付尚未接入——充值功能即将开放。',
     txns: '余额变动记录', usage_h: '每一笔调用，清清楚楚', export_csv: '导出 CSV',
@@ -504,6 +504,19 @@ function sbLoad(sess) {
 /* ---------- state ---------- */
 var sess = null, D = null, emailMode = 'in', pendingPhone = '';
 
+/* plain BYOK keys: kept ONLY on this device, scoped per user, never sent anywhere
+   except directly to the provider (openrouter.ai) when reading the live balance */
+function plainStoreKey(uid) { return 'op_byok_plain_' + uid; }
+function loadPlainMap() {
+  try { return JSON.parse(localStorage.getItem(plainStoreKey(sess.id)) || '{}'); } catch (e) { return {}; }
+}
+function savePlainMap(m) { try { localStorage.setItem(plainStoreKey(sess.id), JSON.stringify(m)); } catch (e) {} }
+function attachPlain(d) {
+  var m = loadPlainMap();
+  (d.keys || []).forEach(function (k) { if (k.provider === 'openrouter' && m[k.hint]) k.plain = m[k.hint]; });
+  return d;
+}
+
 /* ---------- render ---------- */
 function show(view) {
   $('authView').classList.toggle('hidden', view !== 'auth');
@@ -565,7 +578,7 @@ function renderBalance() {
   }).join('') : '<div class="empty">' + t('no_data') + '</div>';
 }
 /* BYOK balance: read live from the provider when the plain key is on hand
-   (demo mode); otherwise show an explicitly-labelled estimate. */
+   (kept only on this device, per user); otherwise offer a retry. */
 var byokSeq = 0;
 function renderByokBalance() {
   var el = $('byokBalV'), note = $('byokBalNote');
@@ -586,7 +599,7 @@ function renderByokBalance() {
     .catch(function () {
       if (seq !== byokSeq) return;
       el.textContent = '—';
-      note.textContent = t('byok_est');
+      note.innerHTML = t('byok_retry');
     });
 }
 function urowHtml(r) {
@@ -648,7 +661,14 @@ window.OPD = {
     D.jobs.unshift(nj); persist(); renderJobs();
     setTimeout(function () { nj.status = 'done'; nj.cost = j.cost; persist(); renderJobs(); renderOverview(); }, 1500);
   },
-  delKey: function (id) { D.keys = D.keys.filter(function (k) { return k.id !== id; }); persist(); renderKeys(); },
+  delKey: function (id) {
+    var k = D.keys.filter(function (x) { return x.id === id; })[0];
+    D.keys = D.keys.filter(function (x) { return x.id !== id; });
+    if (k && k.hint) removePlain(k.hint);
+    if (sess && sess.mode === 'demo') { persist(); renderKeys(); return; }
+    if (sess && sess.id && sbc) { sbc.from('api_keys').delete().eq('id', id).then(function () { renderKeys(); }).catch(function () { renderKeys(); }); }
+    else renderKeys();
+  },
   checkKey: function (id) {
     var k = D.keys.filter(function (x) { return x.id === id; })[0]; if (!k) return;
     A.toast(t('checking'));
@@ -657,7 +677,8 @@ window.OPD = {
         .then(function (r) { k.status = r.ok ? 'ok' : 'bad'; k.checked = Date.now(); persist(); renderKeys(); A.toast(r.ok ? t('check_ok') : t('check_bad'), !r.ok); })
         .catch(function () { A.toast(t('check_bad'), true); });
     } else { k.status = 'ok'; k.checked = Date.now(); persist(); renderKeys(); A.toast(t('check_ok')); }
-  }
+  },
+  retryByok: function () { renderByokBalance(); }
 };
 function persist() { if (sess && sess.mode === 'demo') saveData(sess.id, D); }
 
@@ -799,7 +820,7 @@ function finish(s) {
     renderApp();
   } else {
     if (!s || !s.id) { D = seedData(); D._dbError = true; renderApp(); return; }
-    sbLoad(s).then(function (d) { D = d; renderApp(); })
+    sbLoad(s).then(function (d) { D = attachPlain(d); renderApp(); })
       .catch(function (e) {
         /* silent degrade: keep the dashboard usable, never block on a data-layer error */
         try { console.warn('[dashboard] data load failed:', e && e.message); } catch (err) {}
@@ -822,9 +843,27 @@ $('btnAddKey').onclick = function () {
   var label = $('kLabel').value.trim() || 'My key', val = $('kVal').value.trim();
   if (!val) return;
   var k = { id: 'k' + Date.now(), label: label, provider: val.indexOf('sk-or-') === 0 ? 'openrouter' : 'other', hint: val.slice(0, 6) + '…' + val.slice(-4), status: '', checked: null, plain: val };
-  D.keys.unshift(k); persist(); renderKeys();
+  D.keys.unshift(k); renderKeys();
   $('kLabel').value = ''; $('kVal').value = '';
+  if (sess && sess.mode === 'demo') { persist(); return; }
+  /* supabase mode: persist metadata; the plain key itself stays on this device only.
+     key_encrypted stores a one-way SHA-256 digest — never the plain key. */
+  if (window.crypto && crypto.randomUUID) k.id = crypto.randomUUID();
+  var m = loadPlainMap(); m[k.hint] = val; savePlainMap(m);
+  sbClient().then(function (c) {
+    var done = function () { renderKeys(); };
+    var p = window.crypto && crypto.subtle
+      ? crypto.subtle.digest('SHA-256', new TextEncoder().encode(val))
+      : Promise.resolve(new Uint8Array([1]));
+    p.then(function (h) {
+      return c.from('api_keys').insert({ user_id: sess.id, label: k.label, provider: k.provider, key_encrypted: new Uint8Array(h), key_hint: k.hint, status: 'unknown' }).then(function (r) {
+        if (r.error) { try { console.warn('[dashboard] key save failed:', r.error.message); } catch (e) {} }
+        done();
+      });
+    }).catch(done);
+  }).catch(function () {});
 };
+function removePlain(hint) { var m = loadPlainMap(); delete m[hint]; savePlainMap(m); }
 
 /* settings */
 $('setLang').onchange = function () {
