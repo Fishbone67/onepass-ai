@@ -273,13 +273,9 @@ footer{padding:26px 0 40px;text-align:center;font-size:12px;color:var(--gray)}
     <section id="sec-settings" class="hidden">
       <div class="card">
         <h3 id="hSettings">Settings</h3>
-        <div class="set-row"><div><div class="sl" id="sLang">Language</div><div class="ss" id="sLangS">Interface language</div></div>
-          <select id="setLang"><option value="en">English</option><option value="zh">中文</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="pt">Português</option><option value="ru">Русский</option><option value="ar">العربية</option></select></div>
-        <div class="set-row"><div><div class="sl" id="sN1">Email notifications</div><div class="ss" id="sN1S">Payments and important account events</div></div>
+                <div class="set-row"><div><div class="sl" id="sN1">Email notifications</div><div class="ss" id="sN1S">Payments and important account events</div></div>
           <label class="switch"><input type="checkbox" id="setN1" checked><i></i></label></div>
-        <div class="set-row"><div><div class="sl" id="sN2">Usage alerts</div><div class="ss" id="sN2S">Warn when monthly spend passes your budget</div></div>
-          <label class="switch"><input type="checkbox" id="setN2" checked><i></i></label></div>
-        <p class="note" id="setSaved" style="color:var(--ok)"></p>
+                <p class="note" id="setSaved" style="color:var(--ok)"></p>
       </div>
     </section>
 
@@ -1051,14 +1047,9 @@ $('btnAddKey').onclick = function () {
 function removePlain(hint) { var m = loadPlainMap(); delete m[hint]; savePlainMap(m); }
 
 /* settings */
-$('setLang').onchange = function () {
-  lang = $('setLang').value;
-  try { localStorage.setItem('op_lang', lang); } catch (e) {}
-  applyI18n(); renderAll();
-};
-['setN1', 'setN2'].forEach(function (id) {
+['setN1'].forEach(function (id) {
   $(id).onchange = function () {
-    if (D) { D.settings = D.settings || {}; D.settings[id === 'setN1' ? 'notify_email' : 'notify_usage'] = $(id).checked; persist(); }
+    if (D) { D.settings = D.settings || {}; D.settings.notify_email = $(id).checked; persist(); }
     $('setSaved').textContent = t('saved');
     setTimeout(function () { $('setSaved').textContent = ''; }, 1800);
   };
@@ -1081,7 +1072,6 @@ $('btnLogout').onclick = function () {
 
 /* ---------- boot ---------- */
 lang = pickLang();
-$('setLang').value = lang;
 applyI18n();
 A.getSession().then(function (s) {
   if (s && s.id) finish(s);
