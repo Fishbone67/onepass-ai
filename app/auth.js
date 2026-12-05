@@ -134,11 +134,13 @@
 
     /* session: {id, ident, name, mode} or null */
     getSession: function () {
-      if (SB_OK && sb) return sb.auth.getSession().then(function (r) {
-        if (!r.data || !r.data.session) return null;
+      if (SB_OK) return loadSupabase().then(function (c) {
+        return c.auth.getSession();
+      }).then(function (r) {
+        if (!r || !r.data || !r.data.session) return null;
         var u = r.data.session.user;
         return { id: u.id, ident: u.email || u.phone || u.id, name: (u.user_metadata && (u.user_metadata.full_name || u.user_metadata.name)) || (u.email || 'user').split('@')[0], mode: 'supabase' };
-      });
+      }).catch(function () { return null; });
       return Promise.resolve(Local.session());
     },
 

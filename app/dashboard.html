@@ -509,7 +509,7 @@ var sess = null, D = null, emailMode = 'in', pendingPhone = '';
 function show(view) {
   $('authView').classList.toggle('hidden', view !== 'auth');
   $('appView').classList.toggle('hidden', view !== 'app');
-  $('demoBanner').classList.toggle('hidden', view !== 'auth' ? false : SB);
+  $('demoBanner').classList.toggle('hidden', SB ? true : (view !== 'auth' ? false : false));
 }
 function renderAuth() {
   show('auth');
@@ -743,10 +743,10 @@ $('btnVerifyCode').onclick = function () {
 /* after auth: load data */
 function afterAuth(session, ident) {
   if (session && session.id) { finish(session); return; }
-  /* demo backend: read local session */
+  if (SB) { /* supabase email confirmation pending etc. */ A.toast(lang === 'zh' ? '请查收确认邮件' : 'Check your inbox to confirm', false); return; }
+  /* demo backend (only when no Supabase configured): read local session */
   var s = window.OPDemoLocal.session();
   if (s) finish({ id: s.id, ident: s.ident, name: s.name, mode: 'demo' });
-  else if (SB) { /* supabase email confirmation pending etc. */ A.toast(lang === 'zh' ? '请查收确认邮件' : 'Check your inbox to confirm', false); }
 }
 function finish(s) {
   sess = s;
@@ -757,7 +757,10 @@ function finish(s) {
     renderApp();
   } else {
     sbLoad(s).then(function (d) { D = d; renderApp(); })
-      .catch(function (e) { A.toast('Supabase: ' + (e.message || 'load failed'), true); D = seedData(); renderApp(); });
+      .catch(function (e) {
+        A.toast('Supabase: ' + (e.message || 'load failed'), true);
+        D = seedData(); D._dbError = true; renderApp();
+      });
   }
 }
 
