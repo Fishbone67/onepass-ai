@@ -8,7 +8,8 @@
 | `app/auth.js` | Pluggable sign-in adapters + local demo mode + optional Supabase backend. Injects the Sign in / Dashboard button into every landing page nav |
 | `app/auth-config.js` | Paste your Supabase URL + anon key here (and provider flags) |
 | `app/auth-config.example.js` | Annotated example of a fully configured file |
-| `app/schema.sql` | Complete Supabase schema: profiles, balances, balance_transactions, usage_records, assets, generation_jobs, api_keys — all with Row Level Security |
+| `app/schema.sql` | Complete Supabase schema: profiles, balances, balance_transactions, usage_records, assets, generation_jobs, api_keys, refund_requests — all with Row Level Security |
+| `app/admin.html` | **Internal** admin console for refund review (auto pre-verdict per the refund standard → human review → 24–48 h SLA badges → full action log). Not linked from any public page; unlocked with `admin.key` from `auth-config.js`. No public refund promises are made anywhere in the user-facing UI |
 
 ## Quick start (2 minutes, free)
 
@@ -39,6 +40,7 @@ Without Supabase configuration the whole flow runs in **local demo mode**: accou
 - `usage_records` stores **every** API call: time, feature (chat / image / video / drama pipeline), model, input/output tokens, cost, status, and whether it was billed from the platform balance (`platform`) or the user's own key (`byok`).
 - The dashboard usage tab is filterable by feature / billing source / model and exports CSV.
 - BYOK calls made in the chat app (recorded locally in `op_usage_log`) are merged into the usage list and labelled "Your key — billed by the provider".
+- The free/paid notice on landing pages **never hardcodes a model count** — the number is read live from the page's own model stat (`dispN` / `#mcount`), so it always matches whatever the site currently shows.
 
 ## Security notes
 

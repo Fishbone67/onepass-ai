@@ -234,19 +234,31 @@
     st.textContent = '.op-authlink{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:9px 14px;font-size:13.5px;font-weight:600;text-decoration:none;white-space:nowrap}.op-authlink:hover{border-color:var(--purple);color:var(--purple)}.op-authlink svg{flex:0 0 auto}.op-authlink-in{border-color:var(--purple);color:var(--purple)}@media(max-width:420px){.op-authlink span{display:none}.op-authlink{padding:9px;width:36px;justify-content:center}.nav-right .lang-sw summary bdi{display:none}}';
     document.head.appendChild(st);
   }
-  /* ---------- free / paid rule notice (landing pages only) ---------- */
+  /* ---------- free / paid rule notice (landing pages only) ----------
+     The premium-model count is NEVER hardcoded here: {N} is filled from
+     the page's own live model stat (dispN / #mcount / #tCount / #pill),
+     so it always matches whatever the landing page currently shows. */
   var FREE_NOTE = {
-    en: ['Free models — no sign-up needed, chat right away.', 'Unlock 380+ premium models — create your free account'],
-    zh: ['免费模型无需注册，打开即用。', '解锁 380+ 付费模型 — 免费创建账号'],
-    ja: ['無料モデルは登録不要ですぐ使えます。', '380以上のプレミアムモデルを解禁 — 無料アカウントを作成'],
-    ko: ['무료 모델은 가입 없이 바로 사용하세요.', '380개 이상 프리미엄 모델 해제 — 무료 계정 만들기'],
-    de: ['Kostenlose Modelle — ohne Anmeldung, sofort nutzbar.', '380+ Premium-Modelle freischalten — kostenloses Konto erstellen'],
-    fr: ['Modèles gratuits — sans inscription, accès immédiat.', 'Débloquez plus de 380 modèles premium — créez votre compte gratuit'],
-    es: ['Modelos gratis — sin registro, úsalos al instante.', 'Desbloquea más de 380 modelos premium — crea tu cuenta gratis'],
-    pt: ['Modelos grátis — sem cadastro, use na hora.', 'Desbloqueie mais de 380 modelos premium — crie sua conta grátis'],
-    ru: ['Бесплатные модели — без регистрации, доступны сразу.', 'Откройте 380+ премиум-моделей — создайте бесплатный аккаунт'],
-    ar: ['نماذج مجانية — بدون تسجيل، متاحة فورًا.', 'افتح أكثر من 380 نموذجًا مميزًا — أنشئ حسابك المجاني']
+    en: ['Free models — no sign-up needed, chat right away.', 'Unlock {N}premium models — create your free account'],
+    zh: ['免费模型无需注册，打开即用。', '解锁 {N}付费模型 — 免费创建账号'],
+    ja: ['無料モデルは登録不要ですぐ使えます。', '{N}プレミアムモデルを解禁 — 無料アカウントを作成'],
+    ko: ['무료 모델은 가입 없이 바로 사용하세요.', '{N}프리미엄 모델 해제 — 무료 계정 만들기'],
+    de: ['Kostenlose Modelle — ohne Anmeldung, sofort nutzbar.', '{N}Premium-Modelle freischalten — kostenloses Konto erstellen'],
+    fr: ['Modèles gratuits — sans inscription, accès immédiat.', 'Débloquez {N}modèles premium — créez votre compte gratuit'],
+    es: ['Modelos gratis — sin registro, úsalos al instante.', 'Desbloquea {N}modelos premium — crea tu cuenta gratis'],
+    pt: ['Modelos grátis — sem cadastro, use na hora.', 'Desbloqueie {N}modelos premium — crie sua conta grátis'],
+    ru: ['Бесплатные модели — без регистрации, доступны сразу.', 'Откройте {N}премиум-моделей — создайте бесплатный аккаунт'],
+    ar: ['نماذج مجانية — بدون تسجيل، متاحة فورًا.', 'افتح {N}نموذجًا مميزًا — أنشئ حسابك المجاني']
   };
+  function modelCount() {
+    try { if (typeof window.dispN === 'function') { var n = window.dispN(); if (n) return String(n); } } catch (e) {}
+    var ids = ['mcount', 'tCount', 'pill'];
+    for (var i = 0; i < ids.length; i++) {
+      var el = document.getElementById(ids[i]);
+      if (el) { var m = (el.textContent || '').match(/\d+/); if (m) return m[0] + '+'; }
+    }
+    return '';
+  }
   function injectFreeNote() {
     if (/dashboard\.html$/.test(location.pathname)) return;
     if (document.getElementById('opFreeNote')) return;
@@ -254,8 +266,20 @@
     var bar = document.createElement('div');
     bar.id = 'opFreeNote';
     bar.setAttribute('role', 'note');
-    bar.innerHTML = '<span class="opfn-dot" aria-hidden="true"></span><p><b>' + esc(pair[0]) + '</b> ' + esc(pair[1]) + ' <a href="dashboard.html">' + esc(L10N[lang] ? L10N[lang][0] : 'Sign in') + ' →</a></p>'
+    bar.innerHTML = '<span class="opfn-dot" aria-hidden="true"></span><p><b>' + esc(pair[0]) + '</b> ' + esc(pair[1].replace('{N}', '')) + ' <a href="dashboard.html">' + esc(L10N[lang] ? L10N[lang][0] : 'Sign in') + ' →</a></p>'
       + '<button class="opfn-x" aria-label="Dismiss">×</button>';
+    /* fill the live model count as soon as the page's own stat is ready */
+    var p = bar.querySelector('p');
+    var tries = 0;
+    var fillN = function () {
+      if (!document.getElementById('opFreeNote')) return clearInterval(iv);
+      var n = modelCount();
+      if (n) {
+        p.innerHTML = '<b>' + esc(pair[0]) + '</b> ' + esc(pair[1].replace('{N}', n + ' ')) + ' <a href="dashboard.html">' + esc(L10N[lang] ? L10N[lang][0] : 'Sign in') + ' →</a>';
+        clearInterval(iv);
+      } else if (++tries > 12) clearInterval(iv);
+    };
+    var iv = setInterval(fillN, 500);
     bar.querySelector('.opfn-x').onclick = function () {
       bar.classList.remove('on');
       setTimeout(function () { bar.remove(); }, 300);

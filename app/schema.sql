@@ -121,6 +121,35 @@ create policy "own assets all" on public.assets for all using (auth.uid() = user
 create policy "own jobs all"   on public.generation_jobs for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
 create policy "own keys all"   on public.api_keys for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
 
+-- ---------- refund_requests (INTERNAL refund review — admin side only) ----------
+-- Users can file a request and read their own; all review/approval happens
+-- through the service-role key in the admin console (admin.html).
+-- No public refund promises are made anywhere in the user-facing UI.
+create table if not exists public.refund_requests (
+  id            uuid primary key default gen_random_uuid(),
+  user_id       uuid not null references auth.users(id) on delete cascade,
+  payment_ref   text,                          -- order / payment id
+  amount_cents  bigint not null,
+  reason_code   text not null check (reason_code in
+                  ('duplicate_charge','system_failure','minor_mistake',
+                   'heavy_use','third_party_reject','violation','other')),
+  user_note     text,
+  evidence_url  text,
+  auto_verdict  text check (auto_verdict in ('approve','reject','review')),
+  auto_reason   text,
+  status        text not null default 'pending' check (status in ('pending','approved','rejected')),
+  admin_note    text,
+  processed_by  text,
+  processed_at  timestamptz,
+  history       jsonb not null default '[]'::jsonb,  -- every action, appended
+  created_at    timestamptz not null default now()
+);
+create index if not exists idx_refund_status on public.refund_requests(status, created_at);
+alter table public.refund_requests enable row level security;
+create policy "own refund read"   on public.refund_requests for select using (auth.uid() = user_id);
+create policy "own refund insert" on public.refund_requests for insert with check (auth.uid() = user_id);
+-- No user update/delete policy: review & decisions are admin-only (service role).
+
 -- ============================================================
 -- Auto-create profile + balance row for every new user
 -- ============================================================

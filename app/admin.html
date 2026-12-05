@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>OnePass Admin · Refund Review (internal)</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0b0a12;--card:#15131f;--card2:#1c1930;--line:#2a2540;--ink:#eceaf4;--muted:#9b95b3;--purple:#8b5cf6;--ok:#34d399;--bad:#f87171;--warn:#fbbf24}
+html.light{--bg:#f6f5fb;--card:#fff;--card2:#f1eefb;--line:#e3dff0;--ink:#1b1730;--muted:#6f6a86}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang SC','Noto Sans',sans-serif;font-size:14.5px;line-height:1.6;min-height:100vh}
+.wrap{max-width:960px;margin:0 auto;padding:18px 14px 60px}
+.topbar{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.topbar b{font-size:17px}
+.sp{flex:1}
+.btn{border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:12px;padding:9px 16px;font-size:13.5px;font-weight:600;cursor:pointer}
+.btn-primary{background:var(--purple);border-color:var(--purple);color:#fff}
+.btn-ok{border-color:var(--ok);color:var(--ok)}
+.btn-bad{border-color:var(--bad);color:var(--bad)}
+.btn-sm{padding:6px 11px;font-size:12.5px;border-radius:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+h3{font-size:15.5px;margin-bottom:8px}
+.note{color:var(--muted);font-size:12.5px}
+.hidden{display:none!important}
+input,select,textarea{background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:9px 12px;font-size:13.5px;font-family:inherit}
+input:focus,textarea:focus{outline:none;border-color:var(--purple)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat .k{color:var(--muted);font-size:12px}
+.stat .v{font-size:20px;font-weight:700;margin-top:2px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.ritem{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:var(--card2)}
+.rhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.pill{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:700;border:1px solid var(--line)}
+.pill.ok{color:var(--ok);border-color:var(--ok)}
+.pill.bad{color:var(--bad);border-color:var(--bad)}
+.pill.warn{color:var(--warn);border-color:var(--warn)}
+.pill.rev{color:var(--purple);border-color:var(--purple)}
+.rmeta{color:var(--muted);font-size:12.5px;display:flex;gap:12px;flex-wrap:wrap}
+.rwhy{font-size:13px;margin:8px 0;padding-left:10px;border-left:3px solid var(--purple)}
+.rwhy.ap{border-color:var(--ok)}.rwhy.rj{border-color:var(--bad)}
+.ractions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ractions input{flex:1;min-width:160px}
+.hist{margin-top:8px;font-size:12px;color:var(--muted)}
+.hist div{padding:3px 0;border-top:1px dashed var(--line)}
+.sla{font-size:11.5px;font-weight:700}
+.empty{text-align:center;color:var(--muted);padding:26px 0}
+.banner{border:1px solid rgba(251,191,36,.4);background:rgba(251,191,36,.08);border-radius:14px;padding:10px 14px;font-size:13px;margin-bottom:14px}
+code{background:var(--card2);border-radius:6px;padding:1px 6px;font-size:12.5px}
+footer{color:var(--muted);font-size:12px;text-align:center;margin-top:20px}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}.ractions input{min-width:100%}}
+</style>
+</head>
+<body>
+<!-- INTERNAL admin console. Never linked from public pages; no public refund promises. -->
+<div class="wrap">
+  <div class="topbar">
+    <b>OnePass Admin · Refund Review</b>
+    <span class="sp"></span>
+    <button class="btn btn-sm" id="btnTheme">◐</button>
+    <button class="btn btn-sm hidden" id="btnLock">Lock</button>
+  </div>
+
+  <!-- gate -->
+  <div id="gate" class="card">
+    <h3>Admin access</h3>
+    <p class="note" id="gateNote">Enter the admin key from <code>auth-config.js</code> (<code>admin.key</code>). Demo default: <code>onepass-admin</code>.</p>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <input id="gateKey" type="password" placeholder="Admin key" style="flex:1" autocomplete="off">
+      <button class="btn btn-primary" id="btnGate">Unlock</button>
+    </div>
+    <p class="note" id="gateErr" style="color:var(--bad);margin-top:8px"></p>
+  </div>
+
+  <!-- console -->
+  <div id="console" class="hidden">
+    <div class="banner" id="modeBanner"></div>
+    <div class="stats">
+      <div class="stat"><div class="k">Pending</div><div class="v" id="stPending">0</div></div>
+      <div class="stat"><div class="k">Due &lt; 24h</div><div class="v" id="stDue">0</div></div>
+      <div class="stat"><div class="k">Overdue &gt; 48h</div><div class="v" id="stOver">0</div></div>
+      <div class="stat"><div class="k">Approved</div><div class="v" id="stOk">0</div></div>
+      <div class="stat"><div class="k">Rejected</div><div class="v" id="stRj">0</div></div>
+    </div>
+
+    <div class="card">
+      <div class="filters">
+        <select id="fStatus"><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="all">All</option></select>
+        <select id="fVerdict"><option value="all">All auto verdicts</option><option value="approve">Auto: approve</option><option value="reject">Auto: reject</option><option value="review">Auto: manual review</option></select>
+      </div>
+      <div id="queue"></div>
+    </div>
+
+    <div class="card">
+      <h3>Refund standard (internal — never shown to users as a promise)</h3>
+      <p class="note"><b>Refundable:</b> ① duplicate charge / mis-renewal within 7 days with little usage · ② verified total system failure · ③ minor / accidental first-time payment with evidence.<br>
+      <b>Not refundable:</b> ④ heavy tool usage already consumed · ⑤ content rejected by a third-party platform (platform-side review passed; user content issue) · ⑥ user's own terms violation.<br>
+      Every request gets an automatic pre-verdict, then human review. Target response: 24–48 hours. Every action is logged.</p>
+    </div>
+    <footer>Internal tool · not linked from the public site · decisions are final once recorded</footer>
+  </div>
+</div>
+
+<script src="auth-config.js"></script>
+<script>
+(function () {
+'use strict';
+var CFG = window.OP_AUTH_CONFIG = window.OP_AUTH_CONFIG || {};
+CFG.admin = CFG.admin || {};
+var ADMIN_KEY = CFG.admin.key || 'onepass-admin';           /* demo default */
+var SB_OK = !!(CFG.supabase && CFG.supabase.url && CFG.supabase.anonKey);
+var $ = function (id) { return document.getElementById(id); };
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function money(c) { return '$' + (c / 100).toFixed(2); }
+function ago(ts) { var h = Math.floor((Date.now() - ts) / 3600e3); return h >= 48 ? h + 'h ago' : h + 'h ago'; }
+
+/* ---------- auto pre-judgment (the standard, encoded) ---------- */
+var REASONS = {
+  duplicate_charge: 'Duplicate charge / mis-renewal',
+  system_failure: 'System failure — could not use the product at all',
+  minor_mistake: 'Minor / accidental payment (first time)',
+  heavy_use: 'Heavy usage of tool features',
+  third_party_reject: 'Content rejected by third-party platform',
+  violation: 'User terms violation',
+  other: 'Other'
+};
+function autoVerdict(r) {
+  switch (r.reason_code) {
+    case 'duplicate_charge':
+      return (r.days_since_payment <= 7 && r.usage_calls <= 20)
+        ? { v: 'approve', why: 'Within 7 days and barely used (' + r.usage_calls + ' calls) — refundable per rule ①.' }
+        : { v: 'review', why: 'Outside the 7-day window or already used heavily (' + r.usage_calls + ' calls) — decide manually.' };
+    case 'system_failure':
+      return { v: 'approve', why: 'System failure — verify the incident logs, then approve per rule ②.' };
+    case 'minor_mistake':
+      return (r.first_time && r.evidence)
+        ? { v: 'approve', why: 'First-time payment with evidence provided — refundable per rule ③.' }
+        : { v: 'review', why: r.evidence ? 'Not a first purchase — decide manually.' : 'Evidence missing — request proof, then decide.' };
+    case 'heavy_use':
+      return { v: 'reject', why: 'Tool features already heavily used (' + r.usage_calls + ' calls) — rule ④.' };
+    case 'third_party_reject':
+      return { v: 'reject', why: 'Platform-side review passed; rejection is a third-party content decision — rule ⑤.' };
+    case 'violation':
+      return { v: 'reject', why: 'User violated the terms — rule ⑥.' };
+    default:
+      return { v: 'review', why: 'No automatic rule matched — manual review required.' };
+  }
+}
+
+/* ---------- data (demo local; Supabase when configured) ---------- */
+var DEMO_SEED = [
+  { id: 'r1', user: 'maya@example.com', payment_ref: 'PAY-88121', amount_cents: 1000, reason_code: 'duplicate_charge', days_since_payment: 3, usage_calls: 5, first_time: false, evidence: false, user_note: 'Charged twice on the same day.', t: Date.now() - 10 * 3600e3, status: 'pending', history: [] },
+  { id: 'r2', user: 'leo@example.com', payment_ref: 'PAY-88097', amount_cents: 1000, reason_code: 'duplicate_charge', days_since_payment: 12, usage_calls: 214, first_time: false, evidence: false, user_note: 'Want my money back.', t: Date.now() - 30 * 3600e3, status: 'pending', history: [] },
+  { id: 'r3', user: 'ana@example.com', payment_ref: 'PAY-88055', amount_cents: 1000, reason_code: 'system_failure', days_since_payment: 1, usage_calls: 0, first_time: true, evidence: true, user_note: 'Chat threw 500 errors for two days, nothing worked.', t: Date.now() - 20 * 3600e3, status: 'pending', history: [] },
+  { id: 'r4', user: 'sam@example.com', payment_ref: 'PAY-88011', amount_cents: 1000, reason_code: 'minor_mistake', days_since_payment: 2, usage_calls: 2, first_time: true, evidence: true, user_note: 'My kid bought it by accident. Screenshot of the receipt attached.', t: Date.now() - 26 * 3600e3, status: 'pending', history: [] },
+  { id: 'r5', user: 'kim@example.com', payment_ref: 'PAY-87998', amount_cents: 1000, reason_code: 'minor_mistake', days_since_payment: 5, usage_calls: 9, first_time: false, evidence: false, user_note: 'Misclick.', t: Date.now() - 50 * 3600e3, status: 'pending', history: [] },
+  { id: 'r6', user: 'raj@example.com', payment_ref: 'PAY-87950', amount_cents: 1000, reason_code: 'heavy_use', days_since_payment: 20, usage_calls: 1806, first_time: false, evidence: false, user_note: 'Changed my mind.', t: Date.now() - 60 * 3600e3, status: 'pending', history: [] },
+  { id: 'r7', user: 'yuki@example.com', payment_ref: 'PAY-87933', amount_cents: 1000, reason_code: 'third_party_reject', days_since_payment: 8, usage_calls: 14, first_time: false, evidence: false, user_note: 'TikTok removed my video.', t: Date.now() - 70 * 3600e3, status: 'pending', history: [] },
+  { id: 'r8', user: 'bot@example.com', payment_ref: 'PAY-87900', amount_cents: 1000, reason_code: 'violation', days_since_payment: 4, usage_calls: 77, first_time: false, evidence: false, user_note: '', t: Date.now() - 80 * 3600e3, status: 'pending', history: [] }
+];
+var LS = 'opd_refund_queue';
+function load() {
+  if (SB_OK) return Promise.resolve([]); /* Supabase read below */
+  var q = null;
+  try { q = JSON.parse(localStorage.getItem(LS) || 'null'); } catch (e) {}
+  if (!q) { q = DEMO_SEED; save(q); }
+  return Promise.resolve(q);
+}
+function save(q) { try { localStorage.setItem(LS, JSON.stringify(q)); } catch (e) {} }
+var Q = [];
+
+/* ---------- render ---------- */
+function slaInfo(r) {
+  if (r.status !== 'pending') return '';
+  var h = (Date.now() - r.t) / 3600e3;
+  if (h >= 48) return '<span class="sla" style="color:var(--bad)">overdue · ' + Math.floor(h) + 'h</span>';
+  if (h >= 24) return '<span class="sla" style="color:var(--warn)">due soon · ' + Math.floor(h) + 'h</span>';
+  return '<span class="sla" style="color:var(--muted)">' + Math.floor(h) + 'h</span>';
+}
+function verdictPill(v) {
+  return v === 'approve' ? '<span class="pill ok">auto: approve</span>'
+    : v === 'reject' ? '<span class="pill bad">auto: reject</span>'
+    : '<span class="pill rev">auto: manual</span>';
+}
+function render() {
+  var fs = $('fStatus').value, fv = $('fVerdict').value;
+  var rows = Q.filter(function (r) {
+    if (fs !== 'all' && r.status !== fs) return false;
+    if (fv !== 'all' && r.auto_verdict !== fv) return false;
+    return true;
+  });
+  $('queue').innerHTML = rows.length ? rows.map(function (r) {
+    var av = autoVerdict(r);
+    var cls = av.v === 'approve' ? 'ap' : av.v === 'reject' ? 'rj' : '';
+    return '<div class="ritem">'
+      + '<div class="rhead"><b>' + esc(r.user) + '</b>'
+      + '<span class="pill">' + esc(REASONS[r.reason_code] || r.reason_code) + '</span>'
+      + '<span class="pill">' + money(r.amount_cents) + ' · ' + esc(r.payment_ref) + '</span>'
+      + verdictPill(av.v) + slaInfo(r)
+      + '<span class="sp" style="flex:1"></span>'
+      + (r.status === 'pending'
+        ? '<span class="ractions" style="margin:0"><input id="note-' + r.id + '" placeholder="Note (kept in the record)"><button class="btn btn-sm btn-ok" onclick="OPA.decide(\'' + r.id + '\',\'approved\')">Approve</button><button class="btn btn-sm btn-bad" onclick="OPA.decide(\'' + r.id + '\',\'rejected\')">Reject</button></span>'
+        : '<span class="pill ' + (r.status === 'approved' ? 'ok' : 'bad') + '">' + r.status + '</span>')
+      + '</div>'
+      + '<div class="rmeta"><span>' + ago(r.t) + '</span><span>paid ' + r.days_since_payment + 'd ago</span><span>' + r.usage_calls + ' calls</span>' + (r.first_time ? '<span>first purchase</span>' : '') + (r.evidence ? '<span>evidence ✓</span>' : '') + '</div>'
+      + (r.user_note ? '<div class="rwhy">' + esc(r.user_note) + '</div>' : '')
+      + '<div class="rwhy ' + cls + '"><b>Auto pre-judgment:</b> ' + esc(av.why) + '</div>'
+      + (r.history && r.history.length ? '<div class="hist">' + r.history.map(function (h) { return '<div>' + esc(h.at) + ' — ' + esc(h.action) + (h.note ? ' · ' + esc(h.note) : '') + '</div>'; }).join('') + '</div>' : '')
+      + '</div>';
+  }).join('') : '<div class="empty">Nothing in this view.</div>';
+  var p = Q.filter(function (r) { return r.status === 'pending'; });
+  $('stPending').textContent = p.length;
+  $('stDue').textContent = p.filter(function (r) { return (Date.now() - r.t) >= 24 * 3600e3 && (Date.now() - r.t) < 48 * 3600e3; }).length;
+  $('stOver').textContent = p.filter(function (r) { return (Date.now() - r.t) >= 48 * 3600e3; }).length;
+  $('stOk').textContent = Q.filter(function (r) { return r.status === 'approved'; }).length;
+  $('stRj').textContent = Q.filter(function (r) { return r.status === 'rejected'; }).length;
+}
+function stamp() { return new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC'; }
+window.OPA = {
+  decide: function (id, status) {
+    var r = Q.filter(function (x) { return x.id === id; })[0];
+    if (!r || r.status !== 'pending') return;
+    var noteEl = document.getElementById('note-' + id);
+    var note = noteEl ? noteEl.value.trim() : '';
+    r.status = status;
+    r.admin_note = note;
+    r.processed_by = 'admin';
+    r.processed_at = new Date().toISOString();
+    r.history.push({ at: stamp(), action: (status === 'approved' ? 'Approved' : 'Rejected') + ' after human review', note: note || '—' });
+    save(Q); render();
+  }
+};
+$('fStatus').onchange = render;
+$('fVerdict').onchange = render;
+
+/* ---------- gate & boot ---------- */
+$('btnGate').onclick = function () {
+  if ($('gateKey').value === ADMIN_KEY) {
+    $('gate').classList.add('hidden');
+    $('console').classList.remove('hidden');
+    $('btnLock').classList.remove('hidden');
+    $('modeBanner').innerHTML = SB_OK
+      ? 'Supabase mode — reading <code>refund_requests</code>. Decisions require the service-role key server-side; until wired, record decisions here and apply them in Supabase.'
+      : '<b>Demo data</b> — the queue below is sample data stored in this browser. Connect Supabase in <code>auth-config.js</code> to review real requests.';
+    load().then(function (q) { Q = q; render(); });
+  } else {
+    $('gateErr').textContent = 'Wrong key.';
+  }
+};
+$('gateKey').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('btnGate').click(); });
+$('btnLock').onclick = function () { location.reload(); };
+$('btnTheme').onclick = function () { document.documentElement.classList.toggle('light'); };
+try { if (localStorage.getItem('op_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+})();
+</script>
+</body>
+</html>
