@@ -173,20 +173,13 @@
       if (SB_OK && CFG.sms && CFG.sms.provider) return loadSupabase().then(function (c) {
         return c.auth.signInWithOtp({ phone: phone });
       }).then(function (r) { if (r.error) throw r.error; return r; });
-      return Promise.resolve({ demo: true, demoCode: '123456' });
+      return Promise.reject(new Error('not-configured'));
     },
     verifyOtp: function (phone, token) {
       if (SB_OK && CFG.sms && CFG.sms.provider) return loadSupabase().then(function (c) {
         return c.auth.verifyOtp({ phone: phone, token: token, type: 'sms' });
       }).then(function (r) { if (r.error) throw r.error; return r; });
-      if (token === '123456') {
-        var ident = String(phone).replace(/[^0-9+]/g, '');
-        var u = Local.find(ident) || null;
-        if (!u) return Local.signUp(ident, 'sms-' + uid(), 'User-' + ident.slice(-4)).then(function () { return { demo: true }; });
-        Local.startSession(u);
-        return Promise.resolve({ demo: true });
-      }
-      return Promise.reject(new Error('badcode'));
+      return Promise.reject(new Error('not-configured'));
     },
     signInOAuth: function (id) {
       var a = adapter(id);

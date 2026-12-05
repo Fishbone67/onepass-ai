@@ -349,7 +349,7 @@ var T = {
     feat_all: '全部功能', feat_chat: '聊天', feat_image: '画图', feat_video: '视频', feat_drama: '短剧流水线',
     bill_all: '全部计费', bill_plat: '平台余额扣费', bill_byok: '自己的 Key',
     no_data: '还没有数据。', coming: '即将开通——该登录方式尚未配置。',
-    demo_code: '演示模式：你的验证码是 ', magic_demo: '演示模式：魔法链接验证通过——你已登录。',
+    demo_code: '', magic_demo: '演示模式：魔法链接验证通过——你已登录。',
     logout: '已退出登录', check_ok: 'Key 可用 ✓', check_bad: 'Key 被服务商拒绝', checking: '检测中…',
     del: '删除', rerun: '重开', download: '下载', add: '添加', check: '测活',
     calls: '次调用', status_done: '完成', status_run: '进行中', status_fail: '失败',
@@ -379,6 +379,8 @@ function applyI18n() {
   $('authTitle').textContent = t('signin');
   $('authSub').textContent = t('welcome');
   $('atEmail').textContent = lang === 'zh' ? '邮箱' : 'Email';
+  var phoneOn = A.adapter('phone_sms').on();
+  $('atPhone').style.display = phoneOn ? '' : 'none';
   $('atPhone').textContent = lang === 'zh' ? '手机号' : 'Phone';
   $('atSocial').textContent = lang === 'zh' ? '社交登录' : 'Social';
   $('lEmail').textContent = lang === 'zh' ? '邮箱' : 'Email';
@@ -727,9 +729,11 @@ $('btnSendCode').onclick = function () {
   pendingPhone = ph;
   A.sendOtp(ph).then(function (r) {
     $('btnVerifyCode').classList.remove('hidden');
-    if (r && r.demoCode) { $('phoneNote').textContent = t('demo_code') + r.demoCode; $('fCode').value = r.demoCode; }
-    else $('phoneNote').textContent = lang === 'zh' ? '验证码已发送' : 'Code sent';
-  }).catch(function (e) { A.toast(e.message || 'error', true); });
+    $('phoneNote').textContent = lang === 'zh' ? '验证码已发送' : 'Code sent';
+  }).catch(function (e) {
+    if (e && e.message === 'not-configured') { A.toast(lang === 'zh' ? '手机号登录即将开通，请先用邮箱注册' : 'Phone sign-in is coming soon — please use email for now', true); return; }
+    A.toast(e.message || 'error', true);
+  });
 };
 $('btnVerifyCode').onclick = function () {
   var code = $('fCode').value.trim();
@@ -737,7 +741,10 @@ $('btnVerifyCode').onclick = function () {
   A.verifyOtp(pendingPhone, code).then(function (r) {
     if (r && r.data && r.data.session) afterAuth({ id: r.data.session.user.id, ident: pendingPhone, name: 'User', mode: 'supabase' }, pendingPhone);
     else afterAuth(null, pendingPhone);
-  }).catch(function () { A.toast(lang === 'zh' ? '验证码不正确' : 'Wrong code', true); });
+  }).catch(function (e) {
+    if (e && e.message === 'not-configured') { A.toast(lang === 'zh' ? '手机号登录即将开通' : 'Phone sign-in is coming soon', true); return; }
+    A.toast(lang === 'zh' ? '验证码不正确' : 'Wrong code', true);
+  });
 };
 
 /* after auth: load data */
