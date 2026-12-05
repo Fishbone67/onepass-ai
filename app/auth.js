@@ -207,6 +207,10 @@
     de: ['Anmelden', 'Dashboard'], fr: ['Connexion', 'Tableau de bord'], es: ['Iniciar sesión', 'Panel'],
     pt: ['Entrar', 'Painel'], ru: ['Войти', 'Кабинет'], ar: ['تسجيل الدخول', 'لوحة التحكم']
   };
+  var L10N_OUT = {
+    en: 'Sign out', zh: '退出', ja: 'ログアウト', ko: '로그아웃',
+    de: 'Abmelden', fr: 'Déconnexion', es: 'Salir', pt: 'Sair', ru: 'Выйти', ar: 'تسجيل الخروج'
+  };
   function navLang() {
     var l = (document.documentElement.getAttribute('lang') || 'en').toLowerCase();
     if (l.indexOf('zh') === 0) return 'zh';
@@ -229,6 +233,23 @@
     var anchor = document.querySelector('.nav-right .btn') || document.querySelector('.nav-right .lang-sw');
     if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(a, anchor);
     else document.querySelector('.nav-right').appendChild(a);
+    /* sign-out entry: same signed-in-only rule, placed next to Dashboard */
+    var so = document.createElement('a');
+    so.id = 'opSignOutLink';
+    so.className = 'op-authlink';
+    so.href = '#';
+    so.setAttribute('aria-label', L10N_OUT[lang] || L10N_OUT.en);
+    so.innerHTML = '<span>' + esc(L10N_OUT[lang] || L10N_OUT.en) + '</span>';
+    so.onclick = function (e) {
+      e.preventDefault();
+      var done = function () { location.reload(); };
+      try {
+        var r = window.OPAuth && typeof window.OPAuth.signOut === 'function' ? window.OPAuth.signOut() : null;
+        if (r && typeof r.then === 'function') r.then(done, done); else done();
+      } catch (err) { done(); }
+    };
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(so, anchor);
+    else document.querySelector('.nav-right').appendChild(so);
     var st = document.createElement('style');
     st.textContent = '.op-authlink{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:9px 14px;font-size:13.5px;font-weight:600;text-decoration:none;white-space:nowrap}.op-authlink:hover{border-color:var(--purple);color:var(--purple)}.op-authlink svg{flex:0 0 auto}.op-authlink-in{border-color:var(--purple);color:var(--purple)}@media(max-width:420px){.op-authlink span{display:none}.op-authlink{padding:9px;width:36px;justify-content:center}.nav-right .lang-sw summary bdi{display:none}}';
     document.head.appendChild(st);
