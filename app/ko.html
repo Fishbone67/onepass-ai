@@ -608,6 +608,13 @@ html.dark .orb img.dk{filter:invert(1) brightness(1.15)}
 .cm-table td:first-child{font-weight:700;color:var(--ink);white-space:nowrap}
 .cm-table td{color:var(--gray);line-height:1.55}@media(max-width:560px){.cm-table{min-width:0;font-size:12.5px}.cm-table th,.cm-table td{padding:9px 8px}}
 html.dark .cl-box,html.dark .cl-out>div,html.dark .cl-tier{background:#16161f}
+/* mobile overflow fix v20261205-3 */
+.steps{grid-template-columns:minmax(0,1fr)}
+@media(min-width:768px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.step-card{min-width:0}
+.demo-shot{max-width:100%}
+.foot2{overflow-wrap:anywhere}
+@media(max-width:420px){.nav-in{gap:8px}.nav-right{gap:6px}.nav .btn-sm{padding:9px 12px}}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/@highlightjs/cdn-assets@11.9.0/styles/github-dark.min.css">
 <script src="https://unpkg.com/marked@12.0.2/lib/marked.umd.js"></script>
@@ -740,7 +747,7 @@ let CMP=[],CMP_RES={},CMP_PICK=false;
 const VICON={openai:'openai',anthropic:'claude-color',google:'gemini-color',meta:'meta-color',deepseek:'deepseek-color',qwen:'qwen',zhipu:'zhipu-color','z-ai':'zai-color',mistralai:'mistral-color',moonshotai:'kimi-color',moonshot:'moonshot','x-ai':'grok',xai:'grok',minimax:'minimax-color',nvidia:'nvidia',groq:'groq',perplexity:'perplexity-color',cohere:'cohere',microsoft:'microsoft',amazon:'amazon',ai21:'ai21',thudm:'thudm',featherless:'featherless',inception:'inception',liquid:'liquid',databricks:'databricks',reka:'reka',tngtech:'tngtech',baidu:'wenxin-color',bytedance:'doubao-color',tencent:'hunyuan-color',stepfun:'stepfun-color',baichuan:'baichuan-color',internlm:'internlm-color',yi:'yi-color',openrouter:'openrouter',together:'together',cerebras:'cerebras-color',sambanova:'sambanova-color',fireworks:'fireworks',allenai:'allenai',arcee:'arcee',gryphe:'gryphe',undi95:'undi95',sao10k:'sao10k'};
 function iconOf(id){const p=id.split('/')[0];return VICON[p]?ICON+VICON[p]+'.svg':null}
 function setMIcon(){const el=document.getElementById('mIcon');if(!el)return;const u=iconOf(model);el.innerHTML=u?'<img src="'+u+'" alt="" style="width:18px;height:18px;border-radius:5px;vertical-align:-3px">':'<span class="fb">AI</span>';if(typeof updAttVis==='function')updAttVis()}
-const OP_VER='v20261205-1';
+const OP_VER='v20261205-3';
 function checkVer(){fetch(location.href,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/OP_VER='([^']+)'/);if(m&&m[1]!==OP_VER&&!document.getElementById('updbar')){const b=document.createElement('div');b.id='updbar';b.className='updbar';b.textContent=window.LIC_I18N.upd;b.onclick=function(){location.reload()};document.body.appendChild(b)}}).catch(()=>{})}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')checkVer()});
 setInterval(checkVer,15*60*1000);
