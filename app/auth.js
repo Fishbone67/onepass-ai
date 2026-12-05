@@ -298,6 +298,15 @@
   /* injectNav removed (user decision): no key/auth icon in the landing
      header. Sign-in lives behind the register prompt and the dashboard;
      key management is dashboard-only after sign-in. */
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { injectFreeNote(); });
-  else { injectFreeNote(); }
+  /* Free-note banner is for visitors only: signed-in users never see it
+     (user decision 2026-12-06: no login reminder after signing in). */
+  function maybeFreeNote() {
+    try { if (Local.session()) return; } catch (e) {}
+    if (window.OPAuth && typeof window.OPAuth.getSession === 'function') {
+      window.OPAuth.getSession().then(function (s) { if (!s) injectFreeNote(); })
+        .catch(function () { injectFreeNote(); });
+    } else { injectFreeNote(); }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { maybeFreeNote(); });
+  else { maybeFreeNote(); }
 })();
