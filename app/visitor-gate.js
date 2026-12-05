@@ -127,6 +127,9 @@
     wrapGlobal('send', function () { return gate(true); });
     wrapGlobal('pick', function () { return gate(false); });
     wrapGlobal('wsRun', function () { return gate(true); });
+    /* user decision: "开始使用" for visitors opens the sign-up prompt
+       (register/login page) instead of entering the workspace */
+    wrapGlobal('enterApp', function () { return gate(false); });
 
     /* count successful free-model completions via opxLog (called on success only) */
     var tries = 0;

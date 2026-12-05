@@ -295,6 +295,9 @@
       + '@media(max-width:560px){#opFreeNote{margin:8px 12px 0;font-size:12.5px;flex-wrap:wrap}#opFreeNote a{white-space:normal}}';
     document.head.appendChild(st);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { injectNav(); injectFreeNote(); });
-  else { injectNav(); injectFreeNote(); }
+  /* injectNav removed (user decision): no key/auth icon in the landing
+     header. Sign-in lives behind the register prompt and the dashboard;
+     key management is dashboard-only after sign-in. */
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { injectFreeNote(); });
+  else { injectFreeNote(); }
 })();
