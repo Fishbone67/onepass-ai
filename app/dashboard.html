@@ -58,7 +58,6 @@ input,select,textarea{font-family:inherit}
 .pill.ok{background:rgba(52,211,153,.15);color:var(--ok)}
 .pill.bad{background:rgba(248,113,113,.15);color:var(--bad)}
 .pill.warn{background:rgba(251,191,36,.15);color:var(--warn)}
-.pill.byok{background:rgba(139,92,246,.16);color:#a78bfa}
 .pill.plat{background:rgba(59,130,246,.16);color:#60a5fa}
 /* usage rows */
 .urow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:11px 2px;border-bottom:1px solid var(--line)}
@@ -215,11 +214,6 @@ footer{padding:26px 0 40px;text-align:center;font-size:12px;color:var(--gray)}
     <!-- balance -->
     <section id="sec-balance" class="hidden">
       <div class="card" style="text-align:center">
-        <div class="k muted" id="byokBalK">Your API key balance</div>
-        <div class="big" id="byokBalV">—</div>
-        <p class="note" id="byokBalNote"></p>
-      </div>
-      <div class="card" style="text-align:center">
         <div class="k muted" id="balK">Platform credits</div>
         <div class="big" id="balV">$0.00</div>
         <button class="btn btn-primary" id="btnTopup" style="margin-top:12px">Top up</button>
@@ -238,7 +232,6 @@ footer{padding:26px 0 40px;text-align:center;font-size:12px;color:var(--gray)}
         <p class="note" id="usageLegend" style="margin:0 0 10px"></p>
         <p class="note" id="usageTransparency" style="margin:-4px 0 10px;border-left:3px solid var(--purple);padding-left:10px"></p>
         <div class="filters">
-          <select id="fFeature"></select>
           <input id="fModel" placeholder="Filter by model…">
         </div>
         <div id="usageList"></div>
@@ -301,7 +294,6 @@ var T = {
     signin: 'Sign in', signup: 'Create account', welcome: 'One account for balance, usage records, assets and API keys.',
     overview: 'Overview', balance: 'Balance', usage: 'Usage', assets: 'Assets', history: 'History', keys: 'API Keys', settings: 'Settings',
     balance_k: 'Balance', month_k: 'This month', recent: 'Recent activity', bal_cur: 'Current balance', topup: 'Top up',
-    byok_k: 'Your API key balance', byok_live: 'Live balance read directly from your provider.', byok_retry: 'Not available right now — <a href="javascript:OPD.retryByok()" style="text-decoration:underline">tap to retry</a>', byok_none: 'Add your own API key in the API Keys tab and its balance will show up here.',
     trans: '<b>Full transparency:</b> every single charge is recorded — nothing is hidden, and you can verify each one anytime.',
     topup_note: 'Online payment is not connected yet — top-up opens soon.',
     txns: 'Balance changes', usage_h: 'Every call, on the record', export_csv: 'Export CSV',
@@ -312,7 +304,6 @@ var T = {
     settings_h: 'Settings', lang: 'Language', lang_s: 'Interface language',
     n1: 'Email notifications', n1_s: 'Payments and important account events',
     n2: 'Usage alerts', n2_s: 'Warn when monthly spend passes your budget', saved: 'Saved ✓',
-    feat_all: 'All features', feat_chat: 'Chat', feat_image: 'Image', feat_video: 'Video', feat_drama: 'Drama pipeline',
     no_data: 'Nothing here yet.', coming: 'Coming soon — this sign-in method is not configured yet.',
     demo_code: 'Demo mode: your code is ', magic_demo: 'Demo mode: magic link verified — you are signed in.',
     logout: 'Session ended', check_ok: 'Key works ✓', check_bad: 'Key rejected by provider', checking: 'Checking…',
@@ -325,7 +316,6 @@ var T = {
     signin: '登录', signup: '注册账号', welcome: '一个账号管理余额、消费明细、资产和 API Key。',
     overview: '总览', balance: '余额', usage: '消费明细', assets: '资产库', history: '生成历史', keys: 'API Key', settings: '设置',
     balance_k: '余额', month_k: '本月用量', recent: '最近动态', bal_cur: '当前余额', topup: '充值',
-    byok_k: '我的 API Key 余额', byok_live: '已从服务商接口实时读取。', byok_retry: '暂时取不到，<a href="javascript:OPD.retryByok()" style="text-decoration:underline">点此重试</a>', byok_none: '在「API Key」页添加你自己的 Key 后，这里会显示其余额。',
     trans: '<b>消费完全透明：</b>每一笔消费都有记录，绝无隐瞒，随时可以查证。',
     topup_note: '在线支付尚未接入——充值功能即将开放。',
     txns: '余额变动记录', usage_h: '每一笔调用，清清楚楚', export_csv: '导出 CSV',
@@ -335,7 +325,6 @@ var T = {
     keys_note: 'Key 加密后存储，界面仅显示掩码。“测活”会向服务商验证该 Key 是否可用。',
     settings_h: '设置', lang: '语言', lang_s: '界面显示语言',
     n1: '邮件通知', n1_s: '支付与重要账号事件', n2: '用量提醒', n2_s: '本月消费超过预算时提醒', saved: '已保存 ✓',
-    feat_all: '全部功能', feat_chat: '聊天', feat_image: '画图', feat_video: '视频', feat_drama: '短剧流水线',
     no_data: '还没有数据。', coming: '即将开通——该登录方式尚未配置。',
     demo_code: '', magic_demo: '演示模式：魔法链接验证通过——你已登录。',
     logout: '已退出登录', check_ok: 'Key 可用 ✓', check_bad: 'Key 被服务商拒绝', checking: '检测中…',
@@ -348,7 +337,6 @@ var T = {
     signin: 'Iniciar sesión', signup: 'Crear cuenta', welcome: 'Una cuenta para saldo, registros de uso, activos y claves API.',
     overview: 'Resumen', balance: 'Saldo', usage: 'Consumo', assets: 'Activos', history: 'Historial', keys: 'Claves API', settings: 'Ajustes',
     balance_k: 'Saldo', month_k: 'Este mes', recent: 'Actividad reciente', bal_cur: 'Saldo actual', topup: 'Recargar',
-    byok_k: 'Saldo de tu clave API', byok_live: 'Saldo leído en directo de tu proveedor.', byok_retry: 'No disponible ahora — <a href="javascript:OPD.retryByok()" style="text-decoration:underline">toca para reintentar</a>', byok_none: 'Añade tu propia clave API en la pestaña Claves API y su saldo aparecerá aquí.',
     trans: '<b>Transparencia total:</b> cada cargo queda registrado, nada se oculta y puedes verificarlo en cualquier momento.',
     topup_note: 'El pago en línea aún no está conectado — la recarga abrirá pronto.',
     txns: 'Movimientos de saldo', usage_h: 'Cada llamada, registrada', export_csv: 'Exportar CSV',
@@ -359,7 +347,6 @@ var T = {
     settings_h: 'Ajustes', lang: 'Idioma', lang_s: 'Idioma de la interfaz',
     n1: 'Notificaciones por correo', n1_s: 'Pagos y eventos importantes de la cuenta',
     n2: 'Alertas de uso', n2_s: 'Aviso cuando el gasto mensual supere tu presupuesto', saved: 'Guardado ✓',
-    feat_all: 'Todas las funciones', feat_chat: 'Chat', feat_image: 'Imagen', feat_video: 'Vídeo', feat_drama: 'Producción de dramas',
     no_data: 'Aún no hay datos.', coming: 'Próximamente — este método de acceso aún no está configurado.',
     demo_code: 'Modo demo: tu código es ', magic_demo: 'Modo demo: enlace mágico verificado — sesión iniciada.',
     logout: 'Sesión cerrada', check_ok: 'La clave funciona ✓', check_bad: 'Clave rechazada por el proveedor', checking: 'Comprobando…',
@@ -372,7 +359,6 @@ var T = {
     signin: 'Se connecter', signup: 'Créer un compte', welcome: 'Un seul compte pour le solde, les consommations, les actifs et les clés API.',
     overview: 'Aperçu', balance: 'Solde', usage: 'Consommation', assets: 'Actifs', history: 'Historique', keys: 'Clés API', settings: 'Réglages',
     balance_k: 'Solde', month_k: 'Ce mois-ci', recent: 'Activité récente', bal_cur: 'Solde actuel', topup: 'Recharger',
-    byok_k: 'Solde de votre clé API', byok_live: 'Solde lu en direct auprès du fournisseur.', byok_retry: 'Indisponible pour le moment — <a href="javascript:OPD.retryByok()" style="text-decoration:underline">touchez pour réessayer</a>', byok_none: 'Ajoutez votre clé API dans l’onglet Clés API et son solde s’affichera ici.',
     trans: '<b>Transparence totale :</b> chaque dépense est enregistrée — rien n’est caché, tout est vérifiable à tout moment.',
     topup_note: 'Le paiement en ligne n’est pas encore connecté — la recharge arrive bientôt.',
     txns: 'Mouvements de solde', usage_h: 'Chaque appel, tracé', export_csv: 'Exporter CSV',
@@ -383,7 +369,6 @@ var T = {
     settings_h: 'Réglages', lang: 'Langue', lang_s: 'Langue de l’interface',
     n1: 'Notifications par e-mail', n1_s: 'Paiements et événements importants du compte',
     n2: 'Alertes de consommation', n2_s: 'Avertissement quand les dépenses mensuelles dépassent le budget', saved: 'Enregistré ✓',
-    feat_all: 'Toutes les fonctions', feat_chat: 'Chat', feat_image: 'Image', feat_video: 'Vidéo', feat_drama: 'Chaîne de dramas',
     no_data: 'Rien pour le moment.', coming: 'Bientôt — cette méthode de connexion n’est pas encore configurée.',
     demo_code: 'Mode démo : votre code est ', magic_demo: 'Mode démo : lien magique vérifié — vous êtes connecté.',
     logout: 'Session terminée', check_ok: 'Clé valide ✓', check_bad: 'Clé refusée par le fournisseur', checking: 'Vérification…',
@@ -396,7 +381,6 @@ var T = {
     signin: 'Anmelden', signup: 'Konto erstellen', welcome: 'Ein Konto für Guthaben, Nutzungsverlauf, Assets und API-Keys.',
     overview: 'Übersicht', balance: 'Guthaben', usage: 'Verbrauch', assets: 'Assets', history: 'Verlauf', keys: 'API-Keys', settings: 'Einstellungen',
     balance_k: 'Guthaben', month_k: 'Diesen Monat', recent: 'Letzte Aktivität', bal_cur: 'Aktuelles Guthaben', topup: 'Aufladen',
-    byok_k: 'Guthaben deines API-Keys', byok_live: 'Guthaben direkt vom Anbieter abgelesen.', byok_retry: 'Gerade nicht verfügbar — <a href="javascript:OPD.retryByok()" style="text-decoration:underline">zum Wiederholen tippen</a>', byok_none: 'Füge deinen API-Key im Tab „API-Keys“ hinzu, dann erscheint hier sein Guthaben.',
     trans: '<b>Voll transparent:</b> jede Abbuchung wird erfasst — nichts bleibt verborgen, alles ist jederzeit prüfbar.',
     topup_note: 'Online-Zahlung ist noch nicht verbunden — Aufladen kommt bald.',
     txns: 'Guthabenbewegungen', usage_h: 'Jeder Aufruf, dokumentiert', export_csv: 'CSV exportieren',
@@ -407,7 +391,6 @@ var T = {
     settings_h: 'Einstellungen', lang: 'Sprache', lang_s: 'Sprache der Oberfläche',
     n1: 'E-Mail-Benachrichtigungen', n1_s: 'Zahlungen und wichtige Kontoereignisse',
     n2: 'Verbrauchswarnungen', n2_s: 'Warnung, wenn die Monatsausgaben das Budget übersteigen', saved: 'Gespeichert ✓',
-    feat_all: 'Alle Funktionen', feat_chat: 'Chat', feat_image: 'Bild', feat_video: 'Video', feat_drama: 'Drama-Pipeline',
     no_data: 'Noch keine Daten.', coming: 'Demnächst — diese Anmeldemethode ist noch nicht konfiguriert.',
     demo_code: 'Demo-Modus: Dein Code ist ', magic_demo: 'Demo-Modus: Magic-Link bestätigt — du bist angemeldet.',
     logout: 'Sitzung beendet', check_ok: 'Key funktioniert ✓', check_bad: 'Key vom Anbieter abgelehnt', checking: 'Prüfe…',
@@ -420,7 +403,6 @@ var T = {
     signin: 'ログイン', signup: 'アカウント作成', welcome: '残高・利用明細・アセット・API キーをひとつのアカウントで。',
     overview: '概要', balance: '残高', usage: '利用明細', assets: 'アセット', history: '履歴', keys: 'API キー', settings: '設定',
     balance_k: '残高', month_k: '今月', recent: '最近のアクティビティ', bal_cur: '現在の残高', topup: 'チャージ',
-    byok_k: 'API キーの残高', byok_live: 'プロバイダーから直接残高を取得しました。', byok_retry: 'ただいま取得できません — <a href="javascript:OPD.retryByok()" style="text-decoration:underline">タップして再試行</a>', byok_none: '「API キー」タブで自分のキーを追加すると、ここに残高が表示されます。',
     trans: '<b>完全透明：</b>すべての課金が記録され、隠れるものはありません。いつでも確認できます。',
     topup_note: 'オンライン決済は未接続です — チャージ機能は近日公開。',
     txns: '残高変動記録', usage_h: 'すべての呼び出しを記録', export_csv: 'CSV 書き出し',
@@ -431,7 +413,6 @@ var T = {
     settings_h: '設定', lang: '言語', lang_s: '表示言語',
     n1: 'メール通知', n1_s: '支払いと重要なアカウント通知',
     n2: '利用アラート', n2_s: '月間消費が予算を超えたら通知', saved: '保存しました ✓',
-    feat_all: 'すべての機能', feat_chat: 'チャット', feat_image: '画像', feat_video: '動画', feat_drama: 'ドラマ制作',
     no_data: 'まだデータがありません。', coming: '近日対応 — このログイン方法は未設定です。',
     demo_code: 'デモモード：あなたのコードは ', magic_demo: 'デモモード：マジックリンク検証済み — ログインしました。',
     logout: 'ログアウトしました', check_ok: 'キーは有効です ✓', check_bad: 'キーがプロバイダーに拒否されました', checking: '確認中…',
@@ -444,7 +425,6 @@ var T = {
     signin: '로그인', signup: '계정 만들기', welcome: '잔액, 사용 내역, 자산, API 키를 하나의 계정으로 관리하세요.',
     overview: '개요', balance: '잔액', usage: '사용 내역', assets: '자산', history: '기록', keys: 'API 키', settings: '설정',
     balance_k: '잔액', month_k: '이번 달', recent: '최근 활동', bal_cur: '현재 잔액', topup: '충전',
-    byok_k: '내 API 키 잔액', byok_live: '공급자에서 잔액을 직접 읽어왔습니다.', byok_retry: '지금은 가져올 수 없습니다 — <a href="javascript:OPD.retryByok()" style="text-decoration:underline">탭하여 다시 시도</a>', byok_none: '「API 키」 탭에서 자신의 키를 추가하면 여기에 잔액이 표시됩니다.',
     trans: '<b>완전한 투명성:</b> 모든 지출이 기록됩니다 — 숨기는 것 없이 언제든 확인할 수 있습니다.',
     topup_note: '온라인 결제가 아직 연결되지 않았습니다 — 충전 기능이 곧 열립니다.',
     txns: '잔액 변동 기록', usage_h: '모든 호출, 빠짐없이 기록', export_csv: 'CSV 내보내기',
@@ -455,7 +435,6 @@ var T = {
     settings_h: '설정', lang: '언어', lang_s: '인터페이스 언어',
     n1: '이메일 알림', n1_s: '결제 및 중요 계정 알림',
     n2: '사용량 알림', n2_s: '월간 소비가 예산을 초과하면 알림', saved: '저장됨 ✓',
-    feat_all: '전체 기능', feat_chat: '채팅', feat_image: '이미지', feat_video: '영상', feat_drama: '드라마 제작',
     no_data: '아직 데이터가 없습니다.', coming: '곧 개통 — 이 로그인 방식은 아직 설정되지 않았습니다.',
     demo_code: '데모 모드: 코드는 ', magic_demo: '데모 모드: 매직 링크 인증 완료 — 로그인되었습니다.',
     logout: '로그아웃되었습니다', check_ok: '키 사용 가능 ✓', check_bad: '공급자가 키를 거부했습니다', checking: '확인 중…',
@@ -468,7 +447,6 @@ var T = {
     signin: 'Entrar', signup: 'Criar conta', welcome: 'Uma conta para saldo, registros de uso, ativos e chaves de API.',
     overview: 'Visão geral', balance: 'Saldo', usage: 'Consumo', assets: 'Ativos', history: 'Histórico', keys: 'Chaves de API', settings: 'Configurações',
     balance_k: 'Saldo', month_k: 'Este mês', recent: 'Atividade recente', bal_cur: 'Saldo atual', topup: 'Recarregar',
-    byok_k: 'Saldo da sua chave de API', byok_live: 'Saldo lido diretamente do provedor.', byok_retry: 'Indisponível agora — <a href="javascript:OPD.retryByok()" style="text-decoration:underline">toque para tentar de novo</a>', byok_none: 'Adicione sua própria chave na aba Chaves de API e o saldo dela aparecerá aqui.',
     trans: '<b>Transparência total:</b> cada cobrança fica registrada — nada é escondido e tudo pode ser verificado a qualquer momento.',
     topup_note: 'O pagamento online ainda não está conectado — a recarga abre em breve.',
     txns: 'Movimentos de saldo', usage_h: 'Cada chamada, registrada', export_csv: 'Exportar CSV',
@@ -479,7 +457,6 @@ var T = {
     settings_h: 'Configurações', lang: 'Idioma', lang_s: 'Idioma da interface',
     n1: 'Notificações por e-mail', n1_s: 'Pagamentos e eventos importantes da conta',
     n2: 'Alertas de uso', n2_s: 'Aviso quando o gasto mensal passar do orçamento', saved: 'Salvo ✓',
-    feat_all: 'Todos os recursos', feat_chat: 'Chat', feat_image: 'Imagem', feat_video: 'Vídeo', feat_drama: 'Produção de dramas',
     no_data: 'Ainda não há dados.', coming: 'Em breve — este método de login ainda não está configurado.',
     demo_code: 'Modo demo: seu código é ', magic_demo: 'Modo demo: link mágico verificado — você entrou.',
     logout: 'Sessão encerrada', check_ok: 'Chave funciona ✓', check_bad: 'Chave rejeitada pelo provedor', checking: 'Verificando…',
@@ -492,7 +469,6 @@ var T = {
     signin: 'Войти', signup: 'Создать аккаунт', welcome: 'Один аккаунт для баланса, истории расходов, активов и API-ключей.',
     overview: 'Обзор', balance: 'Баланс', usage: 'Расходы', assets: 'Активы', history: 'История', keys: 'API-ключи', settings: 'Настройки',
     balance_k: 'Баланс', month_k: 'В этом месяце', recent: 'Последняя активность', bal_cur: 'Текущий баланс', topup: 'Пополнить',
-    byok_k: 'Баланс вашего API-ключа', byok_live: 'Баланс считан напрямую у провайдера.', byok_retry: 'Сейчас недоступно — <a href="javascript:OPD.retryByok()" style="text-decoration:underline">нажмите, чтобы повторить</a>', byok_none: 'Добавьте свой ключ во вкладке «API-ключи» — и его баланс появится здесь.',
     trans: '<b>Полная прозрачность:</b> каждый расход зафиксирован — ничего не скрыто, всё можно проверить в любой момент.',
     topup_note: 'Онлайн-оплата ещё не подключена — пополнение скоро откроется.',
     txns: 'Изменения баланса', usage_h: 'Каждый вызов — в записи', export_csv: 'Экспорт CSV',
@@ -503,7 +479,6 @@ var T = {
     settings_h: 'Настройки', lang: 'Язык', lang_s: 'Язык интерфейса',
     n1: 'Уведомления по e-mail', n1_s: 'Платежи и важные события аккаунта',
     n2: 'Оповещения о расходах', n2_s: 'Предупреждение, когда месячные траты превысят бюджет', saved: 'Сохранено ✓',
-    feat_all: 'Все функции', feat_chat: 'Чат', feat_image: 'Изображение', feat_video: 'Видео', feat_drama: 'Драма-конвейер',
     no_data: 'Пока нет данных.', coming: 'Скоро — этот способ входа ещё не настроен.',
     demo_code: 'Демо-режим: ваш код ', magic_demo: 'Демо-режим: магическая ссылка подтверждена — вы вошли.',
     logout: 'Сессия завершена', check_ok: 'Ключ работает ✓', check_bad: 'Ключ отклонён провайдером', checking: 'Проверка…',
@@ -516,7 +491,6 @@ var T = {
     signin: 'تسجيل الدخول', signup: 'إنشاء حساب', welcome: 'حساب واحد للرصيد وسجل الاستخدام والأصول ومفاتيح API.',
     overview: 'نظرة عامة', balance: 'الرصيد', usage: 'الاستخدام', assets: 'الأصول', history: 'السجل', keys: 'مفاتيح API', settings: 'الإعدادات',
     balance_k: 'الرصيد', month_k: 'هذا الشهر', recent: 'النشاط الأخير', bal_cur: 'الرصيد الحالي', topup: 'شحن',
-    byok_k: 'رصيد مفتاح API الخاص بك', byok_live: 'تمت قراءة الرصيد مباشرة من المزوّد.', byok_retry: 'غير متاح الآن — <a href="javascript:OPD.retryByok()" style="text-decoration:underline">انقر لإعادة المحاولة</a>', byok_none: 'أضف مفتاحك في تبويب «مفاتيح API» وسيظهر رصيده هنا.',
     trans: '<b>شفافية كاملة:</b> كل عملية خصم مسجلة — لا شيء مخفي، ويمكنك التحقق في أي وقت.',
     topup_note: 'الدفع الإلكتروني غير متصل بعد — الشحن قادم قريبًا.',
     txns: 'تغييرات الرصيد', usage_h: 'كل استدعاء، مسجّل', export_csv: 'تصدير CSV',
@@ -527,7 +501,6 @@ var T = {
     settings_h: 'الإعدادات', lang: 'اللغة', lang_s: 'لغة الواجهة',
     n1: 'إشعارات البريد', n1_s: 'المدفوعات والأحداث المهمة للحساب',
     n2: 'تنبيهات الاستخدام', n2_s: 'تنبيه عند تجاوز المصروف الشهري للميزانية', saved: 'تم الحفظ ✓',
-    feat_all: 'كل الوظائف', feat_chat: 'دردشة', feat_image: 'صورة', feat_video: 'فيديو', feat_drama: 'إنتاج الدراما',
     no_data: 'لا توجد بيانات بعد.', coming: 'قريبًا — طريقة الدخول هذه غير مهيأة بعد.',
     demo_code: 'الوضع التجريبي: رمزك هو ', magic_demo: 'الوضع التجريبي: تم التحقق من الرابط السحري — تم تسجيل دخولك.',
     logout: 'انتهت الجلسة', check_ok: 'المفتاح يعمل ✓', check_bad: 'رفض المزوّد المفتاح', checking: 'جارٍ الفحص…',
@@ -586,13 +559,10 @@ function applyI18n() {
   $('hTxns').textContent = t('txns'); $('hUsage').textContent = t('usage_h');
   $('btnCsv').textContent = t('export_csv'); $('usageLegend').innerHTML = t('legend');
   $('usageTransparency').innerHTML = t('trans');
-  $('byokBalK').textContent = t('byok_k');
   $('hAssets').textContent = t('assets_h'); $('assetsNote').textContent = t('assets_note');
   $('hJobs').textContent = t('jobs_h'); $('hKeys').textContent = t('keys_h'); $('keysNote').textContent = t('keys_note');
   $('hSettings').textContent = t('settings_h');
   $('sN1').textContent = t('n1'); $('sN1S').textContent = t('n1_s');
-  var ff = $('fFeature');
-  ff.innerHTML = '<option value="all">' + t('feat_all') + '</option><option value="chat">' + t('feat_chat') + '</option><option value="image">' + t('feat_image') + '</option><option value="video">' + t('feat_video') + '</option><option value="drama">' + t('feat_drama') + '</option>';
   $('footMode').textContent = SB ? 'Supabase connected' : (lang === 'zh' ? '演示模式 · 数据存于本机' : 'Demo mode · data stays on this device');
 }
 
@@ -750,7 +720,6 @@ function renderOverview() {
 }
 function renderBalance() {
   $('balV').textContent = money(D.balance_cents);
-  renderByokBalance();
   var icon = { topup: '＋', usage: '−', refund: '↺', adjust: '＝' };
   $('txnList').innerHTML = D.txns.length ? D.txns.map(function (x) {
     var pos = x.kind === 'topup' || x.kind === 'refund';
@@ -759,33 +728,22 @@ function renderBalance() {
       + '<span class="lr" style="color:' + (pos ? 'var(--ok)' : 'var(--ink)') + '">' + (pos ? '+' : '−') + money(Math.abs(x.amt)) + '</span></div>';
   }).join('') : '<div class="empty">' + t('no_data') + '</div>';
 }
-/* BYOK balance: read live from the provider when the plain key is on hand
-   (kept only on this device, per user); otherwise offer a retry. */
-var byokSeq = 0;
-function renderByokBalance() {
-  var el = $('byokBalV'), note = $('byokBalNote');
-  var k = D.keys.filter(function (x) { return x.provider === 'openrouter' && x.plain; })[0];
-  if (!k) { el.textContent = '—'; note.textContent = t('byok_none'); return; }
-  var seq = ++byokSeq;
-  el.textContent = '…';
-  note.textContent = '';
-  fetch('https://openrouter.ai/api/v1/credits', { headers: { 'Authorization': 'Bearer ' + k.plain } })
-    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-    .then(function (j) {
-      if (seq !== byokSeq) return;
-      var d = j && j.data;
-      if (!d || typeof d.total_credits !== 'number') throw 0;
-      el.textContent = '$' + (d.total_credits - (d.total_usage || 0)).toFixed(2);
-      note.textContent = t('byok_live');
-    })
-    .catch(function () {
-      if (seq !== byokSeq) return;
-      el.textContent = '—';
-      note.innerHTML = t('byok_retry');
-    });
-}
+/* Feature labels for usage rows (local map; the filter dropdown was removed) */
+var FEAT_LABELS = {
+  en: ['Chat', 'Image', 'Video', 'Drama pipeline'],
+  zh: ['聊天', '画图', '视频', '短剧流水线'],
+  ja: ['チャット', '画像', '動画', 'ドラマ制作'],
+  ko: ['채팅', '이미지', '영상', '드라마 제작'],
+  de: ['Chat', 'Bild', 'Video', 'Drama-Pipeline'],
+  fr: ['Chat', 'Image', 'Vidéo', 'Chaîne de dramas'],
+  es: ['Chat', 'Imagen', 'Vídeo', 'Producción de dramas'],
+  pt: ['Chat', 'Imagem', 'Vídeo', 'Produção de dramas'],
+  ru: ['Чат', 'Изображение', 'Видео', 'Драма-конвейер'],
+  ar: ['دردشة', 'صورة', 'فيديو', 'إنتاج الدراما']
+};
 function urowHtml(r) {
-  var feat = { chat: t('feat_chat'), image: t('feat_image'), video: t('feat_video'), drama: t('feat_drama') }[r.feature] || r.feature;
+  var L = FEAT_LABELS[lang] || FEAT_LABELS.en;
+  var feat = { chat: L[0], image: L[1], video: L[2], drama: L[3] }[r.feature] || r.feature;
   var srcPill = '<span class="pill plat">' + (lang === 'zh' ? '平台' : 'Platform') + '</span>';
   var st = r.status === 'done' ? '' : (r.status === 'running' ? '<span class="pill warn">' + t('status_run') + '</span>' : '<span class="pill bad">' + t('status_fail') + '</span>');
   return '<div class="urow"><span class="t1">' + srcPill + '<span class="mdl">' + esc(r.model) + '</span></span>'
@@ -795,9 +753,8 @@ function urowHtml(r) {
     + (r.l ? '<span>' + t('lat') + ' ' + Math.round(r.l / 100) / 10 + 's</span>' : '') + st + '</span></div>';
 }
 function filteredUsage() {
-  var ff = $('fFeature').value, q = $('fModel').value.trim().toLowerCase();
+  var q = $('fModel').value.trim().toLowerCase();
   return D.usage.filter(function (r) {
-    if (ff !== 'all' && r.feature !== ff) return false;
     if (q && (r.model || '').toLowerCase().indexOf(q) < 0) return false;
     return true;
   });
@@ -856,8 +813,7 @@ window.OPD = {
         .then(function (r) { k.status = r.ok ? 'ok' : 'bad'; k.checked = Date.now(); persist(); renderKeys(); A.toast(r.ok ? t('check_ok') : t('check_bad'), !r.ok); })
         .catch(function () { A.toast(t('check_bad'), true); });
     } else { k.status = 'ok'; k.checked = Date.now(); persist(); renderKeys(); A.toast(t('check_ok')); }
-  },
-  retryByok: function () { renderByokBalance(); }
+  }
 };
 function persist() { if (sess && sess.mode === 'demo') saveData(sess.id, D); }
 
