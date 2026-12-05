@@ -798,10 +798,12 @@ function finish(s) {
     /* keep merged usage for the session (not persisted back to avoid dupes) */
     renderApp();
   } else {
+    if (!s || !s.id) { D = seedData(); D._dbError = true; renderApp(); return; }
     sbLoad(s).then(function (d) { D = d; renderApp(); })
       .catch(function (e) {
-        A.toast('Supabase: ' + (e.message || 'load failed'), true);
-        D = seedData(); D._dbError = true; renderApp();
+        /* silent degrade: keep the dashboard usable, never block on a data-layer error */
+        try { console.warn('[dashboard] data load failed:', e && e.message); } catch (err) {}
+        D = mergeLocalUsage(seedData()); D._dbError = true; renderApp();
       });
   }
 }
