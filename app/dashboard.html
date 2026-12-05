@@ -146,8 +146,7 @@ footer{padding:26px 0 40px;text-align:center;font-size:12px;color:var(--gray)}
 
     <div class="auth-tabs" id="authTabs">
       <button class="tab on" data-at="email" id="atEmail">Email</button>
-      <button class="tab" data-at="phone" id="atPhone">Phone</button>
-      <button class="tab" data-at="social" id="atSocial">Social</button>
+      <button class="tab" data-at="phone" id="atPhone" style="display:none">Phone</button>
     </div>
 
     <!-- email panel -->
@@ -163,21 +162,18 @@ footer{padding:26px 0 40px;text-align:center;font-size:12px;color:var(--gray)}
       <button class="btn btn-primary w100" id="btnEmailGo">Sign in</button>
       <div class="orline" id="orMagic">or</div>
       <button class="btn btn-ghost w100" id="btnMagic">Send magic link (no password)</button>
+      <div class="orline" id="orSocial">or continue with</div>
+      <div class="socials" id="socialGrid"></div>
+      <p class="note" id="socialNote"></p>
     </div>
 
-    <!-- phone panel -->
+    <!-- phone panel (hidden until SMS provider configured) -->
     <div id="panelPhone" class="hidden">
       <div class="field"><label id="lPhone">Phone number (with country code)</label><input id="fPhone" type="tel" autocomplete="tel" placeholder="+86 138 0000 0000" inputmode="tel"></div>
       <button class="btn btn-primary w100" id="btnSendCode">Send code</button>
       <div class="field" id="fieldCode" style="margin-top:14px"><label id="lCode">6-digit code</label><input id="fCode" inputmode="numeric" maxlength="8" placeholder="••••••"></div>
       <button class="btn btn-primary w100 hidden" id="btnVerifyCode">Verify &amp; sign in</button>
       <p class="note" id="phoneNote"></p>
-    </div>
-
-    <!-- social panel -->
-    <div id="panelSocial" class="hidden">
-      <div class="socials" id="socialGrid"></div>
-      <p class="note" id="socialNote"></p>
     </div>
   </div>
   <p class="muted" style="text-align:center;margin-top:14px"><a href="index.html">← Back to OnePass Chat</a></p>
@@ -382,7 +378,6 @@ function applyI18n() {
   var phoneOn = A.adapter('phone_sms').on();
   $('atPhone').style.display = phoneOn ? '' : 'none';
   $('atPhone').textContent = lang === 'zh' ? '手机号' : 'Phone';
-  $('atSocial').textContent = lang === 'zh' ? '社交登录' : 'Social';
   $('lEmail').textContent = lang === 'zh' ? '邮箱' : 'Email';
   $('lPass').textContent = lang === 'zh' ? '密码' : 'Password';
   $('lName').textContent = lang === 'zh' ? '昵称' : 'Name';
@@ -390,6 +385,8 @@ function applyI18n() {
   $('lCode').textContent = lang === 'zh' ? '短信验证码' : '6-digit code';
   $('btnEmailGo').textContent = emailMode === 'in' ? t('signin') : t('signup');
   $('btnMagic').textContent = lang === 'zh' ? '发送魔法链接（免密码）' : 'Send magic link (no password)';
+  $('orMagic').textContent = lang === 'zh' ? '或' : 'or';
+  $('orSocial').textContent = lang === 'zh' ? '或使用以下方式登录' : 'or continue with';
   $('btnSendCode').textContent = lang === 'zh' ? '发送验证码' : 'Send code';
   $('btnVerifyCode').textContent = lang === 'zh' ? '验证并登录' : 'Verify & sign in';
   $('modeSignIn').textContent = t('signin');
@@ -526,13 +523,13 @@ function buildSocial() {
     b.className = on ? '' : 'dis';
     b.innerHTML = a.icon + '<span>' + esc(a.name) + '</span>';
     b.onclick = function () {
-      if (!on) { A.toast(t('coming'), true); return; }
-      A.signInOAuth(a.id).catch(function (e) { A.toast(e.message || 'error', true); });
+      if (!on) { A.toast(lang === 'zh' ? '该登录方式即将开通，请先用邮箱注册' : 'Coming soon — please use email for now', true); return; }
+      A.signInOAuth(a.id).catch(function (e) { toastAuthError(e); });
     };
     g.appendChild(b);
   });
   $('socialNote').textContent = lang === 'zh'
-    ? '配置了开发者密钥的登录方式点击即可使用；未配置的将提示“即将开通”。'
+    ? '已配置的登录方式点击即可使用；其余将提示“即将开通”。'
     : 'Methods with developer keys configured work right away; the rest show “coming soon”.';
 }
 function renderApp() {
@@ -692,9 +689,47 @@ $('authTabs').addEventListener('click', function (e) {
   var b = e.target.closest('.tab'); if (!b) return;
   document.querySelectorAll('#authTabs .tab').forEach(function (x) { x.classList.toggle('on', x === b); });
   $('panelEmail').classList.toggle('hidden', b.dataset.at !== 'email');
-  $('panelPhone').classList.toggle('hidden', b.dataset.at !== 'phone');
-  $('panelSocial').classList.toggle('hidden', b.dataset.at !== 'social');
+  if ($('panelPhone')) $('panelPhone').classList.toggle('hidden', b.dataset.at !== 'phone');
 });
+/* friendly Chinese errors + countdown for rate limits */
+function friendlyAuthError(e) {
+  var raw = String((e && e.message) || (typeof e === 'string' ? e : '') || 'error');
+  var m;
+  if (/over_email_send_rate_limit|rate limit/i.test(raw)) {
+    m = /(\d+)\s*secon/i.exec(raw);
+    var sec = m ? parseInt(m[1], 10) : 60;
+    return { countdown: sec, text: '发送太频繁，请等待 ' + sec + ' 秒后再试' };
+  }
+  if (/Database error saving new user/i.test(raw)) {
+    return { text: '注册失败：后台数据表还没建好。请按我发给你的两步操作指引完成设置后再注册' };
+  }
+  if (/Invalid login credentials/i.test(raw)) return { text: '邮箱或密码不正确' };
+  if (/already registered|already exists|User already/i.test(raw)) return { text: '这个邮箱已经注册过了，请直接登录' };
+  if (/Password should be at least/i.test(raw)) return { text: '密码至少 6 位，请重新输入' };
+  if (/invalid email|valid email/i.test(raw)) return { text: '邮箱格式不正确，请检查后重试' };
+  if (/Email not confirmed/i.test(raw)) return { text: '请先去邮箱点确认邮件（记得翻垃圾箱）' };
+  if (/Failed to fetch|NetworkError|load failed/i.test(raw)) return { text: '网络连接失败，请检查网络后重试' };
+  if (/supabase-js/i.test(raw)) return { text: '服务加载失败，请刷新页面重试' };
+  return { text: raw };
+}
+function toastAuthError(e) {
+  var f = friendlyAuthError(e);
+  if (f.countdown) {
+    var left = f.countdown;
+    var tEl = document.createElement('div');
+    tEl.className = 'op-toast op-toast-bad';
+    document.body.appendChild(tEl);
+    var tick = function () {
+      tEl.textContent = left > 0 ? '发送太频繁，请等待 ' + left + ' 秒后再试' : '可以重试了';
+      if (left > 0) { left--; setTimeout(tick, 1000); }
+      else { tEl.classList.remove('on'); setTimeout(function () { tEl.remove(); }, 400); }
+    };
+    setTimeout(function () { tEl.classList.add('on'); }, 10);
+    tick();
+    return;
+  }
+  A.toast(f.text, true);
+}
 function setMode(m) {
   emailMode = m;
   $('modeSignIn').style.opacity = m === 'in' ? '1' : '.5';
@@ -713,7 +748,7 @@ $('btnEmailGo').onclick = function () {
   if (!email || (emailMode === 'in' && !pass) || (emailMode === 'up' && pass.length < 6)) { A.toast(lang === 'zh' ? '请填写邮箱和至少 6 位密码' : 'Enter an email and a password of 6+ characters', true); return; }
   var p = emailMode === 'in' ? A.signInEmail(email, pass) : A.signUpEmail(email, pass, name);
   p.then(function (r) { afterAuth(r && r.data && r.data.session ? { id: r.data.session.user.id, ident: email, name: name || email.split('@')[0], mode: 'supabase' } : null, email); })
-    .catch(function (e) { A.toast(e.message || 'error', true); });
+    .catch(function (e) { toastAuthError(e); });
 };
 $('btnMagic').onclick = function () {
   var email = $('fEmail').value.trim();
@@ -721,7 +756,7 @@ $('btnMagic').onclick = function () {
   A.sendMagicLink(email).then(function (r) {
     if (r && r.demo) { A.toast(t('magic_demo')); afterAuth(null, email); }
     else A.toast(lang === 'zh' ? '魔法链接已发送，请查收邮箱' : 'Magic link sent — check your inbox');
-  }).catch(function (e) { A.toast(e.message || 'error', true); });
+  }).catch(function (e) { toastAuthError(e); });
 };
 $('btnSendCode').onclick = function () {
   var ph = $('fPhone').value.trim();
