@@ -590,9 +590,7 @@ function applyI18n() {
   $('hAssets').textContent = t('assets_h'); $('assetsNote').textContent = t('assets_note');
   $('hJobs').textContent = t('jobs_h'); $('hKeys').textContent = t('keys_h'); $('keysNote').textContent = t('keys_note');
   $('hSettings').textContent = t('settings_h');
-  $('sLang').textContent = t('lang'); $('sLangS').textContent = t('lang_s');
   $('sN1').textContent = t('n1'); $('sN1S').textContent = t('n1_s');
-  $('sN2').textContent = t('n2'); $('sN2S').textContent = t('n2_s');
   var ff = $('fFeature');
   ff.innerHTML = '<option value="all">' + t('feat_all') + '</option><option value="chat">' + t('feat_chat') + '</option><option value="image">' + t('feat_image') + '</option><option value="video">' + t('feat_video') + '</option><option value="drama">' + t('feat_drama') + '</option>';
   $('footMode').textContent = SB ? 'Supabase connected' : (lang === 'zh' ? '演示模式 · 数据存于本机' : 'Demo mode · data stays on this device');
