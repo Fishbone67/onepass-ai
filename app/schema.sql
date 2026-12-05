@@ -170,3 +170,13 @@ drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
+
+-- ============================================================
+-- Grants: required! Without these the API returns
+-- "permission denied for table ..." (42501) for every query.
+-- Safe to re-run. RLS policies above still restrict rows.
+-- ============================================================
+grant select, insert, update, delete on all tables in schema public to anon, authenticated;
+grant usage, select on all sequences in schema public to anon, authenticated;
+alter default privileges in schema public
+  grant select, insert, update, delete on tables to anon, authenticated;
