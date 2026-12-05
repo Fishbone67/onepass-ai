@@ -483,6 +483,9 @@ html.dark .tr-out{background:#12121a}
   .sb-tab{flex:1;border:none;background:transparent;color:var(--gray);font-family:inherit;font-weight:700;font-size:12.5px;padding:8px 4px;border-radius:10px;cursor:pointer}
   .sb-tab.on{background:linear-gradient(135deg,rgba(139,92,246,.18),rgba(34,211,238,.10));color:var(--purple)}
   .sb-panel{flex-direction:column;flex:1;min-height:0;overflow:hidden}
+  .side-panel .mitem{flex-wrap:wrap}
+  .side-panel .mitem .mi{flex-basis:100%}
+  #app .ws-tabs{display:none}
 }
 /* CREATE STUDIO */
 .galaxy-hero{display:flex;justify-content:center;margin:0 auto 8px}
@@ -823,7 +826,7 @@ let CMP=[],CMP_RES={},CMP_PICK=false;
 const VICON={openai:'openai',anthropic:'claude-color',google:'gemini-color',meta:'meta-color','meta-llama':'meta-color','rekaai':'reka',deepseek:'deepseek-color',qwen:'qwen-color',zhipu:'zhipu-color','z-ai':'zai-color',mistralai:'mistral-color',moonshotai:'kimi-color',moonshot:'moonshot','x-ai':'grok',xai:'grok',minimax:'minimax-color',nvidia:'nvidia',groq:'groq',perplexity:'perplexity-color',cohere:'cohere',microsoft:'microsoft',amazon:'amazon',ai21:'ai21',thudm:'thudm',featherless:'featherless',inception:'inception',liquid:'liquid',databricks:'databricks',reka:'reka',tngtech:'tngtech',baidu:'wenxin-color',bytedance:'doubao-color',tencent:'hunyuan-color',stepfun:'stepfun-color',baichuan:'baichuan-color',internlm:'internlm-color',yi:'yi-color',openrouter:'openrouter',together:'together',cerebras:'cerebras-color',sambanova:'sambanova-color',fireworks:'fireworks',allenai:'allenai',arcee:'arcee',gryphe:'gryphe',undi95:'undi95',sao10k:'sao10k'};
 function iconOf(id){const p=id.split('/')[0].replace(/^~/,'');const v=VICON[p]||(window.MODEL_ICONS||{})[p];return v?ICON+v+'.svg':null}
 function setMIcon(){const el=document.getElementById('mIcon');if(!el)return;const u=iconOf(model);el.innerHTML=u?'<img src="'+u+'" alt="" style="width:18px;height:18px;border-radius:5px;vertical-align:-3px">':'<span class="fb">AI</span>';if(typeof updAttVis==='function')updAttVis()}
-const OP_VER='v20261206-29';
+const OP_VER='v20261206-30';
 function checkVer(){fetch(location.href,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/OP_VER='([^']+)'/);if(m&&m[1]!==OP_VER&&!document.getElementById('updbar')){const b=document.createElement('div');b.id='updbar';b.className='updbar';b.textContent=window.LIC_I18N.upd;b.onclick=function(){location.reload()};document.body.appendChild(b)}}).catch(()=>{})}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')checkVer()});
 setInterval(checkVer,15*60*1000);
@@ -1189,7 +1192,7 @@ function curAgent(){var id=curAgentId();if(!id)return null;return allAgents().fi
 function openAgents(){document.getElementById('ov5').style.display='block';document.getElementById('m5').style.display='flex';renderAgents()}
 function closeAgents(){document.getElementById('ov5').style.display='none';document.getElementById('m5').style.display='none'}
 function renderAgents(){var cur=curAgentId();var box=document.getElementById('alist');box.innerHTML=allAgents().map(a=>'<div class="mitem" onclick="useAgent(\''+a.id+'\')"><div class="mi"><b>'+(a.emoji||'🤖')+' '+escH(a.name)+(cur===a.id?' <span class="tag info">Active</span>':'')+'</b><small>'+escH(a.desc||'')+'</small></div>'+(a._user?'<span class="tag info" onclick="event.stopPropagation();delAgent(\''+a.id+'\')">🗑</span>':'')+'</div>').join('');var sb=document.getElementById('sbAlist');if(sb)sb.innerHTML=box.innerHTML}
-function useAgent(id){if(id)localStorage.setItem('op_agent',id);else localStorage.removeItem('op_agent');updAgentBtn();renderAgents();closeAgents()}
+function useAgent(id){if(id)localStorage.setItem('op_agent',id);else localStorage.removeItem('op_agent');updAgentBtn();renderAgents();closeAgents();sbClose()}
 function delAgent(id){var arr=userAgents().filter(a=>a.id!==id);localStorage.setItem('op_agents_user',JSON.stringify(arr));if(curAgentId()===id){localStorage.removeItem('op_agent');updAgentBtn()}renderAgents()}
 function agentForm(){var n=prompt('Agent name:');if(!n||!n.trim())return;var d=prompt('Describe this agent (shown in the list):')||'';var s=prompt('System prompt — how should this agent behave?');if(!s||!s.trim())return;var arr=userAgents();arr.push({id:'u'+Date.now(),name:n.trim().slice(0,30),emoji:'🤖',desc:d.trim().slice(0,60),sys:s.trim().slice(0,2000),_user:true});localStorage.setItem('op_agents_user',JSON.stringify(arr));renderAgents()}
 function updAgentBtn(){var b=document.getElementById('agentBtn');if(!b)return;var a=curAgent();b.style.color=a?'var(--purple)':'';b.title=a?('Agent: '+a.name):'Agents'}
