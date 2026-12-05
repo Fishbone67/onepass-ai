@@ -14,8 +14,8 @@ window.OP_AUTH_CONFIG = {
 
   /* --- Supabase (free tier is enough) --- */
   supabase: {
-    url: '',        /* e.g. 'https://xxxxxxxx.supabase.co' */
-    anonKey: ''     /* Project Settings -> API -> anon public key */
+    url: 'https://omdhokzimsgthmyfruek.supabase.co',
+    anonKey: 'sb_publishable_6tqfGXP0fPWs-tlLfTGzwQ_1_ARDWBy'  /* publishable key — safe to expose, RLS enforced */
   },
 
   /* --- OAuth providers (keys configured in the Supabase dashboard,
