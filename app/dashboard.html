@@ -762,7 +762,7 @@ function setMode(m) {
 }
 $('modeSignIn').onclick = function () { setMode('in'); };
 $('modeSignUp').onclick = function () { setMode('up'); };
-setMode('in');
+setMode(location.hash === '#signup' ? 'up' : 'in');
 
 $('btnEmailGo').onclick = function () {
   var email = $('fEmail').value.trim(), pass = $('fPass').value, name = $('fName').value.trim();
