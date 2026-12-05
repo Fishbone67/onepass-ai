@@ -768,7 +768,7 @@ let CMP=[],CMP_RES={},CMP_PICK=false;
 const VICON={openai:'openai',anthropic:'claude-color',google:'gemini-color',meta:'meta-color','meta-llama':'meta-color','rekaai':'reka',deepseek:'deepseek-color',qwen:'qwen-color',zhipu:'zhipu-color','z-ai':'zai-color',mistralai:'mistral-color',moonshotai:'kimi-color',moonshot:'moonshot','x-ai':'grok',xai:'grok',minimax:'minimax-color',nvidia:'nvidia',groq:'groq',perplexity:'perplexity-color',cohere:'cohere',microsoft:'microsoft',amazon:'amazon',ai21:'ai21',thudm:'thudm',featherless:'featherless',inception:'inception',liquid:'liquid',databricks:'databricks',reka:'reka',tngtech:'tngtech',baidu:'wenxin-color',bytedance:'doubao-color',tencent:'hunyuan-color',stepfun:'stepfun-color',baichuan:'baichuan-color',internlm:'internlm-color',yi:'yi-color',openrouter:'openrouter',together:'together',cerebras:'cerebras-color',sambanova:'sambanova-color',fireworks:'fireworks',allenai:'allenai',arcee:'arcee',gryphe:'gryphe',undi95:'undi95',sao10k:'sao10k'};
 function iconOf(id){const p=id.split('/')[0].replace(/^~/,'');const v=VICON[p]||(window.MODEL_ICONS||{})[p];return v?ICON+v+'.svg':null}
 function setMIcon(){const el=document.getElementById('mIcon');if(!el)return;const u=iconOf(model);el.innerHTML=u?'<img src="'+u+'" alt="" style="width:18px;height:18px;border-radius:5px;vertical-align:-3px">':'<span class="fb">AI</span>';if(typeof updAttVis==='function')updAttVis()}
-const OP_VER='v20261206-25';
+const OP_VER='v20261206-26';
 function checkVer(){fetch(location.href,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/OP_VER='([^']+)'/);if(m&&m[1]!==OP_VER&&!document.getElementById('updbar')){const b=document.createElement('div');b.id='updbar';b.className='updbar';b.textContent=window.LIC_I18N.upd;b.onclick=function(){location.reload()};document.body.appendChild(b)}}).catch(()=>{})}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')checkVer()});
 setInterval(checkVer,15*60*1000);
@@ -1010,6 +1010,30 @@ function checkKey(){var st=document.getElementById('nkSt');if(!st)return;var k=l
 /* ---- attach menu ---- */
 function toggleAtt(){var m=document.getElementById('attMenu');if(m)m.classList.toggle('open')}
 function closeAtt(){var m=document.getElementById('attMenu');if(m)m.classList.remove('open')}
+/* ---- plugins: web search + URL reader ---- */
+function plugSetInput(txt){var inp=document.getElementById('input');inp.value=txt;inp.focus();if(typeof autoGrow==='function')autoGrow();if(typeof updSend==='function')updSend();closeAtt()}
+async function opSearch(q){
+  var custom=localStorage.getItem('op_search_url');
+  if(custom){try{var rc=await fetch(custom+encodeURIComponent(q));return (await rc.text()).slice(0,4000)}catch(e){}}
+  try{
+    var r=await fetch('https://api.duckduckgo.com/?q='+encodeURIComponent(q)+'&format=json&no_html=1');
+    var j=await r.json();var out=[];
+    if(j.AbstractText)out.push(j.AbstractText+(j.AbstractURL?' ('+j.AbstractURL+')':''));
+    (j.RelatedTopics||[]).slice(0,6).forEach(function(t){if(t.Text)out.push(t.Text+(t.FirstURL?' ('+t.FirstURL+')':''))});
+    return out.join('\n');
+  }catch(e){return ''}
+}
+async function plugSearch(){var q=prompt('Search the web for:');if(!q||!q.trim())return;closeAtt();
+  var inp=document.getElementById('input');inp.value='🔎 Searching the web…';inp.disabled=true;
+  var res=await opSearch(q.trim());inp.disabled=false;
+  if(!res){plugSetInput('');alert('No results from the built-in search. You can set a custom search endpoint in Settings → search endpoint (localStorage key: op_search_url).');return}
+  plugSetInput('Web results for "'+q.trim()+'":\n\n'+res+'\n\nMy question: ')}
+async function plugRead(){var u=prompt('Page URL to read:');if(!u||!u.trim())return;closeAtt();u=u.trim();if(!/^https?:\/\//i.test(u))u='https://'+u;
+  var inp=document.getElementById('input');inp.value='⏳ Reading page…';inp.disabled=true;
+  var txt='';try{var r=await fetch('https://r.jina.ai/'+u);txt=await r.text()}catch(e){}
+  inp.disabled=false;
+  if(!txt){plugSetInput('');alert('Could not read that page. Some sites block readers — try another URL.');return}
+  plugSetInput('Content of '+u+':\n\n'+txt.slice(0,8000)+'\n\nMy question: ')}
 function pickFiles(){document.getElementById('fileIn').click();closeAtt()}
 function pickCam(){document.getElementById('camIn').click();closeAtt()}
 function pickGal(){document.getElementById('galIn').click();closeAtt()}
@@ -1028,7 +1052,7 @@ function pvDl(){var b=new Blob([PV_SRC],{type:'text/html'});var a=document.creat
 function initChatUI(){
   var T=window.LIC_I18N;
   var am=document.getElementById('attMenu');
-  if(am)am.innerHTML='<button id="camBtn" onclick="pickCam()">'+svgI('camera',17)+'<span>'+escH(T.camera)+'</span></button><button id="galBtn" onclick="pickGal()">'+svgI('image',17)+'<span>'+escH(T.photos)+'</span></button><button id="filBtn" onclick="pickFiles()">'+svgI('file',17)+'<span>'+escH(T.files)+'</span></button>';
+  if(am)am.innerHTML='<button id="camBtn" onclick="pickCam()">'+svgI('camera',17)+'<span>'+escH(T.camera)+'</span></button><button id="galBtn" onclick="pickGal()">'+svgI('image',17)+'<span>'+escH(T.photos)+'</span></button><button id="filBtn" onclick="pickFiles()">'+svgI('file',17)+'<span>'+escH(T.files)+'</span></button><button id="webBtn" onclick="plugSearch()">🌐<span>Search web</span></button><button id="urlBtn" onclick="plugRead()">🔗<span>Read URL</span></button>';
   var bb=document.getElementById('backbtm');
   if(bb){bb.innerHTML=svgI('send',14)+'<span>'+escH(T.backbtm)+'</span>';bb.addEventListener('click',function(){NEARBTM=true;var c=document.getElementById('chat');c.scrollTop=c.scrollHeight;bb.classList.remove('show')})}
   var pv=document.getElementById('pvBar');
