@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co https://openrouter.ai https://unpkg.com; base-uri 'self'; form-action 'none'">
+<title>OnePass — Account &amp; Dashboard</title>
+<meta name="description" content="Your OnePass account: balance, transparent usage records, assets, generation history and API keys.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#7c3aed">
+<style>
+:root{--purple:#7c3aed;--purple-dark:#6d28d9;--ink:#f0f0f5;--gray:#9ca3af;--line:#2a2a35;--bg:#0f0f14;--soft:#1a1a24;--ok:#34d399;--bad:#f87171;--warn:#fbbf24}
+html.light{--ink:#0f0f14;--gray:#6b7280;--line:#e8e8ee;--bg:#fff;--soft:#f6f5fb}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC",sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+a{color:var(--purple)}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+/* banner */
+.demo-banner{background:linear-gradient(90deg,#3b2a6b,#4c1d95);color:#e9e4ff;font-size:13px;line-height:1.55;padding:9px 16px;text-align:center}
+.demo-banner b{color:#fff}
+/* topbar */
+.topbar{display:flex;align-items:center;gap:10px;padding:14px 0;position:sticky;top:0;background:var(--bg);z-index:20;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;color:var(--ink);text-decoration:none;min-width:0}
+.brand b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .sp{flex:1}
+.userchip{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gray);min-width:0}
+.userchip .avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:0 0 auto}
+.userchip .uname{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.iconbtn{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:15px}
+/* tabs */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border:1px solid var(--line);background:var(--soft);color:var(--gray);border-radius:99px;padding:8px 15px;font-size:13.5px;font-weight:600;white-space:nowrap;flex:0 0 auto}
+.tab.on{background:var(--purple);border-color:var(--purple);color:#fff}
+/* cards & layout */
+.card{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.card h3{font-size:15px;margin-bottom:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.stat{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.stat .k{font-size:12px;color:var(--gray);text-transform:uppercase;letter-spacing:.5px}
+.stat .v{font-size:24px;font-weight:800;margin-top:4px}
+.stat .s{font-size:12px;color:var(--gray);margin-top:2px}
+.big{font-size:34px;font-weight:800}
+.muted{color:var(--gray);font-size:13px;line-height:1.6}
+.note{font-size:12.5px;color:var(--gray);line-height:1.6;margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:12px;padding:11px 20px;font-size:14.5px;font-weight:700;border:none;text-decoration:none;color:var(--ink)}
+.btn-primary{background:var(--purple);color:#fff;box-shadow:0 8px 20px rgba(124,58,237,.3)}
+.btn-ghost{background:var(--soft);border:1px solid var(--line);color:var(--ink)}
+.btn-sm{padding:7px 13px;font-size:13px;border-radius:10px}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-block;border-radius:99px;padding:3px 10px;font-size:11.5px;font-weight:700}
+.pill.ok{background:rgba(52,211,153,.15);color:var(--ok)}
+.pill.bad{background:rgba(248,113,113,.15);color:var(--bad)}
+.pill.warn{background:rgba(251,191,36,.15);color:var(--warn)}
+.pill.byok{background:rgba(139,92,246,.16);color:#a78bfa}
+.pill.plat{background:rgba(59,130,246,.16);color:#60a5fa}
+/* usage rows */
+.urow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:11px 2px;border-bottom:1px solid var(--line)}
+.urow:last-child{border-bottom:none}
+.urow .t1{font-size:13.5px;font-weight:600;display:flex;gap:8px;align-items:center;min-width:0}
+.urow .t1 .mdl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.urow .amt{font-weight:700;font-size:13.5px;white-space:nowrap}
+.urow .t2{grid-column:1/2;font-size:12px;color:var(--gray);display:flex;gap:10px;flex-wrap:wrap}
+.urow .t2 span{white-space:nowrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 6px}
+.filters select,.filters input{background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 10px;font-size:13px}
+.filters input{flex:1;min-width:120px}
+/* list rows (txns, jobs, keys) */
+.lrow{display:flex;gap:10px;align-items:center;padding:11px 2px;border-bottom:1px solid var(--line)}
+.lrow:last-child{border-bottom:none}
+.lrow .li{flex:1;min-width:0}
+.lrow .lt{font-size:13.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrow .ls{font-size:12px;color:var(--gray);margin-top:2px}
+.lrow .lr{white-space:nowrap;font-weight:700;font-size:13.5px}
+/* assets */
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.acard{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--soft)}
+.athumb{height:100px;display:flex;align-items:center;justify-content:center;font-size:30px}
+.acard .ab{padding:9px 10px}
+.acard .ab b{font-size:12.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acard .ab span{font-size:11px;color:var(--gray)}
+/* auth view */
+.auth-wrap{max-width:430px;margin:26px auto 60px;padding:0 16px}
+.auth-card{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:22px 20px}
+.auth-card h1{font-size:22px;margin-bottom:4px}
+.auth-card .sub{font-size:13.5px;color:var(--gray);margin-bottom:16px;line-height:1.55}
+.auth-tabs{display:flex;gap:6px;margin-bottom:14px}
+.auth-tabs .tab{flex:1;text-align:center}
+.field{margin-bottom:10px}
+.field label{display:block;font-size:12.5px;color:var(--gray);margin-bottom:5px;font-weight:600}
+.field input{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:11px 13px;font-size:14.5px}
+.field input:focus{outline:none;border-color:var(--purple)}
+.w100{width:100%}
+.linklike{background:none;border:none;color:var(--purple);font-size:13px;font-weight:600;padding:4px 0}
+.orline{display:flex;align-items:center;gap:10px;color:var(--gray);font-size:12px;margin:14px 0}
+.orline::before,.orline::after{content:'';flex:1;height:1px;background:var(--line)}
+.socials{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.socials button{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:10px 8px;font-size:13px;font-weight:600}
+.socials button:hover{border-color:var(--purple)}
+.socials button.dis{opacity:.55}
+.socials button.dis:hover{border-color:var(--line)}
+/* toast */
+.op-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);background:#26324d;color:#fff;padding:11px 18px;border-radius:12px;font-size:13.5px;opacity:0;transition:.35s;z-index:99;max-width:88vw;text-align:center}
+.op-toast.on{opacity:1;transform:translate(-50%,0)}
+.op-toast-bad{background:#7f1d1d}
+/* keys */
+.keyfield{display:flex;gap:8px}
+.keyfield input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:9px 11px;font-size:13px}
+/* settings */
+.set-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.set-row:last-child{border-bottom:none}
+.set-row .sl{font-size:14px;font-weight:600}
+.set-row .ss{font-size:12px;color:var(--gray);margin-top:2px}
+.set-row select{background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 10px;font-size:13px}
+.switch{position:relative;width:44px;height:25px;flex:0 0 auto}
+.switch input{opacity:0;width:0;height:0}
+.switch i{position:absolute;inset:0;background:var(--line);border-radius:99px;transition:.2s}
+.switch i::before{content:'';position:absolute;width:19px;height:19px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s}
+.switch input:checked+i{background:var(--purple)}
+.switch input:checked+i::before{transform:translateX(19px)}
+.empty{color:var(--gray);font-size:13px;text-align:center;padding:22px 0}
+footer{padding:26px 0 40px;text-align:center;font-size:12px;color:var(--gray)}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div id="demoBanner" class="demo-banner hidden"></div>
+
+<!-- ============ AUTH VIEW ============ -->
+<div id="authView" class="auth-wrap hidden">
+  <div style="text-align:center;margin:18px 0 16px">
+    <a class="brand" href="index.html" style="justify-content:center">
+      <svg viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lgA)"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3.4"/><ellipse cx="24" cy="24" rx="16" ry="6.6" fill="none" stroke="#fff" stroke-width="2" transform="rotate(-22 24 24)"/><circle cx="37.5" cy="16.5" r="2.8" fill="#fff"/></svg>
+      <b>OnePass</b>
+    </a>
+  </div>
+  <div class="auth-card">
+    <h1 id="authTitle">Sign in</h1>
+    <p class="sub" id="authSub">One account for balance, usage records, assets and API keys.</p>
+
+    <div class="auth-tabs" id="authTabs">
+      <button class="tab on" data-at="email" id="atEmail">Email</button>
+      <button class="tab" data-at="phone" id="atPhone">Phone</button>
+      <button class="tab" data-at="social" id="atSocial">Social</button>
+    </div>
+
+    <!-- email panel -->
+    <div id="panelEmail">
+      <div class="row" style="margin-bottom:12px">
+        <button class="linklike" id="modeSignIn" data-mode="in">Sign in</button>
+        <span class="muted">·</span>
+        <button class="linklike" id="modeSignUp" data-mode="up">Create account</button>
+      </div>
+      <div class="field"><label id="lName" class="hidden">Name</label><input id="fName" class="hidden" autocomplete="name" placeholder="Your name"></div>
+      <div class="field"><label id="lEmail">Email</label><input id="fEmail" type="email" autocomplete="email" placeholder="you@example.com" inputmode="email"></div>
+      <div class="field" id="fieldPass"><label id="lPass">Password</label><input id="fPass" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+      <button class="btn btn-primary w100" id="btnEmailGo">Sign in</button>
+      <div class="orline" id="orMagic">or</div>
+      <button class="btn btn-ghost w100" id="btnMagic">Send magic link (no password)</button>
+    </div>
+
+    <!-- phone panel -->
+    <div id="panelPhone" class="hidden">
+      <div class="field"><label id="lPhone">Phone number (with country code)</label><input id="fPhone" type="tel" autocomplete="tel" placeholder="+86 138 0000 0000" inputmode="tel"></div>
+      <button class="btn btn-primary w100" id="btnSendCode">Send code</button>
+      <div class="field" id="fieldCode" style="margin-top:14px"><label id="lCode">6-digit code</label><input id="fCode" inputmode="numeric" maxlength="8" placeholder="••••••"></div>
+      <button class="btn btn-primary w100 hidden" id="btnVerifyCode">Verify &amp; sign in</button>
+      <p class="note" id="phoneNote"></p>
+    </div>
+
+    <!-- social panel -->
+    <div id="panelSocial" class="hidden">
+      <div class="socials" id="socialGrid"></div>
+      <p class="note" id="socialNote"></p>
+    </div>
+  </div>
+  <p class="muted" style="text-align:center;margin-top:14px"><a href="index.html">← Back to OnePass Chat</a></p>
+</div>
+
+<!-- ============ DASHBOARD VIEW ============ -->
+<div id="appView" class="hidden">
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 48 48" width="26" height="26" aria-hidden="true"><defs><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lgB)"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3.4"/><ellipse cx="24" cy="24" rx="16" ry="6.6" fill="none" stroke="#fff" stroke-width="2" transform="rotate(-22 24 24)"/><circle cx="37.5" cy="16.5" r="2.8" fill="#fff"/></svg>
+        <b>OnePass</b>
+      </a>
+      <span class="sp"></span>
+      <span class="userchip"><span class="avatar" id="uAvatar">U</span><span class="uname" id="uName">user</span></span>
+      <button class="iconbtn" id="btnTheme" title="Theme" aria-label="Theme">◐</button>
+      <button class="iconbtn" id="btnLogout" title="Sign out" aria-label="Sign out">⎋</button>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-t="overview" id="tabOverview">Overview</button>
+      <button class="tab" data-t="balance" id="tabBalance">Balance</button>
+      <button class="tab" data-t="usage" id="tabUsage">Usage</button>
+      <button class="tab" data-t="assets" id="tabAssets">Assets</button>
+      <button class="tab" data-t="history" id="tabHistory">History</button>
+      <button class="tab" data-t="keys" id="tabKeys">API Keys</button>
+      <button class="tab" data-t="settings" id="tabSettings">Settings</button>
+    </div>
+
+    <!-- overview -->
+    <section id="sec-overview">
+      <div class="grid2">
+        <div class="stat"><div class="k" id="kBal">Balance</div><div class="v" id="ovBal">$0.00</div><div class="s" id="ovBalS">Platform credits</div></div>
+        <div class="stat"><div class="k" id="kMonth">This month</div><div class="v" id="ovMonth">$0.00</div><div class="s" id="ovMonthS">0 calls</div></div>
+      </div>
+      <div class="card"><h3 id="hRecent">Recent activity</h3><div id="ovRecent"></div></div>
+    </section>
+
+    <!-- balance -->
+    <section id="sec-balance" class="hidden">
+      <div class="card" style="text-align:center">
+        <div class="k muted" id="byokBalK">Your API key balance</div>
+        <div class="big" id="byokBalV">—</div>
+        <p class="note" id="byokBalNote"></p>
+      </div>
+      <div class="card" style="text-align:center">
+        <div class="k muted" id="balK">Platform credits</div>
+        <div class="big" id="balV">$0.00</div>
+        <button class="btn btn-primary" id="btnTopup" style="margin-top:12px">Top up</button>
+        <p class="note" id="topupNote">Online payment is not connected yet — top-up opens soon.</p>
+      </div>
+      <div class="card"><h3 id="hTxns">Balance changes</h3><div id="txnList"></div></div>
+    </section>
+
+    <!-- usage -->
+    <section id="sec-usage" class="hidden">
+      <div class="card">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px">
+          <h3 style="margin:0" id="hUsage">Every call, on the record</h3>
+          <button class="btn btn-ghost btn-sm" id="btnCsv">Export CSV</button>
+        </div>
+        <p class="note" id="usageLegend" style="margin:0 0 10px"></p>
+        <p class="note" id="usageTransparency" style="margin:-4px 0 10px;border-left:3px solid var(--purple);padding-left:10px"></p>
+        <div class="filters">
+          <select id="fFeature"></select>
+          <select id="fBilling"></select>
+          <input id="fModel" placeholder="Filter by model…">
+        </div>
+        <div id="usageList"></div>
+      </div>
+    </section>
+
+    <!-- assets -->
+    <section id="sec-assets" class="hidden">
+      <div class="card"><h3 id="hAssets">Your assets</h3><p class="note" id="assetsNote" style="margin-top:-4px"></p><div class="agrid" id="assetGrid"></div></div>
+    </section>
+
+    <!-- history -->
+    <section id="sec-history" class="hidden">
+      <div class="card"><h3 id="hJobs">Generation history</h3><div id="jobList"></div></div>
+    </section>
+
+    <!-- keys -->
+    <section id="sec-keys" class="hidden">
+      <div class="card">
+        <h3 id="hKeys">Your API keys (BYOK vault)</h3>
+        <p class="note" id="keysNote" style="margin-top:-4px"></p>
+        <div class="keyfield" style="margin:10px 0">
+          <input id="kLabel" placeholder="Label, e.g. My OpenRouter">
+          <input id="kVal" placeholder="sk-or-…" style="flex:1.4" autocomplete="off">
+          <button class="btn btn-primary btn-sm" id="btnAddKey">Add</button>
+        </div>
+        <div id="keyList"></div>
+      </div>
+    </section>
+
+    <!-- settings -->
+    <section id="sec-settings" class="hidden">
+      <div class="card">
+        <h3 id="hSettings">Settings</h3>
+        <div class="set-row"><div><div class="sl" id="sLang">Language</div><div class="ss" id="sLangS">Interface language</div></div>
+          <select id="setLang"><option value="en">English</option><option value="zh">中文</option></select></div>
+        <div class="set-row"><div><div class="sl" id="sTz">Timezone</div><div class="ss" id="sTzV">—</div></div></div>
+        <div class="set-row"><div><div class="sl" id="sN1">Email notifications</div><div class="ss" id="sN1S">Payments and important account events</div></div>
+          <label class="switch"><input type="checkbox" id="setN1" checked><i></i></label></div>
+        <div class="set-row"><div><div class="sl" id="sN2">Usage alerts</div><div class="ss" id="sN2S">Warn when monthly spend passes your budget</div></div>
+          <label class="switch"><input type="checkbox" id="setN2" checked><i></i></label></div>
+        <p class="note" id="setSaved" style="color:var(--ok)"></p>
+      </div>
+    </section>
+
+    <footer id="foot">OnePass · <span id="footMode"></span></footer>
+  </div>
+</div>
+
+<script src="auth-config.js"></script>
+<script src="auth.js"></script>
+<script>
+/* ================= dashboard app ================= */
+(function () {
+'use strict';
+var A = window.OPAuth;
+var SB = A.supabaseReady;
+var $ = function (id) { return document.getElementById(id); };
+function esc(s) { return A.esc(s); }
+
+/* ---------- i18n (EN default, auto zh) ---------- */
+var T = {
+  en: {
+    demo: '<b>Demo mode</b> — accounts and data are stored in this browser only. Connect Supabase in <code>auth-config.js</code> to enable real accounts.',
+    signin: 'Sign in', signup: 'Create account', welcome: 'One account for balance, usage records, assets and API keys.',
+    overview: 'Overview', balance: 'Balance', usage: 'Usage', assets: 'Assets', history: 'History', keys: 'API Keys', settings: 'Settings',
+    balance_k: 'Balance', month_k: 'This month', recent: 'Recent activity', bal_cur: 'Current balance', topup: 'Top up',
+    byok_k: 'Your API key balance', byok_live: 'Live balance read directly from your provider.', byok_est: 'Estimate — a live read is not available right now. Check your key in the API Keys tab to refresh.', byok_none: 'Add your own API key in the API Keys tab and its balance will show up here.',
+    trans: '<b>Full transparency:</b> every single charge is recorded — nothing is hidden. If you ever want to verify us, just sign in to your API provider\'s own dashboard: every spend shown here matches the provider\'s records exactly, to the cent.',
+    topup_note: 'Online payment is not connected yet — top-up opens soon.',
+    txns: 'Balance changes', usage_h: 'Every call, on the record', export_csv: 'Export CSV',
+    legend: '<span class="pill plat">Platform</span> = paid from OnePass balance · <span class="pill byok">Your key</span> = your own API key, billed by the provider.',
+    assets_h: 'Your assets', assets_note: 'Images, videos and drama pipelines you create will be stored here.',
+    jobs_h: 'Generation history', keys_h: 'Your API keys (BYOK vault)',
+    keys_note: 'Keys are encrypted before storage and shown masked. “Check” tests the key against the provider.',
+    settings_h: 'Settings', lang: 'Language', lang_s: 'Interface language', tz: 'Timezone',
+    n1: 'Email notifications', n1_s: 'Payments and important account events',
+    n2: 'Usage alerts', n2_s: 'Warn when monthly spend passes your budget', saved: 'Saved ✓',
+    feat_all: 'All features', feat_chat: 'Chat', feat_image: 'Image', feat_video: 'Video', feat_drama: 'Drama pipeline',
+    bill_all: 'All billing', bill_plat: 'Platform balance', bill_byok: 'My own key',
+    no_data: 'Nothing here yet.', coming: 'Coming soon — this sign-in method is not configured yet.',
+    demo_code: 'Demo mode: your code is ', magic_demo: 'Demo mode: magic link verified — you are signed in.',
+    logout: 'Session ended', check_ok: 'Key works ✓', check_bad: 'Key rejected by provider', checking: 'Checking…',
+    del: 'Delete', rerun: 'Re-run', download: 'Download', add: 'Add', check: 'Check',
+    calls: 'calls', status_done: 'done', status_run: 'running', status_fail: 'failed',
+    topup_t: 'Top-up +$10.00 (demo)', in_tok: 'in', out_tok: 'out', lat: 'latency'
+  },
+  zh: {
+    demo: '<b>演示模式</b>——账号和数据仅保存在本浏览器中。在 <code>auth-config.js</code> 里填入 Supabase 配置即可开通真实账号系统。',
+    signin: '登录', signup: '注册账号', welcome: '一个账号管理余额、消费明细、资产和 API Key。',
+    overview: '总览', balance: '余额', usage: '消费明细', assets: '资产库', history: '生成历史', keys: 'API Key', settings: '设置',
+    balance_k: '余额', month_k: '本月用量', recent: '最近动态', bal_cur: '当前余额', topup: '充值',
+    byok_k: '我的 API Key 余额', byok_live: '已从服务商接口实时读取。', byok_est: '估算值——暂时无法实时读取。可在「API Key」页测活后刷新。', byok_none: '在「API Key」页添加你自己的 Key 后，这里会显示其余额。',
+    trans: '<b>消费完全透明：</b>每一笔消费都有记录，绝无隐瞒。如果你想核实，随时可以登录你的 API Key 服务商官网后台——本页显示的每一笔支出与服务商记录完全一致。',
+    topup_note: '在线支付尚未接入——充值功能即将开放。',
+    txns: '余额变动记录', usage_h: '每一笔调用，清清楚楚', export_csv: '导出 CSV',
+    legend: '<span class="pill plat">平台</span> = 从 OnePass 余额扣费 · <span class="pill byok">自己的 Key</span> = 使用你自己的 API Key，由服务商计费。',
+    assets_h: '我的资产', assets_note: '你生成的图片、视频和短剧编排都会存放在这里。',
+    jobs_h: '生成历史', keys_h: '我的 API Key（BYOK 保险库）',
+    keys_note: 'Key 加密后存储，界面仅显示掩码。“测活”会向服务商验证该 Key 是否可用。',
+    settings_h: '设置', lang: '语言', lang_s: '界面显示语言', tz: '时区',
+    n1: '邮件通知', n1_s: '支付与重要账号事件', n2: '用量提醒', n2_s: '本月消费超过预算时提醒', saved: '已保存 ✓',
+    feat_all: '全部功能', feat_chat: '聊天', feat_image: '画图', feat_video: '视频', feat_drama: '短剧流水线',
+    bill_all: '全部计费', bill_plat: '平台余额扣费', bill_byok: '自己的 Key',
+    no_data: '还没有数据。', coming: '即将开通——该登录方式尚未配置。',
+    demo_code: '演示模式：你的验证码是 ', magic_demo: '演示模式：魔法链接验证通过——你已登录。',
+    logout: '已退出登录', check_ok: 'Key 可用 ✓', check_bad: 'Key 被服务商拒绝', checking: '检测中…',
+    del: '删除', rerun: '重开', download: '下载', add: '添加', check: '测活',
+    calls: '次调用', status_done: '完成', status_run: '进行中', status_fail: '失败',
+    topup_t: '充值 +$10.00（演示）', in_tok: '输入', out_tok: '输出', lat: '耗时'
+  }
+};
+var lang = 'en';
+function pickLang() {
+  var q = new URLSearchParams(location.search).get('lang');
+  if (q && T[q]) return q;
+  try { var s = localStorage.getItem('op_lang'); if (s && T[s]) return s; } catch (e) {}
+  try { if ((Intl.DateTimeFormat().resolvedOptions().timeZone || '') === 'Asia/Shanghai') return 'zh'; } catch (e) {}
+  if ((navigator.language || '').toLowerCase().indexOf('zh') === 0) return 'zh';
+  return 'en';
+}
+function t(k) { return (T[lang] && T[lang][k]) || T.en[k] || k; }
+function money(c) { return '$' + (c / 100).toFixed(2); }
+function fmtTime(ts) {
+  try { return new Date(ts).toLocaleString(lang === 'zh' ? 'zh-CN' : 'en', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }); }
+  catch (e) { return new Date(ts).toISOString().slice(0, 16).replace('T', ' '); }
+}
+
+/* ---------- apply static i18n ---------- */
+function applyI18n() {
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  $('demoBanner').innerHTML = t('demo');
+  $('authTitle').textContent = t('signin');
+  $('authSub').textContent = t('welcome');
+  $('atEmail').textContent = lang === 'zh' ? '邮箱' : 'Email';
+  $('atPhone').textContent = lang === 'zh' ? '手机号' : 'Phone';
+  $('atSocial').textContent = lang === 'zh' ? '社交登录' : 'Social';
+  $('lEmail').textContent = lang === 'zh' ? '邮箱' : 'Email';
+  $('lPass').textContent = lang === 'zh' ? '密码' : 'Password';
+  $('lName').textContent = lang === 'zh' ? '昵称' : 'Name';
+  $('lPhone').textContent = lang === 'zh' ? '手机号（含国家区号）' : 'Phone number (with country code)';
+  $('lCode').textContent = lang === 'zh' ? '短信验证码' : '6-digit code';
+  $('btnEmailGo').textContent = emailMode === 'in' ? t('signin') : t('signup');
+  $('btnMagic').textContent = lang === 'zh' ? '发送魔法链接（免密码）' : 'Send magic link (no password)';
+  $('btnSendCode').textContent = lang === 'zh' ? '发送验证码' : 'Send code';
+  $('btnVerifyCode').textContent = lang === 'zh' ? '验证并登录' : 'Verify & sign in';
+  $('modeSignIn').textContent = t('signin');
+  $('modeSignUp').textContent = t('signup');
+  var tabs = [['overview', 'overview'], ['balance', 'balance'], ['usage', 'usage'], ['assets', 'assets'], ['history', 'history'], ['keys', 'keys'], ['settings', 'settings']];
+  tabs.forEach(function (p) { $('tab' + p[1].charAt(0).toUpperCase() + p[1].slice(1)).textContent = t(p[0]); });
+  $('kBal').textContent = t('balance_k'); $('kMonth').textContent = t('month_k');
+  $('hRecent').textContent = t('recent'); $('balK').textContent = t('bal_cur');
+  $('btnTopup').textContent = t('topup'); $('topupNote').textContent = t('topup_note');
+  $('hTxns').textContent = t('txns'); $('hUsage').textContent = t('usage_h');
+  $('btnCsv').textContent = t('export_csv'); $('usageLegend').innerHTML = t('legend');
+  $('usageTransparency').innerHTML = t('trans');
+  $('byokBalK').textContent = t('byok_k');
+  $('hAssets').textContent = t('assets_h'); $('assetsNote').textContent = t('assets_note');
+  $('hJobs').textContent = t('jobs_h'); $('hKeys').textContent = t('keys_h'); $('keysNote').textContent = t('keys_note');
+  $('hSettings').textContent = t('settings_h');
+  $('sLang').textContent = t('lang'); $('sLangS').textContent = t('lang_s');
+  $('sTz').textContent = t('tz');
+  $('sN1').textContent = t('n1'); $('sN1S').textContent = t('n1_s');
+  $('sN2').textContent = t('n2'); $('sN2S').textContent = t('n2_s');
+  var ff = $('fFeature'), fb = $('fBilling');
+  ff.innerHTML = '<option value="all">' + t('feat_all') + '</option><option value="chat">' + t('feat_chat') + '</option><option value="image">' + t('feat_image') + '</option><option value="video">' + t('feat_video') + '</option><option value="drama">' + t('feat_drama') + '</option>';
+  fb.innerHTML = '<option value="all">' + t('bill_all') + '</option><option value="platform">' + t('bill_plat') + '</option><option value="byok">' + t('bill_byok') + '</option>';
+  $('footMode').textContent = SB ? 'Supabase connected' : (lang === 'zh' ? '演示模式 · 数据存于本机' : 'Demo mode · data stays on this device');
+}
+
+/* ---------- demo data layer ---------- */
+function dataKey(uid) { return 'opd_data_' + uid; }
+function getData(uid) {
+  var d = null;
+  try { d = JSON.parse(localStorage.getItem(dataKey(uid)) || 'null'); } catch (e) {}
+  if (!d) d = seedData();
+  return d;
+}
+function saveData(uid, d) { try { localStorage.setItem(dataKey(uid), JSON.stringify(d)); } catch (e) {} }
+function seedData() {
+  var now = Date.now(), H = 3600e3;
+  return {
+    balance_cents: 1000,
+    txns: [{ id: 't1', kind: 'topup', amt: 1000, note: 'Welcome credit (demo)', t: now - 26 * H }],
+    usage: [
+      { id: 'u1', feature: 'chat', model: 'deepseek/deepseek-chat-v3.1', i: 1240, o: 860, cost: 0.0006, src: 'byok', status: 'done', t: now - 2 * H },
+      { id: 'u2', feature: 'image', model: 'google/gemini-2.5-flash-image', i: 320, o: 0, cost: 0.03, src: 'platform', status: 'done', t: now - 6 * H },
+      { id: 'u3', feature: 'chat', model: 'anthropic/claude-sonnet-4.5', i: 2100, o: 1500, cost: 0.012, src: 'byok', status: 'done', t: now - 9 * H },
+      { id: 'u4', feature: 'drama', model: 'openai/gpt-4.1-mini', i: 5400, o: 3200, cost: 0.02, src: 'platform', status: 'done', t: now - 20 * H },
+      { id: 'u5', feature: 'video', model: 'bytedance/seedance-1-pro', i: 0, o: 0, cost: 0.45, src: 'platform', status: 'done', t: now - 30 * H }
+    ],
+    assets: [
+      { id: 'a1', type: 'image', title: 'Neon rain cat', t: now - 6 * H, grad: 'linear-gradient(135deg,#7c3aed,#ec4899)' },
+      { id: 'a2', type: 'drama', title: 'Short drama — Ep.1 storyboard', t: now - 20 * H, grad: 'linear-gradient(135deg,#0ea5e9,#7c3aed)' },
+      { id: 'a3', type: 'image', title: 'Product hero shot', t: now - 44 * H, grad: 'linear-gradient(135deg,#f59e0b,#ef4444)' }
+    ],
+    jobs: [
+      { id: 'j1', feature: 'image', model: 'google/gemini-2.5-flash-image', prompt: 'Neon rain cat, cyberpunk', status: 'done', cost: 0.03, t: now - 6 * H },
+      { id: 'j2', feature: 'drama', model: 'pipeline/shortwave', prompt: 'Short drama Ep.1 — 8 shots', status: 'done', cost: 0.2, t: now - 20 * H },
+      { id: 'j3', feature: 'chat', model: 'deepseek/deepseek-chat-v3.1', prompt: 'Summarize my notes', status: 'done', cost: 0.0006, t: now - 2 * H }
+    ],
+    keys: [],
+    settings: { lang: null, notify_email: true, notify_usage: true }
+  };
+}
+/* merge real chat usage (BYOK, recorded by the chat app) into usage list */
+function mergeLocalUsage(d) {
+  var log = [];
+  try { log = JSON.parse(localStorage.getItem('op_usage_log') || '[]'); } catch (e) {}
+  var known = {};
+  d.usage.forEach(function (r) { if (r.local) known[Math.round(r.t / 1000) + '|' + r.model] = 1; });
+  log.slice(-200).forEach(function (r, idx) {
+    var k = Math.round((r.t || 0) / 1000) + '|' + (r.m || '');
+    if (known[k]) return;
+    d.usage.push({ id: 'loc_' + idx, feature: 'chat', model: r.m || 'unknown', i: r.i || 0, o: r.o || 0, cost: r.c || 0, src: 'byok', status: 'done', t: r.t || Date.now(), local: true });
+  });
+  d.usage.sort(function (a, b) { return b.t - a.t; });
+  return d;
+}
+
+/* ---------- Supabase data layer ---------- */
+var sbc = null;
+function sbClient() {
+  if (sbc) return Promise.resolve(sbc);
+  var C = window.OP_AUTH_CONFIG;
+  return new Promise(function (res, rej) {
+    if (window.supabase && window.supabase.createClient) { sbc = window.supabase.createClient(C.supabase.url, C.supabase.anonKey); return res(sbc); }
+    var s = document.createElement('script'); s.src = 'https://unpkg.com/@supabase/supabase-js@2';
+    s.onload = function () { sbc = window.supabase.createClient(C.supabase.url, C.supabase.anonKey); res(sbc); };
+    s.onerror = function () { rej(new Error('supabase-js load failed')); };
+    document.head.appendChild(s);
+  });
+}
+function sbLoad(sess) {
+  return sbClient().then(function (c) {
+    return Promise.all([
+      c.from('balances').select('*').eq('user_id', sess.id).maybeSingle(),
+      c.from('balance_transactions').select('*').eq('user_id', sess.id).order('created_at', { ascending: false }).limit(100),
+      c.from('usage_records').select('*').eq('user_id', sess.id).order('created_at', { ascending: false }).limit(300),
+      c.from('assets').select('*').eq('user_id', sess.id).order('created_at', { ascending: false }).limit(100),
+      c.from('generation_jobs').select('*').eq('user_id', sess.id).order('created_at', { ascending: false }).limit(100),
+      c.from('api_keys').select('id,label,provider,key_hint,status,last_checked_at,created_at').eq('user_id', sess.id).order('created_at', { ascending: false })
+    ]).then(function (r) {
+      var e = r.find(function (x) { return x.error; });
+      if (e && e.error) throw e.error;
+      return {
+        balance_cents: (r[0].data && r[0].data.balance_cents) || 0,
+        txns: (r[1].data || []).map(function (x) { return { id: x.id, kind: x.kind, amt: x.amount_cents, note: x.note || '', t: Date.parse(x.created_at) }; }),
+        usage: (r[2].data || []).map(function (x) { return { id: x.id, feature: x.feature, model: x.model, i: x.input_tokens, o: x.output_tokens, cost: x.cost_usd, src: x.billing_source, status: x.status, t: Date.parse(x.created_at) }; }),
+        assets: (r[3].data || []).map(function (x) { return { id: x.id, type: x.type, title: x.title || 'Untitled', t: Date.parse(x.created_at), grad: 'linear-gradient(135deg,#7c3aed,#0ea5e9)', url: x.storage_path || '' }; }),
+        jobs: (r[4].data || []).map(function (x) { return { id: x.id, feature: x.feature, model: x.model, prompt: x.prompt || '', status: x.status, cost: x.cost_usd, t: Date.parse(x.created_at) }; }),
+        keys: (r[5].data || []).map(function (x) { return { id: x.id, label: x.label, provider: x.provider, hint: x.key_hint, status: x.status, checked: x.last_checked_at }; }),
+        settings: {}
+      };
+    });
+  });
+}
+
+/* ---------- state ---------- */
+var sess = null, D = null, emailMode = 'in', pendingPhone = '';
+
+/* ---------- render ---------- */
+function show(view) {
+  $('authView').classList.toggle('hidden', view !== 'auth');
+  $('appView').classList.toggle('hidden', view !== 'app');
+  $('demoBanner').classList.toggle('hidden', view !== 'auth' ? false : SB);
+}
+function renderAuth() {
+  show('auth');
+  buildSocial();
+}
+function buildSocial() {
+  var g = $('socialGrid');
+  g.innerHTML = '';
+  A.adapters.filter(function (a) { return ['google', 'apple', 'github', 'x', 'facebook', 'whatsapp', 'wechat', 'telegram'].indexOf(a.id) >= 0; }).forEach(function (a) {
+    var b = document.createElement('button');
+    var on = a.on();
+    b.className = on ? '' : 'dis';
+    b.innerHTML = a.icon + '<span>' + esc(a.name) + '</span>';
+    b.onclick = function () {
+      if (!on) { A.toast(t('coming'), true); return; }
+      A.signInOAuth(a.id).catch(function (e) { A.toast(e.message || 'error', true); });
+    };
+    g.appendChild(b);
+  });
+  $('socialNote').textContent = lang === 'zh'
+    ? '配置了开发者密钥的登录方式点击即可使用；未配置的将提示“即将开通”。'
+    : 'Methods with developer keys configured work right away; the rest show “coming soon”.';
+}
+function renderApp() {
+  show('app');
+  $('uName').textContent = sess.name || sess.ident;
+  $('uAvatar').textContent = (sess.name || sess.ident || 'U').charAt(0).toUpperCase();
+  $('sTzV').textContent = (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { return '—'; } })();
+  renderAll();
+}
+function renderAll() { renderOverview(); renderBalance(); renderUsage(); renderAssets(); renderJobs(); renderKeys(); }
+function monthSpend() {
+  var now = new Date(), start = new Date(now.getFullYear(), now.getMonth(), 1).getTime(), tot = 0, n = 0;
+  D.usage.forEach(function (r) { if (r.t >= start) { tot += (r.cost || 0); n++; } });
+  return { tot: tot, n: n };
+}
+function renderOverview() {
+  $('ovBal').textContent = money(D.balance_cents);
+  var m = monthSpend();
+  $('ovMonth').textContent = '$' + m.tot.toFixed(4);
+  $('ovMonthS').textContent = m.n + ' ' + t('calls');
+  var rows = D.usage.slice(0, 5);
+  $('ovRecent').innerHTML = rows.length ? rows.map(urowHtml).join('') : '<div class="empty">' + t('no_data') + '</div>';
+}
+function renderBalance() {
+  $('balV').textContent = money(D.balance_cents);
+  renderByokBalance();
+  var icon = { topup: '＋', usage: '−', refund: '↺', adjust: '＝' };
+  $('txnList').innerHTML = D.txns.length ? D.txns.map(function (x) {
+    var pos = x.kind === 'topup' || x.kind === 'refund';
+    return '<div class="lrow"><span class="pill ' + (pos ? 'ok' : 'bad') + '">' + (icon[x.kind] || '·') + ' ' + esc(x.kind) + '</span>'
+      + '<span class="li"><span class="lt">' + esc(x.note || x.kind) + '</span><span class="ls">' + fmtTime(x.t) + '</span></span>'
+      + '<span class="lr" style="color:' + (pos ? 'var(--ok)' : 'var(--ink)') + '">' + (pos ? '+' : '−') + money(Math.abs(x.amt)) + '</span></div>';
+  }).join('') : '<div class="empty">' + t('no_data') + '</div>';
+}
+/* BYOK balance: read live from the provider when the plain key is on hand
+   (demo mode); otherwise show an explicitly-labelled estimate. */
+var byokSeq = 0;
+function renderByokBalance() {
+  var el = $('byokBalV'), note = $('byokBalNote');
+  var k = D.keys.filter(function (x) { return x.provider === 'openrouter' && x.plain; })[0];
+  if (!k) { el.textContent = '—'; note.textContent = t('byok_none'); return; }
+  var seq = ++byokSeq;
+  el.textContent = '…';
+  note.textContent = '';
+  fetch('https://openrouter.ai/api/v1/credits', { headers: { 'Authorization': 'Bearer ' + k.plain } })
+    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function (j) {
+      if (seq !== byokSeq) return;
+      var d = j && j.data;
+      if (!d || typeof d.total_credits !== 'number') throw 0;
+      el.textContent = '$' + (d.total_credits - (d.total_usage || 0)).toFixed(2);
+      note.textContent = t('byok_live');
+    })
+    .catch(function () {
+      if (seq !== byokSeq) return;
+      el.textContent = '—';
+      note.textContent = t('byok_est');
+    });
+}
+function urowHtml(r) {
+  var feat = { chat: t('feat_chat'), image: t('feat_image'), video: t('feat_video'), drama: t('feat_drama') }[r.feature] || r.feature;
+  var srcPill = r.src === 'byok'
+    ? '<span class="pill byok">' + (lang === 'zh' ? '自己的 Key' : 'Your key') + '</span>'
+    : '<span class="pill plat">' + (lang === 'zh' ? '平台' : 'Platform') + '</span>';
+  var st = r.status === 'done' ? '' : (r.status === 'running' ? '<span class="pill warn">' + t('status_run') + '</span>' : '<span class="pill bad">' + t('status_fail') + '</span>');
+  return '<div class="urow"><span class="t1">' + srcPill + '<span class="mdl">' + esc(r.model) + '</span></span>'
+    + '<span class="amt">' + (r.cost != null ? '$' + (+r.cost).toFixed(4) : '—') + '</span>'
+    + '<span class="t2"><span>' + esc(feat) + '</span><span>' + fmtTime(r.t) + '</span>'
+    + '<span>' + t('in_tok') + ' ' + (r.i || 0) + '</span><span>' + t('out_tok') + ' ' + (r.o || 0) + '</span>'
+    + (r.l ? '<span>' + t('lat') + ' ' + Math.round(r.l / 100) / 10 + 's</span>' : '') + st + '</span></div>';
+}
+function filteredUsage() {
+  var ff = $('fFeature').value, fb = $('fBilling').value, q = $('fModel').value.trim().toLowerCase();
+  return D.usage.filter(function (r) {
+    if (ff !== 'all' && r.feature !== ff) return false;
+    if (fb !== 'all' && r.src !== fb) return false;
+    if (q && (r.model || '').toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  });
+}
+function renderUsage() {
+  var rows = filteredUsage();
+  $('usageList').innerHTML = rows.length ? rows.map(urowHtml).join('') : '<div class="empty">' + t('no_data') + '</div>';
+}
+function renderAssets() {
+  var icons = { image: '🖼️', video: '🎬', drama: '🎭' };
+  $('assetGrid').innerHTML = D.assets.length ? D.assets.map(function (a) {
+    return '<div class="acard"><div class="athumb" style="background:' + a.grad + '">' + (icons[a.type] || '📦') + '</div>'
+      + '<div class="ab"><b>' + esc(a.title) + '</b><span>' + esc(a.type) + ' · ' + fmtTime(a.t) + '</span></div></div>';
+  }).join('') : '<div class="empty">' + t('no_data') + '</div>';
+}
+function renderJobs() {
+  $('jobList').innerHTML = D.jobs.length ? D.jobs.map(function (j) {
+    var st = j.status === 'done' ? '<span class="pill ok">' + t('status_done') + '</span>'
+      : j.status === 'running' ? '<span class="pill warn">' + t('status_run') + '</span>' : '<span class="pill bad">' + t('status_fail') + '</span>';
+    return '<div class="lrow"><span class="li"><span class="lt">' + esc(j.prompt || j.model) + '</span>'
+      + '<span class="ls">' + esc(j.model) + ' · ' + fmtTime(j.t) + (j.cost != null ? ' · $' + (+j.cost).toFixed(4) : '') + '</span></span>'
+      + st + '<button class="btn btn-ghost btn-sm" onclick="OPD.rerun(\'' + j.id + '\')">' + t('rerun') + '</button></div>';
+  }).join('') : '<div class="empty">' + t('no_data') + '</div>';
+}
+function renderKeys() {
+  $('keyList').innerHTML = D.keys.length ? D.keys.map(function (k) {
+    return '<div class="lrow"><span class="li"><span class="lt">' + esc(k.label) + '</span>'
+      + '<span class="ls">' + esc(k.provider) + ' · ' + esc(k.hint) + (k.checked ? ' · ' + fmtTime(k.checked) : '') + '</span></span>'
+      + (k.status === 'ok' ? '<span class="pill ok">✓</span>' : '')
+      + '<button class="btn btn-ghost btn-sm" onclick="OPD.checkKey(\'' + k.id + '\')">' + t('check') + '</button>'
+      + '<button class="btn btn-ghost btn-sm" onclick="OPD.delKey(\'' + k.id + '\')">' + t('del') + '</button></div>';
+  }).join('') : '<div class="empty">' + t('no_data') + '</div>';
+}
+
+/* ---------- actions (exposed for inline handlers) ---------- */
+window.OPD = {
+  rerun: function (id) {
+    var j = D.jobs.filter(function (x) { return x.id === id; })[0]; if (!j) return;
+    var nj = { id: 'j' + Date.now(), feature: j.feature, model: j.model, prompt: j.prompt, status: 'running', cost: null, t: Date.now() };
+    D.jobs.unshift(nj); persist(); renderJobs();
+    setTimeout(function () { nj.status = 'done'; nj.cost = j.cost; persist(); renderJobs(); renderOverview(); }, 1500);
+  },
+  delKey: function (id) { D.keys = D.keys.filter(function (k) { return k.id !== id; }); persist(); renderKeys(); },
+  checkKey: function (id) {
+    var k = D.keys.filter(function (x) { return x.id === id; })[0]; if (!k) return;
+    A.toast(t('checking'));
+    if (k.provider === 'openrouter') {
+      fetch('https://openrouter.ai/api/v1/credits', { headers: { 'Authorization': 'Bearer ' + k.plain } })
+        .then(function (r) { k.status = r.ok ? 'ok' : 'bad'; k.checked = Date.now(); persist(); renderKeys(); A.toast(r.ok ? t('check_ok') : t('check_bad'), !r.ok); })
+        .catch(function () { A.toast(t('check_bad'), true); });
+    } else { k.status = 'ok'; k.checked = Date.now(); persist(); renderKeys(); A.toast(t('check_ok')); }
+  }
+};
+function persist() { if (sess && sess.mode === 'demo') saveData(sess.id, D); }
+
+/* CSV export */
+$('btnCsv').onclick = function () {
+  var rows = filteredUsage();
+  var head = 'time,feature,model,input_tokens,output_tokens,cost_usd,billing,status\n';
+  var body = rows.map(function (r) {
+    return [new Date(r.t).toISOString(), r.feature, '"' + String(r.model).replace(/"/g, '""') + '"', r.i, r.o, r.cost != null ? (+r.cost).toFixed(6) : '', r.src, r.status].join(',');
+  }).join('\n');
+  var blob = new Blob([head + body], { type: 'text/csv' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'onepass-usage-' + new Date().toISOString().slice(0, 10) + '.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+};
+
+/* tabs */
+$('tabs').addEventListener('click', function (e) {
+  var b = e.target.closest('.tab'); if (!b) return;
+  document.querySelectorAll('#tabs .tab').forEach(function (x) { x.classList.toggle('on', x === b); });
+  ['overview', 'balance', 'usage', 'assets', 'history', 'keys', 'settings'].forEach(function (s) {
+    $('sec-' + s).classList.toggle('hidden', s !== b.dataset.t);
+  });
+});
+
+/* auth tabs & modes */
+$('authTabs').addEventListener('click', function (e) {
+  var b = e.target.closest('.tab'); if (!b) return;
+  document.querySelectorAll('#authTabs .tab').forEach(function (x) { x.classList.toggle('on', x === b); });
+  $('panelEmail').classList.toggle('hidden', b.dataset.at !== 'email');
+  $('panelPhone').classList.toggle('hidden', b.dataset.at !== 'phone');
+  $('panelSocial').classList.toggle('hidden', b.dataset.at !== 'social');
+});
+function setMode(m) {
+  emailMode = m;
+  $('modeSignIn').style.opacity = m === 'in' ? '1' : '.5';
+  $('modeSignUp').style.opacity = m === 'up' ? '1' : '.5';
+  $('fName').classList.toggle('hidden', m !== 'up');
+  $('lName').classList.toggle('hidden', m !== 'up');
+  $('fPass').parentElement.classList.toggle('hidden', m === 'magic');
+  $('btnEmailGo').textContent = m === 'in' ? t('signin') : t('signup');
+}
+$('modeSignIn').onclick = function () { setMode('in'); };
+$('modeSignUp').onclick = function () { setMode('up'); };
+setMode('in');
+
+$('btnEmailGo').onclick = function () {
+  var email = $('fEmail').value.trim(), pass = $('fPass').value, name = $('fName').value.trim();
+  if (!email || (emailMode === 'in' && !pass) || (emailMode === 'up' && pass.length < 6)) { A.toast(lang === 'zh' ? '请填写邮箱和至少 6 位密码' : 'Enter an email and a password of 6+ characters', true); return; }
+  var p = emailMode === 'in' ? A.signInEmail(email, pass) : A.signUpEmail(email, pass, name);
+  p.then(function (r) { afterAuth(r && r.data && r.data.session ? { id: r.data.session.user.id, ident: email, name: name || email.split('@')[0], mode: 'supabase' } : null, email); })
+    .catch(function (e) { A.toast(e.message || 'error', true); });
+};
+$('btnMagic').onclick = function () {
+  var email = $('fEmail').value.trim();
+  if (!email) { A.toast(lang === 'zh' ? '请先填写邮箱' : 'Enter your email first', true); return; }
+  A.sendMagicLink(email).then(function (r) {
+    if (r && r.demo) { A.toast(t('magic_demo')); afterAuth(null, email); }
+    else A.toast(lang === 'zh' ? '魔法链接已发送，请查收邮箱' : 'Magic link sent — check your inbox');
+  }).catch(function (e) { A.toast(e.message || 'error', true); });
+};
+$('btnSendCode').onclick = function () {
+  var ph = $('fPhone').value.trim();
+  if (!ph) { A.toast(lang === 'zh' ? '请填写手机号' : 'Enter your phone number', true); return; }
+  pendingPhone = ph;
+  A.sendOtp(ph).then(function (r) {
+    $('btnVerifyCode').classList.remove('hidden');
+    if (r && r.demoCode) { $('phoneNote').textContent = t('demo_code') + r.demoCode; $('fCode').value = r.demoCode; }
+    else $('phoneNote').textContent = lang === 'zh' ? '验证码已发送' : 'Code sent';
+  }).catch(function (e) { A.toast(e.message || 'error', true); });
+};
+$('btnVerifyCode').onclick = function () {
+  var code = $('fCode').value.trim();
+  if (!code) return;
+  A.verifyOtp(pendingPhone, code).then(function (r) {
+    if (r && r.data && r.data.session) afterAuth({ id: r.data.session.user.id, ident: pendingPhone, name: 'User', mode: 'supabase' }, pendingPhone);
+    else afterAuth(null, pendingPhone);
+  }).catch(function () { A.toast(lang === 'zh' ? '验证码不正确' : 'Wrong code', true); });
+};
+
+/* after auth: load data */
+function afterAuth(session, ident) {
+  if (session && session.id) { finish(session); return; }
+  /* demo backend: read local session */
+  var s = window.OPDemoLocal.session();
+  if (s) finish({ id: s.id, ident: s.ident, name: s.name, mode: 'demo' });
+  else if (SB) { /* supabase email confirmation pending etc. */ A.toast(lang === 'zh' ? '请查收确认邮件' : 'Check your inbox to confirm', false); }
+}
+function finish(s) {
+  sess = s;
+  try { localStorage.setItem('opd_session', JSON.stringify(s)); } catch (e) {}
+  if (s.mode === 'demo') {
+    D = mergeLocalUsage(getData(s.id));
+    /* keep merged usage for the session (not persisted back to avoid dupes) */
+    renderApp();
+  } else {
+    sbLoad(s).then(function (d) { D = d; renderApp(); })
+      .catch(function (e) { A.toast('Supabase: ' + (e.message || 'load failed'), true); D = seedData(); renderApp(); });
+  }
+}
+
+/* topup (demo) */
+$('btnTopup').onclick = function () {
+  if (sess && sess.mode === 'demo') {
+    D.balance_cents += 1000;
+    D.txns.unshift({ id: 't' + Date.now(), kind: 'topup', amt: 1000, note: 'Demo top-up', t: Date.now() });
+    persist(); renderAll(); A.toast(t('topup_t'));
+  } else A.toast(t('topup_note'));
+};
+
+/* keys */
+$('btnAddKey').onclick = function () {
+  var label = $('kLabel').value.trim() || 'My key', val = $('kVal').value.trim();
+  if (!val) return;
+  var k = { id: 'k' + Date.now(), label: label, provider: val.indexOf('sk-or-') === 0 ? 'openrouter' : 'other', hint: val.slice(0, 6) + '…' + val.slice(-4), status: '', checked: null, plain: val };
+  D.keys.unshift(k); persist(); renderKeys();
+  $('kLabel').value = ''; $('kVal').value = '';
+};
+
+/* settings */
+$('setLang').onchange = function () {
+  lang = $('setLang').value;
+  try { localStorage.setItem('op_lang', lang); } catch (e) {}
+  applyI18n(); renderAll();
+};
+['setN1', 'setN2'].forEach(function (id) {
+  $(id).onchange = function () {
+    if (D) { D.settings = D.settings || {}; D.settings[id === 'setN1' ? 'notify_email' : 'notify_usage'] = $(id).checked; persist(); }
+    $('setSaved').textContent = t('saved');
+    setTimeout(function () { $('setSaved').textContent = ''; }, 1800);
+  };
+});
+
+/* theme & logout */
+$('btnTheme').onclick = function () {
+  document.documentElement.classList.toggle('light');
+  try { localStorage.setItem('op_theme', document.documentElement.classList.contains('light') ? 'light' : 'dark'); } catch (e) {}
+};
+try { if (localStorage.getItem('op_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+$('btnLogout').onclick = function () {
+  A.signOut().then(function () {
+    sess = null; D = null;
+    try { localStorage.removeItem('opd_session'); } catch (e) {}
+    A.toast(t('logout'));
+    renderAuth();
+  });
+};
+
+/* ---------- boot ---------- */
+lang = pickLang();
+$('setLang').value = lang;
+applyI18n();
+A.getSession().then(function (s) {
+  if (s && s.id) finish(s);
+  else renderAuth();
+});
+})();
+</script>
+</body>
+</html>

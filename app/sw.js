@@ -1,7 +1,7 @@
 /* OnePass Chat service worker: network-first HTML, cache-first assets */
-const CACHE = 'onepass-v20261205-21';
+const CACHE = 'onepass-v20261205-22';
 const ASSETS = [
-  './', './index.html',
+  './', './index.html', './dashboard.html', './auth.js', './auth-config.js',
   './fonts/inter-400-latin.woff2', './fonts/inter-400-latin-ext.woff2',
   './fonts/inter-600-latin.woff2', './fonts/inter-600-latin-ext.woff2',
   './fonts/inter-700-latin.woff2', './fonts/inter-700-latin-ext.woff2'
