@@ -118,6 +118,7 @@ img{display:block}
 .tag.info{background:#f1f5f9;color:#475569;cursor:pointer}
 .mdesc{flex-basis:100%;width:100%;display:none;font-size:12.5px;color:#4b5563;line-height:1.6;background:var(--soft);border-radius:10px;padding:8px 10px;margin-top:4px;text-align:left}
 .mdesc b{font-size:13px}
+.mdesc .md-en{font-size:11.5px;color:#9ca3af;margin-top:4px;line-height:1.5}
 .tag.c0{background:#fee2e2;color:#dc2626}
 .tag.c1{background:#fce7f3;color:#db2777}
 .tag.c2{background:#ffedd5;color:#ea580c}
@@ -810,6 +811,7 @@ Object.assign(window.LIC_I18N,{"pm_try": "Try it","stop": "Stop", "copy": "Copy"
 Object.assign(window.LIC_I18N,{"allp": "All providers", "sortdef": "Sort: default", "sortcheap": "Cheapest first"});
 /* ---- Built-in Simplified Chinese UI: auto-on for Chinese browsers, so Safari's auto-translate can't garble key terms ---- */
 if((navigator.language||'').toLowerCase().indexOf('zh')===0){(function(){
+window.LIC_LANG='zh';
 Object.assign(window.LIC_I18N,{
 free:'免费',region:'需国际卡',c0:'能看图',c2:'语音',c3:'长文本',c4:'深度推理',c5:'工具',c6:'能看视频',c7:'编程',c8:'会画图',
 ctx:'上下文',price:'输入',outp:'输出',cache:'缓存读取',perM:'/百万tokens',onlyFree:'仅免费',na:'N/A',share:'分享',
@@ -829,7 +831,7 @@ trust_h:'你的数据只属于你',t1t:'不经过我们的服务器',t1d:'聊天
 cmp_t:'模型对比',cmp_ph:'问一个问题，最多 4 个模型同时回答…',cmp_run:'开始对比',cmp_add:'添加模型',cmp_copy:'复制',cmp_best:'采用这个回答',cmp_hint:'最多选 4 个模型。回答并行输出，附耗时、token 数和费用。',
 cmp_s1:'输入一个问题',cmp_s2:'添加最多 4 个模型（⇄）',cmp_s3:'开始对比',
 mf_genimg:'已筛选：会画图的模型（会画图标签）。',mf_vision:'已筛选：能看懂你发的图（能看图标签）。',mf_audio:'已筛选：支持语音。',mf_video:'已筛选：能看懂你发的视频。',mf_reason:'已筛选：推理能力强。',mf_agents:'已筛选：支持工具调用。',mf_code:'已筛选：擅长编程（编程标签）。',mf_long:'已筛选：上下文 200K+ tokens。',mf_cheap:'已筛选：免费或输入低于 $0.5/百万tokens。',
-allp:'全部供应商',sortdef:'排序：默认',sortcheap:'最便宜优先',
+allp:'全部供应商',sortdef:'排序：默认',sortcheap:'最便宜优先',allFm:'全部',unfiled:'未分类',
 d_keylbl:'你的 OpenRouter API 密钥',d_save:'保存密钥',d_choose:'选择模型'});
 try{
  document.querySelectorAll('.sb-tab').forEach(function(b){if(b.textContent.trim()==='History')b.textContent='历史'});
@@ -842,6 +844,10 @@ try{
  var st=document.querySelector('#m2 header b');if(st)st.textContent='设置';
  var kl=document.querySelector('#m2 .set-body label');if(kl)kl.textContent='你的 OpenRouter API 密钥';
  var sk=document.querySelector('#m2 .set-body .btn-primary');if(sk)sk.textContent='保存密钥';
+ var ub=document.querySelector('#m2 .set-body .btn-ghost');if(ub)ub.innerHTML=ub.innerHTML.replace(/ Usage/,' 用量');
+ var dl2=document.getElementById('dashLbl');if(dl2)dl2.textContent='面板';
+ var m3h=document.querySelector('#m3 header b');if(m3h)m3h.textContent='用量';
+ var hint=document.querySelector('#m2 .set-body .hint');if(hint)hint.textContent='密钥只存在此浏览器里，绝不上传。到 openrouter.ai/keys 领取，最低充 $5，按用量扣费。';
 }catch(e){}
 })()}
 const API='https://openrouter.ai/api/v1/chat/completions';
@@ -855,7 +861,7 @@ let CMP=[],CMP_RES={},CMP_PICK=false;
 const VICON={openai:'openai',anthropic:'claude-color',google:'gemini-color',meta:'meta-color','meta-llama':'meta-color','rekaai':'reka',deepseek:'deepseek-color',qwen:'qwen-color',zhipu:'zhipu-color','z-ai':'zai-color',mistralai:'mistral-color',moonshotai:'kimi-color',moonshot:'moonshot','x-ai':'grok',xai:'grok',minimax:'minimax-color',nvidia:'nvidia',groq:'groq',perplexity:'perplexity-color',cohere:'cohere',microsoft:'microsoft',amazon:'amazon',ai21:'ai21',thudm:'thudm',featherless:'featherless',inception:'inception',liquid:'liquid',databricks:'databricks',reka:'reka',tngtech:'tngtech',baidu:'wenxin-color',bytedance:'doubao-color',tencent:'hunyuan-color',stepfun:'stepfun-color',baichuan:'baichuan-color',internlm:'internlm-color',yi:'yi-color',openrouter:'openrouter',together:'together',cerebras:'cerebras-color',sambanova:'sambanova-color',fireworks:'fireworks',allenai:'allenai',arcee:'arcee',gryphe:'gryphe',undi95:'undi95',sao10k:'sao10k'};
 function iconOf(id){const p=id.split('/')[0].replace(/^~/,'');const v=VICON[p]||(window.MODEL_ICONS||{})[p];return v?ICON+v+'.svg':null}
 function setMIcon(){const el=document.getElementById('mIcon');if(!el)return;const u=iconOf(model);el.innerHTML=u?'<img src="'+u+'" alt="" style="width:18px;height:18px;border-radius:5px;vertical-align:-3px">':'<span class="fb">AI</span>';if(typeof updAttVis==='function')updAttVis()}
-const OP_VER='v20261206-36';
+const OP_VER='v20261206-37';
 function checkVer(){fetch(location.href,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/OP_VER='([^']+)'/);if(m&&m[1]!==OP_VER&&!document.getElementById('updbar')){const b=document.createElement('div');b.id='updbar';b.className='updbar';b.textContent=window.LIC_I18N.upd;b.onclick=function(){location.reload()};document.body.appendChild(b)}}).catch(()=>{})}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')checkVer()});
 setInterval(checkVer,15*60*1000);
@@ -915,7 +921,7 @@ function vendorOf(id){const p=id.split('/')[0].replace(/^~/,'');return (window.M
 function isFree(m){return m.pricing&&m.pricing.prompt==='0'&&m.pricing.completion==='0'}
 function isRestricted(id){return RESTRICTED.some(r=>id.startsWith(r))}
 function capTags(m){var a=m.architecture||{};var inp=(a.input_modalities||(a.modality||'').split('->')[0]||'').toString();var out=a.output_modalities||[];var sp=m.supported_parameters||[];var t=[];if(out.indexOf('image')>=0)t.push('c8');else if(inp.indexOf('image')>=0)t.push('c0');if(out.indexOf('audio')>=0||inp.indexOf('audio')>=0)t.push('c2');if(inp.indexOf('video')>=0)t.push('c6');if((m.context_length||0)>=100000)t.push('c3');if(sp.indexOf('reasoning')>=0)t.push('c4');if(sp.indexOf('tools')>=0)t.push('c5');if(/\bcode|coding|coder|programming/i.test(m.description||'')||/code|coder/i.test(m.id+' '+m.name))t.push('c7');return t}
-function modelInfo(m){var p=m.pricing||{};var MI=(window.MODEL_INFO||{})[m.id]||{};var pp={prompt:p.prompt!=null?p.prompt:(MI.p?String(MI.p[0]/1e6):'0'),completion:p.completion!=null?p.completion:(MI.p?String(MI.p[1]/1e6):'0')};var lang=window.LIC_LANG||'en';var f=function(x){var v=parseFloat(x||'0')*1e6;return v===0?window.LIC_I18N.free:'$'+(v<0.01?v.toFixed(3):v.toFixed(2))+' '+window.LIC_I18N.perM};var ctx=m.context_length?Math.round(m.context_length/1000)+'K':'\u2014';var cap=lang==='zh'?(MI.cz||MI.c):(MI.c||MI.cz);if(!cap){var D=window.LDESC||{};var ld=D[m.id]||D[m.id.split('/')[0]+'/'];cap=ld||(lang==='en'?(m.description||'\u2014'):(m.description||vendorOf(m.id)+' model.'))}cap=String(cap).replace(/</g,'&lt;');var TR=(window.MODEL_INFO_TIERS||{})[lang]||(window.MODEL_INFO_TIERS||{}).en||[];var tier=TR[MI.t]!=null?TR[MI.t]:'';var s='<b>'+m.name+'</b><br>'+escH(vendorOf(m.id));if(cap)s+='<br>'+cap;s+='<br>'+window.LIC_I18N.ctx+' '+ctx+' \u00b7 '+window.LIC_I18N.price+' '+f(pp.prompt)+' \u00b7 '+window.LIC_I18N.outp+' '+f(pp.completion);if(tier)s+=' \u00b7 '+tier;if(p.input_cache_read!==undefined)s+=' \u00b7 '+window.LIC_I18N.cache+': '+f(p.input_cache_read);return s}
+function modelInfo(m){var p=m.pricing||{};var MI=(window.MODEL_INFO||{})[m.id]||{};var pp={prompt:p.prompt!=null?p.prompt:(MI.p?String(MI.p[0]/1e6):'0'),completion:p.completion!=null?p.completion:(MI.p?String(MI.p[1]/1e6):'0')};var lang=window.LIC_LANG||'en';var zh=(navigator.language||'').toLowerCase().indexOf('zh')===0;var f=function(x){var v=parseFloat(x||'0')*1e6;return v===0?window.LIC_I18N.free:'$'+(v<0.01?v.toFixed(3):v.toFixed(2))+' '+window.LIC_I18N.perM};var ctx=m.context_length?Math.round(m.context_length/1000)+'K':'\u2014';var cap=lang==='zh'?(MI.cz||MI.c):(MI.c||MI.cz);if(!cap){var D=window.LDESC||{};var ld=D[m.id]||D[m.id.split('/')[0]+'/'];cap=ld||(lang==='en'?(m.description||'\u2014'):(m.description||vendorOf(m.id)+' model.'))}cap=String(cap).replace(/</g,'&lt;');var TR=(window.MODEL_INFO_TIERS||{})[lang]||(window.MODEL_INFO_TIERS||{}).en||[];var tier=TR[MI.t]!=null?TR[MI.t]:'';var s='<b>'+m.name+'</b><br>'+escH(vendorOf(m.id))+(zh?' 出品':'');if(zh){var AB={c8:'会画图',c0:'能看图',c2:'语音',c6:'能看视频',c3:'长文本',c4:'深度推理',c5:'工具调用',c7:'编程'};var ab=capTags(m).map(function(k){return AB[k]}).filter(Boolean);if(ab.length)s+='<br>'+ab.join(' · ')}if(cap)s+=(zh&&!/[\u4e00-\u9fff]/.test(cap)?'<div class="md-en">':'<br>')+cap+(zh&&!/[\u4e00-\u9fff]/.test(cap)?'</div>':'');s+='<br>'+window.LIC_I18N.ctx+' '+ctx+' \u00b7 '+window.LIC_I18N.price+' '+f(pp.prompt)+' \u00b7 '+window.LIC_I18N.outp+' '+f(pp.completion);if(tier)s+=' \u00b7 '+tier;if(p.input_cache_read!==undefined)s+=' \u00b7 '+window.LIC_I18N.cache+': '+f(p.input_cache_read);return s}
 function dispN(){var n=models.length;return n>=100?(Math.floor(n/10)*10)+'+':''+n}
 async function loadModels(){
   try{
@@ -1238,10 +1244,10 @@ function closeSessions(){document.getElementById('ov4').style.display='none';doc
 function renderSessions(){const box=document.getElementById('slist');const q=(OPF.q||'').toLowerCase();
   const folders=[];SS.list.forEach(s=>{if(s.folder&&folders.indexOf(s.folder)<0)folders.push(s.folder)});
   const fc=document.getElementById('sessFolders');
-  if(fc){let h='<button class="tag'+(OPF.folder===''?' info':'')+'" style="cursor:pointer" onclick="OPF.folder=\'\';renderSessions()">All</button>';
+  if(fc){let h='<button class="tag'+(OPF.folder===''?' info':'')+'" style="cursor:pointer" onclick="OPF.folder=\'\';renderSessions()">'+(window.LIC_I18N.allFm||'All')+'</button>';
     folders.sort().forEach(f=>{h+='<button class="tag'+(OPF.folder===f?' info':'')+'" style="cursor:pointer" onclick="OPF.folder=\''+f.replace(/'/g,"\\'")+'\';renderSessions()">'+escH(f)+'</button>'});
     h+='<button class="tag" style="cursor:pointer" onclick="addFolder()">＋</button>';
-    if(OPF.folder)h+='<button class="tag" style="cursor:pointer" onclick="OPF.folder=\'__none__\';renderSessions()">Unfiled</button>';
+    if(OPF.folder)h+='<button class="tag" style="cursor:pointer" onclick="OPF.folder=\'__none__\';renderSessions()">'+(window.LIC_I18N.unfiled||'Unfiled')+'</button>';
     fc.innerHTML=h}
   const items=SS.list.filter(s=>{if(OPF.folder==='__none__'&&s.folder)return false;if(OPF.folder&&OPF.folder!=='__none__'&&s.folder!==OPF.folder)return false;if(q){let txt=s.title||'';try{(s.history||[]).forEach(m=>{txt+=' '+(typeof m.content==='string'?m.content:(m.content||[]).filter(p=>p.type==='text').map(p=>p.text).join(' '))})}catch(e){}if(txt.toLowerCase().indexOf(q)<0)return false}return true}).sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||b.ts-a.ts);
   box.innerHTML=items.map(s=>'<div class="mitem" onclick="loadSession(\''+s.id+'\')"><div class="mi"><b>'+((s.pin?svgI('pin',13)+' ':'')+(s.folder?'<small style="color:var(--purple)">['+escH(s.folder)+']</small> ':'')+(s.title||window.LIC_I18N.newsess))+'</b><small>'+((s.model||'').split('/').pop())+'</small></div><span class="tag info" onclick="event.stopPropagation();pinSession(\''+s.id+'\')">'+svgI('pin',14)+'</span><span class="tag info" onclick="event.stopPropagation();renSession(\''+s.id+'\')">\u270E</span><span class="tag info" onclick="event.stopPropagation();setSessionFolder(\''+s.id+'\')" title="Move to folder">\uD83D\uDDC2</span><span class="tag info" onclick="event.stopPropagation();exportSessionMD(\''+s.id+'\')" title="Export Markdown">\u2193M</span><span class="tag info" onclick="event.stopPropagation();exportSessionJSON(\''+s.id+'\')" title="Export JSON">\u2193J</span><span class="tag info" onclick="event.stopPropagation();delSession(\''+s.id+'\')">\uD83D\uDDD1</span></div>').join('')||'<div class="empty">'+(q?window.LIC_I18N.nomatch:window.LIC_I18N.nosess)+'</div>';
@@ -1253,7 +1259,7 @@ function sbToggle(){var p=document.getElementById('sidePanel');if(!p)return;p.cl
 function sbClose(){var p=document.getElementById('sidePanel');if(p)p.classList.remove('open');var ov=document.getElementById('sbOv');if(ov)ov.classList.remove('show')}
 function sbSwitch(t){SB_TAB=t;var el=document.getElementById('sbp-chats');if(el)el.style.display='flex';document.querySelectorAll('.sb-tab').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});if(t==='chats')renderSessions()}
 function renderSBChats(items,q){var box=document.getElementById('sbList');if(!box)return;var fc=document.getElementById('sbFolders');
-  if(fc){var folders=[];SS.list.forEach(s=>{if(s.folder&&folders.indexOf(s.folder)<0)folders.push(s.folder)});let h='<button class="tag'+(OPF.folder===''?' info':'')+'" style="cursor:pointer" onclick="OPF.folder=\'\';renderSessions()">All</button>';folders.sort().forEach(f=>{h+='<button class="tag'+(OPF.folder===f?' info':'')+'" style="cursor:pointer" onclick="OPF.folder=\''+f.replace(/'/g,"\\'")+'\';renderSessions()">'+escH(f)+'</button>'});h+='<button class="tag" style="cursor:pointer" onclick="addFolder()">＋</button>';if(OPF.folder)h+='<button class="tag" style="cursor:pointer" onclick="OPF.folder=\'__none__\';renderSessions()">Unfiled</button>';fc.innerHTML=h}
+  if(fc){var folders=[];SS.list.forEach(s=>{if(s.folder&&folders.indexOf(s.folder)<0)folders.push(s.folder)});let h='<button class="tag'+(OPF.folder===''?' info':'')+'" style="cursor:pointer" onclick="OPF.folder=\'\';renderSessions()">'+(window.LIC_I18N.allFm||'All')+'</button>';folders.sort().forEach(f=>{h+='<button class="tag'+(OPF.folder===f?' info':'')+'" style="cursor:pointer" onclick="OPF.folder=\''+f.replace(/'/g,"\\'")+'\';renderSessions()">'+escH(f)+'</button>'});h+='<button class="tag" style="cursor:pointer" onclick="addFolder()">＋</button>';if(OPF.folder)h+='<button class="tag" style="cursor:pointer" onclick="OPF.folder=\'__none__\';renderSessions()">'+(window.LIC_I18N.unfiled||'Unfiled')+'</button>';fc.innerHTML=h}
   box.innerHTML=items.map(s=>'<div class="mitem" onclick="loadSession(\''+s.id+'\');sbClose()"><div class="mi"><b>'+((s.pin?svgI('pin',13)+' ':'')+(s.folder?'<small style="color:var(--purple)">['+escH(s.folder)+']</small> ':'')+(s.title||window.LIC_I18N.newsess))+'</b><small>'+((s.model||'').split('/').pop())+'</small></div><span class="tag info" onclick="event.stopPropagation();pinSession(\''+s.id+'\')">'+svgI('pin',14)+'</span><span class="tag info" onclick="event.stopPropagation();renSession(\''+s.id+'\')">\u270E</span><span class="tag info" onclick="event.stopPropagation();setSessionFolder(\''+s.id+'\')" title="Move to folder">\uD83D\uDDC2</span><span class="tag info" onclick="event.stopPropagation();exportSessionMD(\''+s.id+'\')" title="Export Markdown">\u2193M</span><span class="tag info" onclick="event.stopPropagation();exportSessionJSON(\''+s.id+'\')" title="Export JSON">\u2193J</span><span class="tag info" onclick="event.stopPropagation();delSession(\''+s.id+'\')">\uD83D\uDDD1</span></div>').join('')||'<div class="empty">'+(q?window.LIC_I18N.nomatch:window.LIC_I18N.nosess)+'</div>'}
 function setSessionFolder(id){const s=SS.list.find(x=>x.id===id);if(!s)return;const n=prompt('Folder name (leave empty to remove):',s.folder||'');if(n===null)return;s.folder=n.trim()?n.trim().slice(0,24):'';sessPersist();renderSessions()}
 function sessText(s){let out='';(s.history||[]).forEach(m=>{const role=m.role==='user'?'You':'AI';const txt=typeof m.content==='string'?m.content:(m.content||[]).filter(p=>p.type==='text').map(p=>p.text).join('\n');out+='### '+role+'\n\n'+txt+'\n\n'});return out}
