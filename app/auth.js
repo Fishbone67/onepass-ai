@@ -188,7 +188,7 @@
       var a = adapter(id);
       if (!a || !a.on()) return Promise.reject(new Error('not-configured'));
       return loadSupabase().then(function (c) {
-        return c.auth.signInWithOAuth({ provider: a.sbProvider, options: { redirectTo: location.origin + location.pathname } });
+        return c.auth.signInWithOAuth({ provider: a.sbProvider, options: { redirectTo: 'https://omdhokzimsgthmyfruek.supabase.co/auth/v1/callback' } });
       }).then(function (r) { if (r.error) throw r.error; return r; });
     },
     signOut: function () {

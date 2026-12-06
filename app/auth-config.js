@@ -21,10 +21,10 @@ window.OP_AUTH_CONFIG = {
   /* --- OAuth providers (keys configured in the Supabase dashboard,
          listed here just to switch the buttons on) --- */
   oauth: {
-    google: false,    /* set true after adding Google credentials in Supabase */
+    google: true,     /* Google OAuth — user adds Client ID/Secret in Supabase Auth Providers */
     apple: false,
-    github: false,
-    twitter: false,   /* X (Twitter) */
+    github: true,     /* GitHub OAuth — user adds Client ID/Secret in Supabase Auth Providers */
+    twitter: true,    /* X (Twitter) OAuth — user adds Consumer Key/Secret in Supabase Auth Providers */
     facebook: false
   },
 
