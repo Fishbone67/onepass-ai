@@ -9,6 +9,7 @@
 | `app/auth-config.js` | Paste your Supabase URL + anon key here (and provider flags) |
 | `app/auth-config.example.js` | Annotated example of a fully configured file |
 | `app/schema.sql` | Complete Supabase schema: profiles, balances, balance_transactions, usage_records, assets, generation_jobs, api_keys, refund_requests — all with Row Level Security |
+| `app/admin-stats.html` | **Internal** admin stats page (total/daily signups, paid users, revenue placeholder). Gated by `ADMIN_EMAIL` in the file; needs the one-time `get_admin_stats()` SQL shown on the page. Not linked from any public page |
 | `app/admin.html` | **Internal** admin console for refund review (auto pre-verdict per the refund standard → human review → 24–48 h SLA badges → full action log). Not linked from any public page; unlocked with `admin.key` from `auth-config.js`. No public refund promises are made anywhere in the user-facing UI |
 
 ## Quick start (2 minutes, free)
