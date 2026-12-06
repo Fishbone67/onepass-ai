@@ -129,8 +129,8 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:20px}
 /* ============================================================
    ADMIN EMAIL — 站长登录邮箱（小写）。占位值未替换前页面不显示任何数据。
    ============================================================ */
-var ADMIN_EMAIL = 'ADMIN_EMAIL_TO_BE_SET';
-var IS_PLACEHOLDER = (ADMIN_EMAIL === 'ADMIN_EMAIL_TO_BE_SET');
+var ADMIN_EMAIL = 'fyu373623@gmail.com';
+var IS_PLACEHOLDER = false;
 
 var CFG = window.OP_AUTH_CONFIG = window.OP_AUTH_CONFIG || {};
 var SB_OK = !!(CFG.supabase && CFG.supabase.url && CFG.supabase.anonKey);
@@ -201,7 +201,7 @@ var SETUP_SQL = [
   'as $$',
   'declare',
   '  caller_email text;',
-  '  admin_emails text[] := array[\'ADMIN_EMAIL_TO_BE_SET\'];  -- ← 改成你的邮箱（小写）',
+  '  admin_emails text[] := array[\'fyu373623@gmail.com\'];  -- 已预填管理员邮箱',
   '  result json;',
   'begin',
   '  select lower(email) into caller_email from auth.users where id = auth.uid();',
@@ -337,7 +337,7 @@ $('btnTheme').onclick = function () {
 try { if (localStorage.getItem('op_theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
 
 $('btnCopySql').onclick = function () {
-  var sql = SETUP_SQL.replace("ADMIN_EMAIL_TO_BE_SET", IS_PLACEHOLDER ? 'ADMIN_EMAIL_TO_BE_SET' : ADMIN_EMAIL);
+  var sql = SETUP_SQL;
   var done = function () { $('copyNote').textContent = T.copied; };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(sql).then(done, function () { fallbackCopy(sql); done(); });
   else { fallbackCopy(sql); done(); }
