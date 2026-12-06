@@ -793,7 +793,7 @@ Object.assign(window.LIC_I18N,{"tts": "Read aloud", "tts_stop": "Stop", "fav_t":
 window.CAP_KW=[["image gen|text.to.image|draw|generate images|make.*image|画图|画一", "genimg"], ["video", "video"], ["image|photo|picture|vision", "vision"], ["audio|speech|voice", "audio"], ["cod|program", "code"], ["reason", "reason"], ["agent|tool", "agents"], ["long context|long text", "long"], ["free|cheap", "free"]].map(function(x){return [new RegExp(x[0],'i'),x[1]]});
 function capFilterFor(q){if(!q)return null;var K=window.CAP_KW||[];for(var i=0;i<K.length;i++){if(K[i][0].test(q))return K[i][1]}return null}
 function capHit(m,q){var f=capFilterFor(q);if(!f)return false;if(f==='free')return isFree(m);var need={code:'c7',vision:'c0',genimg:'c8',audio:'c2',video:'c6',long:'c3',reason:'c4',agents:'c5'}[f];return capTags(m).indexOf(need)>=0}
-function renderChips(){var box=document.getElementById('chips');if(!box)return;var T=window.LIC_I18N;var cs=[['genimg','c8'],['vision','c0'],['audio','c2'],['video','c6'],['long','c3'],['reason','c4'],['agents','c5'],['code','c7'],['cheap','cheap']];box.innerHTML=cs.map(function(c){return '<span class="chip" data-f="'+c[0]+'" onclick="setMF(\''+c[0]+'\')">'+(T[c[1]]||c[0])+'</span>'}).join('');box.querySelectorAll('.chip').forEach(function(el){el.classList.toggle('on',el.getAttribute('data-f')===MF)})}
+function renderChips(){var box=document.getElementById('chips');if(!box)return;var T=window.LIC_I18N;var cs=[['genimg','c8'],['vision','c0'],['audio','c2'],['video','c6'],['long','c3'],['reason','c4'],['agents','c5'],['code','c7'],['cheap','cheap']];box.innerHTML=cs.map(function(c){return '<span translate="no" class="chip" data-f="'+c[0]+'" onclick="setMF(\''+c[0]+'\')">'+(T[c[1]]||c[0])+'</span>'}).join('');box.querySelectorAll('.chip').forEach(function(el){el.classList.toggle('on',el.getAttribute('data-f')===MF)})}
 Object.assign(window.LIC_I18N,{na:'N/A',share:'Share'});
 function priceLine(m){var p=m.pricing||{};var T=window.LIC_I18N;var NA=T.na||'N/A';var f=function(x){var v=parseFloat(x||'0')*1e6;if(v===0)return null;return '$'+(v<0.01?v.toFixed(3):v.toFixed(2))};var fp=function(x){var s=f(x);return s==null?T.free:s+'/'+T.perM};var ctx=m.context_length?Math.round(m.context_length/1000)+'K':'\u2014';var cache;if(p.input_cache_read===undefined)cache=NA;else{var cs=f(p.input_cache_read);cache=cs==null?T.free:cs+'/'+T.perM}return T.ctx+' '+ctx+' \u00b7 '+T.price+' '+fp(p.prompt)+' \u00b7 '+T.outp+' '+fp(p.completion)+' \u00b7 '+T.cache+' '+cache}
 function toggleTTS(msg,btn){if(window.speechSynthesis&&speechSynthesis.speaking){speechSynthesis.cancel();btn.innerHTML=svgI('speak',14)+window.LIC_I18N.tts;return}var txt=(msg._raw||msg.textContent||'').replace(/```[\s\S]*?```/g,' ').replace(/[*_#>`~\[\]()]/g,' ').slice(0,4000);if(!txt.trim())return;var u=new SpeechSynthesisUtterance(txt);u.lang=(window.SR_LOCALE||{})[document.documentElement.lang.slice(0,2)]||'en-US';u.onend=function(){btn.innerHTML=svgI('speak',14)+window.LIC_I18N.tts};speechSynthesis.cancel();speechSynthesis.speak(u);btn.innerHTML=svgI('stop',14)+window.LIC_I18N.tts_stop}
@@ -808,6 +808,42 @@ function localUsage(){var T=window.LIC_I18N;var log=[];try{log=JSON.parse(localS
 
 Object.assign(window.LIC_I18N,{"pm_try": "Try it","stop": "Stop", "copy": "Copy", "copied": "Copied", "regen": "Regenerate", "remdl": "Retry with another model", "backbtm": "Back to bottom", "preview": "Preview", "close2": "Close", "refresh2": "Refresh", "fullscr": "Fullscreen", "download": "Download .html", "attach": "Attachment", "camera": "Take photo", "photos": "Photo library", "files": "Choose file", "novis": "This model can’t see images — tap to pick another model", "welcome": "What can I help you with?", "chip1": "Write code", "chip2": "Translate", "chip3": "Summarize a document", "chip4": "Build a mini game", "nokey_t": "Add your OpenRouter key first", "nokey_d": "OnePass Chat needs your own OpenRouter API key. It stays in your browser and is sent only to openrouter.ai.", "getkey": "Get a key", "havekey": "I already have a key", "keycheck": "Checking key…", "keyok": "Key valid", "keybad": "Invalid key — check and try again", "e401": "Key invalid or expired.", "e402": "Out of credits — top up your OpenRouter balance.", "e429": "Too many requests or free-model limit reached. Wait a moment or switch models.", "e404": "This model is unavailable right now.", "enet": "Network error — check your connection.", "fixkey": "Check key", "topup": "Top up", "retry": "Retry", "switchm": "Switch model", "cost": "~$", "hist": "History", "set": "Settings", "newchat": "New chat", "home": "Home", "cmp": "Compare", "you": "You", "think": "Thinking…", "err": "Something went wrong", "stopgen": "Stop generating"});
 Object.assign(window.LIC_I18N,{"allp": "All providers", "sortdef": "Sort: default", "sortcheap": "Cheapest first"});
+/* ---- Built-in Simplified Chinese UI: auto-on for Chinese browsers, so Safari's auto-translate can't garble key terms ---- */
+if((navigator.language||'').toLowerCase().indexOf('zh')===0){(function(){
+Object.assign(window.LIC_I18N,{
+free:'免费',region:'需国际卡',c0:'能看图',c2:'语音',c3:'长文本',c4:'深度推理',c5:'工具',c6:'能看视频',c7:'编程',c8:'会画图',
+ctx:'上下文',price:'输入',outp:'输出',cache:'缓存读取',perM:'/百万tokens',onlyFree:'仅免费',na:'N/A',share:'分享',
+ph:'输入消息…',srch:'搜索',loading:'正在加载实时模型列表…',nomatch:'没有匹配的模型。',loaderr:'模型列表加载失败，请检查网络。',bal:'余额',
+mic:'当前浏览器不支持语音输入',imgerr:'提示：该模型可能不支持图片 — 换一个带「能看图」标签的模型，或只发文字。',imgno:'该模型不支持图片 — 换一个带「能看图」标签的模型，或只发文字。',
+newsess:'新聊天',sess_h:'聊天',nosess:'还没有聊天记录。',delq:'删除这个聊天？',renq:'聊天名称：',usage:'用量',noact:'还没有活动记录。',loading2:'加载中…',
+ch:'字',refresh:'刷新',acthint:'活动记录可能要几分钟才会显示。',pill:' 个模型 · 实时列表',upd:'有新版本 — 点按更新',
+sm:'模型',sp:'供应商',sf:'免费',cheap:'便宜',
+pm_try:'试试',stop:'停止',copy:'复制',copied:'已复制',regen:'重新生成',remdl:'换个模型重试',backbtm:'回到底部',preview:'预览',close2:'关闭',refresh2:'刷新',fullscr:'全屏',download:'下载 .html',attach:'附件',camera:'拍照',photos:'相册',files:'选择文件',novis:'该模型看不了图片 — 点按换一个模型',
+welcome:'有什么可以帮你？',chip1:'写代码',chip2:'翻译',chip3:'总结一份文档',chip4:'做个小游戏',chip5:'做个小应用',chip6:'起草邮件',chip7:'解释一张图表',chip8:'规划我的一周',
+nokey_t:'先添加你的 OpenRouter 密钥',nokey_d:'OnePass Chat 需要你自己的 OpenRouter API 密钥。它只存在你的浏览器里，只发给 openrouter.ai。',getkey:'获取密钥',havekey:'我已有密钥',keycheck:'正在验证密钥…',keyok:'密钥有效',keybad:'密钥无效 — 请检查后重试',
+e401:'密钥无效或已过期。',e402:'余额不足 — 请到 OpenRouter 充值。',e429:'请求太频繁或免费额度已用完。稍等再试，或换个模型。',e404:'该模型暂时不可用。',enet:'网络错误 — 请检查网络连接。',
+fixkey:'检查密钥',topup:'充值',retry:'重试',switchm:'换个模型',cost:'~$',hist:'历史',set:'设置',newchat:'新聊天',home:'主页',cmp:'对比',you:'你',think:'思考中…',err:'出错了',stopgen:'停止生成',
+tts:'朗读',tts_stop:'停止',fav_t:'已收藏',fav_add:'收藏',fav_added:'已收藏',fav_empty:'还没有收藏。',fav_use:'使用',
+usage_local_note:'官方活动记录可能延迟。以下是本设备的本地记录（最近 30 条）。',
+trust_h:'你的数据只属于你',t1t:'不经过我们的服务器',t1d:'聊天和密钥直接在你与 OpenRouter 之间传输，我们没有任何服务器可以存储它们。',t2t:'密钥只存在你的设备上',t2d:'你的 OpenRouter 密钥只保存在浏览器里。我们看不到，也拿不走。',t3t:'绝不用于训练',t3d:'你的聊天不会被打包进任何数据集，我们不做任何训练。',t4t:'历史可随时删除',t4d:'聊天只存在本设备的浏览器里。删一个，就是真没了。',
+cmp_t:'模型对比',cmp_ph:'问一个问题，最多 4 个模型同时回答…',cmp_run:'开始对比',cmp_add:'添加模型',cmp_copy:'复制',cmp_best:'采用这个回答',cmp_hint:'最多选 4 个模型。回答并行输出，附耗时、token 数和费用。',
+cmp_s1:'输入一个问题',cmp_s2:'添加最多 4 个模型（⇄）',cmp_s3:'开始对比',
+mf_genimg:'已筛选：会画图的模型（会画图标签）。',mf_vision:'已筛选：能看懂你发的图（能看图标签）。',mf_audio:'已筛选：支持语音。',mf_video:'已筛选：能看懂你发的视频。',mf_reason:'已筛选：推理能力强。',mf_agents:'已筛选：支持工具调用。',mf_code:'已筛选：擅长编程（编程标签）。',mf_long:'已筛选：上下文 200K+ tokens。',mf_cheap:'已筛选：免费或输入低于 $0.5/百万tokens。',
+allp:'全部供应商',sortdef:'排序：默认',sortcheap:'最便宜优先',
+d_keylbl:'你的 OpenRouter API 密钥',d_save:'保存密钥',d_choose:'选择模型'});
+try{
+ document.querySelectorAll('.sb-tab').forEach(function(b){if(b.textContent.trim()==='History')b.textContent='历史'});
+ var nb=document.querySelector('.sb-head .btn');if(nb)nb.innerHTML=nb.innerHTML.replace('New chat','新聊天');
+ var ss=document.getElementById('sbSearch');if(ss)ss.placeholder='搜索历史…';
+ var ms=document.getElementById('msearch');if(ms)ms.placeholder='搜索 470+ 模型…';
+ var fo=document.getElementById('freeOnly');if(fo&&fo.parentNode)Array.prototype.forEach.call(fo.parentNode.childNodes,function(n){if(n.nodeType===3&&/Free only/.test(n.textContent))n.textContent=' 仅免费'});
+ var hd=document.querySelector('#m1 header b');if(hd)hd.innerHTML=hd.innerHTML.replace('Choose a model','选择模型');
+ var ta=document.getElementById('input');if(ta)ta.placeholder='输入消息…';
+ var st=document.querySelector('#m2 header b');if(st)st.textContent='设置';
+ var kl=document.querySelector('#m2 .set-body label');if(kl)kl.textContent='你的 OpenRouter API 密钥';
+ var sk=document.querySelector('#m2 .set-body .btn-primary');if(sk)sk.textContent='保存密钥';
+}catch(e){}
+})()}
 const API='https://openrouter.ai/api/v1/chat/completions';
 const LIST='https://openrouter.ai/api/v1/models';
 const ICON='./img/icons/';
@@ -819,7 +855,7 @@ let CMP=[],CMP_RES={},CMP_PICK=false;
 const VICON={openai:'openai',anthropic:'claude-color',google:'gemini-color',meta:'meta-color','meta-llama':'meta-color','rekaai':'reka',deepseek:'deepseek-color',qwen:'qwen-color',zhipu:'zhipu-color','z-ai':'zai-color',mistralai:'mistral-color',moonshotai:'kimi-color',moonshot:'moonshot','x-ai':'grok',xai:'grok',minimax:'minimax-color',nvidia:'nvidia',groq:'groq',perplexity:'perplexity-color',cohere:'cohere',microsoft:'microsoft',amazon:'amazon',ai21:'ai21',thudm:'thudm',featherless:'featherless',inception:'inception',liquid:'liquid',databricks:'databricks',reka:'reka',tngtech:'tngtech',baidu:'wenxin-color',bytedance:'doubao-color',tencent:'hunyuan-color',stepfun:'stepfun-color',baichuan:'baichuan-color',internlm:'internlm-color',yi:'yi-color',openrouter:'openrouter',together:'together',cerebras:'cerebras-color',sambanova:'sambanova-color',fireworks:'fireworks',allenai:'allenai',arcee:'arcee',gryphe:'gryphe',undi95:'undi95',sao10k:'sao10k'};
 function iconOf(id){const p=id.split('/')[0].replace(/^~/,'');const v=VICON[p]||(window.MODEL_ICONS||{})[p];return v?ICON+v+'.svg':null}
 function setMIcon(){const el=document.getElementById('mIcon');if(!el)return;const u=iconOf(model);el.innerHTML=u?'<img src="'+u+'" alt="" style="width:18px;height:18px;border-radius:5px;vertical-align:-3px">':'<span class="fb">AI</span>';if(typeof updAttVis==='function')updAttVis()}
-const OP_VER='v20261206-35';
+const OP_VER='v20261206-36';
 function checkVer(){fetch(location.href,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/OP_VER='([^']+)'/);if(m&&m[1]!==OP_VER&&!document.getElementById('updbar')){const b=document.createElement('div');b.id='updbar';b.className='updbar';b.textContent=window.LIC_I18N.upd;b.onclick=function(){location.reload()};document.body.appendChild(b)}}).catch(()=>{})}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')checkVer()});
 setInterval(checkVer,15*60*1000);
@@ -918,7 +954,7 @@ function renderModels(){
   }
   box.innerHTML=html||'<div class="empty">'+T.nomatch+'</div>';
 }
-function mitemHTML(m){const free=isFree(m),res=isRestricted(m.id);return '<div class="mitem" onclick="pick(\''+m.id+'\')">'+iconImg(m.id,'micon')+'<div class="mi"><b>'+m.name+'</b><small>'+m.id+'</small></div>'+'<div class="mtags">'+(free?'<span class="tag free">'+window.LIC_I18N.free+'</span>':'')+(res?'<span class="tag region">'+window.LIC_I18N.region+'</span>':'')+capTags(m).map(k=>'<span class="tag '+k+'">'+window.LIC_I18N[k]+'</span>').join('')+'<span class="tag info" onclick="event.stopPropagation();var d=this.closest(\'.mitem\').querySelector(\'.mdesc\');d.style.display=d.style.display===\'block\'?\'none\':\'block\'">ⓘ</span>'+'</div>'+'<div class="mprice">'+priceLine(m)+'</div>'+'<div class="mdesc">'+modelInfo(m)+'</div></div>'}
+function mitemHTML(m){const free=isFree(m),res=isRestricted(m.id);return '<div class="mitem" onclick="pick(\''+m.id+'\')">'+iconImg(m.id,'micon')+'<div class="mi"><b>'+m.name+'</b><small>'+m.id+'</small></div>'+'<div class="mtags">'+(free?'<span translate="no" class="tag free">'+window.LIC_I18N.free+'</span>':'')+(res?'<span translate="no" class="tag region">'+window.LIC_I18N.region+'</span>':'')+capTags(m).map(k=>'<span translate="no" class="tag '+k+'">'+window.LIC_I18N[k]+'</span>').join('')+'<span class="tag info" onclick="event.stopPropagation();var d=this.closest(\'.mitem\').querySelector(\'.mdesc\');d.style.display=d.style.display===\'block\'?\'none\':\'block\'">ⓘ</span>'+'</div>'+'<div class="mprice">'+priceLine(m)+'</div>'+'<div class="mdesc">'+modelInfo(m)+'</div></div>'}
 function initProvFilter(){
   const pv=document.getElementById('provSel');if(!pv||pv.options.length)return;
   const T=window.LIC_I18N;const vs=[...new Set(models.map(m=>vendorOf(m.id)))].sort();
