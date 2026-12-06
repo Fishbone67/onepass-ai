@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#7c3aed"><script>try{if(localStorage.getItem('op_theme')!=='light')document.documentElement.classList.add('dark')}catch(e){document.documentElement.classList.add('dark')}</script>
+<meta name="theme-color" content="#7c3aed"><script>try{if(localStorage.getItem('op_theme')!=='light')document.documentElement.classList.add('dark')}catch(e){document.documentElement.classList.add('dark')}</script><script>try{if((navigator.language||'').toLowerCase().indexOf('zh')!==0&&localStorage.getItem('op_lang')==='en')location.replace('index.html'+location.search+location.hash);document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('.lang-menu a'):null;if(a)localStorage.setItem('op_lang',/zh\.html/.test(a.getAttribute('href')||'')?'zh':'en')},true)}catch(e){}</script>
 <meta property="og:image" content="https://fishbone67.github.io/onepass-ai/app/img/hero.jpg">
 <style>
 @font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/inter-400-cyrillic-ext.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F}
