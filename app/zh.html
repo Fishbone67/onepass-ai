@@ -685,7 +685,7 @@ html.dark .cl-box,html.dark .cl-out>div,html.dark .cl-tier{background:#16161f}
 <div class="overlay" id="ov1" onclick="closeModels()"></div>
 <div class="modal" id="m1">
   <header><b>选择模型 <span id="mcount" style="color:var(--gray);font-weight:500;font-size:13px"></span></b><span style="display:flex;gap:6px"><button class="icon-btn" id="cmpBtn" onclick="closeModels();setTimeout(openCmp,60)" style="width:38px;height:38px;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="17" height="17" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg></button><button onclick="closeModels()">✕</button></span></header>
-  <div class="search-wrap"><input id="msearch" placeholder="搜索 470+ 个模型…" oninput="renderModels()"></div><div class="chips" id="chips"></div><div id="mreason"></div><label style="display:flex;align-items:center;gap:6px;font-size:13px;color:#6b7280;padding:8px 14px 0"><input type="checkbox" id="freeOnly" onchange="renderModels()">只看免费</label><div style="display:flex;gap:8px;padding:8px 14px 0"><select id="provSel" onchange="renderModels()" aria-label="供应商筛选" style="flex:1;min-width:0;padding:8px 10px;border-radius:10px;border:1px solid rgba(128,128,128,.35);background:transparent;color:inherit;font-size:13px"></select><select id="sortSel" onchange="renderModels()" aria-label="Sort" style="flex:1;min-width:0;padding:8px 10px;border-radius:10px;border:1px solid rgba(128,128,128,.35);background:transparent;color:inherit;font-size:13px"></select></div>
+  <div class="search-wrap"><input id="msearch" placeholder="搜索模型…" oninput="renderModels()"></div><div class="chips" id="chips"></div><div id="mreason"></div><label style="display:flex;align-items:center;gap:6px;font-size:13px;color:#6b7280;padding:8px 14px 0"><input type="checkbox" id="freeOnly" onchange="renderModels()">只看免费</label><div style="display:flex;gap:8px;padding:8px 14px 0"><select id="provSel" onchange="renderModels()" aria-label="供应商筛选" style="flex:1;min-width:0;padding:8px 10px;border-radius:10px;border:1px solid rgba(128,128,128,.35);background:transparent;color:inherit;font-size:13px"></select><select id="sortSel" onchange="renderModels()" aria-label="Sort" style="flex:1;min-width:0;padding:8px 10px;border-radius:10px;border:1px solid rgba(128,128,128,.35);background:transparent;color:inherit;font-size:13px"></select></div>
   <div id="mlist"><div class="empty">正在加载实时模型清单…</div></div>
 </div>
 
@@ -713,7 +713,7 @@ html.dark .cl-box,html.dark .cl-out>div,html.dark .cl-tier{background:#16161f}
   <div id="slist" style="flex:1;overflow-y:auto;padding:0 10px 30px"></div>
 </div>
 
-<script src="assets/model-info.js"></script><script src="assets/model-desc-i18n.js"></script>
+<script src="assets/model-info.js?v=v20261207-63"></script><script src="assets/model-desc-i18n.js?v=v20261207-63"></script>
 <script>
 window.LIC_I18N={'err_invalid':'激活码无效，请核对后重试。','err_net':'连不上激活服务器，请检查网络后重试。','free':'免费','region':'需海外卡','c0':'图片','c2':'音频','c3':'长文本','c4':'推理','c5':'智能体','ctx':'上下文','price':'输入价','perM':'百万tokens','onlyFree':'只看免费','c6':'视频','c7':'编程','outp':'输出','cache':'缓存读','ph':'输入消息…','srch':'搜索','loading':'正在加载模型列表…','nomatch':'没有匹配的模型。','loaderr':'模型列表加载失败，请检查网络。','bal':'余额','mic':'当前浏览器不支持语音输入','imgerr':'提示：这个模型可能不支持看图，换一个带「图片」标签的模型，或只发文字试试。','newsess':"新对话",'sess_h':"聊天记录",'nosess':"还没有聊天记录。",'delq':"删除这条聊天记录？",'renq':"聊天名称：",'usage':"用量明细",'noact':"还没有消费记录。",'loading2':"加载中…",'imgno':"这个模型不支持看图——换一个带「图片」标签的模型，或只发文字。",'ch':"字",'refresh':"刷新",'acthint':"消费记录同步可能有几分钟延迟，稍等再点刷新。",'pill':" 个模型 · 实时列表",'upd':"新版本已发布，点这里更新",sm:"模型",sp:"厂商",sf:"免费",nav_m:"模型",nav_f:"功能",nav_p:"价格",nav_l:"开始使用",btn_open:"打开工作台",btn_models:"看所有模型",p_h2:"价格一目了然",p_l1:"一次 $10 终身买断，没有订阅。",p_l2:"AI 用量由 OpenRouter 按官方原价直接计费，零加价。",p_l3:"带「免费」标签的模型分文不收——注册后填入你自己的 Key 即可体验，免费额度由你的 OpenRouter 账号提供。",cmp_t:"多模型对比",cmp_ph:"输入同一个问题，最多 4 个模型并行作答…",cmp_run:"开始对比",cmp_add:"加模型",cmp_copy:"复制",cmp_best:"采用这条回答",cmp_hint:"最多选 4 个模型，回答并行生成，显示耗时、token 和费用。",cheap:"低价",mf_code:"已筛选：编程能力强（带「编程」标签）的模型。",mf_vision:"已筛选：支持看图（带「图片」标签）的模型。",mf_long:"已筛选：上下文 20 万 token 以上的模型。",mf_cheap:"已筛选：免费或输入价低于 $0.5/百万 token 的模型。"};
 Object.assign(window.LIC_I18N,{allp:'全部供应商',sortdef:'排序：默认',sortcheap:'最便宜优先'});
@@ -747,9 +747,9 @@ let CMP=[],CMP_RES={},CMP_PICK=false;
 const VICON={openai:'openai',anthropic:'claude-color',google:'gemini-color',meta:'meta-color','meta-llama':'meta-color','rekaai':'reka',deepseek:'deepseek-color',qwen:'qwen-color',zhipu:'zhipu-color','z-ai':'zai-color',mistralai:'mistral-color',moonshotai:'kimi-color',moonshot:'moonshot','x-ai':'grok',xai:'grok',minimax:'minimax-color',nvidia:'nvidia',groq:'groq',perplexity:'perplexity-color',cohere:'cohere',microsoft:'microsoft',amazon:'amazon',ai21:'ai21',thudm:'thudm',featherless:'featherless',inception:'inception',liquid:'liquid',databricks:'databricks',reka:'reka',tngtech:'tngtech',baidu:'wenxin-color',bytedance:'doubao-color',tencent:'hunyuan-color',stepfun:'stepfun-color',baichuan:'baichuan-color',internlm:'internlm-color',yi:'yi-color',openrouter:'openrouter',together:'together',cerebras:'cerebras-color',sambanova:'sambanova-color',fireworks:'fireworks',allenai:'allenai',arcee:'arcee',gryphe:'gryphe',undi95:'undi95',sao10k:'sao10k'};
 function iconOf(id){const p=id.split('/')[0].replace(/^~/,'');const v=VICON[p]||(window.MODEL_ICONS||{})[p];return v?ICON+v+'.svg':null}
 function setMIcon(){const el=document.getElementById('mIcon');if(!el)return;const u=iconOf(model);el.innerHTML=u?'<img src="'+u+'" alt="" style="width:18px;height:18px;border-radius:5px;vertical-align:-3px">':'<span class="fb">AI</span>';if(typeof updAttVis==='function')updAttVis()}
-const OP_VER='v20261207-62';
+const OP_VER='v20261207-63';
 function checkVer(){fetch(location.href,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/OP_VER='([^']+)'/);if(m&&m[1]!==OP_VER&&!document.getElementById('updbar')){const b=document.createElement('div');b.id='updbar';b.className='updbar';b.textContent=window.LIC_I18N.upd;b.onclick=function(){location.reload()};document.body.appendChild(b)}}).catch(()=>{})}
-document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')checkVer()});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){checkVer();if(Date.now()-(window._opMdlTs||0)>300000)loadModels(true)}});
 setInterval(checkVer,15*60*1000);
 function iconImg(id,cls){const s=iconOf(id);if(s)return '<img class="'+cls+'" src="'+s+'" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;'+cls+' fb&quot;>'+id.split('/')[0].slice(0,2).toUpperCase()+'</span>\'">';return '<span class="'+cls+' fb">'+id.split('/')[0].slice(0,2).toUpperCase()+'</span>'}
 
@@ -814,19 +814,28 @@ function zhDescOf(m){var MI=(window.MODEL_INFO||{})[m.id]||{};if(MI.cz)return MI
 function mDispName(id){var base=String(id).split(':')[0];var N=window.MODEL_ZH_NAMES||{};return N[base]||String(id).split('/').pop()}
 function modelInfo(m){var p=m.pricing||{};var MI=(window.MODEL_INFO||{})[m.id]||{};var pp={prompt:p.prompt!=null?p.prompt:(MI.p?String(MI.p[0]/1e6):'0'),completion:p.completion!=null?p.completion:(MI.p?String(MI.p[1]/1e6):'0')};var lang=window.LIC_LANG||'zh';var f=function(x){var v=parseFloat(x||'0')*1e6;return v===0?window.LIC_I18N.free:'$'+(v<0.01?v.toFixed(3):v.toFixed(2))+' '+window.LIC_I18N.perM};var ctx=m.context_length?Math.round(m.context_length/1000)+'K':'\u2014';var cap=zhDescOf(m);cap=String(cap).replace(/</g,'&lt;');var TR=(window.MODEL_INFO_TIERS||{})[lang]||(window.MODEL_INFO_TIERS||{}).en||[];var tier=TR[MI.t]!=null?TR[MI.t]:'';var vn=vendorOf(m.id);var s='<b>'+zhNameOf(m)+'</b><br>'+escH(zhVendOf(vn))+' 出品';if(cap)s+='<br>'+cap;s+='<br>'+window.LIC_I18N.ctx+' '+ctx+' \u00b7 '+window.LIC_I18N.price+' '+f(pp.prompt)+' \u00b7 '+window.LIC_I18N.outp+' '+f(pp.completion);if(tier)s+=' \u00b7 '+tier;if(p.input_cache_read!==undefined)s+=' \u00b7 '+window.LIC_I18N.cache+': '+f(p.input_cache_read);return s}
 function dispN(){var n=models.length;return n>=100?(Math.floor(n/10)*10)+'+':''+n}
-async function loadModels(){
-  try{
-    const cache=JSON.parse(localStorage.getItem('op_models')||'null');
-    if(cache&&Date.now()-cache.t<3600e3){models=cache.d}else{
-      const r=await fetch(LIST);const j=await r.json();models=j.data;
-      localStorage.setItem('op_models',JSON.stringify({t:Date.now(),d:models}));
+async function loadModels(force){
+  var cache=null;try{cache=JSON.parse(localStorage.getItem('op_models')||'null')}catch(e){}
+  if(cache&&cache.d&&cache.d.length&&!models.length){models=cache.d;afterModels()}
+  if(force||!cache||!cache.d||!cache.d.length||Date.now()-cache.t>600000){
+    try{
+      const r=await fetch(LIST,{cache:'no-store'});const j=await r.json();
+      if(j&&j.data&&j.data.length){
+        models=j.data;
+        try{localStorage.setItem('op_models',JSON.stringify({t:Date.now(),d:models}))}catch(e){}
+        window._opMdlTs=Date.now();
+        afterModels();
+      }
+    }catch(e){
+      if(!models.length){var bx=document.getElementById('mlist');if(bx)bx.innerHTML='<div class="empty">'+window.LIC_I18N.loaderr+'</div>'}
     }
-    if(models.length&&!models.some(m=>m.id===model)){model=DEFAULT_MODEL;localStorage.setItem('op_model',model);document.getElementById('curModel').textContent=mDispName(model);if(window.opxEstUpd)opxEstUpd();setMIcon();}
-    if(!localStorage.getItem('op_model')&&models.length){var ff=models.find(m=>isFree(m)&&m.id.indexOf('deepseek/')===0)||models.find(m=>isFree(m));if(ff){model=ff.id;localStorage.setItem('op_model',model);document.getElementById('curModel').textContent=mDispName(model);if(window.opxEstUpd)opxEstUpd();setMIcon();}}
-    var pl=document.getElementById('pill');if(pl)pl.textContent=dispN()+window.LIC_I18N.pill;
-    document.getElementById('msearch').placeholder=window.LIC_I18N.srch+' '+dispN()+'…';
-    renderModels();fillStats();
-  }catch(e){document.getElementById('mlist').innerHTML='<div class="empty">模型清单加载失败，请检查网络。</div>'}
+  }
+}
+Object.assign(window.LIC_I18N,{cat_chat:'个可即时聊天',cat_total:'个全球目录'});
+function afterModels(){
+  if(models.length&&!models.some(m=>m.id===model)){model=DEFAULT_MODEL;localStorage.setItem('op_model',model);document.getElementById('curModel').textContent=mDispName(model);if(window.opxEstUpd)opxEstUpd();setMIcon();}
+  if(!localStorage.getItem('op_model')&&models.length){var ff=models.find(m=>isFree(m)&&m.id.indexOf('deepseek/')===0)||models.find(m=>isFree(m));if(ff){model=ff.id;localStorage.setItem('op_model',model);document.getElementById('curModel').textContent=mDispName(model);if(window.opxEstUpd)opxEstUpd();setMIcon();}}
+  fillStats();
 }
 function renderModels(){
   const q=(document.getElementById('msearch').value||'').toLowerCase();const fo=document.getElementById('freeOnly')&&document.getElementById('freeOnly').checked;
@@ -835,7 +844,7 @@ function renderModels(){
   const box=document.getElementById('mlist');if(!models.length)return;
   initProvFilter();
   const T=window.LIC_I18N;
-  const pass=m=>(!fo||isFree(m))&&mfOK(m)&&(pvv==='all'||vendorOf(m.id)===pvv)&&((m.name+' '+m.id).toLowerCase().includes(q)||capHit(m,q));
+  const pass=m=>m.id.indexOf(':batch')<0&&(!fo||isFree(m))&&mfOK(m)&&(pvv==='all'||vendorOf(m.id)===pvv)&&((m.name+' '+m.id).toLowerCase().includes(q)||capHit(m,q));
   let html='';
   if(sov==='cheap'){
     models.filter((m,i,arr)=>arr.findIndex(x=>x.id===m.id)===i&&pass(m))
@@ -1073,8 +1082,8 @@ function initThemeBtn(){var b=document.getElementById('themeBtn');if(b)b.innerHT
 let MF=null;
 function mfOK(m){if(!MF)return true;if(MF==='code')return capTags(m).indexOf('c7')>=0;if(MF==='vision')return capTags(m).indexOf('c0')>=0;if(MF==='long')return (m.context_length||0)>=200000;if(MF==='cheap'){var p=m.pricing||{};return isFree(m)||(parseFloat(p.prompt||'0')*1e6)<0.5}if(MF==='audio')return capTags(m).indexOf('c2')>=0;if(MF==='video')return capTags(m).indexOf('c6')>=0;if(MF==='reason')return capTags(m).indexOf('c4')>=0;if(MF==='agents')return capTags(m).indexOf('c5')>=0;return true}
 function setMF(f){MF=(MF===f)?null:f;var cs=document.querySelectorAll('#chips .chip');for(var i=0;i<cs.length;i++)cs[i].classList.toggle('on',cs[i].getAttribute('data-f')===MF);var r=document.getElementById('mreason');if(r)r.textContent=MF?(window.LIC_I18N['mf_'+MF]||''):'';renderModels()}
-function fillStats(){if(!models.length)return;var pv={};models.forEach(function(m){pv[m.id.split('/')[0]]=1});var fr=0;models.forEach(function(m){if(isFree(m))fr++});var T=window.LIC_I18N;var s=document.getElementById('stats');if(s)s.innerHTML='<span><b>'+dispN()+'</b> '+T.sm+'</span><span><b>'+Object.keys(pv).length+'</b> '+T.sp+'</span><span><b>'+fr+'</b> '+T.sf+'</span>';var tc=document.getElementById('tCount');if(tc)tc.textContent=dispN();var mc=document.getElementById('mcount');if(mc)mc.textContent='('+dispN()+')';popModels();}
-/* ---- multi-model compare ---- */
+function fillStats(){if(!models.length)return;var pv={};models.forEach(function(m){pv[m.id.split('/')[0]]=1});var chatN=chatEligible();var fr=0;models.forEach(function(m){if(isFree(m))fr++});var T=window.LIC_I18N;var s=document.getElementById('stats');if(s)s.innerHTML='<span><b>'+chatN+'</b> '+T.sm+'</span><span><b>'+Object.keys(pv).length+'</b> '+T.sp+'</span><span><b>'+fr+'</b> '+T.sf+'</span>';var tc=document.getElementById('tCount');if(tc)tc.textContent=String(window.OP_MODEL_COUNT||models.length);var mc=document.getElementById('mcount');if(mc)mc.textContent='('+chatN+' '+T.cat_chat+' · '+models.length+' '+T.cat_total+')';var pl=document.getElementById('pill');if(pl)pl.textContent=chatN+T.pill;var ms=document.getElementById('msearch');if(ms)ms.placeholder=T.srch+' '+chatN+'…';popModels();}
+function chatEligible(){var n=0;for(var i=0;i<models.length;i++){if(models[i].id.indexOf(':batch')<0)n++}return n}/* ---- multi-model compare ---- */
 function openCmp(){if(!models.length){setTimeout(openCmp,500);return}if(!CMP.length){CMP=[model];var fs=models.filter(function(m){return isFree(m)&&m.id!==model}).slice(0,2);fs.forEach(function(m){if(CMP.length<4&&CMP.indexOf(m.id)<0)CMP.push(m.id)})}document.getElementById('ov5').style.display='block';document.getElementById('m5').style.display='flex';renderCmp()}
 function closeCmp(){document.getElementById('ov5').style.display='none';document.getElementById('m5').style.display='none'}
 function renderCmp(){var T=window.LIC_I18N;var chips=CMP.map(function(id,i){return '<span class="tag c3" style="cursor:pointer" onclick="rmCmp('+i+')">'+mDispName(id)+' \u2715</span>'}).join('');if(CMP.length<4)chips+='<span class="tag info" style="cursor:pointer" onclick="cmpPick()">+ '+T.cmp_add+'</span>';document.getElementById('cmpList').innerHTML='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">'+chips+'</div><div id="cmpCards"></div>'}
@@ -1092,7 +1101,7 @@ var PM_TAG=null;
 function popModels(){pmRender()}
 function pmRender(){var box=document.getElementById('pmGrid');if(!box||!models.length)return;var T=window.LIC_I18N;var sEl=document.getElementById('pmSearch');var q=(sEl&&sEl.value||'').trim().toLowerCase();var fEl=document.getElementById('pmFree');var freeOnly=fEl&&fEl.checked;var list=models.filter(function(x){if(x.id.indexOf(':batch')>=0)return false;if(freeOnly&&!(window.isFree&&window.isFree(x)))return false;if(q){var hay=(x.id+' '+(x.name||'')).toLowerCase();return hay.indexOf(q)>=0}return true});
 var pats=['deepseek','gpt','claude','gemini','llama','qwen'];list.sort(function(a,b){var ra=0,rb=0;pats.forEach(function(p,i){if(a.id.indexOf(p)>=0)ra=Math.max(ra,6-i);if(b.id.indexOf(p)>=0)rb=Math.max(rb,6-i)});return rb-ra});
-var cnt=document.getElementById('pmCount');if(cnt)cnt.textContent=list.length+T.pill;
+var cnt=document.getElementById('pmCount');if(cnt)cnt.textContent=list.length+' '+T.cat_chat+' · '+(window.OP_MODEL_COUNT||models.length)+' '+T.cat_total;
 if(!list.length){box.innerHTML='<div class="empty">'+T.nomatch+'</div>';return}
 var CAP=60;var show=list.slice(0,CAP);
 box.innerHTML=show.map(function(m){var p=m.pricing||{};var ip=parseFloat(p.prompt||'0')*1e6;var iop=parseFloat(p.completion||'0')*1e6;var fm=function(v){return '$'+(v<0.01?v.toFixed(3):v.toFixed(2))+' '+T.perM};var pr=ip===0?'<span class="tag free">'+T.free+'</span>':fm(ip);var prO=iop===0?T.free:fm(iop);var ld=zhDescOf(m);ld=String(ld).replace(/</g,'&lt;').slice(0,90);
@@ -1112,6 +1121,7 @@ document.getElementById('input').addEventListener('keydown',function(e){if(e.key
 document.getElementById('curModel').textContent=mDispName(model);if(window.opxEstUpd)opxEstUpd();setMIcon();
 sessLoad();initThemeBtn();initChatUI();showEmpty();renderChips();
 loadModels();
+setInterval(function(){loadModels(true)},600000);
 </script>
 <div id="licGate" style="display:none;position:fixed;inset:0;background:rgba(15,15,20,.55);z-index:60;align-items:center;justify-content:center;padding:24px">
   <div style="background:#fff;border-radius:20px;max-width:420px;width:100%;padding:28px 24px;text-align:center;box-shadow:0 20px 60px rgba(20,10,50,.25)">
@@ -1275,7 +1285,7 @@ function closeGate(){document.getElementById('licGate').style.display='none'}
   });
 })();
 </script>
-<script>if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script><style id="opxCss">
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=v20261207-63').catch(function(){})})}</script><style id="opxCss">
 .opx-panel{max-width:860px;margin:0 auto}
 .opx-in{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line,#26304a);border-radius:10px;color:inherit;padding:10px 12px;font-size:13.5px;margin:6px 0;font-family:inherit}
 html.dark .opx-in{background:rgba(255,255,255,.06)}
@@ -1610,5 +1620,5 @@ function crClear(){var cv=document.getElementById('crCanvas');var ctx=cv.getCont
 function crSaveCanvas(){crAddWork(document.getElementById('crCanvas').toDataURL('image/png'),'draw')}
 (function(){var fi=document.getElementById('crImgFile');if(fi)fi.addEventListener('change',function(){var f=this.files[0];document.getElementById('crImgFileName').textContent=f?(' '+f.name):''})})();
 (function(){function boot(){crApplyI18n()}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot()})();</script>
-<script src="assets/model-count.js" defer></script><script src="auth-config.js"></script><script src="auth.js" defer></script><script src="visitor-gate.js" defer></script></body>
+<script src="assets/model-count.js?v=v20261207-63" defer></script><script src="auth-config.js"></script><script src="auth.js?v=v20261207-63" defer></script><script src="visitor-gate.js?v=v20261207-63" defer></script></body>
 </html>
