@@ -646,10 +646,16 @@ async function callModel(o){
     }
     curTask.reserved+=est; /* 预留本次调用预算 */
   }
+  /* 预留释放入口：所有调用终态（成功、HTTP 失败、网络异常、超时、用户取消）都必须经过此处，
+     恰好释放一次，防止重复释放或负数；失败/取消只释放不计费 */
+  var resReleased=false;
+  function releaseRes(){ if(curTask&&!resReleased){ resReleased=true; curTask.reserved=Math.max(0,(curTask.reserved||0)-est); updateCost(); } }
   var t0=Date.now();
   /* 请求超时保护：180 秒无响应自动中止（超时按失败处理，触发自动重试），与用户主动取消区分。
+     兼容范围：支持 AbortController 的浏览器（2017 年起的主流版本，Chrome 66+ / Firefox 57+ / Safari 12.1+ / Edge 79+）
+     均有真正的超时中止；不支持 AbortController 的极旧浏览器（如 IE11）仅保留用户取消，无超时保护，勿对外宣称全浏览器支持。
      新浏览器：AbortSignal.any 合并用户取消与 AbortSignal.timeout，超时产生 TimeoutError；
-     旧浏览器：为每次请求创建独立 AbortController，超时定时器与用户取消都真正 abort 底层 fetch，
+     其余支持 AbortController 的浏览器：为每次请求创建独立 AbortController，超时定时器与用户取消都真正 abort 底层 fetch，
      超时后底层连接被中止，重试不会让上一次请求继续在后台运行。 */
   var timedOut=false, toTimer=null;
   var hasModernSig=(typeof AbortSignal!=='undefined'&&AbortSignal.timeout&&typeof AbortSignal.any==='function');
@@ -674,6 +680,7 @@ async function callModel(o){
     r=await fetch(API,fetchOpts);
   }catch(e){
     if(toTimer) clearTimeout(toTimer);
+    releaseRes(); /* 网络异常/超时/用户取消：释放本次预留，不计费 */
     if(timedOut||(e&&e.name==='TimeoutError')) throw new Error('请求超时：模型 180 秒无响应，已自动中止（将自动重试）');
     if((e&&(e.name==='AbortError'))||cancelled) throw new Error('任务已取消');
     throw e;
@@ -681,7 +688,7 @@ async function callModel(o){
   if(toTimer) clearTimeout(toTimer);
   var j=await r.json().catch(function(){return{}});
   if(!r.ok){
-    if(curTask){ curTask.reserved=Math.max(0,(curTask.reserved||0)-est); updateCost(); } /* 请求失败：释放预留，不计费 */
+    releaseRes(); /* HTTP 失败：释放本次预留，不计费 */
     var msg=(j.error&&j.error.message)||('HTTP '+r.status);
     if(r.status===401) msg='密钥无效或已过期（401）——请在聊天页设置里检查 OpenRouter 密钥';
     if(r.status===402) msg='OpenRouter 额度不足（402）——请充值后重试';
@@ -692,7 +699,7 @@ async function callModel(o){
   var u=j.usage||{}, pin=u.prompt_tokens||0, pout=u.completion_tokens||0;
   var cost=estCost(o.model,pin,pout); /* null=价格未知 */
   if(curTask){
-    curTask.reserved=Math.max(0,(curTask.reserved||0)-est); /* 释放本次预留 */
+    releaseRes(); /* 成功：释放本次预留，再按真实成本或保守估算入账 */
     if(cost===null){ curTask.unknownCost=true; curTask.spent+=est; } /* 价格未知：按保守估算入账，连续调用可累计控制 */
     else curTask.spent+=cost;
     updateCost();
