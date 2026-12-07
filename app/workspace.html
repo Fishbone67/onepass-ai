@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7c3aed">
+<title>OnePass AI 工作台 — 一个总控智能体，十个能力中心</title>
+<meta name="description" content="OnePass AI 统一工作台：Master 总控智能体统一调度，AI 视频与短剧、图片创作、游戏制作、产品开发等十个能力中心，账户、额度、任务与成果一站管理。">
+<meta name="robots" content="noindex">
+<link rel="icon" href="./favicon.ico">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://unpkg.com https://sdk.51.la; style-src 'self' 'unsafe-inline' https://unpkg.com; font-src 'self'; img-src 'self' https://unpkg.com data: blob:; connect-src 'self' https://*.supabase.co https://unpkg.com https://*.51.la http://collect-v6.51.la; base-uri 'self'; form-action 'none'">
+<style>
+:root{--purple:#7c3aed;--purple2:#8b5cf6;--bg:#0f0f17;--soft:#1a1a24;--line:#2a2a38;--ink:#f3f3f7;--gray:#9a9ab0;--ok:#34d399;--warn:#fbbf24;--bad:#f87171}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;line-height:1.6;min-height:100vh}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px 80px}
+header.top{position:sticky;top:0;z-index:30;background:rgba(15,15,23,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:960px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--ink);text-decoration:none;font-size:16px}
+.top-right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:11px;padding:10px 18px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;color:var(--ink);background:var(--soft);border:1px solid var(--line)}
+.btn.primary{background:linear-gradient(135deg,var(--purple2),var(--purple));border:none;color:#fff}
+.btn.small{padding:6px 12px;font-size:12.5px;border-radius:9px}
+h1{font-size:clamp(22px,5vw,30px);line-height:1.25;margin:26px 0 8px}
+.sub{color:var(--gray);font-size:14.5px;margin-bottom:22px}
+.gate{text-align:center;padding:60px 20px}
+.gate h2{margin-bottom:10px}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+/* master hero */
+.master{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.master .mi{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--purple2),var(--purple));display:flex;align-items:center;justify-content:center;flex:none}
+.master .mt{flex:1;min-width:200px}
+.master .mt b{font-size:17px;display:block}
+.master .mt span{color:var(--gray);font-size:13.5px}
+.badge{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:3px 10px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.badge.live{background:rgba(52,211,153,.14);color:var(--ok);border:1px solid rgba(52,211,153,.4)}
+.badge.plan{background:rgba(251,191,36,.10);color:var(--warn);border:1px solid rgba(251,191,36,.35)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat .k{font-size:11.5px;color:var(--gray)}
+.stat .v{font-size:20px;font-weight:800;margin-top:2px}
+/* sections */
+h2.sec{font-size:16px;margin:26px 0 12px;display:flex;align-items:center;gap:8px}
+h2.sec .n{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--purple2),var(--purple));color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+/* priority grid */
+.prio{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:640px){.prio{grid-template-columns:1fr}}
+.pcard{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.pcard .ic{width:44px;height:44px;border-radius:12px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:22px}
+.pcard b{font-size:15.5px}
+.pcard p{color:var(--gray);font-size:13px;flex:1}
+.pcard .top{position:absolute;top:14px;right:14px}
+.pcard.locked{opacity:.92}
+/* center grid */
+.centers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:860px){.centers{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.centers{grid-template-columns:1fr}}
+.ccard{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.ccard .ic{font-size:20px;flex:none}
+.ccard .ct{flex:1;min-width:0}
+.ccard .ct b{font-size:13.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ccard .ct span{font-size:11.5px;color:var(--gray)}
+.ccard.live{border-color:rgba(52,211,153,.45)}
+.ccard.live:hover{border-color:var(--ok)}
+a.ccard{-webkit-tap-highlight-color:transparent}
+/* quick links */
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:760px){.quick{grid-template-columns:repeat(2,1fr)}}
+.qcard{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink)}
+.qcard b{font-size:13.5px}
+.qcard span{font-size:12px;color:var(--gray)}
+.qcard:hover{border-color:var(--purple2)}
+.foot{color:var(--gray);font-size:12.5px;margin-top:26px;line-height:1.7}
+.muted{color:var(--gray)}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="./index.html"><svg viewBox="0 0 48 48" width="24" height="24" aria-hidden="true"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lgA)"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3.4"/><ellipse cx="24" cy="24" rx="16" ry="6.6" fill="none" stroke="#fff" stroke-width="2" transform="rotate(-22 24 24)"/><circle cx="37.5" cy="16.5" r="2.8" fill="#fff"/></svg>OnePass 工作台</a>
+  <div class="top-right"><a class="btn small" href="./index.html">聊天</a><a class="btn small" href="./dashboard.html">账户</a></div>
+</div></header>
+
+<div class="wrap">
+  <div id="gate" class="gate" style="display:none">
+    <h2>请先登录后使用工作台</h2>
+    <p style="color:var(--gray);margin-bottom:18px">任务、额度与成果都和你的账号绑定，数据互相隔离。</p>
+    <a class="btn primary" href="./dashboard.html">去登录 / 注册</a>
+  </div>
+
+  <div id="app" style="display:none">
+    <h1>OnePass AI 工作台</h1>
+    <p class="sub">一个 Master 总控智能体 + 十个能力中心 + 一套统一商业系统。总控智能体现在就能用；其余能力中心按规划逐个开通，开通前明确标注「规划中」。</p>
+
+    <!-- Master 总控智能体 -->
+    <div class="card">
+      <div class="master">
+        <div class="mi"><svg viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3.4"/><ellipse cx="24" cy="24" rx="16" ry="6.6" fill="none" stroke="#fff" stroke-width="2" transform="rotate(-22 24 24)"/><circle cx="37.5" cy="16.5" r="2.8" fill="#fff"/></svg></div>
+        <div class="mt">
+          <b>Master 总控智能体 <span class="badge live">已上线</span></b>
+          <span>说出你的目标，总控自动拆解任务、分配专业智能体协作完成，成本透明可控。</span>
+        </div>
+        <a class="btn primary" href="./agents.html">启动智能体团队</a>
+      </div>
+    </div>
+
+    <!-- 实时数据 -->
+    <div class="stats">
+      <div class="stat"><div class="k">我的任务</div><div class="v" id="stTasks">—</div></div>
+      <div class="stat"><div class="k">进行中</div><div class="v" id="stRunning">—</div></div>
+      <div class="stat"><div class="k">已交付成果</div><div class="v" id="stArtifacts">—</div></div>
+      <div class="stat"><div class="k">账户余额</div><div class="v" id="stBalance">—</div></div>
+    </div>
+
+    <!-- 四个优先入口 -->
+    <h2 class="sec"><span class="n">1</span>优先入口</h2>
+    <div class="prio">
+      <div class="pcard locked">
+        <span class="badge plan top">规划中</span>
+        <div class="ic">🎬</div>
+        <b>AI 视频与短剧</b>
+        <p>一句话生成短剧与视频，分镜、配音、成片一条龙。开通后在此直接使用。</p>
+      </div>
+      <div class="pcard locked">
+        <span class="badge plan top">规划中</span>
+        <div class="ic">🎨</div>
+        <b>AI 图片创作</b>
+        <p>海报、插画、商品图一键生成，多模型任选。开通后在此直接使用。</p>
+      </div>
+      <div class="pcard locked">
+        <span class="badge plan top">规划中</span>
+        <div class="ic">🎮</div>
+        <b>AI 游戏制作</b>
+        <p>用大白话描述玩法，自动生成可玩的小游戏。开通后在此直接使用。</p>
+      </div>
+      <div class="pcard locked">
+        <span class="badge plan top">规划中</span>
+        <div class="ic">🚀</div>
+        <b>AI 产品开发</b>
+        <p>从想法到上线：需求、原型、代码、部署，智能体团队全程协作。</p>
+      </div>
+    </div>
+
+    <!-- 其他六个能力中心 -->
+    <h2 class="sec"><span class="n">2</span>全部能力中心</h2>
+    <div class="centers">
+      <div class="ccard"><div class="ic">🛒</div><div class="ct"><b>AI 跨境电商</b><span>规划中</span></div></div>
+      <div class="ccard"><div class="ic">⚙️</div><div class="ct"><b>AI 自动化工作</b><span>规划中</span></div></div>
+      <div class="ccard"><div class="ic">💻</div><div class="ct"><b>AI 编程工具</b><span>规划中</span></div></div>
+      <div class="ccard"><div class="ic">🔬</div><div class="ct"><b>AI 科研</b><span>规划中</span></div></div>
+      <div class="ccard"><div class="ic">🧰</div><div class="ct"><b>免费 AI 工具</b><span>规划中</span></div></div>
+      <a class="ccard live" href="./agents.html"><div class="ic">🤝</div><div class="ct"><b>AI 智能体协作与专业工作流</b><span style="color:var(--ok);font-weight:700">已上线 · 立即使用</span></div></a>
+    </div>
+
+    <!-- 统一商业系统入口 -->
+    <h2 class="sec"><span class="n">3</span>账户与成果</h2>
+    <div class="quick">
+      <a class="qcard" href="./dashboard.html"><b>账户与额度</b><span>余额、消费明细、API Key</span></a>
+      <a class="qcard" href="./agents.html"><b>任务历史</b><span>智能体任务记录与状态</span></a>
+      <a class="qcard" href="./dashboard.html"><b>成果管理</b><span>资产库与生成历史</span></a>
+      <a class="qcard" href="./agents.html"><b>任务状态与交付</b><span>执行进度与最终成果</span></a>
+    </div>
+
+    <p class="foot">标注「规划中」的能力尚未开通，上线后会在本页直接可用，不会出现虚假入口。模型调用费由你自己的 OpenRouter 账户承担；$10 为 OnePass 软件授权费（一次性买断）。</p>
+  </div>
+</div>
+
+<script src="./auth-config.js"></script>
+<script src="./auth.js"></script>
+<script>
+'use strict';
+/* OnePass Workspace v1 — 统一产品入口（第一阶段） */
+(function(){
+  var SB=null;
+
+  function loadSupabase(cfg){
+    return new Promise(function(res){
+      if(window.supabase&&window.supabase.createClient){SB=window.supabase.createClient(cfg.supabase.url,cfg.supabase.anonKey);return res();}
+      var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2';
+      s.onload=function(){try{SB=window.supabase.createClient(cfg.supabase.url,cfg.supabase.anonKey);}catch(e){SB=null;}res();};
+      s.onerror=function(){res();};
+    });
+  }
+
+  function set(id,v){var el=document.getElementById(id);if(el)el.textContent=v;}
+  function fmtCents(c){return '$'+(Number(c||0)/100).toFixed(2);}
+
+  async function loadStats(user){
+    if(!SB)return;
+    try{
+      var t=await SB.from('agent_tasks').select('id,status',{count:'exact'}).eq('user_id',user.id);
+      if(!t.error){
+        set('stTasks',String(t.count||0));
+        var running=(t.data||[]).filter(function(r){return r.status==='running'||r.status==='planning';}).length;
+        set('stRunning',String(running));
+      }else set('stTasks','—');
+    }catch(e){}
+    try{
+      var a=await SB.from('agent_artifacts').select('id',{count:'exact'}).eq('user_id',user.id);
+      set('stArtifacts',a.error?'—':String(a.count||0));
+    }catch(e){}
+    try{
+      var b=await SB.from('balances').select('balance_cents').eq('user_id',user.id).maybeSingle();
+      set('stBalance',b.error?'—':fmtCents(b.data&&b.data.balance_cents));
+    }catch(e){}
+  }
+
+  async function init(){
+    var session=null;
+    try{ if(window.OPAuth&&OPAuth.getSession){session=await OPAuth.getSession();} }catch(e){session=null;}
+    if(session && !session.user) session = Object.assign({}, session, { user: session });
+    if(!session){document.getElementById('gate').style.display='block';return;}
+    document.getElementById('app').style.display='block';
+    var cfg=window.OP_AUTH_CONFIG||{};
+    if(cfg&&cfg.supabase&&cfg.supabase.url&&cfg.supabase.anonKey){
+      await loadSupabase(cfg);
+      loadStats(session.user);
+    }
+  }
+
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+</body>
+</html>
