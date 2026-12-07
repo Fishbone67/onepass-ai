@@ -5,7 +5,7 @@ faq:
   - q: Can I really use GPT, Claude and Gemini in one app?
     a: Yes. OnePass AI is an aggregator workspace with 470+ models from many providers. You switch between them in one click, with one interface and one history.
   - q: How does OnePass AI offer 470+ models?
-    a: It aggregates models from upstream providers — including OpenRouter for the free tier — so one interface fronts many providers. The free tier runs on your own OpenRouter key with a daily cap of 50 requests; premium models are unlocked with a $10 one-time payment.
+    a: It aggregates models from upstream providers — including OpenRouter for the free tier — so one interface fronts many providers. The free tier runs on your own OpenRouter key (free-model limits set by OpenRouter); premium models are unlocked with a $10 one-time payment.
   - q: Is there a monthly fee?
     a: No. The free tier is $0 and the premium unlock is $10 one-time via Gumroad. There is no subscription and no renewal.
   - q: What happens if I stop paying?
@@ -25,7 +25,7 @@ An aggregator sits between you and many AI providers:
 ## OnePass AI's specific numbers
 
 - **470+ models** available in the workspace, switchable mid-conversation.
-- **Free tier:** register, paste your own OpenRouter API key, use free models with a daily cap of 50 requests. Token costs flow through your own OpenRouter account — the platform does not mark them up.
+- **Free tier:** register, paste your own OpenRouter API key, use free models (free-model limits set by OpenRouter). Token costs flow through your own OpenRouter account — the platform does not mark them up.
 - **Premium unlock:** **$10, one time**, processed through Gumroad. Permanent for your account. No monthly billing, no renewal, nothing to cancel.
 
 ## What you give up vs. native apps
@@ -50,4 +50,4 @@ An aggregator sits between you and many AI providers:
 
 ## The bottom line
 
-One workspace with 470+ models, a free BYOK tier capped at 50 requests a day, and a $10 one-time premium unlock is currently the lowest-commitment way to keep every major AI model within reach. Whether it replaces your native apps depends on which exclusive features you actually use — for pure chatting, writing and coding, it usually does.
+One workspace with 470+ models, a free BYOK tier (free-model limits set by OpenRouter), and a $10 one-time premium unlock is currently the lowest-commitment way to keep every major AI model within reach. Whether it replaces your native apps depends on which exclusive features you actually use — for pure chatting, writing and coding, it usually does.

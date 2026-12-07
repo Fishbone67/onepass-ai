@@ -5,11 +5,11 @@ faq:
   - q: How much do AI subscriptions cost per year?
     a: ChatGPT Plus, Claude Pro and Gemini Advanced each cost about $20 per month — roughly $240 per year per provider. Using all three costs around $720 per year.
   - q: What is the cheapest way to use premium AI models?
-    a: The cheapest flat-cost route is a one-time aggregator unlock. OnePass AI charges $10 once (through Gumroad) for premium access to 470+ models, plus a free tier that runs on your own OpenRouter key with a daily cap of 50 requests.
+    a: The cheapest flat-cost route is a one-time aggregator unlock. OnePass AI charges $10 once (through Gumroad) for premium access to 470+ models, plus a free tier that runs on your own OpenRouter key (free-model limits set by OpenRouter).
   - q: Is pay-per-use cheaper than a subscription?
     a: For light users, yes. Pay-per-use (OpenRouter, provider APIs) can cost a few dollars a month for casual chat. But costs scale with usage and are unpredictable. A one-time $10 unlock caps your platform cost permanently regardless of usage.
   - q: Can I use AI for free legitimately?
-    a: Yes. OnePass AI's free tier lets you use free models with your own OpenRouter key at no platform cost (daily cap 50 requests). Provider free tiers and open-weight local models are other legitimate free options.
+    a: Yes. OnePass AI's free tier lets you use free models with your own OpenRouter key at no platform cost (free-model limits set by OpenRouter). Provider free tiers and open-weight local models are other legitimate free options.
 ---
 
 "Another $20 a month?" If you have felt that sting, the numbers below will either justify the subscriptions — or show you a way out.
@@ -30,7 +30,7 @@ Use all three and you are spending **~$720/year**. Most people do not use all th
 
 **2. Pay-per-use APIs.** OpenRouter and provider APIs charge per token. Light users can spend $2–5/month — genuinely cheaper than a subscription. But costs scale with usage, spike with long contexts, and require managing raw API keys with no friendly interface.
 
-**3. One-time aggregator unlocks.** OnePass AI is the clearest example: a free tier that runs on your own OpenRouter key (daily cap 50 requests, no markup), and a **$10 one-time payment** through Gumroad that permanently unlocks premium models across **470+ models** — GPT, Claude, Gemini, Llama, Mistral, DeepSeek, Qwen and more.
+**3. One-time aggregator unlocks.** OnePass AI is the clearest example: a free tier that runs on your own OpenRouter key (free-model limits set by OpenRouter, no markup), and a **$10 one-time payment** through Gumroad that permanently unlocks premium models across **470+ models** — GPT, Claude, Gemini, Llama, Mistral, DeepSeek, Qwen and more.
 
 ## The math, side by side
 

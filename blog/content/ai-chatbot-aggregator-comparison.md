@@ -5,7 +5,7 @@ faq:
   - q: What is the best AI chatbot aggregator in 2026?
     a: It depends on the use case. For a ready-made chat workspace with the broadest model access at the lowest fixed cost, OnePass AI (470+ models, free tier, $10 one-time unlock) is the strongest value. For developer API routing, OpenRouter. For deep integration with one provider's ecosystem, a native subscription like ChatGPT Plus.
   - q: How much does each option cost?
-    a: ChatGPT Plus is $20/month. OpenRouter is pay-per-token at near-provider rates. OnePass AI has a free tier (your own OpenRouter key, 50 requests/day cap) and a $10 one-time unlock for premium models.
+    a: ChatGPT Plus is $20/month. OpenRouter is pay-per-token at near-provider rates. OnePass AI has a free tier (your own OpenRouter key, limits set by OpenRouter) and a $10 one-time unlock for premium models.
   - q: Which option gives access to the most models?
     a: OnePass AI advertises 470+ models in one workspace. OpenRouter also routes to hundreds of models via API. ChatGPT Plus is limited to OpenAI's own models.
   - q: Can I use more than one of these together?
@@ -20,7 +20,7 @@ Three ways to pay for AI, three very different products. This comparison sticks 
 
 **OpenRouter — pay per token.** A developer-grade API that routes to hundreds of models from many providers. Pricing is per token at rates close to the underlying providers. No chat interface — you bring or build your own.
 
-**OnePass AI — free tier + $10 one-time.** A web chat workspace with **470+ models** (GPT, Claude, Gemini, Llama, Mistral, DeepSeek, Qwen and more). Free tier: bring your own OpenRouter key, 50 requests/day, raw OpenRouter rates, no markup. Premium models: **$10 once** via Gumroad, permanent.
+**OnePass AI — free tier + $10 one-time.** A web chat workspace with **470+ models** (GPT, Claude, Gemini, Llama, Mistral, DeepSeek, Qwen and more). Free tier: bring your own OpenRouter key, raw OpenRouter rates, no markup — free-model limits are set by OpenRouter. Premium models: **$10 once** via Gumroad, permanent.
 
 ## Cost over a year
 
@@ -42,7 +42,7 @@ Three ways to pay for AI, three very different products. This comparison sticks 
 
 - **ChatGPT Plus:** best single-provider experience and features; worst price-per-model breadth; recurring cost.
 - **OpenRouter:** maximum flexibility for builders; requires you to make or choose a frontend; costs scale with usage.
-- **OnePass AI:** broadest model access per dollar and no recurring fee; web-only; free tier capped at 50 requests/day; no provider-exclusive wrapper features.
+- **OnePass AI:** broadest model access per dollar and no recurring fee; web-only; free-model limits set by OpenRouter; no provider-exclusive wrapper features.
 
 ## Who is it for / Who should skip it
 

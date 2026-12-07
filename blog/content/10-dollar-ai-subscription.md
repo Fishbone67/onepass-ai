@@ -3,9 +3,9 @@ title: Is a $10 AI Subscription With 470+ Models Real? OnePass AI Pricing Explai
 description: Skeptical about a $10 one-time unlock for 470+ AI models? Here is exactly how OnePass AI's free tier and pricing work, what the catch is, and who it makes sense for.
 faq:
   - q: Is OnePass AI really $10 one-time?
-    a: Yes. The premium unlock is a $10 one-time payment through Gumroad. It is not a trial and it does not renew. The free tier is $0 and works with your own OpenRouter key, capped at 50 requests per day.
+    a: Yes. The premium unlock is a $10 one-time payment through Gumroad. It is not a trial and it does not renew. The free tier is $0 and works with your own OpenRouter key, rate limits on free models are set by OpenRouter, not by OnePass.
   - q: What is the catch?
-    a: There is no hidden subscription, but there are real limits: the free tier needs your own OpenRouter key and caps at 50 requests/day, and the platform is a web workspace rather than a native app. Premium model access depends on the $10 unlock.
+    a: There is no hidden subscription, but there are real limits: the free tier needs your own OpenRouter key and free-model limits are set by OpenRouter, and the platform is a web workspace rather than a native app. Premium model access depends on the $10 unlock.
   - q: How is $10 for 470+ models possible when ChatGPT Plus is $20 a month?
     a: Different products. ChatGPT Plus sells OpenAI's models with OpenAI's infrastructure and features. OnePass AI is an aggregator: the free tier routes through your own OpenRouter key (you pay OpenRouter's raw rates), and the $10 unlocks premium model access in the workspace. The platform is not claiming to sell you unlimited flagship-model compute for $10.
   - q: Does the $10 unlock expire?
@@ -18,7 +18,7 @@ A one-time $10 for 470+ AI models sounds too good to be true, so let's be precis
 
 OnePass AI's pricing has two layers:
 
-1. **Free tier ($0).** Register an account, paste your own OpenRouter API key, and use free models. Your daily cap is **50 requests**. The token cost of your usage is billed by OpenRouter to *your* OpenRouter account, at OpenRouter's rates — OnePass adds no markup on the free tier.
+1. **Free tier ($0).** Register an account, paste your own OpenRouter API key, and use free models. Rate limits on free models are set by **OpenRouter** — OnePass adds no cap of its own. The token cost of your usage is billed by OpenRouter to *your* OpenRouter account, at OpenRouter's rates — OnePass adds no markup on the free tier.
 2. **Premium unlock ($10, one time).** A single payment through Gumroad permanently unlocks premium models in the workspace. There is no monthly fee, no renewal, and nothing to cancel later.
 
 ## Why the price is possible
@@ -32,7 +32,7 @@ Anyone promising "unlimited top-model usage for $10 forever" is either subsidize
 
 ## The honest limits
 
-- **50 requests/day on the free tier.** Fine for chat and writing; tight for bulk automation.
+- **Free-model rate limits come from OpenRouter.** Fine for chat and writing; tight for bulk automation.
 - **Web workspace only.** No native desktop or mobile app.
 - **You need an OpenRouter account** for the free tier — one extra signup.
 - **Model quality is the models' quality.** Aggregators don't upgrade models; they give you access to them.

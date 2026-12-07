@@ -3,7 +3,7 @@ title: How to Use GPT, Claude and Gemini in One App (2026)
 description: Stop juggling three AI subscriptions. Here is how to chat with GPT, Claude, Gemini and 470+ other models from one workspace — free tier included, $10 one-time to unlock premium.
 faq:
   - q: Can I use GPT and Claude in the same app?
-    a: Yes. AI aggregators like OnePass AI put GPT, Claude, Gemini and 470+ other models in one workspace with one-click model switching. The free tier works with your own OpenRouter key (daily cap 50 requests), and a $10 one-time payment unlocks premium models — no subscription.
+    a: Yes. AI aggregators like OnePass AI put GPT, Claude, Gemini and 470+ other models in one workspace with one-click model switching. The free tier works with your own OpenRouter key (free-model limits set by OpenRouter), and a $10 one-time payment unlocks premium models — no subscription.
   - q: How much does it cost to use multiple AI models in one place?
     a: With OnePass AI, the free tier costs $0 (bring your own OpenRouter key), and premium models are unlocked with a single $10 payment processed through Gumroad. Compare that to $20/month each for ChatGPT Plus and Claude Pro.
   - q: Do I need separate API keys for each model?
@@ -25,7 +25,7 @@ You do not need one API key per provider. OnePass works with a single OpenRouter
 ## Step by step: one app, every model
 
 1. **Register free** at OnePass AI. No credit card required for the free tier.
-2. **Plug in your OpenRouter key.** If you do not have one, OpenRouter issues keys in about two minutes. Free-tier usage (daily cap 50 requests) bills to your own OpenRouter account at raw rates — the platform takes no markup.
+2. **Plug in your OpenRouter key.** If you do not have one, OpenRouter issues keys in about two minutes. Free-tier usage (rate limits set by OpenRouter) bills to your own OpenRouter account at raw rates — the platform takes no markup.
 3. **Pick a model and chat.** Switch models between messages with one click. Use a reasoning model for hard problems, a fast model for quick questions, a writing model for prose.
 4. **Unlock premium models (optional).** A single **$10 payment** through Gumroad permanently removes the paywall on premium models. It is not a subscription — there is nothing to cancel.
 
@@ -39,7 +39,7 @@ You do not need one API key per provider. OnePass works with a single OpenRouter
 ## Honest limitations
 
 - It is a web workspace, not a native mobile or desktop app.
-- The free tier's 50-request daily cap is fine for personal use, tight for automation.
+- OpenRouter's own limits on free models are fine for personal use, tight for automation.
 - Aggregators do not include provider-specific extras: ChatGPT's custom GPTs, Claude's Projects, Gemini's Deep Research. If those specific features are why you subscribe, stay subscribed.
 - Model quality is the underlying model's quality — the aggregator is a door, not an upgrade.
 
