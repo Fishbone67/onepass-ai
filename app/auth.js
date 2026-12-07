@@ -131,6 +131,11 @@
     icons: ICONS,
     toast: toast,
     esc: esc,
+    /* Public access to the shared Supabase client (resolves only in Supabase mode). */
+    getClient: function () {
+      if (!SB_OK) return Promise.reject(new Error('supabase-not-configured'));
+      return loadSupabase();
+    },
 
     /* session: {id, ident, name, mode} or null */
     getSession: function () {
