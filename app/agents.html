@@ -298,6 +298,7 @@ async function recordRun(st,model,status,err,pin,pout,cost,ms){
 }
 
 /* ---------- history ---------- */
+function renderHistory(){ loadHistory() }
 async function loadHistory(){
   var rows=[];
   if(CLOUD){
