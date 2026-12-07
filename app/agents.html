@@ -277,7 +277,8 @@ function modelFor(tier,role){
 function estCost(model,inTokens,outTokens){
   var pr=MODEL_PRICE[model];
   if(!pr) return null; /* 价格未知，不显示为 0 误导用户 */
-  return inTokens/1e6*pr.p+outTokens/1e6*pr.c;
+  /* OpenRouter models API 返回的是每 token 单价（USD/token），直接按 token 数相乘 */
+  return (inTokens||0)*pr.p+(outTokens||0)*pr.c;
 }
 function fmtCost(c){ return (c===null||c===undefined)?'价格未知':'$'+Number(c).toFixed(5) }
 function estimate(){
