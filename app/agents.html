@@ -114,6 +114,8 @@ label.f{display:block;font-size:12.5px;color:var(--gray);margin:10px 0 5px;font-
         <span class="est" id="estLine"></span>
       </div>
       <p class="costline">模型调用费由你自己的 OpenRouter 账户按官方价格直接承担（第三方模型 API 费用）；$10 为 OnePass 软件授权费（一次性买断），与模型调用费分开，互不相关。第一代智能体只做研究、写作、代码生成与分析，不会对外执行提交、购买、删除等不可逆操作。</p>
+      <p class="costline" id="keyLine"></p>
+      <p class="costline" style="color:var(--gray)">密钥安全说明：密钥只保存在你这台设备的浏览器本地（localStorage），仅用于你自己的模型调用，不会写入日志、页面文本、错误提示或任务结果。纯前端架构下无法完全防御浏览器恶意脚本（XSS）读取本地存储，如担心风险，可在用完后点上方「清除密钥」。</p>
     </div>
 
     <div class="card">
@@ -141,7 +143,7 @@ label.f{display:block;font-size:12.5px;color:var(--gray);margin:10px 0 5px;font-
     </div>
 
     <div class="card" id="delivCard" style="display:none">
-      <h2><span class="n">5</span>最终成果 <button class="btn small" id="btnCopy" style="margin-left:auto">复制</button></h2>
+      <h2><span class="n">5</span><span id="delivTitle">最终成果</span> <button class="btn small" id="btnCopy" style="margin-left:auto">复制</button></h2>
       <div class="notice" id="revWarn" style="display:none">⚠️ 审核未完成：Review Agent 审核服务异常，以下成果<strong>未经审核</strong>，请自行核对事实与逻辑。</div>
       <div class="deliver" id="deliver"></div>
       <p class="costline">文件下载、代码项目打包、图片与视频成果接口已预留，后续版本开放。</p>
@@ -201,9 +203,22 @@ function esc(s){return (s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;'
 function now(){return new Date().toTimeString().slice(0,8)}
 function uid(){return (crypto.randomUUID?crypto.randomUUID():'t'+Date.now()+Math.random().toString(36).slice(2))}
 
+/* ---------- key status (masked, one-click clear) ---------- */
+function renderKeyLine(){
+  var el=$('keyLine'); if(!el) return;
+  var k=localStorage.getItem('op_key');
+  if(k){
+    el.innerHTML='OpenRouter 密钥：已保存（尾号 '+esc(k.slice(-4))+'）· <a href="javascript:void(0)" id="btnClearKey" style="color:#c0392b">清除密钥</a>';
+    var b=document.getElementById('btnClearKey');
+    if(b) b.onclick=function(){ localStorage.removeItem('op_key'); renderKeyLine(); log('system','已清除本机保存的 OpenRouter 密钥。','system'); };
+  }else{
+    el.textContent='OpenRouter 密钥：未保存（请先在聊天页设置里保存密钥，智能体才能调用模型）。';
+  }
+}
+
 /* ---------- boot ---------- */
 async function boot(){
-  renderTeam();
+  renderTeam(); renderKeyLine();
   try{
     if(window.OPAuth && OPAuth.getSession){ session = await OPAuth.getSession(); }
   }catch(e){ session=null }
@@ -392,14 +407,15 @@ async function loadHistory(){
 }
 async function openTask(id){
   var t=null;
-  if(CLOUD){ var r=await SB.from('agent_tasks').select('*').eq('id',id).maybeSingle(); if(r&&r.data) t=r.data; }
+  if(CLOUD){ var r=await SB.from('agent_tasks').select('*').eq('id',id).eq('user_id',session.user.id).maybeSingle(); if(r&&r.data) t=r.data; }
   if(!t){ t=(localTasks||[]).find(function(x){return x.id===id}); }
   if(!t) return;
   curTask={id:t.id,title:t.title,goal:t.goal,requirements:t.requirements||'',expected:t.expected_output||t.expected||'',status:t.status,tier:t.tier||'standard',budget:Number(t.budget_usd||t.budget)||0.5,spent:Number(t.spent_usd||t.spent)||0,plan:t.plan||{},final:t.final_output||t.final||null,subs:[],startedAt:t.started_at,finishedAt:t.finished_at,unknownCost:false};
-  if(CLOUD){ var sr=await SB.from('agent_subtasks').select('*').eq('task_id',id).order('seq'); if(sr&&sr.error){CLOUD=false;showNotice('云端读取异常，已切换本地模式')} if(sr&&sr.data&&sr.data.length) curTask.subs=sr.data.map(function(s){return{id:s.id,seq:s.seq,agent:s.agent_key,title:s.title,instruction:s.instruction,depends:s.depends_on||[],status:s.status,result:s.result,review:s.review_note,model:s.model,error:s.error,attempts:s.attempts,tin:s.tokens_in,tout:s.tokens_out,cost:(s.cost_usd===null||s.cost_usd===undefined)?null:Number(s.cost_usd),ms:s.duration_ms}}); }
+  if(CLOUD){ var sr=await SB.from('agent_subtasks').select('*').eq('task_id',id).eq('user_id',session.user.id).order('seq'); if(sr&&sr.error){CLOUD=false;showNotice('云端读取异常，已切换本地模式')} if(sr&&sr.data&&sr.data.length) curTask.subs=sr.data.map(function(s){return{id:s.id,seq:s.seq,agent:s.agent_key,title:s.title,instruction:s.instruction,depends:s.depends_on||[],status:s.status,result:s.result,review:s.review_note,model:s.model,error:s.error,attempts:s.attempts,tin:s.tokens_in,tout:s.tokens_out,cost:(s.cost_usd===null||s.cost_usd===undefined)?null:Number(s.cost_usd),ms:s.duration_ms}}); }
   if(!curTask.subs.length){ curTask.subs=(t.subs||[]).slice(); }
   $('execCard').style.display='block'; $('delivCard').style.display=curTask.final?'block':'none';
   $('revWarn').style.display=curTask.status==='review'?'block':'none';
+  $('delivTitle').textContent=curTask.status==='review'?'最终成果（未通过审核，待人工复核，非正式交付）':'最终成果';
   $('taskTitle').textContent=curTask.title;
   if(curTask.final) $('deliver').textContent=curTask.final;
   setSt(); renderSubs(); running=false; paused=false; cancelled=false; abortCtl=null;
@@ -485,12 +501,24 @@ async function runQueue(){
     if(!ok&&st.status!=='done'&&st.status!=='cancelled'){ curTask.status='failed'; curTask.error='子任务 #'+st.seq+' 执行失败：'+(st.error||'未知错误'); setSt(); await persistTask(); return }
   }
   if(cancelled){ curTask.status='cancelled'; await persistTask(); return }
+  /* 只有全部子任务真正完成才进入最终审核；任何失败/未完成/取消的子任务都阻止汇总 */
+  if(!allSubsDone()){ await markIncomplete(); return }
   await finalize();
+}
+function allSubsDone(){ return curTask.subs.every(function(s){return s.status==='done'}) }
+async function markIncomplete(){
+  var txt={pending:'待执行',running:'执行中',failed:'失败',cancelled:'已取消'};
+  var list=curTask.subs.filter(function(s){return s.status!=='done'}).map(function(s){return '#'+s.seq+' '+(txt[s.status]||s.status)}).join('、');
+  curTask.status='failed'; curTask.error='存在未完成子任务（'+list+'），不进入最终审核与汇总';
+  setSt(); renderSubs(); await persistTask();
+  log('error',curTask.error,'system');
 }
 /* 最终审核 + Master 汇总（runQueue 结束和子任务重试补跑后共用） */
 async function finalize(){
   var subs=curTask.subs;
   if(cancelled){ curTask.status='cancelled'; await persistTask(); return }
+  /* 防御性校验：任何失败/未完成/取消的子任务都不得进入最终审核与汇总 */
+  if(!allSubsDone()){ log('error','存在未完成子任务，不进入最终审核与汇总。','system'); return }
   /* review whole deliverable draft */
   setAgent('review','working','审核各智能体成果');
   var buildDraft=function(){ return subs.filter(function(s){return s.result}).map(function(s){return '['+s.seq+'] '+AGENTS[s.agent].name+'：'+s.result}).join('\n\n') };
@@ -527,6 +555,8 @@ async function finalize(){
   /* 只有审核通过才标「已完成」；未通过或服务异常标「待复核」，成果仍展示但明确警示 */
   curTask.status=curTask.reviewFailed?'review':'completed';
   curTask.finishedAt=new Date().toISOString(); setSt();
+  /* 未通过审核的成果不是正式交付物：标题明确标注待人工复核 */
+  $('delivTitle').textContent=curTask.reviewFailed?'最终成果（未通过审核，待人工复核，非正式交付）':'最终成果';
   log(curTask.reviewFailed?'error':'final',curTask.reviewFailed?'Master Agent 已交付成果，但未经审核通过，请人工复核。':'Master Agent 已交付最终成果。','Master Agent');
   setAgent('master','done','');
   if(CLOUD&&curTask){ var ar=await SB.from('agent_artifacts').insert({task_id:curTask.id,user_id:session.user.id,kind:'text',title:curTask.title,content:curTask.final}); if(ar&&ar.error){CLOUD=false;showNotice('云端写入异常，已切换本地模式')} }
@@ -626,6 +656,12 @@ async function callModel(o){
   if(curTask){
     if(cost===null) curTask.unknownCost=true; else curTask.spent+=cost;
     updateCost();
+    /* 调用后核对真实成本：累计真实成本超过预算立即进入预算暂停，防止超支后继续调用 */
+    if(curTask.spent>curTask.budget){
+      paused=true; pausedByBudget=true; $('btnPause').style.display='none';$('btnResume').style.display='';
+      curTask.status='paused'; setSt(); await persistTask();
+      log('error','实际成本已超过预算（已用 $'+curTask.spent.toFixed(4)+'，上限 $'+curTask.budget.toFixed(2)+'）。已暂停，需提高预算后才能继续。','system');
+    }
   }
   return {text:text,pin:pin,pout:pout,cost:cost,ms:Date.now()-t0};
 }
@@ -638,18 +674,17 @@ function renderSubs(){
   $('subtasks').innerHTML=curTask.subs.map(function(s){
     var stCls={pending:'',running:'running',done:'done',failed:'failed',cancelled:'cancelled'}[s.status]||'';
     var stTxt={pending:'待执行',running:'执行中',done:'已完成',failed:'失败',cancelled:'已取消'}[s.status]||s.status;
-    return '<div class="subtask"><div class="sh"><b>#'+s.seq+' '+esc(s.title)+'</b><span class="sa">'+esc(AGENTS[s.agent]?AGENTS[s.agent].name:s.agent)+'</span><span class="st '+stCls+'">'+stTxt+'</span></div><div class="si">'+esc(s.instruction.slice(0,300))+'</div>'+(s.result?'<div class="sr">'+esc(s.result.slice(0,2000))+(s.result.length>2000?'\n…（结果过长已截断显示，完整内容见最终成果）':'')+'</div>':'')+(s.error?'<div class="serr">失败原因：'+esc(s.error)+'</div>':'')+(s.review&&s.review!=='pass'?'<div class="serr" style="color:#60a5fa">审核意见：'+esc(s.review)+'</div>':'')+'<div class="sact">'+(s.status==='failed'?'<button class="btn small" onclick="retrySub(\''+s.id+'\')">重试</button>':'')+'<span class="costline">'+(s.model?esc(s.model)+' · ':'')+(s.tin||0)+'+'+(s.tout||0)+' tokens · '+fmtCost(s.cost)+(s.ms?' · '+Math.round(s.ms/1000)+'s':'')+'</span></div></div>';
+    return '<div class="subtask"><div class="sh"><b>#'+s.seq+' '+esc(s.title)+'</b><span class="sa">'+esc(AGENTS[s.agent]?AGENTS[s.agent].name:s.agent)+'</span><span class="st '+stCls+'">'+stTxt+'</span></div><div class="si">'+esc(s.instruction.slice(0,300))+'</div>'+(s.result?'<div class="sr">'+esc(s.result.slice(0,2000))+(s.result.length>2000?'\n…（结果过长已截断显示，完整内容见最终成果）':'')+'</div>':'')+(s.error?'<div class="serr">失败原因：'+esc(s.error)+'</div>':'')+(s.review&&s.review!=='pass'?'<div class="serr" style="color:#60a5fa">审核意见：'+esc(s.review)+'</div>':'')+'<div class="sact">'+((s.status==='failed'||s.status==='cancelled')?'<button class="btn small" onclick="retrySub(\''+s.id+'\')">重试</button>':'')+'<span class="costline">'+(s.model?esc(s.model)+' · ':'')+(s.tin||0)+'+'+(s.tout||0)+' tokens · '+fmtCost(s.cost)+(s.ms?' · '+Math.round(s.ms/1000)+'s':'')+'</span></div></div>';
   }).join('');
 }
 window.retrySub=async function(id){
   var st=curTask.subs.find(function(s){return s.id===id}); if(!st||running) return;
   running=true; st.attempts=0; abortCtl=new AbortController();
-  var ok=await runSubtask(st,true,true);
+  var ok=await runSubtask(st,true); /* 取消/失败的子任务重试后按正常流程走（含子任务审核） */
   if(ok&&!cancelled){
-    /* 单独重试子任务不能直接把整个任务标成完成：全部子任务完成后重新走最终审核与汇总 */
-    var allDone=curTask.subs.every(function(s){return s.status==='done'||s.status==='cancelled'});
-    if(allDone){ await finalize() }
-    else { log('system','子任务 #'+st.seq+' 重试完成，待其余子任务完成后将重新审核汇总。','system') }
+    /* 只有全部子任务真正完成（不含已取消）才重新走最终审核与汇总 */
+    if(allSubsDone()){ await finalize() }
+    else { log('system','子任务 #'+st.seq+' 重试完成，待其余子任务全部完成后将重新审核汇总。','system') }
   }
   running=false;
 };
