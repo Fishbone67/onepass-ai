@@ -171,7 +171,7 @@ var AGENTS = {
   data:      {name:'Data Agent',       desc:'数据：整理分析、表格处理、成本与进度分析'}
 };
 var TIERS = {
-  economy:  {master:'deepseek/deepseek-chat-v3.1:free', worker:'deepseek/deepseek-chat-v3.1:free'},
+  economy:  {master:'openrouter/free', worker:'openrouter/free'},
   standard: {master:'deepseek/deepseek-chat-v3.1', worker:'deepseek/deepseek-chat-v3.1'},
   premium:  {master:'anthropic/claude-sonnet-4.5', worker:'anthropic/claude-sonnet-4.5'}
 };
@@ -641,7 +641,12 @@ async function callModel(o){
     curTask.status='running'; setSt();
   }
   var t0=Date.now();
-  var r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({model:o.model,messages:o.messages}),signal:abortCtl?abortCtl.signal:undefined});
+  /* 请求超时保护：180 秒无响应自动中止（超时按失败处理，触发自动重试），同时保留用户取消 */
+  var sig=abortCtl?abortCtl.signal:undefined;
+  var toSig=(typeof AbortSignal!=='undefined'&&AbortSignal.timeout)?AbortSignal.timeout(180000):null;
+  if(toSig&&typeof AbortSignal.any==='function') sig=AbortSignal.any([sig,toSig].filter(Boolean));
+  else if(!sig) sig=toSig;
+  var r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({model:o.model,messages:o.messages}),signal:sig});
   var j=await r.json().catch(function(){return{}});
   if(!r.ok){
     var msg=(j.error&&j.error.message)||('HTTP '+r.status);
