@@ -180,6 +180,9 @@ var MODEL_PRICE={}, MODEL_OK=false;
 var SB=null, CLOUD=null; /* null=unknown, true/false */
 var session=null, curTask=null, paused=false, cancelled=false, running=false, pausedByBudget=false;
 var localTasks=[], abortCtl=null;
+/* 执行中任务的独立引用：预算预留/入账/释放与执行期写入一律挂到 execTask，
+   用户在执行期间查看其他历史任务（curTask 被替换）不会污染执行中任务的预算与记录 */
+var execTask=null;
 
 /* ---------- 生产工作流扩展注册点（第一代预留，不启用） ----------
    未来接入：AI短剧与视频制作、AI跨境电商内容、AI游戏设计开发、
@@ -232,24 +235,26 @@ async function boot(){
   $('btnRun').onclick=startTask;
   $('btnPause').onclick=function(){paused=true;$('btnPause').style.display='none';$('btnResume').style.display='';log('system','已暂停，正在等待的调用完成后停止。','system')};
   $('btnResume').onclick=async function(){
-    if(!curTask)return;
+    var task=execTask||curTask;
+    if(!task)return;
     var v=Number($('adjBudget').value);
     if(pausedByBudget){
       /* 预算耗尽暂停：必须输入高于当前预算的新预算值（用户提高预算授权）才能继续 */
-      if(!(v>curTask.budget)){ log('error','预算已耗尽，需输入高于当前预算（$'+curTask.budget.toFixed(2)+'）的新预算值才能继续。','system'); return }
-      curTask.budget=v; await persistTask(); log('system','预算已调整为 $'+v.toFixed(2)+'。','system');
-    } else if(v>0&&v>=curTask.spent){ curTask.budget=v; await persistTask(); log('system','预算已调整为 $'+v.toFixed(2)+'。','system') }
+      if(!(v>task.budget)){ log('error','预算已耗尽，需输入高于当前预算（$'+task.budget.toFixed(2)+'）的新预算值才能继续。','system'); return }
+      task.budget=v; await persistTask(task); log('system','预算已调整为 $'+v.toFixed(2)+'。','system');
+    } else if(v>0&&v>=task.spent){ task.budget=v; await persistTask(task); log('system','预算已调整为 $'+v.toFixed(2)+'。','system') }
     paused=false; pausedByBudget=false;$('btnResume').style.display='none';$('btnPause').style.display='';
     $('adjBudget').value='';
     log('system','继续执行。','system');
   };
   $('btnCancel').onclick=function(){
-    if(!curTask)return;
+    var task=execTask||curTask;
+    if(!task)return;
     cancelled=true;
     if(abortCtl){ try{abortCtl.abort()}catch(e){} }
-    curTask.status='cancelled'; setSt();
+    task.status='cancelled'; if(task===curTask) setSt();
     log('error','任务已取消，正在中止进行中的请求。','system');
-    persistTask(); renderHistory();
+    persistTask(task); renderHistory();
   };
   $('btnCopy').onclick=function(){navigator.clipboard.writeText($('deliver').textContent).then(function(){$('btnCopy').textContent='已复制';setTimeout(function(){$('btnCopy').textContent='复制'},1500)})};
   $('btnHist').onclick=loadHistory;
@@ -278,6 +283,11 @@ async function probeCloud(){
 function showNotice(msg){
   var el=$('cloudNotice');
   el.innerHTML='⚠️ <strong>本地模式</strong>：'+esc(msg||'云端连接异常')+'。任务仍可正常执行，记录只保存在这台设备的浏览器里，不会同步云端。';
+  el.style.display='block';
+}
+function showInfo(msg){
+  var el=$('cloudNotice');
+  el.innerHTML='ℹ️ '+esc(msg);
   el.style.display='block';
 }
 
@@ -337,21 +347,23 @@ function setAgent(k,state,cur,model){
 }
 
 /* ---------- logging ---------- */
-function log(kind,text,who){
+function log(kind,text,who,t){
   var box=$('log'); $('logCard').style.display='block';
   var d=document.createElement('div'); d.className='li '+kind;
   d.innerHTML='<b>'+esc(who||'')+'</b>'+esc(text)+'<span class="t">'+now()+'</span>';
   box.appendChild(d); box.scrollTop=box.scrollHeight;
-  if(CLOUD&&curTask&&curTask.id) SB.from('agent_messages').insert({task_id:curTask.id,user_id:session.user.id,from_agent:who||'system',to_agent:'user',kind:kind,content:text}).catch(function(){});
+  var task=t||execTask||curTask;
+  if(CLOUD&&task&&task.id) SB.from('agent_messages').insert({task_id:task.id,user_id:session.user.id,from_agent:who||'system',to_agent:'user',kind:kind,content:text}).catch(function(){});
 }
 
 /* ---------- persistence ---------- */
-async function persistTask(){
-  if(!curTask) return;
-  var copy=JSON.parse(JSON.stringify(curTask));
+async function persistTask(t){
+  var task=t||execTask||curTask;
+  if(!task) return;
+  var copy=JSON.parse(JSON.stringify(task));
   saveLocal(copy); /* 本地始终留一份镜像，云端异常时不丢数据 */
   if(CLOUD){
-    var row={id:curTask.id,user_id:session.user.id,title:curTask.title,goal:curTask.goal,requirements:curTask.requirements,expected_output:curTask.expected,status:curTask.status,tier:curTask.tier,budget_usd:curTask.budget,spent_usd:curTask.spent,plan:curTask.plan||{},final_output:curTask.final||null,error:curTask.error||null,started_at:curTask.startedAt,finished_at:curTask.finishedAt,updated_at:new Date().toISOString()};
+    var row={id:task.id,user_id:session.user.id,title:task.title,goal:task.goal,requirements:task.requirements,expected_output:task.expected,status:task.status,tier:task.tier,budget_usd:task.budget,spent_usd:task.spent,plan:task.plan||{},final_output:task.final||null,error:task.error||null,started_at:task.startedAt,finished_at:task.finishedAt,updated_at:new Date().toISOString()};
     var r=await SB.from('agent_tasks').upsert(row);
     if(r&&r.error){ CLOUD=false; showNotice('云端写入异常，已切换本地模式'); }
   }
@@ -367,23 +379,25 @@ function saveLocal(copy){
     localStorage.setItem('op_agent_tasks',JSON.stringify(localTasks.slice(0,20)));
   }catch(e){}
 }
-async function persistSubtask(st){
+async function persistSubtask(st,t){
+  var task=t||execTask||curTask;
   var copy=JSON.parse(JSON.stringify(st));
   try{ /* 子任务本地镜像 */
     localTasks=JSON.parse(localStorage.getItem('op_agent_tasks')||'[]');
-    var t=localTasks.find(function(x){return x.id===curTask.id});
-    if(t){ t.subs=t.subs||[]; var i=t.subs.findIndex(function(s){return s.id===st.id}); if(i>=0)t.subs[i]=copy; else t.subs.push(copy); localStorage.setItem('op_agent_tasks',JSON.stringify(localTasks.slice(0,20))) }
+    var lt=localTasks.find(function(x){return x.id===task.id});
+    if(lt){ lt.subs=lt.subs||[]; var i=lt.subs.findIndex(function(s){return s.id===st.id}); if(i>=0)lt.subs[i]=copy; else lt.subs.push(copy); localStorage.setItem('op_agent_tasks',JSON.stringify(localTasks.slice(0,20))) }
   }catch(e){}
-  if(CLOUD&&curTask){
-    var r=await SB.from('agent_subtasks').upsert({id:st.id,task_id:curTask.id,user_id:session.user.id,seq:st.seq,agent_key:st.agent,title:st.title,instruction:st.instruction,depends_on:st.depends||[],status:st.status,result:st.result,review_note:st.review,model:st.model,error:st.error,attempts:st.attempts,tokens_in:st.tin,tokens_out:st.tout,cost_usd:(st.cost===null||st.cost===undefined)?null:st.cost,duration_ms:st.ms,finished_at:st.finishedAt});
+  if(CLOUD&&task){
+    var r=await SB.from('agent_subtasks').upsert({id:st.id,task_id:task.id,user_id:session.user.id,seq:st.seq,agent_key:st.agent,title:st.title,instruction:st.instruction,depends_on:st.depends||[],status:st.status,result:st.result,review_note:st.review,model:st.model,error:st.error,attempts:st.attempts,tokens_in:st.tin,tokens_out:st.tout,cost_usd:(st.cost===null||st.cost===undefined)?null:st.cost,duration_ms:st.ms,finished_at:st.finishedAt});
     if(r&&r.error){CLOUD=false;showNotice('云端写入异常，已切换本地模式')}
   }
 }
-async function recordRun(role,st,model,status,err,pin,pout,cost,ms){
-  if(!CLOUD||!curTask) return;
-  var r=await SB.from('agent_runs').insert({task_id:curTask.id,subtask_id:st?st.id:null,user_id:session.user.id,agent_key:role,model:model,status:status,error:err||null,prompt_tokens:pin||0,completion_tokens:pout||0,cost_usd:(cost===null||cost===undefined)?null:cost,duration_ms:ms||0});
+async function recordRun(role,st,model,status,err,pin,pout,cost,ms,t){
+  var task=t||execTask||curTask;
+  if(!CLOUD||!task) return;
+  var r=await SB.from('agent_runs').insert({task_id:task.id,subtask_id:st?st.id:null,user_id:session.user.id,agent_key:role,model:model,status:status,error:err||null,prompt_tokens:pin||0,completion_tokens:pout||0,cost_usd:(cost===null||cost===undefined)?null:cost,duration_ms:ms||0});
   if(r&&r.error){CLOUD=false;showNotice('云端写入异常，已切换本地模式');return}
-  var r2=await SB.from('usage_records').insert({user_id:session.user.id,feature:'other',model:model,provider:'openrouter',input_tokens:pin||0,output_tokens:pout||0,cost_usd:(cost===null||cost===undefined)?null:cost,billing_source:'byok',status:status==='done'?'done':'failed',req_id:'agent-'+(st?st.id:curTask.id)});
+  var r2=await SB.from('usage_records').insert({user_id:session.user.id,feature:'other',model:model,provider:'openrouter',input_tokens:pin||0,output_tokens:pout||0,cost_usd:(cost===null||cost===undefined)?null:cost,billing_source:'byok',status:status==='done'?'done':'failed',req_id:'agent-'+(st?st.id:task.id)});
   if(r2&&r2.error){CLOUD=false;showNotice('云端写入异常，已切换本地模式')}
 }
 
@@ -412,6 +426,8 @@ async function openTask(id){
   if(CLOUD){ var r=await SB.from('agent_tasks').select('*').eq('id',id).eq('user_id',session.user.id).maybeSingle(); if(r&&r.data) t=r.data; }
   if(!t){ t=(localTasks||[]).find(function(x){return x.id===id}); }
   if(!t) return;
+  /* 有任务正在后台执行时允许查看历史，但不得重置执行状态（paused/cancelled/abortCtl 属于执行中任务） */
+  if(execTask&&execTask.id!==id) showInfo('有任务正在后台执行，当前查看的是其他任务的历史记录；执行中任务的预算与记录不受影响。');
   curTask={id:t.id,title:t.title,goal:t.goal,requirements:t.requirements||'',expected:t.expected_output||t.expected||'',status:t.status,tier:t.tier||'standard',budget:Number(t.budget_usd||t.budget)||0.5,spent:Number(t.spent_usd||t.spent)||0,plan:t.plan||{},final:t.final_output||t.final||null,subs:[],startedAt:t.started_at,finishedAt:t.finished_at,unknownCost:false};
   if(CLOUD){ var sr=await SB.from('agent_subtasks').select('*').eq('task_id',id).eq('user_id',session.user.id).order('seq'); if(sr&&sr.error){CLOUD=false;showNotice('云端读取异常，已切换本地模式')} if(sr&&sr.data&&sr.data.length) curTask.subs=sr.data.map(function(s){return{id:s.id,seq:s.seq,agent:s.agent_key,title:s.title,instruction:s.instruction,depends:s.depends_on||[],status:s.status,result:s.result,review:s.review_note,model:s.model,error:s.error,attempts:s.attempts,tin:s.tokens_in,tout:s.tokens_out,cost:(s.cost_usd===null||s.cost_usd===undefined)?null:Number(s.cost_usd),ms:s.duration_ms}}); }
   if(!curTask.subs.length){ curTask.subs=(t.subs||[]).slice(); }
@@ -420,7 +436,8 @@ async function openTask(id){
   $('delivTitle').textContent=curTask.status==='review'?'最终成果（未通过审核，待人工复核，非正式交付）':'最终成果';
   $('taskTitle').textContent=curTask.title;
   if(curTask.final) $('deliver').textContent=curTask.final;
-  setSt(); renderSubs(); running=false; paused=false; cancelled=false; abortCtl=null;
+  setSt(); renderSubs();
+  if(!execTask){ running=false; paused=false; cancelled=false; abortCtl=null; }
   var terminal=['completed','failed','cancelled'].indexOf(curTask.status)>=0;
   $('btnPause').style.display='none';$('btnResume').style.display='none';
   $('btnCancel').style.display=terminal?'none':'';
@@ -429,11 +446,12 @@ async function openTask(id){
   $('btnContinue').onclick=async function(){
     if(running||!curTask)return;
     running=true; paused=false; cancelled=false; pausedByBudget=false; abortCtl=new AbortController();
+    execTask=curTask;
     $('btnContinue').style.display='none';
-    curTask.status='running'; setSt();
+    execTask.status='running'; setSt();
     log('system','从断点继续执行任务。','system');
-    try{ await runQueue() }catch(e){ if(!cancelled){ curTask.status='failed'; curTask.error=String(e.message||e); setSt(); await persistTask(); log('error','继续执行失败：'+curTask.error,'system') } }
-    running=false;
+    try{ await runQueue() }catch(e){ if(!cancelled){ execTask.status='failed'; execTask.error=String(e.message||e); if(execTask===curTask) setSt(); await persistTask(execTask); log('error','继续执行失败：'+(execTask.error||''),'system') } }
+    running=false; execTask=null;
   };
   $('log').innerHTML='';
 }
@@ -447,6 +465,7 @@ async function startTask(){
   running=true; paused=false; cancelled=false; abortCtl=new AbortController();
   $('btnRun').disabled=true; $('revWarn').style.display='none';
   curTask={id:uid(),title:goal.slice(0,60),goal:goal,requirements:$('inReq').value.trim(),expected:$('inExp').value.trim(),status:'planning',tier:$('inTier').value,budget:Number($('inBudget').value)||0.5,spent:0,plan:{},final:null,subs:[],startedAt:new Date().toISOString(),finishedAt:null,unknownCost:false};
+  execTask=curTask;
   $('log').innerHTML=''; $('deliver').textContent=''; $('delivCard').style.display='none';
   $('execCard').style.display='block'; $('taskTitle').textContent=curTask.title;
   setSt(); await persistTask();
@@ -454,26 +473,27 @@ async function startTask(){
     log('plan','Master Agent 正在分析任务…','Master Agent');
     setAgent('master','working','分析任务并制定计划');
     var plan=await makePlan();
-    curTask.plan=plan; curTask.subs=plan.subtasks.map(function(s,i){return{id:uid(),seq:i+1,agent:s.agent,title:s.title,instruction:s.instruction,depends:s.depends_on||[],status:'pending',attempts:0,tin:0,tout:0,cost:0,ms:0}});
-    curTask.status='running'; setSt(); await persistTask();
-    log('plan','计划已生成：'+curTask.subs.length+' 个子任务 → '+curTask.subs.map(function(s){return AGENTS[s.agent]?AGENTS[s.agent].name:s.agent}).join(' → '),'Master Agent');
+    execTask.plan=plan; execTask.subs=plan.subtasks.map(function(s,i){return{id:uid(),seq:i+1,agent:s.agent,title:s.title,instruction:s.instruction,depends:s.depends_on||[],status:'pending',attempts:0,tin:0,tout:0,cost:0,ms:0}});
+    execTask.status='running'; setSt(); await persistTask();
+    log('plan','计划已生成：'+execTask.subs.length+' 个子任务 → '+execTask.subs.map(function(s){return AGENTS[s.agent]?AGENTS[s.agent].name:s.agent}).join(' → '),'Master Agent');
     renderSubs();
     await runQueue();
   }catch(e){
     if(!cancelled){
-      curTask.status='failed'; curTask.error=String(e.message||e); setSt();
-      log('error','任务失败：'+curTask.error,'system');
-      await persistTask();
+      execTask.status='failed'; execTask.error=String(e.message||e); if(execTask===curTask) setSt();
+      log('error','任务失败：'+execTask.error,'system');
+      await persistTask(execTask);
     }
   }
-  setAgent('master',curTask.status==='completed'?'done':(curTask.status==='cancelled'?'idle':'err'),'');
-  running=false; $('btnRun').disabled=false;
+  setAgent('master',execTask.status==='completed'?'done':(execTask.status==='cancelled'?'idle':'err'),'');
+  running=false; $('btnRun').disabled=false; execTask=null;
 }
 async function makePlan(){
-  var model=modelFor(curTask.tier,'master');
+  var task=execTask||curTask;
+  var model=modelFor(task.tier,'master');
   setAgent('master','working','制定计划',model);
   var sys='你是 OnePass 的 Master Agent（总控智能体）。把用户目标拆解为 2-4 个可顺序执行的子任务，分配给专业智能体。可用智能体：research(研究，仅作辅助)、coding(编程)、writing(写作)、operations(运营)、data(数据)。最后一步固定由 review 之外的合适智能体汇总产出最终成果。只输出 JSON，格式：{"complexity":"simple|medium|complex","subtasks":[{"seq":1,"agent":"research","title":"子任务标题","instruction":"给该智能体的详细指令，包含上下文与期望输出","depends_on":[]}]}。不要输出 JSON 以外的文字。';
-  var user='目标：'+curTask.goal+(curTask.requirements?'\n要求：'+curTask.requirements:'')+(curTask.expected?'\n期望成果：'+curTask.expected:'');
+  var user='目标：'+task.goal+(task.requirements?'\n要求：'+task.requirements:'')+(task.expected?'\n期望成果：'+task.expected:'');
   var j=await callModel({role:'master',model:model,messages:[{role:'system',content:sys},{role:'user',content:user}]});
   await recordRun('master',null,model,'done',null,j.pin,j.pout,j.cost,j.ms);
   var plan=parseJSON(j.text);
@@ -488,7 +508,8 @@ function parseJSON(t){
   return null;
 }
 async function runQueue(){
-  var subs=curTask.subs;
+  var task=execTask||curTask;
+  var subs=task.subs;
   for(var i=0;i<subs.length;i++){
     var st=subs[i];
     if(st.status==='done'||st.status==='cancelled') continue;
@@ -497,30 +518,33 @@ async function runQueue(){
     if(cancelled) break;
     /* dependency check */
     var deps=(st.depends||[]).every(function(d){ var dep=subs[d-1]; return !dep||dep.status==='done' });
-    if(!deps){ st.status='failed'; st.error='前置子任务未完成，无法执行'; await persistSubtask(st); renderSubs(); continue }
+    if(!deps){ st.status='failed'; st.error='前置子任务未完成，无法执行'; await persistSubtask(st,task); renderSubs(); continue }
     var ok=await runSubtask(st,false);
     if(!ok&&st.attempts<2&&!cancelled){ log('error','子任务 #'+st.seq+' 失败，自动重试 ('+(st.attempts+1)+'/2)','system'); ok=await runSubtask(st,true) }
-    if(!ok&&st.status!=='done'&&st.status!=='cancelled'){ curTask.status='failed'; curTask.error='子任务 #'+st.seq+' 执行失败：'+(st.error||'未知错误'); setSt(); await persistTask(); return }
+    if(!ok&&st.status!=='done'&&st.status!=='cancelled'){ task.status='failed'; task.error='子任务 #'+st.seq+' 执行失败：'+(st.error||'未知错误'); if(task===curTask) setSt(); await persistTask(task); return }
   }
-  if(cancelled){ curTask.status='cancelled'; await persistTask(); return }
+  if(cancelled){ task.status='cancelled'; await persistTask(task); return }
   /* 只有全部子任务真正完成才进入最终审核；任何失败/未完成/取消的子任务都阻止汇总 */
-  if(!allSubsDone()){ await markIncomplete(); return }
+  if(!allSubsDone(task)){ await markIncomplete(task); return }
   await finalize();
 }
-function allSubsDone(){ return curTask.subs.every(function(s){return s.status==='done'}) }
-async function markIncomplete(){
+function allSubsDone(t){ var task=t||execTask||curTask; return task.subs.every(function(s){return s.status==='done'}) }
+async function markIncomplete(t){
+  var task=t||execTask||curTask;
   var txt={pending:'待执行',running:'执行中',failed:'失败',cancelled:'已取消'};
-  var list=curTask.subs.filter(function(s){return s.status!=='done'}).map(function(s){return '#'+s.seq+' '+(txt[s.status]||s.status)}).join('、');
-  curTask.status='failed'; curTask.error='存在未完成子任务（'+list+'），不进入最终审核与汇总';
-  setSt(); renderSubs(); await persistTask();
-  log('error',curTask.error,'system');
+  var list=task.subs.filter(function(s){return s.status!=='done'}).map(function(s){return '#'+s.seq+' '+(txt[s.status]||s.status)}).join('、');
+  task.status='failed'; task.error='存在未完成子任务（'+list+'），不进入最终审核与汇总';
+  if(task===curTask){ setSt(); renderSubs() }
+  await persistTask(task);
+  log('error',task.error,'system');
 }
 /* 最终审核 + Master 汇总（runQueue 结束和子任务重试补跑后共用） */
 async function finalize(){
-  var subs=curTask.subs;
-  if(cancelled){ curTask.status='cancelled'; await persistTask(); return }
+  var task=execTask||curTask;
+  var subs=task.subs;
+  if(cancelled){ task.status='cancelled'; await persistTask(task); return }
   /* 防御性校验：任何失败/未完成/取消的子任务都不得进入最终审核与汇总 */
-  if(!allSubsDone()){ log('error','存在未完成子任务，不进入最终审核与汇总。','system'); return }
+  if(!allSubsDone(task)){ log('error','存在未完成子任务，不进入最终审核与汇总。','system'); return }
   /* review whole deliverable draft */
   setAgent('review','working','审核各智能体成果');
   var buildDraft=function(){ return subs.filter(function(s){return s.result}).map(function(s){return '['+s.seq+'] '+AGENTS[s.agent].name+'：'+s.result}).join('\n\n') };
@@ -530,70 +554,73 @@ async function finalize(){
     revRounds++;
     log('review','Review Agent 要求修改（第 '+revRounds+' 轮）：'+(rev.notes||'').slice(0,200),'Review Agent');
     var target=subs[subs.length-1];
-    if(target&&target.result){ target.instruction+='\n\n[审核意见，请据此修改你的输出] '+rev.notes; target.status='pending'; await persistSubtask(target); var ok=await runSubtask(target,true,true); if(!ok) break }
+    if(target&&target.result){ target.instruction+='\n\n[审核意见，请据此修改你的输出] '+rev.notes; target.status='pending'; await persistSubtask(target,task); var ok=await runSubtask(target,true,true,task); if(!ok) break }
     /* 重新执行后用最新子任务结果重建 draft，并对新成果重新审核，不允许跳过复审 */
     draft=buildDraft();
     setAgent('review','working','复审修改后成果（第 '+revRounds+' 轮）');
     rev=await reviewWork(draft);
   }
   if(rev&&rev.verdict==='revise'){ /* 达到修改轮次上限仍未通过：标记未通过审核，不标成功 */
-    curTask.reviewFailed=true;
+    task.reviewFailed=true;
     log('error','已达修改轮次上限，最终成果未通过审核（已标记，请自行核对）。','system');
   } else if(rev&&rev.verdict==='pass'){ log('review','Review Agent 审核通过：'+(rev.notes||'').slice(0,160),'Review Agent') }
   else { /* rev 为 null 或 verdict==='failed'：审核服务异常，明确标记未经审核 */
-    curTask.reviewFailed=true;
+    task.reviewFailed=true;
     log('error','审核服务异常，最终成果未经审核（已标记，请自行核对）。','system');
   }
-  if(cancelled){ curTask.status='cancelled'; await persistTask(); return }
+  if(cancelled){ task.status='cancelled'; await persistTask(task); return }
   /* final synthesis by master */
   setAgent('master','working','汇总最终成果');
-  var finalModel=modelFor(curTask.tier,'master');
+  var finalModel=modelFor(task.tier,'master');
   var fin=await callModel({role:'master',model:finalModel,messages:[
     {role:'system',content:'你是 Master Agent。基于以下各智能体的成果，整合成给用户的最终交付物。直接输出成果内容（不要元话语），结构清晰、可直接使用。'},
-    {role:'user',content:'用户目标：'+curTask.goal+'\n\n各智能体成果：\n'+draft+(rev&&rev.notes?'\n\n审核意见（已处理）：'+rev.notes:'')}
+    {role:'user',content:'用户目标：'+task.goal+'\n\n各智能体成果：\n'+draft+(rev&&rev.notes?'\n\n审核意见（已处理）：'+rev.notes:'')}
   ]});
-  await recordRun('master',null,finalModel,'done',null,fin.pin,fin.pout,fin.cost,fin.ms);
-  curTask.final=fin.text;
+  await recordRun('master',null,finalModel,'done',null,fin.pin,fin.pout,fin.cost,fin.ms,task);
+  task.final=fin.text;
   /* 只有审核通过才标「已完成」；未通过或服务异常标「待复核」，成果仍展示但明确警示 */
-  curTask.status=curTask.reviewFailed?'review':'completed';
-  curTask.finishedAt=new Date().toISOString(); setSt();
+  task.status=task.reviewFailed?'review':'completed';
+  task.finishedAt=new Date().toISOString(); if(task===curTask) setSt();
   /* 未通过审核的成果不是正式交付物：标题明确标注待人工复核 */
-  $('delivTitle').textContent=curTask.reviewFailed?'最终成果（未通过审核，待人工复核，非正式交付）':'最终成果';
-  log(curTask.reviewFailed?'error':'final',curTask.reviewFailed?'Master Agent 已交付成果，但未经审核通过，请人工复核。':'Master Agent 已交付最终成果。','Master Agent');
+  if(task===curTask) $('delivTitle').textContent=task.reviewFailed?'最终成果（未通过审核，待人工复核，非正式交付）':'最终成果';
+  log(task.reviewFailed?'error':'final',task.reviewFailed?'Master Agent 已交付成果，但未经审核通过，请人工复核。':'Master Agent 已交付最终成果。','Master Agent');
   setAgent('master','done','');
-  if(CLOUD&&curTask){ var ar=await SB.from('agent_artifacts').insert({task_id:curTask.id,user_id:session.user.id,kind:'text',title:curTask.title,content:curTask.final}); if(ar&&ar.error){CLOUD=false;showNotice('云端写入异常，已切换本地模式')} }
-  await persistTask(); renderSubs();
-  $('revWarn').style.display=curTask.reviewFailed?'block':'none';
-  $('delivCard').style.display='block'; $('deliver').textContent=curTask.final;
+  if(CLOUD&&task){ var ar=await SB.from('agent_artifacts').insert({task_id:task.id,user_id:session.user.id,kind:'text',title:task.title,content:task.final}); if(ar&&ar.error){CLOUD=false;showNotice('云端写入异常，已切换本地模式')} }
+  await persistTask(task); if(task===curTask) renderSubs();
+  if(task===curTask){
+    $('revWarn').style.display=task.reviewFailed?'block':'none';
+    $('delivCard').style.display='block'; $('deliver').textContent=task.final;
+  }
 }
-async function runSubtask(st,isRetry,skipReview){
-  if(cancelled){ st.status='cancelled'; await persistSubtask(st); return false }
+async function runSubtask(st,isRetry,skipReview,tk){
+  var task=tk||execTask||curTask;
+  if(cancelled){ st.status='cancelled'; await persistSubtask(st,task); return false }
   st.status='running'; st.attempts++; if(isRetry) st.error=null;
-  setAgent(st.agent,'working',st.title); renderSubs();
-  var model=modelFor(curTask.tier,st.agent);
-  st.model=model; await persistSubtask(st);
+  setAgent(st.agent,'working',st.title); if(task===curTask) renderSubs();
+  var model=modelFor(task.tier,st.agent);
+  st.model=model; await persistSubtask(st,task);
   log('handoff','Master Agent → '+AGENTS[st.agent].name+'：'+st.title,'Master Agent');
-  var depCtx=(st.depends||[]).map(function(d){var dep=curTask.subs[d-1];return dep&&dep.result?'[子任务'+d+' '+AGENTS[dep.agent].name+'的结果]\n'+dep.result:''}).filter(Boolean).join('\n\n');
+  var depCtx=(st.depends||[]).map(function(d){var dep=task.subs[d-1];return dep&&dep.result?'[子任务'+d+' '+AGENTS[dep.agent].name+'的结果]\n'+dep.result:''}).filter(Boolean).join('\n\n');
   var sys='你是 OnePass 的 '+AGENTS[st.agent].name+'。'+AGENTS[st.agent].desc+'。直接输出任务成果本身，不要寒暄。如果引用事实，注明来源或标注「未验证」。';
-  var user='总目标：'+curTask.goal+'\n\n你的任务：'+st.title+'\n指令：'+st.instruction+(depCtx?'\n\n前置成果：\n'+depCtx:'');
+  var user='总目标：'+task.goal+'\n\n你的任务：'+st.title+'\n指令：'+st.instruction+(depCtx?'\n\n前置成果：\n'+depCtx:'');
   var t0=Date.now();
   try{
     var r=await callModel({role:st.agent,model:model,messages:[{role:'system',content:sys},{role:'user',content:user}]});
     st.result=r.text; st.status='done'; st.tin=r.pin; st.tout=r.pout; st.cost=r.cost; st.ms=Date.now()-t0; st.finishedAt=new Date().toISOString();
-    setAgent(st.agent,'done',''); updateCost();
+    setAgent(st.agent,'done',''); if(task===curTask) updateCost();
     log('result',AGENTS[st.agent].name+' 完成：'+st.title+'（'+r.pin+'+'+r.pout+' tokens，'+fmtCost(r.cost)+'）',AGENTS[st.agent].name);
-    await persistSubtask(st); await recordRun(st.agent,st,model,'done',null,r.pin,r.pout,r.cost,st.ms); renderSubs();
+    await persistSubtask(st,task); await recordRun(st.agent,st,model,'done',null,r.pin,r.pout,r.cost,st.ms,task); if(task===curTask) renderSubs();
     if(!skipReview){
       setAgent('review','working','审核子任务 #'+st.seq);
       var rv=await reviewWork(st.result);
       if(rv&&rv.verdict==='revise'){
         log('review','Review Agent 对子任务 #'+st.seq+' 提出修改：'+(rv.notes||'').slice(0,180),'Review Agent');
-        st.review=rv.notes; st.instruction+='\n\n[审核意见，请据此修改] '+rv.notes; st.status='pending'; await persistSubtask(st);
-        if(st.attempts<2){ return await runSubtask(st,true,true) }
+        st.review=rv.notes; st.instruction+='\n\n[审核意见，请据此修改] '+rv.notes; st.status='pending'; await persistSubtask(st,task);
+        if(st.attempts<2){ return await runSubtask(st,true,true,task) }
         else log('error','子任务 #'+st.seq+' 已达重试上限，保留当前结果并标记审核意见。','system');
-      } else if(rv&&rv.verdict==='pass'){ log('review','子任务 #'+st.seq+' 审核通过。','Review Agent'); st.review='pass'; await persistSubtask(st) }
+      } else if(rv&&rv.verdict==='pass'){ log('review','子任务 #'+st.seq+' 审核通过。','Review Agent'); st.review='pass'; await persistSubtask(st,task) }
       else { /* 审核服务异常：明确标记未经审核，不假装通过 */
-        st.review='审核失败（服务异常），本结果未经审核'; await persistSubtask(st);
+        st.review='审核失败（服务异常），本结果未经审核'; await persistSubtask(st,task);
         log('error','子任务 #'+st.seq+' 审核服务异常，结果未经审核。','system');
       }
       setAgent('review','done','');
@@ -604,13 +631,14 @@ async function runSubtask(st,isRetry,skipReview){
     else { st.status='failed'; st.error=String(e.message||e); }
     st.ms=Date.now()-t0;
     setAgent(st.agent,cancelled?'idle':'err','');
-    await persistSubtask(st); await recordRun(st.agent,st,model,'failed',st.error,0,0,0,st.ms); renderSubs();
+    await persistSubtask(st,task); await recordRun(st.agent,st,model,'failed',st.error,0,0,0,st.ms,task); if(task===curTask) renderSubs();
     if(!cancelled) log('error',AGENTS[st.agent].name+' 调用失败：'+st.error,AGENTS[st.agent].name);
     return false;
   }
 }
 async function reviewWork(content){
-  var model=modelFor(curTask.tier,'review');
+  var task=execTask||curTask;
+  var model=modelFor(task.tier,'review');
   try{
     var r=await callModel({role:'review',model:model,messages:[
       {role:'system',content:'你是 Review Agent（审核智能体）。检查给定成果的逻辑错误、事实可靠性、完成度。只输出 JSON：{"verdict":"pass|revise","notes":"简要审核意见，中文"}。'},
@@ -636,22 +664,24 @@ async function callModel(o){
   var estIn=0; (o.messages||[]).forEach(function(m){ estIn+=Math.ceil(((m.content||'')+'').length/4*1.3) });
   var est=estCost(o.model,estIn,1200), estUnknown=false;
   if(est===null){ est=conservativeEst(estIn); estUnknown=true }
-  if(curTask){
-    curTask.reserved=curTask.reserved||0;
-    if(curTask.spent+curTask.reserved+est>curTask.budget){
+  /* 预算全部记在执行中任务（execTask）上：用户切换查看其他任务不影响本任务的预留与入账 */
+  var task=execTask||curTask;
+  if(task){
+    task.reserved=task.reserved||0;
+    if(task.spent+task.reserved+est>task.budget){
       paused=true; pausedByBudget=true; $('btnPause').style.display='none';$('btnResume').style.display='';
-      log('error','达到预算上限（已用 $'+curTask.spent.toFixed(4)+'，已预留 $'+curTask.reserved.toFixed(4)+'，本次预计约 $'+est.toFixed(4)+(estUnknown?'，该模型价格未知，按保守估算预留':'')+'，上限 $'+curTask.budget.toFixed(2)+'）。已暂停，需提高预算后才能继续。','system');
-      curTask.status='paused'; setSt(); await persistTask();
+      log('error','达到预算上限（已用 $'+task.spent.toFixed(4)+'，已预留 $'+task.reserved.toFixed(4)+'，本次预计约 $'+est.toFixed(4)+(estUnknown?'，该模型价格未知，按保守估算预留':'')+'，上限 $'+task.budget.toFixed(2)+'）。已暂停，需提高预算后才能继续。','system');
+      task.status='paused'; if(task===curTask) setSt(); await persistTask(task);
       while(paused&&!cancelled){ await sleep(800) }
       if(cancelled) throw new Error('任务已取消');
-      curTask.status='running'; setSt();
+      task.status='running'; if(task===curTask) setSt();
     }
-    curTask.reserved+=est; /* 预留本次调用预算 */
+    task.reserved+=est; /* 预留本次调用预算 */
   }
   /* 预留释放入口：所有调用终态（成功、HTTP 失败、网络异常、超时、用户取消）都必须经过此处，
      恰好释放一次，防止重复释放或负数；失败/取消只释放不计费 */
   var resReleased=false;
-  function releaseRes(){ if(curTask&&!resReleased){ resReleased=true; curTask.reserved=Math.max(0,(curTask.reserved||0)-est); updateCost(); } }
+  function releaseRes(){ if(task&&!resReleased){ resReleased=true; task.reserved=Math.max(0,(task.reserved||0)-est); if(task===curTask) updateCost(); } }
   var t0=Date.now();
   /* 请求超时保护：180 秒无响应自动中止（超时按失败处理，触发自动重试），与用户主动取消区分。
      兼容范围：支持 AbortController 的浏览器（2017 年起的主流版本，Chrome 66+ / Firefox 57+ / Safari 12.1+ / Edge 79+）
@@ -700,16 +730,16 @@ async function callModel(o){
   var text=(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||'';
   var u=j.usage||{}, pin=u.prompt_tokens||0, pout=u.completion_tokens||0;
   var cost=estCost(o.model,pin,pout); /* null=价格未知 */
-  if(curTask){
+  if(task){
     releaseRes(); /* 成功：释放本次预留，再按真实成本或保守估算入账 */
-    if(cost===null){ curTask.unknownCost=true; curTask.spent+=est; } /* 价格未知：按保守估算入账，连续调用可累计控制 */
-    else curTask.spent+=cost;
-    updateCost();
+    if(cost===null){ task.unknownCost=true; task.spent+=est; } /* 价格未知：按保守估算入账，连续调用可累计控制 */
+    else task.spent+=cost;
+    if(task===curTask) updateCost();
     /* 调用后核对真实成本：累计成本超过预算立即进入预算暂停，防止超支后继续调用 */
-    if(curTask.spent>curTask.budget){
+    if(task.spent>task.budget){
       paused=true; pausedByBudget=true; $('btnPause').style.display='none';$('btnResume').style.display='';
-      curTask.status='paused'; setSt(); await persistTask();
-      log('error','实际成本已超过预算（已用 $'+curTask.spent.toFixed(4)+'，上限 $'+curTask.budget.toFixed(2)+'）。已暂停，需提高预算后才能继续。','system');
+      task.status='paused'; if(task===curTask) setSt(); await persistTask(task);
+      log('error','实际成本已超过预算（已用 $'+task.spent.toFixed(4)+'，上限 $'+task.budget.toFixed(2)+'）。已暂停，需提高预算后才能继续。','system');
     }
   }
   return {text:text,pin:pin,pout:pout,cost:cost,ms:Date.now()-t0};
@@ -729,13 +759,14 @@ function renderSubs(){
 window.retrySub=async function(id){
   var st=curTask.subs.find(function(s){return s.id===id}); if(!st||running) return;
   running=true; st.attempts=0; abortCtl=new AbortController();
+  execTask=curTask;
   var ok=await runSubtask(st,true); /* 取消/失败的子任务重试后按正常流程走（含子任务审核） */
   if(ok&&!cancelled){
     /* 只有全部子任务真正完成（不含已取消）才重新走最终审核与汇总 */
     if(allSubsDone()){ await finalize() }
     else { log('system','子任务 #'+st.seq+' 重试完成，待其余子任务全部完成后将重新审核汇总。','system') }
   }
-  running=false;
+  running=false; execTask=null;
 };
 function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
 boot();
