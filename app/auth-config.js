@@ -24,7 +24,7 @@ window.OP_AUTH_CONFIG = {
     google: true,     /* Google OAuth — user adds Client ID/Secret in Supabase Auth Providers */
     apple: false,
     github: true,     /* GitHub OAuth — user adds Client ID/Secret in Supabase Auth Providers */
-    twitter: true,    /* X (Twitter) OAuth — user adds Consumer Key/Secret in Supabase Auth Providers */
+    twitter: false,   /* X (Twitter) — flip to true only after the user registers the X OAuth app (free tier, OAuth 2.0, Read) */
     facebook: false
   },
 

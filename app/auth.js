@@ -188,11 +188,22 @@
       var a = adapter(id);
       if (!a || !a.on()) return Promise.reject(new Error('not-configured'));
       return loadSupabase().then(function (c) {
-        return c.auth.signInWithOAuth({ provider: a.sbProvider, options: { redirectTo: 'https://omdhokzimsgthmyfruek.supabase.co/auth/v1/callback' } });
+        /* redirectTo = where the user's browser lands AFTER Supabase
+           finishes the OAuth round-trip (the site page itself).
+           The Supabase /auth/v1/callback URL is the provider-side
+           redirect registered in the Google/GitHub console — these are
+           two different things and must not be swapped. */
+        return c.auth.signInWithOAuth({ provider: a.sbProvider, options: { redirectTo: location.origin + location.pathname } });
       }).then(function (r) { if (r.error) throw r.error; return r; });
     },
     signOut: function () {
-      if (SB_OK && sb) return sb.auth.signOut().then(function () { Local.signOut(); });
+      /* Supabase mode: always end the real Supabase session, even if
+         supabase-js was never loaded in this tab (lazy loader). */
+      if (SB_OK) return loadSupabase().then(function (c) { return c.auth.signOut(); })
+        .catch(function () {}).then(function () {
+          Local.signOut();
+          try { window.dispatchEvent(new Event('opauth')); } catch (e) {}
+        });
       Local.signOut();
       try { window.dispatchEvent(new Event('opauth')); } catch (e) {}
       return Promise.resolve();
@@ -217,11 +228,12 @@
     var k = l.split('-')[0];
     return L10N[k] ? k : 'en';
   }
-  function injectNav() {
+  function injectNav(sess) {
     if (!document.querySelector('.nav-right')) return;
     if (document.getElementById('opAuthLink')) return;
-    var sess = null;
-    try { sess = Local.session(); } catch (e) {}
+    /* Session comes from the caller (OPAuth.getSession): in Supabase mode
+       that is the REAL Supabase session only — a stale Local demo session
+       must never show a Dashboard entry. */
     if (!sess) return; /* signed-in users only: visitors keep a clean header */
     var lang = navLang(), pair = L10N[lang] || L10N.en;
     var a = document.createElement('a');
@@ -321,9 +333,13 @@
      "Dashboard" entry in the landing header; visitors still see no
      key/auth icon (user decision kept). */
   function maybeNav() {
-    try { if (Local.session()) { injectNav(); return; } } catch (e) {}
+    /* Single source of truth: OPAuth.getSession() returns the real
+       Supabase session in Supabase mode, and the Local demo session
+       only in demo mode. */
     if (window.OPAuth && typeof window.OPAuth.getSession === 'function') {
-      window.OPAuth.getSession().then(function (s) { if (s) injectNav(); }).catch(function () {});
+      window.OPAuth.getSession().then(function (s) { if (s) injectNav(s); }).catch(function () {});
+    } else {
+      try { injectNav(Local.session()); } catch (e) {}
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { maybeNav(); });
@@ -331,7 +347,8 @@
   /* Free-note banner is for visitors only: signed-in users never see it
      (user decision 2026-12-06: no login reminder after signing in). */
   function maybeFreeNote() {
-    try { if (Local.session()) return; } catch (e) {}
+    /* Same session source as maybeNav: real Supabase session in
+       Supabase mode; Local demo session only in demo mode. */
     if (window.OPAuth && typeof window.OPAuth.getSession === 'function') {
       window.OPAuth.getSession().then(function (s) { if (!s) injectFreeNote(); })
         .catch(function () { injectFreeNote(); });

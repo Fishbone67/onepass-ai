@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://unpkg.com https://sdk.51.la; style-src 'self' 'unsafe-inline' https://unpkg.com; font-src 'self'; img-src 'self' https://unpkg.com data: blob:; connect-src 'self' https://*.supabase.co https://openrouter.ai https://api.gumroad.com https://unpkg.com https://*.51.la; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://unpkg.com https://sdk.51.la; style-src 'self' 'unsafe-inline' https://unpkg.com; font-src 'self'; img-src 'self' https://unpkg.com data: blob:; connect-src 'self' https://*.supabase.co https://openrouter.ai https://api.gumroad.com https://unpkg.com https://*.51.la http://collect-v6.51.la; base-uri 'self'; form-action 'none'">
 <title>OnePass Chat — Every Model. One Workspace.</title>
 <meta name="description" content="Bring your own API key. Chat with 470+ AI models — DeepSeek, Qwen, Llama, GLM, Mistral and more. Pay once, use forever. Your key never leaves your browser.">
 <meta name="keywords" content="AI chat, BYOK, OpenRouter, DeepSeek, Qwen, Llama, multi-model">
@@ -99,7 +99,7 @@ img{display:block}
 .set-body input{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:14px;outline:none}
 .set-body .hint{font-size:12.5px;color:var(--gray);margin-top:8px;line-height:1.65}
 .set-body .btn-primary{width:100%;margin-top:20px}
-.icon-btn{width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:#fff;font-size:16px;cursor:pointer;flex-shrink:0}
+.icon-btn{width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:#fff;font-size:16px;cursor:pointer;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center}
 .lang-sw{position:relative;display:inline-block;z-index:6}
 .lang-sw summary{list-style:none;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:13px;font-weight:700;color:var(--ink);display:inline-block}
 .lang-sw summary::-webkit-details-marker{display:none}
@@ -662,7 +662,7 @@ html.dark .cl-box,html.dark .cl-out>div,html.dark .cl-tier{background:#16161f}
 <script src="https://unpkg.com/marked@12.0.2/lib/marked.umd.js"></script>
 <script src="https://unpkg.com/dompurify@3.1.6/dist/purify.min.js"></script>
 <script src="https://unpkg.com/@highlightjs/cdn-assets@11.9.0/highlight.min.js"></script>
-<script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
+<script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="https://sdk.51.la/js-sdk-pro.min.js",n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
 </head>
 <body>
 
@@ -788,7 +788,7 @@ html.dark .cl-box,html.dark .cl-out>div,html.dark .cl-tier{background:#16161f}
   <div id="slist" style="flex:1;overflow-y:auto;padding:0 10px 30px"></div>
 </div>
 
-<script src="assets/model-info.js"></script>
+<script src="assets/model-info.js"></script><script src="assets/model-desc-i18n.js"></script>
 <script>
 window.LIC_I18N={'err_invalid':"This license key doesn't work. Check it and try again.",'err_net':"Can't reach the license server. Check your connection and try again.",'free':'Free','region':'Needs intl card','c0':'Sees images','c2':'Voice','c3':'Long context','c4':'Reasoning','c5':'Tools','ctx':'Context','price':'Input','perM':'/M tokens','onlyFree':'Free only','c6':'Sees video','c7':'Coding','c8':'Makes images','outp':'Output','cache':'Cache read','ph':'Type a message…','srch':'Search','loading':'Loading live model list…','nomatch':'No match.','loaderr':'Could not load models. Check connection.','bal':'Balance','mic':'Voice input is not supported in this browser','imgerr':'Tip: this model may not accept images — pick one tagged Sees images, or send text only.','newsess':"New chat",'sess_h':"Chats",'nosess':"No chats yet.",'delq':"Delete this chat?",'renq':"Chat name:",'usage':"Usage",'noact':"No activity yet.",'loading2':"Loading…",'imgno':"This model doesn't accept images — pick one tagged Sees images, or send text only.",'ch':"chars",'refresh':"Refresh",'acthint':"Activity can take a few minutes to show up.",'pill':" models · live list",'upd':"New version available — tap to update",sm:"Models",sp:"Providers",sf:"Free",nav_m:"Models",nav_f:"Features",nav_p:"Pricing",nav_l:"Launch",btn_open:"Open workspace",btn_models:"Browse all models",p_h2:"Simple pricing",p_l1:"One $10 lifetime license — no subscription, ever.",p_l2:"AI usage is billed by OpenRouter at raw price — zero markup.",p_l3:"Models tagged FREE cost nothing — sign up free and use your own OpenRouter key (daily quota from your account, zero cost to us).",cmp_t:"Compare models",cmp_ph:"Ask one question, up to 4 models answer in parallel…",cmp_run:"Run comparison",cmp_add:"Add model",cmp_copy:"Copy",cmp_best:"Use this answer",cmp_hint:"Pick up to 4 models. Answers stream in parallel, with time, tokens and cost.",cheap:"Cheap",mf_code:"Filtered: strong at coding (Coding tag).",mf_vision:"Filtered: accepts images (Image tag).",mf_long:"Filtered: context 200K+ tokens.",mf_cheap:"Filtered: free or input under $0.5/M tokens."};
 Object.assign(window.LIC_I18N,{"d_keylbl": "Your OpenRouter API key", "d_save": "Save key", "d_choose": "Choose a model", "d_q": "Make me a snake game and write a promo blurb for it", "d_a1": "Sure! Here is the core game loop:", "d_a2": "Promo copy ready: Snake Neo — the classic reborn. Reflexes meet strategy. Play free in your browser!"});
@@ -863,7 +863,7 @@ let CMP=[],CMP_RES={},CMP_PICK=false;
 const VICON={openai:'openai',anthropic:'claude-color',google:'gemini-color',meta:'meta-color','meta-llama':'meta-color','rekaai':'reka',deepseek:'deepseek-color',qwen:'qwen-color',zhipu:'zhipu-color','z-ai':'zai-color',mistralai:'mistral-color',moonshotai:'kimi-color',moonshot:'moonshot','x-ai':'grok',xai:'grok',minimax:'minimax-color',nvidia:'nvidia',groq:'groq',perplexity:'perplexity-color',cohere:'cohere',microsoft:'microsoft',amazon:'amazon',ai21:'ai21',thudm:'thudm',featherless:'featherless',inception:'inception',liquid:'liquid',databricks:'databricks',reka:'reka',tngtech:'tngtech',baidu:'wenxin-color',bytedance:'doubao-color',tencent:'hunyuan-color',stepfun:'stepfun-color',baichuan:'baichuan-color',internlm:'internlm-color',yi:'yi-color',openrouter:'openrouter',together:'together',cerebras:'cerebras-color',sambanova:'sambanova-color',fireworks:'fireworks',allenai:'allenai',arcee:'arcee',gryphe:'gryphe',undi95:'undi95',sao10k:'sao10k'};
 function iconOf(id){const p=id.split('/')[0].replace(/^~/,'');const v=VICON[p]||(window.MODEL_ICONS||{})[p];return v?ICON+v+'.svg':null}
 function setMIcon(){const el=document.getElementById('mIcon');if(!el)return;const u=iconOf(model);el.innerHTML=u?'<img src="'+u+'" alt="" style="width:18px;height:18px;border-radius:5px;vertical-align:-3px">':'<span class="fb">AI</span>';if(typeof updAttVis==='function')updAttVis()}
-const OP_VER='v20261207-60';
+const OP_VER='v20261207-61';
 function checkVer(){fetch(location.href,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/OP_VER='([^']+)'/);if(m&&m[1]!==OP_VER&&!document.getElementById('updbar')){const b=document.createElement('div');b.id='updbar';b.className='updbar';b.textContent=window.LIC_I18N.upd;b.onclick=function(){location.reload()};document.body.appendChild(b)}}).catch(()=>{})}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')checkVer()});
 setInterval(checkVer,15*60*1000);

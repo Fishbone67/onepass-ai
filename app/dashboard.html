@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://unpkg.com https://sdk.51.la; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co https://openrouter.ai https://unpkg.com; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://unpkg.com https://sdk.51.la; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co https://openrouter.ai https://api.gumroad.com https://unpkg.com https://*.51.la http://collect-v6.51.la; base-uri 'self'; form-action 'none'">
 <title>OnePass — Account &amp; Dashboard</title>
 <meta name="description" content="Your OnePass account: balance, transparent usage records, assets, generation history and API keys.">
 <meta name="robots" content="noindex">
@@ -138,7 +138,7 @@ input,select,textarea{font-family:inherit}
 footer{padding:26px 0 40px;text-align:center;font-size:12px;color:var(--gray)}
 .hidden{display:none!important}
 </style>
-<script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
+<script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="https://sdk.51.la/js-sdk-pro.min.js",n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
 </head>
 <body>
 <div id="demoBanner" class="demo-banner hidden"></div>
@@ -1001,7 +1001,9 @@ function afterAuth(session, ident) {
 }
 function finish(s) {
   sess = s;
-  try { localStorage.setItem('opd_session', JSON.stringify(s)); } catch (e) {}
+  /* Only demo sessions belong in the opd_session store; writing Supabase
+     sessions there would let a stale demo record masquerade as a login. */
+  if (s.mode === 'demo') { try { localStorage.setItem('opd_session', JSON.stringify(s)); } catch (e) {} }
   if (s.mode === 'demo') {
     D = mergeLocalUsage(getData(s.id));
     /* keep merged usage for the session (not persisted back to avoid dupes) */
