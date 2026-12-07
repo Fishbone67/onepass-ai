@@ -465,12 +465,15 @@ async function runQueue(){
   if(cancelled){ curTask.status='cancelled'; await persistTask(); return }
   /* review whole deliverable draft */
   setAgent('review','working','审核各智能体成果');
-  var draft=subs.filter(function(s){return s.result}).map(function(s){return '['+s.seq+'] '+AGENTS[s.agent].name+'：'+s.result}).join('\n\n');
+  var buildDraft=function(){ return subs.filter(function(s){return s.result}).map(function(s){return '['+s.seq+'] '+AGENTS[s.agent].name+'：'+s.result}).join('\n\n') };
+  var draft=buildDraft();
   var rev=await reviewWork(draft);
   if(rev&&rev.verdict==='revise'){
     log('review','Review Agent 要求修改：'+(rev.notes||'').slice(0,200),'Review Agent');
     var target=subs[subs.length-1];
     if(target&&target.result){ target.instruction+='\n\n[审核意见，请据此修改你的输出] '+rev.notes; target.status='pending'; await persistSubtask(target); await runSubtask(target,true,true) }
+    /* 重新执行后用最新子任务结果重建 draft，Master 汇总不再使用修改前的旧结果 */
+    draft=buildDraft();
   } else if(rev&&rev.verdict==='pass'){ log('review','Review Agent 审核通过：'+(rev.notes||'').slice(0,160),'Review Agent') }
   else { /* rev 为 null 或 verdict==='failed'：审核服务异常，明确标记未经审核 */
     curTask.reviewFailed=true;
@@ -543,7 +546,9 @@ async function reviewWork(content){
       {role:'user',content:content.slice(0,6000)}
     ]});
     await recordRun('review',null,model,'done',null,r.pin,r.pout,r.cost,r.ms);
-    return parseJSON(r.text)||{verdict:'pass',notes:''};
+    /* 解析失败时返回明确失败状态，绝不默认 pass */
+    var parsed=parseJSON(r.text);
+    return parsed||{verdict:'failed',notes:'审核响应格式错误，无法解析，成果未经审核'};
   }catch(e){
     if(cancelled) throw e;
     await recordRun('review',null,model,'failed',String(e.message||e),0,0,0,0);
