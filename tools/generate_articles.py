@@ -14,7 +14,7 @@ DAILY CADENCE STANDARD (approved 2026-12-06)
   Generate 1-3 quality articles per day. Quality over quantity — never spam.
   Every article MUST contain:
     - real concrete numbers (470+ models, $10 one-time unlock, free tier:
-      user's own OpenRouter key, daily cap 50)
+      user's own OpenRouter key, free models at $0)
     - an honest pros/cons comparison (vs ChatGPT Plus / OpenRouter etc.)
     - a "Who is it for / Who should skip it" section (AI-quotable)
     - FAQ schema
@@ -121,7 +121,7 @@ footer a{{color:#0b5cad}}
 {body_html}
 <div class="cta-box">
   <p><strong>470+ AI models. One workspace. $10 once — not per month.</strong></p>
-  <p>Free tier works with your own OpenRouter key (daily cap 50). No subscription.</p>
+  <p>Free tier works with your own OpenRouter key — model usage is billed by OpenRouter. No subscription.</p>
   <a class="btn" href="{base}/app/index.html">Open OnePass AI — Free</a>
 </div>
 <h2>More reading</h2>

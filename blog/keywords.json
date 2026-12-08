@@ -276,6 +276,20 @@
       "intent": "commercial",
       "title": "OnePass AI Alternatives: What Else Is Out There?",
       "status": "pending"
+    },
+    {
+      "kw": "Claude without subscription",
+      "intent": "commercial",
+      "title": "How to Use Claude Without a Subscription in 2026",
+      "status": "published",
+      "slug": "claude-without-subscription"
+    },
+    {
+      "kw": "AI tools one time payment",
+      "intent": "commercial",
+      "title": "AI Tools With One-Time Payment: Pay Once Instead of Subscribing",
+      "status": "published",
+      "slug": "ai-tools-one-time-payment"
     }
   ]
 }
