@@ -117,6 +117,35 @@ with sync_playwright() as p:
     ok = not errors
     rec("P1-06 no JS errors during prod/game runs", "PASS" if ok else "FAIL", f"errors={errors[:2]}")
 
+    # P1-07: deep link ?ws=game opens the game workspace view (enterApp parses
+    # location.search -> switchWS), chat view hidden
+    page3 = browser.new_page(viewport={"width": 1280, "height": 900})
+    page3.add_init_script("try{localStorage.setItem('op_key','sk-or-test-local');localStorage.setItem('opc_lic','test-lic')}catch(e){}")
+    page3.goto("file://" + os.path.abspath(APP) + "?ws=game")
+    page3.wait_for_timeout(1200)
+    patch_session(page3)
+    page3.evaluate("() => { if (typeof enterApp === 'function') enterApp(); }")
+    page3.wait_for_timeout(400)
+    game_visible = page3.evaluate("() => { const g=document.getElementById('ws-game'); return g && !g.hidden && g.offsetParent !== null; }")
+    chat_hidden = page3.evaluate("() => { const c=document.getElementById('chat'); return c && c.style.display === 'none'; }")
+    ok = game_visible and chat_hidden
+    rec("P1-07 deep link ?ws=game opens game workspace view", "PASS" if ok else "FAIL",
+        f"game_visible={game_visible} chat_hidden={chat_hidden}")
+    page3.close()
+
+    # P1-08: workspace.html priority cards link to valid ws deep links and
+    # cover the five live centers (ecom, drama, create, prod, game)
+    ws_path = os.path.join(os.path.dirname(APP), "workspace.html")
+    with open(ws_path, encoding="utf-8") as f:
+        ws_src = f.read()
+    import re
+    links = set(re.findall(r'index\.html\?ws=([a-z]+)', ws_src))
+    valid = {"ecom", "drama", "studio", "create", "prod", "game"}
+    required = {"drama", "create", "game", "prod", "ecom"}
+    ok = links.issubset(valid) and required.issubset(links)
+    rec("P1-08 workspace cards deep-link to valid live centers", "PASS" if ok else "FAIL",
+        f"links={sorted(links)}")
+
     browser.close()
 
 pass_n = sum(1 for _, s in RESULTS if s == "PASS")
