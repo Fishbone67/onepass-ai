@@ -10,8 +10,8 @@
 | 1 | AI智能体与专业工作流 | agents.html + agent-workspace.sql（6表）+ Master/6专业智能体 + ws-studio 工作流链式调用（flowRun） | **已完成（v1 已上线）** | 持续完善项见 P0-主控智能体；AI Studio 的工作流能力归入本中心，不重复计数 | 真实 UI 导航/冒烟 PASS；真实模型调用 NOT TESTED（无真实 key） |
 | 2 | AI视频与短剧创作（含AI无限画布、分镜、道具及道具图、视频素材资产管理） | index.html ws-drama 视图（Script/Storyboard/翻译/SRT/Video Prompts 5个真实工具）+ 独立仓库 ai-canvas-video（画布/分镜/资产库四轮，待 GPT 最终验收合并） | **部分完成** | 文本类工具真实可用；**真实视频生成通道 BLOCKED**（需外部付费 API 或用户自有 key，接通并验证前维持 coming soon） | 文本工具真实 UI PASS；视频生成 BLOCKED；画布测试见 ai-canvas-video 分支报告 |
 | 3 | AI图片创作 | ws-create 视图 crGen（真实 OpenRouter 图片生成）+ Infinite Canvas 画板 + 作品集（本机存储） | **部分完成** | 生成真实可用（入口已恢复）；灵感广场社区能力依赖账号体系，未开发 | 真实 UI 工作流校验 PASS（IMG 系列）；真实图片生成 NOT TESTED（无真实 key） |
-| 4 | AI游戏制作（2D、3D、3A、开放世界、3D互动影游、虚拟恋爱角色游戏） | 无 | **未开发** | 需新开发（P2） | NOT TESTED |
-| 5 | AI产品开发（网站、APP、小程序、SaaS） | 无独立中心；agents.html 专业智能体可部分覆盖 | **未开发（可部分复用智能体平台）** | 需新开发（P1） | NOT TESTED |
+| 4 | AI游戏制作（2D、3D、3A、开放世界、3D互动影游、虚拟恋爱角色游戏） | index.html ws-game 视图（策划案/机制与关卡/可玩HTML5原型/美术提示词 4个真实BYOK工具） | **部分完成** | 文本与原型生成工具真实可用（P1冲刺接入）；真实游戏引擎开发、3A/开放世界等深度能力未开发（P2） | 真实 UI 运行 PASS（SIMULATED 模型流）；真实模型调用 NOT TESTED（无真实 key） |
+| 5 | AI产品开发（网站、APP、小程序、SaaS） | index.html ws-prod 视图（PRD/技术选型/用户故事/落地页文案 4个真实BYOK工具）+ agents.html 专业智能体可部分覆盖 | **部分完成** | 规格与文案工具真实可用（P1冲刺接入）；真实代码生成/部署等深度能力未开发 | 真实 UI 运行 PASS（SIMULATED 模型流）；真实模型调用 NOT TESTED（无真实 key） |
 | 6 | AI跨境电商 | index.html ws-ecom 视图 + WS_TOOLS.ecom 4个真实工具（Listing/Ad/Photo Prompts/翻译，真实 OpenRouter 调用） | **部分完成** | 工具真实可用（入口已由 4d9acb3 恢复）；选品/店铺对接等深度能力未开发 | 真实 UI 导航 PASS；真实模型调用 NOT TESTED |
 | 7 | AI自动化（含AI社媒运营子中心） | 无独立中心 | **未开发** | 需新开发（P1）；社媒子中心真实授权/排期/发布需各平台开发者授权（P2，**待外部授权**） | NOT TESTED |
 | 8 | AI编程工具 | 无独立中心；Agent Ecosystem 区块提供外部编码智能体接入指引 | **未开发（有生态位）** | 需新开发（P1） | NOT TESTED |

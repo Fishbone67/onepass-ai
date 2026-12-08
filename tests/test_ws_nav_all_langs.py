@@ -1,4 +1,4 @@
-# Verify nav fix on all 10 language pages: script syntax + 5 rail buttons + 5 tabs + guard.
+# Verify nav on all 10 language pages: script syntax + 7 rail buttons + 7 tabs + guard + click-through.
 #
 # ── 测试边界说明（真实用户入口 vs 内部导航）──────────────────────────
 # 本文件属于【内部导航/功能测试】：直接访问工作区页面（app/index.html），
@@ -18,7 +18,7 @@ from playwright.sync_api import sync_playwright
 
 APP_DIR = os.path.join(os.path.dirname(__file__), "..", "app")
 PAGES = ["index.html", "zh.html", "ja.html", "ko.html", "de.html", "fr.html", "es.html", "pt.html", "ru.html", "ar.html"]
-VIEWS = ["ecom", "drama", "studio", "create"]
+VIEWS = ["ecom", "drama", "studio", "create", "prod", "game"]
 
 RESULTS = []
 def rec(name, status, detail=""):
@@ -42,7 +42,7 @@ with sync_playwright() as p:
         rail = page.locator(".ws-rail-btn").count()
         tabs = page.locator(".ws-tab").count()
         labels = page.locator(".ws-rail-btn span").all_text_contents()
-        labeled_ok = len(labels) == 5 and all(t.strip() for t in labels)
+        labeled_ok = len(labels) == 7 and all(t.strip() for t in labels)
         # real click-through on every page
         click_ok = True
         for w in VIEWS:
@@ -54,7 +54,7 @@ with sync_playwright() as p:
         page.wait_for_timeout(120)
         if not page.locator("#chat").is_visible():
             click_ok = False
-        ok = rail == 5 and tabs == 5 and labeled_ok and click_ok and not errors
+        ok = rail == 7 and tabs == 7 and labeled_ok and click_ok and not errors
         rec(f"NAV {pg}", "PASS" if ok else "FAIL",
             f"rail={rail} tabs={tabs} labels={labels} click_ok={click_ok} js_errors={errors[:2]}")
         page.close()
