@@ -1,9 +1,27 @@
 -- ============================================================
 -- P0-1: Unified task lifecycle for all feature centers
--- Reuses the existing seven-state system from agent_tasks
--- (planning/running/paused/review/completed/failed/cancelled).
+--
+-- Relationship to agent_tasks (one task system, two layers — NOT two systems):
+--   agent_tasks  = long-running backend Agent tasks (AI R&D workbench),
+--                  user-entered budget, reserve/settle/release per call.
+--   center_tasks = foreground feature-center tasks (workspace / create /
+--                  studio tools), budget drawn from the SAME monthly pool
+--                  the Cost Optimizer manages (op_budget) and settled
+--                  through the SAME usage channel (usage_records via
+--                  opxLog). Both share the seven-state model
+--                  (planning/running/paused/review/completed/failed/
+--                  cancelled), so a center task and an agent task are
+--                  comparable rows in one lifecycle model, and both
+--                  consume the same monthly allowance — reserve (budget
+--                  pre-check), actual settlement (spent_usd from real
+--                  usage), and failure release (failed/cancelled rows
+--                  keep spent_usd only for cost actually incurred) are
+--                  wired through the same path.
+--
 -- One row per center task; assets and generation_jobs link back
--- via center_task_id / meta.task_id. RLS: user_id isolation.
+-- via center_task_id. RLS: user_id isolation.
+-- client_ref stores the browser-side local_id so the dashboard can
+-- deduplicate cloud rows against the local mirror (no double display).
 -- ============================================================
 
 create table if not exists public.center_tasks (
@@ -15,9 +33,10 @@ create table if not exists public.center_tasks (
   input_summary text default '',
   status        text not null default 'planning'
                 check (status in ('planning','running','paused','review','completed','failed','cancelled')),
-  budget_usd    numeric(12,4) not null default 0,
+  budget_usd    numeric(12,4),               -- remaining monthly allowance at start; NULL = user set no budget (never fake 0)
   spent_usd     numeric(12,6) not null default 0,
   error         text,
+  client_ref    text,                        -- browser local_id, used for cloud/local dedup
   created_at    timestamptz not null default now(),
   started_at    timestamptz,
   finished_at   timestamptz,
@@ -25,6 +44,7 @@ create table if not exists public.center_tasks (
 );
 create index if not exists idx_center_tasks_user on public.center_tasks(user_id, created_at desc);
 create index if not exists idx_center_tasks_status on public.center_tasks(user_id, status);
+create index if not exists idx_center_tasks_client_ref on public.center_tasks(user_id, client_ref);
 
 -- Link existing artifact tables back to the unified task
 alter table public.generation_jobs add column if not exists center_task_id uuid references public.center_tasks(id) on delete set null;

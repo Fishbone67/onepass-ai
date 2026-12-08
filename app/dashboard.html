@@ -624,12 +624,18 @@ function saveData(uid, d) { try { localStorage.setItem(dataKey(uid), JSON.string
 function emptyData() {
   return { usage: [], assets: [], jobs: [], keys: [], tasks: [], settings: {} };
 }
-/* P0-1: merge real local center tasks (written by OPT in index.html) into demo/local view */
+/* P0-1: merge real local center tasks (written by OPT in index.html) into demo/local view.
+   Dedup: cloud rows carry client_ref (the browser local_id they were created from);
+   a local record whose local_id already exists as a cloud row is skipped, so the
+   same task never shows twice. */
 function mergeLocalTasks(d) {
   var local = [];
   try { local = JSON.parse(localStorage.getItem('op_center_tasks') || '[]'); } catch (e) {}
+  var cloudRefs = {};
+  (d.tasks || []).forEach(function (x) { if (x.client_ref) cloudRefs[x.client_ref] = true; });
   (local || []).slice(0, 100).forEach(function (x, idx) {
-    d.tasks.push({ id: 'local-' + (x.local_id || idx), center: x.center || 'workspace', tool: x.tool || '', title: x.title || '', status: x.status || 'running', spent: x.spent_usd || 0, error: x.error || null, t: Date.parse(x.created_at) || Date.now() });
+    if (x.local_id && cloudRefs[x.local_id]) return; /* already in cloud rows — skip duplicate */
+    d.tasks.push({ id: 'local-' + (x.local_id || idx), client_ref: x.local_id || null, center: x.center || 'workspace', tool: x.tool || '', title: x.title || '', status: x.status || 'running', spent: x.spent_usd || 0, error: x.error || null, t: Date.parse(x.created_at) || Date.now() });
   });
   d.tasks.sort(function (a, b) { return b.t - a.t; });
   return d;
@@ -703,7 +709,7 @@ function sbLoad(sess) {
         assets: (r[1].data || []).map(function (x) { return { id: x.id, type: x.type, title: x.title || 'Untitled', t: Date.parse(x.created_at), grad: 'linear-gradient(135deg,#7c3aed,#0ea5e9)', url: x.storage_path || '' }; }),
         jobs: (r[2].data || []).map(function (x) { return { id: x.id, feature: x.feature, model: x.model, prompt: x.prompt || '', status: x.status, cost: x.cost_usd, t: Date.parse(x.created_at) }; }),
         keys: (r[3].data || []).map(function (x) { return { id: x.id, label: x.label, provider: x.provider, hint: x.key_hint, status: x.status, checked: x.last_checked_at }; }),
-        tasks: (r[4].data || []).map(function (x) { return { id: x.id, center: x.center, tool: x.tool, title: x.title, status: x.status, spent: x.spent_usd, error: x.error, t: Date.parse(x.created_at) }; }),
+        tasks: (r[4].data || []).map(function (x) { return { id: x.id, center: x.center, tool: x.tool, title: x.title, status: x.status, spent: x.spent_usd, error: x.error, client_ref: x.client_ref || null, t: Date.parse(x.created_at) }; }),
         settings: {}
       };
     });
