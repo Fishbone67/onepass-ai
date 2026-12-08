@@ -17,6 +17,21 @@
 
 ## 记录在案的设计权衡（不阻塞，不擅自改动）
 
-1. **BYOK 明文本机存储**：dashboard.html:1030 将用户 key 明文存 localStorage（`plain: val`）。与 UI 声明"Stored only in this browser. Never uploaded anywhere"一致，属 BYOK 已文档化权衡；后续可升级为 WebCrypto 加密存储，本次冲刺不扩范围。
-2. **前端编排无服务端队列**：关页面即暂停推进（任务可断点续跑），与 roadmap 一致；如需后台执行需服务端 worker，属后续阶段。
+1. **BYOK 明文本机存储**：dashboard.html:1030 将用户 key 明文存 localStorage（`plain: val`）。与 UI 声明"Stored only in this browser. Never uploaded anywhere"一致，属 BYOK 已文档化权衡；**列为后续安全加固事项（升级 WebCrypto 加密存储），本次冲刺未解决，不得声称已解决**。
+2. **前端编排无服务端队列**：关页面即暂停推进（任务可断点续跑），与 roadmap 一致；如需后台执行需服务端 worker，属后续阶段。**前端任务编排 ≠ 真正的服务端任务队列，两者不得混同表述**。
 3. **switchWS 死代码**（见 centers-inventory-sprint.md 第三节）：为第四阶段 P0 改造点，不属于底层架构缺陷。
+
+## 安全验收边界（明确区分，防验收误读）
+
+1. **14 表 RLS：静态核验 ≠ 真实越权测试**。上表第 1 项为 schema 静态核验（RLS 启用 + `auth.uid()` 隔离策略存在）；**真实双账号越权测试未执行（NOT TESTED）**，需在集成测试阶段以两个真实账号互访对方数据验证。
+2. **BYOK 明文 localStorage**：见权衡第 1 条，属**后续安全加固事项**，当前未解决。
+3. **任务队列**：当前为前端编排（见权衡第 2 条），无服务端队列；关页面即暂停是已知行为而非缺陷修复。
+4. **支付**：商业系统仅完成支付**预留**（balance_transactions/refund_requests 表结构与审核流），**未接任何支付渠道，支付功能不真实可用**；接入前不得宣传支持支付。
+5. **爬虫规则**：GPTBot 维持 Disallow（训练爬虫禁止，用户拍板）；OAI-SearchBot、PerplexityBot、ClaudeBot、Google-Extended 按已确认配置放行。**爬虫允许访问 ≠ 已收录，已收录 ≠ 已被 AI 引用**，验收表述不得越界。
+6. **密钥扫描**：本分支全仓扫描无真实 API 密钥、访问令牌或敏感凭据（仅 placeholder "sk-or-…"；扫描方法与结果见下方"密钥扫描记录"）。
+
+## 密钥扫描记录（2026-12-09，分支 feature/centers-sprint-1）
+
+- 扫描方式：`git grep` 全分支 + 提交历史 diff 关键词扫描（sk-、api_key、token、secret、password 等模式）。
+- 结果：无真实密钥入库；api_keys 表设计为 key_encrypted（客户端 AES-GCM 或 pgcrypto），masked display + 一键清除已实现（f908245）。
+- 遗留风险：见上方安全验收边界第 1、2 条（真实越权测试未执行、BYOK 明文存储待加固）。
