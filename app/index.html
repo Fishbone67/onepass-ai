@@ -1519,8 +1519,12 @@ window.OPT=(function(){
   }
   /* Atomic reservation. Signed in: RPC reserve_budget — the cap check and
      the reservation insert happen in one transaction guarded by a row lock
-     on user_budgets, so concurrent tasks can never both pass. Transient RPC
-     failures fail CLOSED (block the run) — never risk overspending.
+     on user_budgets, so concurrent tasks can never both pass.
+     P0-1 round 3: the cloud ledger is the ONLY authority while signed in.
+     RPC errors, network failures and database errors fail CLOSED (block the
+     run) — never a localStorage bypass. Local ledger is used only when the
+     user is explicitly not signed in. No cloud budget configured → no
+     monthly enforcement (honest 'none' source, still not a local bypass).
      Returns {ok, remaining = allowance BEFORE this reserve, source}. */
   function reserve(ref,amount){
     return sess().then(function(s){
@@ -1531,10 +1535,10 @@ window.OPT=(function(){
           if(String(m).indexOf('BUDGET_EXCEEDED')>-1)return {ok:false,remaining:0,source:'cloud'};
           return {ok:false,remaining:null,source:'cloud',error:m};
         }
-        if(r&&r.data==null)return localReserve(ref,amount); /* no cloud budget configured */
+        if(r&&r.data==null)return {ok:true,remaining:null,source:'none'}; /* no cloud budget configured */
         return {ok:true,remaining:parseFloat(r.data),source:'cloud'};
       });
-    }).catch(function(){return localReserve(ref,amount)});
+    }).catch(function(e){return {ok:false,remaining:null,source:'cloud',error:(e&&e.message)||'network error'}});
   }
   /* Cloud numbers for the Cost Optimizer UI; null when not signed in or no
      cloud budget — the local cache is the fallback, never faked as cloud. */
@@ -1551,18 +1555,22 @@ window.OPT=(function(){
   }
   /* Close a reservation exactly once: settled when cost was incurred,
      released when the task ended without consumption. Idempotent — only
-     transitions from 'reserved'. Cloud failure marks _res_pending so the
-     retry queue re-finalizes (a stuck 'reserved' row would eat the cap). */
+     transitions from 'reserved'. P0-1 round 3: signed-in users close via
+     the cloud RPC only; a failure marks _res_pending so the retry queue
+     re-finalizes (a stuck 'reserved' row would eat the cap). The local
+     ledger is touched only when the user is not signed in. */
   function finalizeReservation(ref,cost,t){
-    function loc(){var a=lsResAll();var r=a.filter(function(x){return x.client_ref===ref&&x.status==='reserved'})[0];if(r){r.status=(cost>0?'settled':'released');r.settled_cost=cost||0;lsResSave(a)}}
     return sess().then(function(s){
-      if(!s){loc();return Promise.resolve()}
+      if(!s){
+        var a=lsResAll();var r=a.filter(function(x){return x.client_ref===ref&&x.status==='reserved'})[0];
+        if(r){r.status=(cost>0?'settled':'released');r.settled_cost=cost||0;lsResSave(a)}
+        return Promise.resolve();
+      }
       return s.c.rpc('finalize_reservation',{p_client_ref:ref,p_cost:cost||0}).then(function(r){
         if(r&&r.error){if(t){t._res_pending=true;persistLocal(t)}cloudFail(t||{local_id:ref},'finalize failed: '+((r.error&&r.error.message)||'unknown'))}
         else if(t){t._res_pending=false}
-        loc();
-      }).catch(function(){if(t){t._res_pending=true;persistLocal(t)}loc()});
-    }).catch(function(){loc()});
+      }).catch(function(){if(t){t._res_pending=true;persistLocal(t)}});
+    }).catch(function(){});
   }
   function cloudFail(t,msg){
     if(!t)return;
@@ -1609,8 +1617,12 @@ window.OPT=(function(){
     if(t._pendingFinal||(t.cloud_error&&t.remote_id))pushFinal(t,attempt||0);
     else if(t.cloud_error&&!t.remote_id&&t.want_cloud)retryInsert(t,attempt||0);
   }
-  /* Sweep everything that failed earlier — runs at startup, callable anytime. */
-  function syncPending(){lsAll().forEach(function(t){if(t._pendingFinal||t.cloud_error||t._res_pending)syncOne(t,0)})}
+  /* Sweep everything that failed earlier — runs at startup, callable anytime.
+     Also drains the pending usage-settlement queue (round 3 recovery). */
+  function syncPending(){
+    lsAll().forEach(function(t){if(t._pendingFinal||t.cloud_error||t._res_pending)syncOne(t,0)});
+    try{if(typeof window.opSettleSweep==='function')window.opSettleSweep()}catch(e){}
+  }
   function newRef(){return 'ct-'+Date.now()+'-'+Math.floor(Math.random()*1e6)}
   function create(center,tool,title,input,budgetUsd,opts){
     opts=opts||{};
@@ -1793,25 +1805,62 @@ window.opxApply=function(){
 };
 opxApply();
 /* ---- usage log ---- */
-/* Cloud sync: write every real API call to Supabase usage_records when the
-   user is signed in (BYOK: billing_source='byok'). req_id is unique per call
-   to avoid double counting. Local log stays as offline fallback and is always
-   labelled as local-only in the UI. */
+/* Cloud sync: settle every real API call through the unified settlement
+   RPC (P0-1 round 3). settle_usage writes the usage_records row and closes
+   the task reservation in ONE transaction, exactly once per req_id — a
+   retried settlement can never double charge. On RPC/network failure the
+   record is queued in localStorage (op_settle_queue) and re-settled by
+   opSettleSweep() on load and on every OPT.syncPending() sweep. The local
+   log is always written first and stays the offline fallback, labelled
+   local-only in the UI. */
+window.opSettleEnqueue=function(rec){
+  try{
+    var q=JSON.parse(localStorage.getItem('op_settle_queue')||'[]');
+    if(!q.some(function(x){return x.rid&&rec.rid&&x.rid===rec.rid})){
+      q.push(rec);localStorage.setItem('op_settle_queue',JSON.stringify(q.slice(-200)));
+    }
+  }catch(e){}
+};
+window.opSettleSweep=function(){
+  try{
+    var q=JSON.parse(localStorage.getItem('op_settle_queue')||'[]');
+    if(!q.length)return;
+    if(!(window.OPAuth&&typeof OPAuth.getClient==='function'))return;
+    OPAuth.getClient().then(function(c){return c.auth.getSession().then(function(r){return [c,r&&r.data&&r.data.session]})}).then(function(r){
+      var c=r[0],s=r[1];
+      if(!s||!s.user)return;
+      var remain=q.slice();
+      var next=function(){
+        var rec=remain.shift();
+        if(!rec){try{localStorage.setItem('op_settle_queue','[]')}catch(e){}return}
+        c.rpc('settle_usage',{p_req_id:rec.rid,p_feature:rec.f||'chat',p_model:rec.m||'unknown',p_provider:String(rec.m||'').split('/')[0]||'openrouter',p_input_tokens:rec.i||0,p_output_tokens:rec.o||0,p_cost:rec.c!=null?rec.c:0,p_client_ref:rec.ref||null,p_status:rec.st||'done'}).then(function(rr){
+          if(rr&&rr.error)throw new Error((rr.error&&rr.error.message)||'settle failed');
+          next();
+        }).catch(function(){
+          /* keep the failed record for the next sweep — idempotent by req_id */
+          try{localStorage.setItem('op_settle_queue',JSON.stringify(remain.concat([rec]).slice(-200)))}catch(e){}
+        });
+      };
+      next();
+    }).catch(function(){/* offline: queue kept for the next sweep */});
+  }catch(e){}
+};
 window.opSyncUsage=function(rec){
   try{
     if(!(window.OPAuth&&typeof OPAuth.getClient==='function'))return;
     OPAuth.getClient().then(function(c){return c.auth.getSession().then(function(r){return [c,r&&r.data&&r.data.session]})}).then(function(r){
       var c=r[0],s=r[1];
       if(!s||!s.user)return;
-      return c.from('usage_records').insert({
-        user_id:s.user.id,
-        feature:'chat',model:rec.m,provider:String(rec.m||'').split('/')[0],
-        input_tokens:rec.i||0,output_tokens:rec.o||0,
-        cost_usd:rec.c!=null?rec.c:0,billing_source:'byok',status:'done',
-        req_id:rec.rid
-      }).select('id').single();
-    }).catch(function(){/* offline / not signed in: local log already saved */});
-  }catch(e){}
+      return c.rpc('settle_usage',{
+        p_req_id:rec.rid,p_feature:'chat',p_model:rec.m,
+        p_provider:String(rec.m||'').split('/')[0],
+        p_input_tokens:rec.i||0,p_output_tokens:rec.o||0,
+        p_cost:rec.c!=null?rec.c:0,p_client_ref:rec.ref||null,p_status:'done'
+      }).then(function(rr){
+        if(rr&&rr.error)throw new Error((rr.error&&rr.error.message)||'settle failed');
+      });
+    }).catch(function(){opSettleEnqueue(rec)/* queue for recovery — idempotent by req_id */});
+  }catch(e){opSettleEnqueue(rec)}
 };
 window.opxLog=function(mid,us,t0,outText,inChars){
   try{
@@ -1830,6 +1879,8 @@ window.opxLog=function(mid,us,t0,outText,inChars){
     return cost;
   }catch(e){return 0}
 };
+/* Recover pending usage settlements on page load (round 3 recovery) */
+window.addEventListener('load',function(){setTimeout(function(){try{opSettleSweep()}catch(e){}},1500)});
 /* ---- nav ---- */
 var IC_FLOW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/><path d="M6.5 10v4a3 3 0 0 0 3 3H14"/></svg>';
 var IC_INTEL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="M3 17l5-6 4 4 6-8 3 4"/><path d="M3 21h18"/></svg>';

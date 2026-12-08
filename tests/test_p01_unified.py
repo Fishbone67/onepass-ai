@@ -97,6 +97,27 @@ window.__sbSnapshot = function(){
   const reserved = T.budget_reservations.filter(r => r.user_id === uid && r.status === 'reserved').reduce((s, r) => s + (+r.amount_usd || 0), 0);
   return { data: { cap: b.monthly_budget_usd, spent, reserved, remaining: b.monthly_budget_usd - spent - reserved }, error: null };
 };
+/* Round 3: unified settlement transaction — usage row (exactly once per
+   req_id) + reservation close + overage, mirroring settle_usage() in
+   migrations/settlement-rpc.sql. SIMULATED semantics, not real Postgres. */
+window.__sbSettle = function(args){
+  const T = window.__sbTables, uid = 'u-test-1';
+  let duplicate = false;
+  if (args.p_req_id) {
+    if (T.usage_records.some(r => r.req_id === args.p_req_id)) duplicate = true;
+    else T.usage_records.push({ user_id: uid, req_id: args.p_req_id, feature: args.p_feature || 'other', model: args.p_model || 'unknown', provider: args.p_provider || 'openrouter', input_tokens: args.p_input_tokens || 0, output_tokens: args.p_output_tokens || 0, cost_usd: args.p_cost || 0, billing_source: 'byok', status: args.p_status || 'done', created_at: new Date().toISOString() });
+  }
+  let overage = 0;
+  if (args.p_client_ref) {
+    const r = T.budget_reservations.find(x => x.user_id === uid && x.client_ref === args.p_client_ref);
+    if (r && r.status === 'reserved') {
+      r.status = ((args.p_cost || 0) > 0 ? 'settled' : 'released');
+      r.settled_cost_usd = args.p_cost || 0;
+      if ((args.p_cost || 0) > r.amount_usd) overage = args.p_cost - r.amount_usd;
+    }
+  }
+  return { data: { duplicate, overage }, error: null };
+};
 window.__fakeSB = function(){
   const calls = window.__sbCalls, cfg = window.__sbCfg, T = window.__sbTables;
   const delayed = v => new Promise(res => setTimeout(() => res(v), 10));
@@ -105,10 +126,12 @@ window.__fakeSB = function(){
     rpc(fn, args){
       calls.rpc.push({ fn, args });
       return delayed((() => {
-        if (cfg.rpcFail) return { data: null, error: { message: cfg.rpcFail } };
+        /* rpcFail: true → every RPC fails; a function name → only that RPC */
+        if (cfg.rpcFail && (cfg.rpcFail === true || fn === cfg.rpcFail)) return { data: null, error: { message: (cfg.rpcFail === true ? 'rpc' : fn) + ' denied' } };
         if (fn === 'reserve_budget') return window.__sbReserve(args);
         if (fn === 'finalize_reservation') return window.__sbFinalize(args);
         if (fn === 'budget_snapshot') return window.__sbSnapshot();
+        if (fn === 'settle_usage') return window.__sbSettle(args);
         return { data: null, error: { message: 'unknown rpc ' + fn } };
       })());
     },
@@ -118,10 +141,17 @@ window.__fakeSB = function(){
           calls.inserts.push({ table, row });
           if (T[table]) { const r2 = Object.assign({}, row); if (!r2.created_at) r2.created_at = new Date().toISOString(); T[table].push(r2); }
           const n = calls.inserts.length;
-          return { select: () => ({ single: () => new Promise(res => setTimeout(() => {
+          const result = () => new Promise(res => setTimeout(() => {
             if (cfg.insertFail) res({ data: null, error: { message: cfg.insertFail } });
             else res({ data: { id: 'row-' + n }, error: null });
-          }, cfg.insertDelayMs)) }) };
+          }, cfg.insertDelayMs));
+          /* Real supabase-js insert builder is a thenable with .select/.catch;
+             agents.html uses both `await insert(...)` and `insert(...).catch()` */
+          return {
+            select: () => ({ single: result }),
+            catch(h){ return result().then(v => v, h); },
+            then(f, r){ return result().then(f, r); }
+          };
         },
         upsert(row){
           calls.inserts.push({ table, row, upsert: true });
@@ -140,7 +170,19 @@ window.__fakeSB = function(){
             else res({ data: [], error: null });
           }, 10)) };
         },
-        select(){ return { eq: () => Promise.resolve({ data: [], error: null }) }; }
+        /* Chainable select: eq/order return further chains, limit/maybeSingle/
+           single resolve; the chain itself is awaitable (thenable). */
+        select(){
+          function mk(){ return {
+            eq(){ return mk(); },
+            order(){ return mk(); },
+            limit(){ return Promise.resolve({ data: [], error: null }); },
+            maybeSingle(){ return Promise.resolve({ data: null, error: null }); },
+            single(){ return Promise.resolve({ data: null, error: null }); },
+            then(f2, r3){ return Promise.resolve({ data: [], error: null }).then(f2, r3); }
+          }; }
+          return mk();
+        }
       };
     }
   };
@@ -168,6 +210,18 @@ def show_app(page):
       if (typeof showEmpty==='function') showEmpty();
     }""")
 
+def patch_not_signed_in(page):
+    """Re-apply the not-signed-in session patch (evaluate patches do not
+    survive reload; round-3 reserve() is fail-closed while signed in, so
+    local-lifecycle sections must state 'not signed in' explicitly)."""
+    page.evaluate("""() => {
+      const fake = { user: { email: 'test@local' } };
+      const api = window.OPAuth || {};
+      api.getSession = () => Promise.resolve(fake);
+      api.getClient = () => Promise.resolve({ auth: { getSession: () => Promise.resolve({ data: { session: null } }) } });
+      window.OPAuth = api;
+    }""")
+
 with sync_playwright() as p:
     browser = p.chromium.launch()
 
@@ -182,12 +236,9 @@ with sync_playwright() as p:
     # reads OPAuth.getSession() at call time — a fake session lets the gated
     # wsRun/crGen wrappers proceed. No getClient patch here: OPT falls back to
     # the local mirror (real Supabase is never contacted in this section).
-    pg.evaluate("""() => {
-      const fake = { user: { email: 'test@local' } };
-      const api = window.OPAuth || {};
-      api.getSession = () => Promise.resolve(fake);
-      window.OPAuth = api;
-    }""")
+    # Round 3: reserve() is fail-closed while signed in, so section A's
+    # local-lifecycle tests must simulate NOT signed in explicitly.
+    patch_not_signed_in(pg)
     show_app(pg)
     pg.wait_for_timeout(300)
 
@@ -224,6 +275,7 @@ with sync_playwright() as p:
 
     # A5: refresh persistence — tasks survive reload
     pg.reload(); pg.wait_for_timeout(800)
+    patch_not_signed_in(pg)
     show_app(pg)
     pg.wait_for_timeout(300)
     ts2 = ls_tasks(pg)
@@ -483,7 +535,7 @@ with sync_playwright() as p:
     # (reload collapsed the tool panel; reopen the same tool to reach #trInput)
     pg4.locator('.ws-rail-btn[data-ws="ecom"]').click(); pg4.wait_for_timeout(200)
     pg4.locator('#grid-ecom .tool-card').first.click(); pg4.wait_for_timeout(300)
-    pg4.evaluate("() => { localStorage.setItem('op_budget', '1.0'); localStorage.setItem('op_usage_log', '[]'); }")
+    pg4.evaluate("() => { localStorage.setItem('op_budget', '1.0'); localStorage.setItem('op_usage_log', '[]'); window.__sbTables.user_budgets = [{ user_id: 'u-test-1', monthly_budget_usd: 1.0 }]; window.__sbTables.usage_records = []; window.__sbTables.budget_reservations = []; }")
     pg4.locator('#trInput').fill('budget recording test')
     pg4.locator('#trGo').click(); pg4.wait_for_timeout(1200)
     ts = ls_tasks(pg4)
@@ -492,7 +544,7 @@ with sync_playwright() as p:
         f"budget_usd={ts[0]['budget_usd']}")
 
     # E8: budget enforcement — exhausted budget blocks execution, no fake task
-    pg4.evaluate("() => { localStorage.setItem('op_budget', '0.01'); localStorage.setItem('op_usage_log', JSON.stringify([{m:'x',c:0.05,i:1,o:1,t:Date.now()}])); }")
+    pg4.evaluate("() => { window.__sbTables.user_budgets = [{ user_id: 'u-test-1', monthly_budget_usd: 0.01 }]; window.__sbTables.usage_records = [{ user_id: 'u-test-1', req_id: 'seed-1', cost_usd: 0.05, created_at: new Date().toISOString() }]; window.__sbTables.budget_reservations = []; }")
     before = len(ls_tasks(pg4))
     pg4.locator('#trInput').fill('should be blocked')
     pg4.locator('#trGo').click(); pg4.wait_for_timeout(800)
@@ -631,13 +683,203 @@ with sync_playwright() as p:
         "PASS" if ok else "FAIL",
         f"recorded={ok1} recovered={ok2} inserts={len(ins)}")
 
+    # ---------- G. round 3: unified settlement, fail-closed cloud ledger, recovery ----------
+    # G1 (UT-31): signed-in + RPC failure must REFUSE to run — no localStorage
+    # bypass. op_budget is set high locally to prove the local ledger is never
+    # consulted while signed in.
+    pg4.evaluate("() => { window.__sbCalls.rpc = []; window.__sbCfg.rpcFail = true; localStorage.setItem('op_budget','100'); localStorage.setItem('op_reservations','[]'); }")
+    before31 = len(ls_tasks(pg4))
+    pg4.locator('#trInput').fill('rpc fail closed test')
+    pg4.locator('#trGo').click(); pg4.wait_for_timeout(1200)
+    ts = ls_tasks(pg4)
+    local_res = pg4.evaluate("() => JSON.parse(localStorage.getItem('op_reservations')||'[]')")
+    status_msg = pg4.evaluate("() => document.getElementById('trStatus').textContent")
+    ok = (len(ts) == before31 and len(local_res) == 0 and 'budget' in status_msg.lower())
+    rec("UT-31 signed-in RPC failure refuses to run — no task, no localStorage bypass (SIMULATED)",
+        "PASS" if ok else "FAIL",
+        f"tasks_before={before31} tasks_after={len(ts)} local_res={len(local_res)} msg={status_msg[:50]!r}")
+    pg4.evaluate("() => { window.__sbCfg.rpcFail = null; }")
+
+    # G2 (UT-35): usage settlement failure recovery — settle_usage fails, the
+    # record is queued, then the sweep re-settles it exactly once (no double
+    # billing on retry).
+    pg4.evaluate("() => { window.__sbTables.usage_records = []; window.__sbCfg.rpcFail = 'settle_usage'; localStorage.setItem('op_settle_queue','[]'); }")
+    pg4.locator('#trInput').fill('settle recovery test')
+    pg4.locator('#trGo').click(); pg4.wait_for_timeout(1500)
+    q1 = pg4.evaluate("() => JSON.parse(localStorage.getItem('op_settle_queue')||'[]')")
+    ok1 = len(q1) >= 1 and q1[0].get('rid')
+    pg4.evaluate("() => { window.__sbCfg.rpcFail = null; window.opSettleSweep(); }")
+    pg4.wait_for_timeout(800)
+    q2 = pg4.evaluate("() => JSON.parse(localStorage.getItem('op_settle_queue')||'[]')")
+    rows = pg4.evaluate("() => window.__sbTables.usage_records")
+    rids = [r['req_id'] for r in rows]
+    ok2 = len(q2) == 0 and len(rows) == len(q1) and len(set(rids)) == len(rids)
+    ok = ok1 and ok2
+    rec("UT-35 usage settlement failure is recoverable — queued, re-settled exactly once, no double billing (SIMULATED)",
+        "PASS" if ok else "FAIL",
+        f"queued={len(q1)} drained={len(q2)} usage_rows={len(rows)} unique={len(set(rids))}")
+
+    # G3 (UT-36): reservation settlement failure recovery — finalize fails,
+    # the task keeps _res_pending, then syncPending() closes the reservation.
+    pg4.evaluate("() => { window.__sbTables.budget_reservations = [{ user_id: 'u-test-1', client_ref: 'ct-resrec-1', amount_usd: 0.01, status: 'reserved', remaining_before: 5, created_at: new Date().toISOString() }]; window.__sbCfg.rpcFail = 'finalize_reservation'; }")
+    pg4.evaluate("""async () => {
+      const t = OPT.create('workspace', 'test', 'res recovery test', 'resrec', null, { ref: 'ct-resrec-1', reserved: 0.01 });
+      await new Promise(r => setTimeout(r, 500));
+      OPT.finish(t, 0.01);
+    }""")
+    pg4.wait_for_timeout(800)
+    t1 = [x for x in ls_tasks(pg4) if x['local_id'] == 'ct-resrec-1']
+    ok1 = bool(t1) and t1[0].get('_res_pending') is True
+    pg4.evaluate("() => { window.__sbCfg.rpcFail = null; OPT.syncPending(); }")
+    pg4.wait_for_timeout(800)
+    res = pg4.evaluate("() => window.__sbTables.budget_reservations.find(r => r.client_ref === 'ct-resrec-1')")
+    ok2 = res and res['status'] == 'settled' and abs(res['settled_cost_usd'] - 0.01) < 1e-9
+    ok = ok1 and ok2
+    rec("UT-36 reservation settlement failure is recoverable — pending flag set, retry queue closes it settled (SIMULATED)",
+        "PASS" if ok else "FAIL",
+        f"pending={ok1} status={res['status'] if res else '-'} cost={res['settled_cost_usd'] if res else '-'}")
+
+    # G4 (UT-37): actual consumption above the reservation — the full cost is
+    # billed and the overage is reported, never silently capped.
+    over = pg4.evaluate("""async () => {
+      window.__sbTables.user_budgets = [{ user_id: 'u-test-1', monthly_budget_usd: 5.0 }];
+      window.__sbTables.budget_reservations = [];
+      window.__sbTables.usage_records = [];
+      await OPT.reserve('ct-over-1', 0.01);
+      const r = await window.__fakeSB().rpc('settle_usage', { p_req_id: 'req-over-1', p_feature: 'other', p_model: 'm', p_provider: 'openrouter', p_input_tokens: 1, p_output_tokens: 1, p_cost: 0.03, p_client_ref: 'ct-over-1', p_status: 'done' });
+      const res2 = window.__sbTables.budget_reservations.find(x => x.client_ref === 'ct-over-1');
+      return { overage: r.data.overage, duplicate: r.data.duplicate, status: res2.status, cost: res2.settled_cost_usd, rows: window.__sbTables.usage_records.length };
+    }""")
+    ok = (abs(over['overage'] - 0.02) < 1e-9 and over['duplicate'] is False
+          and over['status'] == 'settled' and abs(over['cost'] - 0.03) < 1e-9 and over['rows'] == 1)
+    rec("UT-37 actual consumption above reservation — full cost billed, overage reported (SIMULATED RPC)",
+        "PASS" if ok else "FAIL",
+        f"overage={over['overage']} status={over['status']} cost={over['cost']} rows={over['rows']}")
+
+    # G5 (UT-34): duplicate settlement callback — the same req_id settles the
+    # usage row exactly once; the repeated callback is a no-op.
+    dup3 = pg4.evaluate("""async () => {
+      const sb = window.__fakeSB();
+      const a = await sb.rpc('settle_usage', { p_req_id: 'req-dup-1', p_feature: 'other', p_model: 'm', p_provider: 'openrouter', p_input_tokens: 1, p_output_tokens: 1, p_cost: 0.02, p_client_ref: null, p_status: 'done' });
+      const b = await sb.rpc('settle_usage', { p_req_id: 'req-dup-1', p_feature: 'other', p_model: 'm', p_provider: 'openrouter', p_input_tokens: 1, p_output_tokens: 1, p_cost: 0.02, p_client_ref: null, p_status: 'done' });
+      return { dup_b: b.data.duplicate, rows: window.__sbTables.usage_records.filter(r => r.req_id === 'req-dup-1').length };
+    }""")
+    ok = dup3['dup_b'] is True and dup3['rows'] == 1
+    rec("UT-34 duplicate settlement callback — same req_id never bills twice (SIMULATED RPC)",
+        "PASS" if ok else "FAIL", f"duplicate={dup3['dup_b']} rows={dup3['rows']}")
+
+    # ---------- H. round 3: agents.html unified quota (SIMULATED Supabase + network) ----------
+    AG = os.path.join(os.path.dirname(__file__), "..", "app", "agents.html")
+    pg5 = browser.new_page(viewport={"width":1280,"height":900})
+    # Route interception does not fire for script tags on file:// pages, so
+    # shim script loading instead: any <script> whose src is set resolves
+    # immediately with a fake supabase-js exposing the SIMULATED client.
+    pg5.add_init_script("""
+    const realCreate = document.createElement.bind(document);
+    document.createElement = function(tag){
+      const el = realCreate(tag);
+      if (String(tag).toLowerCase() === 'script') {
+        let _src = '';
+        Object.defineProperty(el, 'src', {
+          get(){ return _src; },
+          set(v){ _src = v; setTimeout(() => { try { window.supabase = { createClient: function(){ return window.__fakeSB(); } }; if (el.onload) el.onload(); } catch(e){ if (el.onerror) el.onerror(e); } }, 0); }
+        });
+      }
+      return el;
+    };
+    """)
+    pg5.add_init_script("try{localStorage.setItem('op_key','sk-or-test-local')}catch(e){}")
+    pg5.add_init_script(MOCK_SB)
+    pg5.goto("file://" + os.path.abspath(AG))
+    pg5.wait_for_timeout(1500)
+    # Mock the model API (SIMULATED network): plan → worker (first attempt fails
+    # once to exercise the retry path) → reviews pass → final synthesis.
+    pg5.evaluate("""() => {
+      window.__agN = 0;
+      window.fetch = function(url, opts){
+        window.__agN++;
+        if (window.__agN === 2) return Promise.resolve(new Response(JSON.stringify({error:{message:'mock worker failure'}}), {status:500, headers:{'Content-Type':'application/json'}}));
+        const body = JSON.parse(opts.body);
+        const sys = (body.messages.find(m => m.role === 'system') || {}).content || '';
+        let content;
+        if (sys.includes('Master Agent') && sys.includes('拆解')) content = JSON.stringify({complexity:'simple',subtasks:[{seq:1,agent:'writing',title:'写一段文案',instruction:'写',depends_on:[]}]});
+        else if (sys.includes('Review Agent')) content = JSON.stringify({verdict:'pass',notes:'ok'});
+        else content = '模拟成果输出';
+        return Promise.resolve(new Response(JSON.stringify({choices:[{message:{content}}], usage:{prompt_tokens:100, completion_tokens:50}}), {status:200, headers:{'Content-Type':'application/json'}}));
+      };
+    }""")
+    pg5.evaluate("() => { window.__sbTables.user_budgets = [{ user_id: 'u-test-1', monthly_budget_usd: 5.0 }]; window.__sbTables.budget_reservations = []; window.__sbTables.usage_records = []; }")
+    pg5.locator('#inGoal').fill('写一段产品文案')
+    pg5.locator('#btnRun').click()
+    pg5.wait_for_timeout(6000)
+    ag = pg5.evaluate("""() => {
+      const settles = window.__sbCalls.rpc.filter(r => r.fn === 'settle_usage');
+      const reserves = window.__sbCalls.rpc.filter(r => r.fn === 'reserve_budget');
+      const fins = window.__sbCalls.rpc.filter(r => r.fn === 'finalize_reservation');
+      const rids = settles.map(r => r.args.p_req_id);
+      return {
+        settles: settles.length, reserves: reserves.length, fins: fins.length,
+        unique_rids: new Set(rids).size,
+        usage_rows: window.__sbTables.usage_records.length,
+        active_res: window.__sbTables.budget_reservations.filter(r => r.status === 'reserved').length,
+        all_res: window.__sbTables.budget_reservations.length,
+        api_calls: window.__agN,
+        task_status: (curTask || {}).status
+      };
+    }""")
+    # 6 API calls: plan, worker(fail), worker(retry), subtask review, final review, synthesis
+    ok = (ag['api_calls'] == 6 and ag['task_status'] in ('completed', 'review')
+          and ag['settles'] == 5 and ag['unique_rids'] == 5
+          and ag['usage_rows'] == 5 and ag['active_res'] == 0 and ag['all_res'] >= 5)
+    rec("UT-32 agent multi-call unified ledger — every real call reserves + settles once, holds all closed (SIMULATED)",
+        "PASS" if ok else "FAIL",
+        f"api={ag['api_calls']} settles={ag['settles']} usage={ag['usage_rows']} active={ag['active_res']} status={ag['task_status']}")
+    rec("UT-33 req_id uniqueness across calls and retries — no reuse anywhere (SIMULATED)",
+        "PASS" if ag['unique_rids'] == ag['settles'] and ag['settles'] > 0 else "FAIL",
+        f"settles={ag['settles']} unique={ag['unique_rids']}")
+
+    # H2 (UT-40): agents fail-closed — reserve_budget RPC error refuses the
+    # call BEFORE any API request; the task fails honestly, nothing consumed.
+    pg5.evaluate("() => { window.__agN = 0; window.__sbCfg.rpcFail = 'reserve_budget'; }")
+    pg5.locator('#inGoal').fill('fail closed agent test')
+    pg5.locator('#btnRun').click()
+    pg5.wait_for_timeout(3000)
+    ag2 = pg5.evaluate("""() => ({
+      api_calls: window.__agN,
+      status: (curTask || {}).status,
+      err: (curTask || {}).error || ''
+    })""")
+    ok = ag2['api_calls'] == 0 and ag2['status'] == 'failed' and '云端额度服务异常' in ag2['err']
+    rec("UT-40 agents fail-closed — reserve RPC error refuses the call before any API request (SIMULATED)",
+        "PASS" if ok else "FAIL", f"api={ag2['api_calls']} status={ag2['status']} err={ag2['err'][:40]!r}")
+    pg5.close()
+
+    # ---------- I. round 3: migration & isolation static verification ----------
+    mig = ""
+    try:
+        with open(os.path.join(os.path.dirname(__file__), "..", "app", "migrations", "settlement-rpc.sql")) as f:
+            mig = f.read()
+    except FileNotFoundError:
+        mig = ""
+    ok = ("delete from public.usage_records" in mig and "req_id" in mig
+          and "idx_usage_req_id_unique" in mig.replace(" ", "") or "unique index" in mig.lower())
+    rec("UT-38 historical req_id dedup migration present (dedup + unique index) — SQL reviewed, not run on real PG",
+        "SIMULATED" if ok else "FAIL", f"migration_bytes={len(mig)}")
+    ok = ("security definer" in mig.lower() and "revoke insert, update, delete on public.budget_reservations" in mig
+          and "auth.uid()" in mig)
+    rec("UT-39 user isolation hardening — SECURITY DEFINER RPCs + direct DML revoked + RLS intact (runtime dual-account NOT TESTED)",
+        "SIMULATED" if ok else "FAIL", f"definer={'security definer' in mig.lower()} revoke={'revoke' in mig.lower()}")
+
     # ---------- NOT TESTED (honest) ----------
     rec("UT-12 real OpenRouter execution with live key", "NOT TESTED", "requires real key; not faked")
-    rec("UT-13 real Supabase center_tasks RLS dual-account isolation", "NOT TESTED", "requires real DB; RLS policy shipped in migration, runtime test pending")
+    rec("UT-13 real Supabase RLS dual-account isolation (center_tasks + budget tables)", "NOT TESTED", "requires real DB; RLS policies + revokes shipped in migrations, runtime test pending")
     rec("UT-14 real timeout release on live request", "NOT TESTED", "requires real network; abort wiring verified via UT-03")
+    rec("UT-41 real Postgres settle_usage transaction under concurrency", "NOT TESTED", "requires real DB; RPC semantics verified via SIMULATED client (UT-24/32/34/37)")
 
     pg.close(); pg2.close(); pg2b.close(); pg2c.close(); pg3.close(); pg4.close(); browser.close()
 
 fails = [r for r in RESULTS if r[1] == 'FAIL']
-print(f"\nSUMMARY: {len(RESULTS)-len(fails)-3} PASS / {len(fails)} FAIL / 3 NOT TESTED / {len(RESULTS)} total")
+nt = [r for r in RESULTS if r[1] == 'NOT TESTED']
+sim = [r for r in RESULTS if r[1] == 'SIMULATED']
+print(f"\nSUMMARY: {len(RESULTS)-len(fails)-len(nt)-len(sim)} PASS / {len(fails)} FAIL / {len(sim)} SIMULATED / {len(nt)} NOT TESTED / {len(RESULTS)} total")
 sys.exit(1 if fails else 0)

@@ -276,7 +276,7 @@ async function probeCloud(){
   try{
     var r=await SB.from('agent_tasks').select('id').limit(1);
     if(r&&r.error){ CLOUD=false; showNotice('云端数据表尚未创建或不可访问（'+r.error.message+'）。可先在 Supabase 后台执行 app/migrations/agent-workspace.sql'); }
-    else { CLOUD=true; $('cloudNotice').style.display='none'; }
+    else { CLOUD=true; $('cloudNotice').style.display='none'; agSweepSettle(); /* 恢复未完成结算（P0-1 round 3） */ }
   }catch(e){ CLOUD=false; showNotice('云端连接异常，已切换本地模式'); }
   loadHistory();
 }
@@ -397,8 +397,9 @@ async function recordRun(role,st,model,status,err,pin,pout,cost,ms,t){
   if(!CLOUD||!task) return;
   var r=await SB.from('agent_runs').insert({task_id:task.id,subtask_id:st?st.id:null,user_id:session.user.id,agent_key:role,model:model,status:status,error:err||null,prompt_tokens:pin||0,completion_tokens:pout||0,cost_usd:(cost===null||cost===undefined)?null:cost,duration_ms:ms||0});
   if(r&&r.error){CLOUD=false;showNotice('云端写入异常，已切换本地模式');return}
-  var r2=await SB.from('usage_records').insert({user_id:session.user.id,feature:'other',model:model,provider:'openrouter',input_tokens:pin||0,output_tokens:pout||0,cost_usd:(cost===null||cost===undefined)?null:cost,billing_source:'byok',status:status==='done'?'done':'failed',req_id:'agent-'+(st?st.id:task.id)});
-  if(r2&&r2.error){CLOUD=false;showNotice('云端写入异常，已切换本地模式')}
+  /* 用量入账已统一走 callModel 内的 settle_usage 事务（P0-1 round 3）：
+     每次真实调用独立 req_id，消费入账与预留关闭在同一事务完成，
+     不再在此重复写 usage_records（旧实现按子任务 id 复用 req_id，重试会冲突） */
 }
 
 /* ---------- history ---------- */
@@ -655,12 +656,46 @@ async function reviewWork(content){
     return {verdict:'failed',notes:String(e.message||e)};
   }
 }
+/* ---------- unified cloud quota (P0-1 round 3) ----------
+   Every real model call reserves atomically from the user's monthly cloud
+   pool (reserve_budget), settles actual consumption in ONE transaction
+   (settle_usage: usage row + reservation close, exactly once per req_id),
+   and releases the hold on failure/cancel/timeout. Signed-in users never
+   fall back to localStorage: RPC/network errors fail CLOSED (the call is
+   refused, nothing is consumed). Pending settlements/releases survive
+   page reloads via op_agent_settle_queue and are re-run idempotently. */
+var AG_Q='op_agent_settle_queue';
+function agEnqueueSettle(item){
+  try{ var q=JSON.parse(localStorage.getItem(AG_Q)||'[]'); q.push(item); localStorage.setItem(AG_Q,JSON.stringify(q.slice(-200))) }catch(e){}
+}
+async function agSweepSettle(){
+  if(!SB||!session)return;
+  var q; try{q=JSON.parse(localStorage.getItem(AG_Q)||'[]')}catch(e){return}
+  if(!q.length)return;
+  var remain=[];
+  for(var i=0;i<q.length;i++){
+    var it=q[i],ok=false;
+    try{
+      if(it.rid){
+        var r=await SB.rpc('settle_usage',{p_req_id:it.rid,p_feature:'other',p_model:it.m||'unknown',p_provider:'openrouter',p_input_tokens:it.i||0,p_output_tokens:it.o||0,p_cost:it.c||0,p_client_ref:it.ref||null,p_status:it.st||'done'});
+        ok=!(r&&r.error);
+      }else if(it.ref){
+        var r2=await SB.rpc('finalize_reservation',{p_client_ref:it.ref,p_cost:it.c||0});
+        ok=!(r2&&r2.error);
+      }else ok=true; /* malformed entry: drop */
+    }catch(e){ok=false}
+    if(!ok)remain.push(it);
+  }
+  try{localStorage.setItem(AG_Q,JSON.stringify(remain.slice(-200)))}catch(e){}
+}
+
 async function callModel(o){
   if(cancelled) throw new Error('任务已取消');
   var key=localStorage.getItem('op_key');
   /* 预算保护：所有模型调用（Master 规划、专业智能体、审核、重试、最终汇总）统一在此检查。
-     预留制：调用前按估算预留预算（价格未知按保守估算），连续调用累计检查；
-     成功后释放预留并按真实成本入账（价格未知则按保守估算入账），失败/取消仅释放预留不计费，避免重复计费 */
+     单任务预算：调用前按估算预留（价格未知按保守估算），成功后释放并按真实成本入账，
+     失败/取消仅释放不计费。月度云端额度：每次调用前原子预留（reserve_budget），
+     结算与释放走统一事务（settle_usage），登录用户绝不退回 localStorage 绕过云端账本。 */
   var estIn=0; (o.messages||[]).forEach(function(m){ estIn+=Math.ceil(((m.content||'')+'').length/4*1.3) });
   var est=estCost(o.model,estIn,1200), estUnknown=false;
   if(est===null){ est=conservativeEst(estIn); estUnknown=true }
@@ -678,10 +713,44 @@ async function callModel(o){
     }
     task.reserved+=est; /* 预留本次调用预算 */
   }
+  /* 云端月度额度：原子预留，RPC/网络/数据库异常一律拒绝执行（fail closed），
+     只有未配置云端预算（reserve_budget 返回 NULL）时才不做月度限制 */
+  var cloudRef=null;
+  if(SB&&session&&task){
+    var callSeq=(task._callSeq=(task._callSeq||0)+1);
+    cloudRef='ag-'+task.id+'-'+callSeq;
+    while(true){
+      var rr=await SB.rpc('reserve_budget',{p_client_ref:cloudRef,p_amount:est}).catch(function(e){return{error:{message:(e&&e.message)||'network'}}});
+      if(rr&&rr.error){
+        var em=(rr.error&&rr.error.message)||'reserve failed';
+        if(String(em).indexOf('BUDGET_EXCEEDED')>-1){
+          paused=true; pausedByBudget=true; $('btnPause').style.display='none';$('btnResume').style.display='';
+          log('error','月度云端额度已用完（本次预计约 $'+est.toFixed(4)+(estUnknown?'，价格未知按保守估算':'')+'）。已暂停，提高月度预算后才能继续。','system');
+          task.status='paused'; if(task===curTask) setSt(); await persistTask(task);
+          while(paused&&!cancelled){ await sleep(800) }
+          if(cancelled) throw new Error('任务已取消');
+          task.status='running'; if(task===curTask) setSt();
+          continue; /* 用户提高月度预算后重新预留 */
+        }
+        cloudRef=null;
+        throw new Error('云端额度服务异常，本次调用已拒绝（未消耗预算）：'+em);
+      }
+      if(rr&&rr.data==null)cloudRef=null; /* 未配置云端预算 → 无月度限制 */
+      break;
+    }
+  }
+  /* 请求ID：每次真实调用独立稳定（含调用序号+时间戳+随机数），
+     同一任务不同模型调用、同一子任务的重试都绝不复用 */
+  var rid='ag-'+(task?task.id:'anon')+'-'+(task?(task._callSeq||0):0)+'-'+Date.now()+'-'+Math.floor(Math.random()*1e6);
   /* 预留释放入口：所有调用终态（成功、HTTP 失败、网络异常、超时、用户取消）都必须经过此处，
      恰好释放一次，防止重复释放或负数；失败/取消只释放不计费 */
   var resReleased=false;
   function releaseRes(){ if(task&&!resReleased){ resReleased=true; task.reserved=Math.max(0,(task.reserved||0)-est); if(task===curTask) updateCost(); } }
+  function releaseCloud(){
+    if(cloudRef){ var ref=cloudRef; cloudRef=null;
+      SB.rpc('finalize_reservation',{p_client_ref:ref,p_cost:0}).then(function(fr){ if(fr&&fr.error)agEnqueueSettle({rid:null,ref:ref,c:0}) }).catch(function(){agEnqueueSettle({rid:null,ref:ref,c:0})});
+    }
+  }
   var t0=Date.now();
   /* 请求超时保护：180 秒无响应自动中止（超时按失败处理，触发自动重试），与用户主动取消区分。
      兼容范围：支持 AbortController 的浏览器（2017 年起的主流版本，Chrome 66+ / Firefox 57+ / Safari 12.1+ / Edge 79+）
@@ -712,7 +781,7 @@ async function callModel(o){
     r=await fetch(API,fetchOpts);
   }catch(e){
     if(toTimer) clearTimeout(toTimer);
-    releaseRes(); /* 网络异常/超时/用户取消：释放本次预留，不计费 */
+    releaseRes(); releaseCloud(); /* 网络异常/超时/用户取消：释放本次预留（本地+云端），不计费 */
     if(timedOut||(e&&e.name==='TimeoutError')) throw new Error('请求超时：模型 180 秒无响应，已自动中止（将自动重试）');
     if((e&&(e.name==='AbortError'))||cancelled) throw new Error('任务已取消');
     throw e;
@@ -720,7 +789,7 @@ async function callModel(o){
   if(toTimer) clearTimeout(toTimer);
   var j=await r.json().catch(function(){return{}});
   if(!r.ok){
-    releaseRes(); /* HTTP 失败：释放本次预留，不计费 */
+    releaseRes(); releaseCloud(); /* HTTP 失败：释放本次预留（本地+云端），不计费 */
     var msg=(j.error&&j.error.message)||('HTTP '+r.status);
     if(r.status===401) msg='密钥无效或已过期（401）——请在聊天页设置里检查 OpenRouter 密钥';
     if(r.status===402) msg='OpenRouter 额度不足（402）——请充值后重试';
@@ -731,7 +800,7 @@ async function callModel(o){
   var u=j.usage||{}, pin=u.prompt_tokens||0, pout=u.completion_tokens||0;
   var cost=estCost(o.model,pin,pout); /* null=价格未知 */
   if(task){
-    releaseRes(); /* 成功：释放本次预留，再按真实成本或保守估算入账 */
+    releaseRes(); /* 成功：释放本次本地预留，再按真实成本或保守估算入账 */
     if(cost===null){ task.unknownCost=true; task.spent+=est; } /* 价格未知：按保守估算入账，连续调用可累计控制 */
     else task.spent+=cost;
     if(task===curTask) updateCost();
@@ -741,6 +810,14 @@ async function callModel(o){
       task.status='paused'; if(task===curTask) setSt(); await persistTask(task);
       log('error','实际成本已超过预算（已用 $'+task.spent.toFixed(4)+'，上限 $'+task.budget.toFixed(2)+'）。已暂停，需提高预算后才能继续。','system');
     }
+  }
+  /* 统一结算事务：真实消费入账 + 云端预留关闭（settled）在一个事务内完成，
+     exactly-once（req_id 唯一）；失败进入恢复队列补记，重试不重复扣费 */
+  if(SB&&session){
+    var settleCost=(cost!=null?cost:est);
+    var sr=await SB.rpc('settle_usage',{p_req_id:rid,p_feature:'other',p_model:o.model,p_provider:'openrouter',p_input_tokens:pin,p_output_tokens:pout,p_cost:settleCost,p_client_ref:cloudRef,p_status:'done'}).catch(function(e){return{error:{message:(e&&e.message)||'network'}}});
+    if(sr&&sr.error){ agEnqueueSettle({rid:rid,ref:cloudRef,m:o.model,c:settleCost,i:pin,o:pout}) }
+    else if(sr&&sr.data&&sr.data.overage>0){ log('system','实际消费超过预留 $'+Number(sr.data.overage).toFixed(5)+'，已按真实消费入账。','system') }
   }
   return {text:text,pin:pin,pout:pout,cost:cost,ms:Date.now()-t0};
 }
