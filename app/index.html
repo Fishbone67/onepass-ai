@@ -1453,80 +1453,219 @@ function wsSetStatus(cls,msg){var st=document.getElementById('trStatus');st.clas
    One record per center task, reusing the seven states from agent_tasks
    (planning/running/paused/review/completed/failed/cancelled).
    Signed-in: real Supabase row in center_tasks (RLS user isolation).
-   Not signed in: local mirror only, honestly labelled local — never faked as cloud. */
+   Not signed in: local mirror only, honestly labelled local — never faked as cloud.
+
+   P0-1 round 2 — budget ledger, four distinct concepts (never conflated):
+     cap        monthly budget: cloud user_budgets.monthly_budget_usd when
+                signed in (RPC budget_snapshot / reserve_budget); local
+                op_budget is only the offline fallback/cache
+     reserved   active atomic reservation: cloud budget_reservations
+                (status 'reserved', created by RPC reserve_budget inside a
+                row-locked transaction) or the local reservation ledger
+                (single-threaded JS makes check+insert atomic per page)
+     spent      actual settled cost: usage_records.cost_usd (unique req_id,
+                exactly once) or local op_usage_log
+     released   reservation closed without consumption (status 'released');
+                released_usd = reserved_usd - spent_usd on the task
+   remaining = cap - spent - reserved.
+   center_tasks.budget_usd is a SNAPSHOT of the remaining allowance at task
+   start — the column existing does NOT mean a reservation was made; the
+   reservation is its own row, referenced by client_ref. */
 window.OPT=(function(){
   var CUR=null;
-  var FINAL={completed:1,failed:1,cancelled:1,paused:1};
+  var RETRY_STEPS=[5000,15000,45000];
+  var RETRY_TIMERS={};
   function lsAll(){try{return JSON.parse(localStorage.getItem('op_center_tasks')||'[]')}catch(e){return[]}}
   function lsSave(a){try{localStorage.setItem('op_center_tasks',JSON.stringify(a.slice(0,200)))}catch(e){}}
   function persistLocal(t){var a=lsAll();var i=a.findIndex(function(x){return x.local_id===t.local_id});if(i>-1){a[i]=t;lsSave(a)}}
   /* Supabase auth.getSession() resolves to {data:{session},error} — read
      session through data.session, never treat the envelope as the session. */
   function sess(){try{if(!(window.OPAuth&&typeof OPAuth.getClient==='function'))return Promise.resolve(null);return OPAuth.getClient().then(function(c){return c.auth.getSession().then(function(r){var s=r&&r.data&&r.data.session;return (s&&s.user)?{c:c,u:s.user}:null})})}catch(e){return Promise.resolve(null)}}
-  /* Budget: center tasks draw from the SAME monthly pool the Cost Optimizer
-     manages (op_budget) and the same usage channel (op_usage_log) agents use.
-     budget_usd = real remaining monthly allowance at task start; null means
-     the user has not configured a budget (never faked as 0). */
+  /* ---- local ledger (fallback when not signed in / cloud has no budget) ---- */
+  function monthStart(){var n=new Date();return new Date(n.getFullYear(),n.getMonth(),1).getTime()}
+  function localSpent(){var log=[],s=monthStart();try{log=JSON.parse(localStorage.getItem('op_usage_log')||'[]')}catch(e){}var t=0;log.forEach(function(r){if(r.t>=s)t+=r.c||0});return t}
+  function lsResAll(){try{return JSON.parse(localStorage.getItem('op_reservations')||'[]')}catch(e){return[]}}
+  function lsResSave(a){try{localStorage.setItem('op_reservations',JSON.stringify(a.slice(-200)))}catch(e){}}
+  function localReservedSum(){return lsResAll().filter(function(r){return r.status==='reserved'}).reduce(function(s,r){return s+(r.amount||0)},0)}
+  /* Local remaining allowance (fallback source). Signed-in users get the
+     cloud number from reserve_budget; this stays for the Cost Optimizer UI
+     and offline use. */
   function remainingBudget(){
     var b=parseFloat(localStorage.getItem('op_budget')||'0');
     if(!(b>0))return null;
-    var log=[],now=new Date(),start=new Date(now.getFullYear(),now.getMonth(),1).getTime();
-    try{log=JSON.parse(localStorage.getItem('op_usage_log')||'[]')}catch(e){}
-    var spent=0;log.forEach(function(r){if(r.t>=start)spent+=r.c||0});
-    return Math.max(0,b-spent);
+    return Math.max(0,b-localSpent()-localReservedSum());
   }
-  function create(center,tool,title,input,budgetUsd){
-    var t={local_id:'ct-'+Date.now()+'-'+Math.floor(Math.random()*1e6),center:center,tool:tool||'',title:title||'',input_summary:String(input||'').slice(0,200),status:'running',budget_usd:(budgetUsd==null?null:budgetUsd),spent_usd:0,error:null,created_at:new Date().toISOString(),started_at:new Date().toISOString(),finished_at:null,cloud:false,remote_id:null,client_ref:null,cloud_error:null,_pendingFinal:null};
-    t.client_ref=t.local_id;
-    var a=lsAll();a.unshift(t);lsSave(a);CUR=t;
-    sess().then(function(s){
-      if(!s)return;
-      s.c.from('center_tasks').insert({user_id:s.u.id,center:center,tool:t.tool,title:t.title,input_summary:t.input_summary,status:t.status,started_at:t.started_at,budget_usd:t.budget_usd,client_ref:t.client_ref}).select('id').single()
-        .then(function(r){
-          if(r&&r.error){cloudFail(t,'insert failed: '+((r.error&&r.error.message)||'unknown'));return}
-          if(r&&r.data&&r.data.id){
-            t.cloud=true;t.remote_id=r.data.id;
-            /* the task may have reached a final state while the insert was
-               in flight — push the pending final state now (race fix) */
-            pushFinal(t);
-            persistLocal(t);
-          }else{cloudFail(t,'insert failed: no row returned')}
-        }).catch(function(e){cloudFail(t,'insert failed: '+((e&&e.message)||'network'))});
-    }).catch(function(){/* not signed in: local mirror only */});
-    return t;
+  /* Cost estimate for the reservation: input chars/4 tokens in, 300 tokens
+     out — same arithmetic as the pre-send estimate in the composer. */
+  function estimate(info){
+    info=info||{};
+    var m=null;
+    try{if(typeof models!=='undefined')m=models.filter(function(x){return x.id===info.model})[0]}catch(e){}
+    var pr=(m&&m.pricing)||{};
+    var pin=parseFloat(pr.prompt||'0'),pout=parseFloat(pr.completion||'0');
+    return (info.inChars||0)/4*pin+300*pout;
+  }
+  /* Local atomic reserve: JS is single-threaded, so the check and the
+     ledger insert cannot interleave within the page. */
+  function localReserve(ref,amount){
+    var b=parseFloat(localStorage.getItem('op_budget')||'0');
+    if(!(b>0))return {ok:true,remaining:null,source:'none'};
+    var rem=Math.max(0,b-localSpent()-localReservedSum());
+    if(rem<=0||rem<amount)return {ok:false,remaining:rem,source:'local'};
+    var a=lsResAll();
+    var ex=a.filter(function(r){return r.client_ref===ref&&r.status==='reserved'})[0];
+    if(!ex){a.push({client_ref:ref,amount:amount,status:'reserved',t:Date.now()});lsResSave(a)}
+    return {ok:true,remaining:rem,source:'local'};
+  }
+  /* Atomic reservation. Signed in: RPC reserve_budget — the cap check and
+     the reservation insert happen in one transaction guarded by a row lock
+     on user_budgets, so concurrent tasks can never both pass. Transient RPC
+     failures fail CLOSED (block the run) — never risk overspending.
+     Returns {ok, remaining = allowance BEFORE this reserve, source}. */
+  function reserve(ref,amount){
+    return sess().then(function(s){
+      if(!s)return localReserve(ref,amount);
+      return s.c.rpc('reserve_budget',{p_client_ref:ref,p_amount:amount}).then(function(r){
+        if(r&&r.error){
+          var m=(r.error&&r.error.message)||'reserve failed';
+          if(String(m).indexOf('BUDGET_EXCEEDED')>-1)return {ok:false,remaining:0,source:'cloud'};
+          return {ok:false,remaining:null,source:'cloud',error:m};
+        }
+        if(r&&r.data==null)return localReserve(ref,amount); /* no cloud budget configured */
+        return {ok:true,remaining:parseFloat(r.data),source:'cloud'};
+      });
+    }).catch(function(){return localReserve(ref,amount)});
+  }
+  /* Cloud numbers for the Cost Optimizer UI; null when not signed in or no
+     cloud budget — the local cache is the fallback, never faked as cloud. */
+  function cloudSnapshot(){
+    return sess().then(function(s){
+      if(!s)return null;
+      return s.c.rpc('budget_snapshot').then(function(r){
+        if(r&&r.error)return null;
+        var d=r&&r.data;
+        if(!d||d.cap==null)return null;
+        return {cap:parseFloat(d.cap),spent:parseFloat(d.spent||0),reserved:parseFloat(d.reserved||0),remaining:parseFloat(d.remaining||0)};
+      });
+    }).catch(function(){return null});
+  }
+  /* Close a reservation exactly once: settled when cost was incurred,
+     released when the task ended without consumption. Idempotent — only
+     transitions from 'reserved'. Cloud failure marks _res_pending so the
+     retry queue re-finalizes (a stuck 'reserved' row would eat the cap). */
+  function finalizeReservation(ref,cost,t){
+    function loc(){var a=lsResAll();var r=a.filter(function(x){return x.client_ref===ref&&x.status==='reserved'})[0];if(r){r.status=(cost>0?'settled':'released');r.settled_cost=cost||0;lsResSave(a)}}
+    return sess().then(function(s){
+      if(!s){loc();return Promise.resolve()}
+      return s.c.rpc('finalize_reservation',{p_client_ref:ref,p_cost:cost||0}).then(function(r){
+        if(r&&r.error){if(t){t._res_pending=true;persistLocal(t)}cloudFail(t||{local_id:ref},'finalize failed: '+((r.error&&r.error.message)||'unknown'))}
+        else if(t){t._res_pending=false}
+        loc();
+      }).catch(function(){if(t){t._res_pending=true;persistLocal(t)}loc()});
+    }).catch(function(){loc()});
   }
   function cloudFail(t,msg){
+    if(!t)return;
     t.cloud_error=msg;persistLocal(t);
     try{console.warn('[OPT] '+t.local_id+' '+msg)}catch(x){}
   }
   /* Push the recorded final state to the cloud row. Failures are recorded on
-     the task (cloud_error) and warned — never silently dropped; the local
-     record keeps the authoritative final state and a later patch retries. */
-  function pushFinal(t){
+     the task (cloud_error) and warned — never silently dropped; the retry
+     queue re-pushes with backoff, and syncPending() sweeps on every load. */
+  function pushFinal(t,attempt){
     if(!(t.cloud&&t.remote_id))return;
     var fin=t._pendingFinal;if(!fin)return;
     sess().then(function(s){
       if(!s)return;
-      s.c.from('center_tasks').update({status:fin.status,spent_usd:fin.spent_usd||0,error:fin.error,finished_at:fin.finished_at,updated_at:new Date().toISOString()}).eq('id',t.remote_id)
+      s.c.from('center_tasks').update({status:fin.status,spent_usd:fin.spent_usd||0,reserved_usd:t.reserved_usd||0,released_usd:t.released_usd||0,error:fin.error,finished_at:fin.finished_at,updated_at:new Date().toISOString()}).eq('id',t.remote_id)
         .then(function(r){
-          if(r&&r.error){cloudFail(t,'update failed: '+((r.error&&r.error.message)||'unknown'));return}
+          if(r&&r.error){cloudFail(t,'update failed: '+((r.error&&r.error.message)||'unknown'));scheduleRetry(t,attempt||0);return}
           t._pendingFinal=null;t.cloud_error=null;persistLocal(t);
-        }).catch(function(e){cloudFail(t,'update failed: '+((e&&e.message)||'network'))});
+        }).catch(function(e){cloudFail(t,'update failed: '+((e&&e.message)||'network'));scheduleRetry(t,attempt||0)});
     }).catch(function(){});
   }
-  function patch(t,fields){
-    if(!t)return;
-    Object.assign(t,fields);
-    if(FINAL[t.status]){t._pendingFinal={status:t.status,spent_usd:t.spent_usd,error:t.error,finished_at:t.finished_at}}
-    persistLocal(t);
-    pushFinal(t);
+  function scheduleRetry(t,attempt){
+    attempt=attempt||0;
+    if(attempt>=RETRY_STEPS.length)return; /* give up for now — syncPending on next load retries */
+    var key=t.local_id;
+    if(RETRY_TIMERS[key])clearTimeout(RETRY_TIMERS[key]);
+    RETRY_TIMERS[key]=setTimeout(function(){delete RETRY_TIMERS[key];syncOne(t,attempt+1)},RETRY_STEPS[Math.min(attempt,RETRY_STEPS.length-1)]);
   }
+  /* Recoverable cloud sync: retry a failed insert (same client_ref — the
+     unique index makes it idempotent) or a failed final-state update. */
+  function retryInsert(t,attempt){
+    sess().then(function(s){
+      if(!s)return;
+      s.c.from('center_tasks').insert({user_id:s.u.id,center:t.center,tool:t.tool,title:t.title,input_summary:t.input_summary,status:t.status,started_at:t.started_at,budget_usd:t.budget_usd,reserved_usd:t.reserved_usd||0,released_usd:t.released_usd||0,client_ref:t.client_ref}).select('id').single()
+        .then(function(r){
+          if(r&&r.error){cloudFail(t,'insert failed: '+((r.error&&r.error.message)||'unknown'));scheduleRetry(t,attempt||0);return}
+          if(r&&r.data&&r.data.id){t.cloud=true;t.remote_id=r.data.id;t.cloud_error=null;persistLocal(t);pushFinal(t,0)}
+          else{cloudFail(t,'insert failed: no row returned');scheduleRetry(t,attempt||0)}
+        }).catch(function(e){cloudFail(t,'insert failed: '+((e&&e.message)||'network'));scheduleRetry(t,attempt||0)});
+    }).catch(function(){});
+  }
+  function syncOne(t,attempt){
+    if(t._res_pending)finalizeReservation(t.client_ref,t.spent_usd||0,t);
+    if(t._pendingFinal||(t.cloud_error&&t.remote_id))pushFinal(t,attempt||0);
+    else if(t.cloud_error&&!t.remote_id&&t.want_cloud)retryInsert(t,attempt||0);
+  }
+  /* Sweep everything that failed earlier — runs at startup, callable anytime. */
+  function syncPending(){lsAll().forEach(function(t){if(t._pendingFinal||t.cloud_error||t._res_pending)syncOne(t,0)})}
+  function newRef(){return 'ct-'+Date.now()+'-'+Math.floor(Math.random()*1e6)}
+  function create(center,tool,title,input,budgetUsd,opts){
+    opts=opts||{};
+    var t={local_id:opts.ref||newRef(),center:center,tool:tool||'',title:title||'',input_summary:String(input||'').slice(0,200),status:'running',budget_usd:(budgetUsd==null?null:budgetUsd),reserved_usd:opts.reserved||0,released_usd:0,spent_usd:0,error:null,created_at:new Date().toISOString(),started_at:new Date().toISOString(),finished_at:null,cloud:false,remote_id:null,client_ref:null,cloud_error:null,_pendingFinal:null,want_cloud:false,_final:false};
+    t.client_ref=t.local_id;
+    var a=lsAll();a.unshift(t);lsSave(a);CUR=t;
+    sess().then(function(s){
+      if(!s)return;
+      t.want_cloud=true;persistLocal(t);
+      s.c.from('center_tasks').insert({user_id:s.u.id,center:center,tool:t.tool,title:t.title,input_summary:t.input_summary,status:t.status,started_at:t.started_at,budget_usd:t.budget_usd,reserved_usd:t.reserved_usd||0,released_usd:0,client_ref:t.client_ref}).select('id').single()
+        .then(function(r){
+          if(r&&r.error){cloudFail(t,'insert failed: '+((r.error&&r.error.message)||'unknown'));scheduleRetry(t,0);return}
+          if(r&&r.data&&r.data.id){
+            t.cloud=true;t.remote_id=r.data.id;
+            /* the task may have reached a final state while the insert was
+               in flight — push the pending final state now (race fix) */
+            pushFinal(t,0);
+            persistLocal(t);
+          }else{cloudFail(t,'insert failed: no row returned');scheduleRetry(t,0)}
+        }).catch(function(e){cloudFail(t,'insert failed: '+((e&&e.message)||'network'));scheduleRetry(t,0)});
+    }).catch(function(){/* not signed in: local mirror only */});
+    return t;
+  }
+  /* Single settlement path for success/failure/cancel/timeout — exactly
+     once. The first terminal transition wins; later finish/fail/cancel
+     calls on the same task are no-ops (no double counting, no state
+     regression). The reservation is closed here too: settled when cost was
+     incurred, released otherwise. */
+  function settle(t,status,cost,error){
+    if(!t||t._final)return;
+    t._final=true;
+    t.status=status;
+    t.spent_usd=cost||0;
+    t.error=error||null;
+    t.finished_at=new Date().toISOString();
+    t.released_usd=Math.max(0,(t.reserved_usd||0)-(cost||0));
+    finalizeReservation(t.client_ref,cost||0,t);
+    t._pendingFinal={status:t.status,spent_usd:t.spent_usd,error:t.error,finished_at:t.finished_at};
+    persistLocal(t);
+    pushFinal(t,0);
+    return t;
+  }
+  try{syncPending()}catch(e){}
+  window.addEventListener('load',function(){setTimeout(function(){try{syncPending()}catch(e){}},1000)});
   return {
     create:create,
+    newRef:newRef,
+    estimate:estimate,
+    reserve:reserve,
     remainingBudget:remainingBudget,
-    finish:function(t,spent){if(!t)return;patch(t,{status:'completed',spent_usd:spent||0,finished_at:new Date().toISOString()});if(t===CUR)CUR=null},
-    fail:function(t,err){if(!t)return;patch(t,{status:'failed',error:String(err||'error').slice(0,300),finished_at:new Date().toISOString()});if(t===CUR)CUR=null},
-    cancel:function(t){if(!t)return;patch(t,{status:'cancelled',error:'cancelled by user',finished_at:new Date().toISOString()});if(t===CUR)CUR=null},
+    cloudSnapshot:cloudSnapshot,
+    syncPending:syncPending,
+    finish:function(t,spent){if(!t)return;settle(t,'completed',spent||0,null);if(t===CUR)CUR=null},
+    fail:function(t,err){if(!t)return;settle(t,'failed',0,String(err||'error').slice(0,300));if(t===CUR)CUR=null},
+    cancel:function(t){if(!t)return;settle(t,'cancelled',0,'cancelled by user');if(t===CUR)CUR=null},
     current:function(){return CUR},
     all:lsAll
   };
@@ -1539,16 +1678,21 @@ async function wsRun(){
   if(!localStorage.getItem('opc_lic')){var mm=models.find(function(x){return x.id===model});if(!isFree(mm)){openGate();return}}
   var p=document.getElementById('trInput').value.trim();
   if(!p){document.getElementById('trInput').focus();return}
-  var rem=OPT.remainingBudget();
-  if(rem!=null&&rem<=0){wsSetStatus('err',T.tool_budget||'Monthly budget exhausted.');return}
   var out=document.getElementById('trOut');out.textContent='';out.classList.add('show');
   var go=document.getElementById('trGo'),stop=document.getElementById('trStop');
   go.disabled=true;stop.style.display='';
   wsSetStatus('ok',T.tool_running);
+  /* P0-1 round 2: atomic task-level budget reservation BEFORE any model
+     call — cap check + reserve are one atomic step, so concurrent tasks
+     can never both pass and overspend. Blocked runs never create a task. */
+  var ref=OPT.newRef();
+  var est=OPT.estimate({model:model,inChars:p.length});
+  var res=await OPT.reserve(ref,est);
+  if(!res.ok){go.disabled=false;stop.style.display='none';wsSetStatus('err',T.tool_budget||'Monthly budget exhausted.');return}
   window.WS_T0=Date.now();WS_AB=new AbortController();
   var lang=document.getElementById('trLang').value;
   var full='';
-  var optTask=OPT.create('workspace',(WS_TOOL&&WS_TOOL.id)||'',(WS_TOOL&&WS_TOOL.nm&&T[WS_TOOL.nm]?T[WS_TOOL.nm]:'workspace tool')+' — '+p.slice(0,80),p,rem);
+  var optTask=OPT.create('workspace',(WS_TOOL&&WS_TOOL.id)||'',(WS_TOOL&&WS_TOOL.nm&&T[WS_TOOL.nm]?T[WS_TOOL.nm]:'workspace tool')+' — '+p.slice(0,80),p,res.remaining,{ref:ref,reserved:est});
   try{
     var r=await fetch(API,{method:'POST',signal:WS_AB.signal,headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
       body:JSON.stringify({model:model,messages:[{role:'system',content:WS_TOOL.sys+' Respond in '+lang+'.'},{role:'user',content:p}],stream:true})});
@@ -1771,19 +1915,23 @@ window.flowStartRun=function(id){
 var FLOW_AB=null;
 function flowAbort(){if(FLOW_AB){try{FLOW_AB.abort()}catch(e){}FLOW_AB=null}}
 window.flowStop=function(){flowAbort()};
-window.flowRun=function(){
+window.flowRun=async function(){
   var T2=window.OPX_T||{};var f=window._FR;if(!f)return;
   var task=document.getElementById('flowTask').value.trim();
   if(!task){document.getElementById('flowTask').focus();return}
   var key=localStorage.getItem('op_key');
   if(!key){if(window.openSettings)openSettings();return}
-  var rem=OPT.remainingBudget();
-  if(rem!=null&&rem<=0){document.getElementById('flowOut').innerHTML='<div class="opx-step">'+esc(t('tool_budget')||'Monthly budget exhausted.')+'</div>';return}
+  /* P0-1 round 2: atomic reservation before the first model call — the
+     estimate covers every step of the workflow */
+  var est=f.steps.reduce(function(s,st){return s+OPT.estimate({model:st.m,inChars:task.length})},0);
+  var ref=OPT.newRef();
+  var res=await OPT.reserve(ref,est);
+  if(!res.ok){document.getElementById('flowOut').innerHTML='<div class="opx-step">'+esc(T2.tool_budget||'Monthly budget exhausted.')+'</div>';return}
   var go=document.getElementById('flowGo'),stop=document.getElementById('flowStopB');
   go.disabled=true;stop.style.display='';
   var out=document.getElementById('flowOut');out.innerHTML='';
   var total={c:0,s:0};FLOW_AB=new AbortController();
-  var optTask=OPT.create('studio','flowRun',t('st_flow')+' — '+f.name,task,rem);
+  var optTask=OPT.create('studio','flowRun',t('st_flow')+' — '+f.name,task,res.remaining,{ref:ref,reserved:est});
   var prev='',p0=Promise.resolve();
   f.steps.forEach(function(st,si){
     p0=p0.then(function(){
@@ -1881,7 +2029,19 @@ window.intelSort=function(k){if(INTEL_SORT.k===k)INTEL_SORT.d*=-1;else{INTEL_SOR
 /* ---- Cost Optimizer ---- */
 window.costSaveBudget=function(){
   var v=parseFloat(document.getElementById('costBudget').value);
-  if(!isNaN(v)&&v>=0)localStorage.setItem('op_budget',String(v));
+  if(!isNaN(v)&&v>=0){
+    localStorage.setItem('op_budget',String(v));
+    /* P0-1 round 2: the cloud ledger is authoritative — mirror the cap to
+       user_budgets when signed in so the budget is cross-device */
+    try{
+      if(window.OPAuth&&typeof OPAuth.getClient==='function'){
+        OPAuth.getClient().then(function(c){return c.auth.getSession().then(function(r){return [c,r&&r.data&&r.data.session]})}).then(function(r){
+          var c=r[0],s=r[1];if(!s||!s.user)return;
+          return c.from('user_budgets').upsert({user_id:s.user.id,monthly_budget_usd:v,updated_at:new Date().toISOString()});
+        }).catch(function(){/* offline: local cache already saved */});
+      }
+    }catch(e){}
+  }
   costRender();
 };
 function monthSpend(){
@@ -1903,6 +2063,20 @@ window.costRender=function(){
   }else{
     bar.style.width='0';line.textContent=t('cost_no_budget');
   }
+  /* P0-1 round 2: cloud ledger overlay — when signed in with a cloud budget,
+     the cloud numbers (cap/spent/reserved from budget_snapshot) replace the
+     local cache so every device sees the same allowance. No cloud budget →
+     the local cache stays, never faked as cloud. */
+  try{
+    if(window.OPT&&typeof OPT.cloudSnapshot==='function'){
+      OPT.cloudSnapshot().then(function(cs){
+        if(!cs||!(cs.cap>0))return;
+        var pct2=Math.min(100,cs.spent/cs.cap*100);
+        bar.style.width=pct2+'%';
+        line.innerHTML=esc(t('cost_spent'))+': <b>'+fmtC(cs.spent)+'</b> / '+fmtC(cs.cap)+' · '+(cs.spent>cs.cap?'<span style="color:#f87171">'+esc(t('cost_over'))+'</span>':esc(t('cost_left'))+': '+fmtC(cs.remaining));
+      }).catch(function(){});
+    }
+  }catch(e){}
   var bm=document.getElementById('costByModel');
   var arr=Object.keys(s.by).map(function(k){return{k:k,c:s.by[k].c,n:s.by[k].n}}).sort(function(a,b2){return b2.c-a.c});
   if(!arr.length){bm.innerHTML='<p class="opx-note">'+esc(t('cost_nodata'))+'</p>'}
@@ -2027,7 +2201,7 @@ function crDel(id){var T=window.LIC_I18N;if(!confirm(T.cr_confirm_del||'Delete?'
 function crDl(id){var w=crFind(id);if(!w)return;var a=document.createElement('a');a.href=w.src;a.download='onepass-'+w.id+'.png';document.body.appendChild(a);a.click();a.remove()}
 function crImgModel(){try{var c=JSON.parse(localStorage.getItem('op_models')||'null');if(c&&c.d){var img=c.d.filter(function(m){return m.architecture&&m.architecture.output_modalities&&m.architecture.output_modalities.indexOf('image')>=0&&m.id.indexOf('gemini')>-1});if(img.length)return img[0].id}}catch(e){}return 'google/gemini-2.5-flash-image-preview'}
 function crStop(){if(CR_AB)CR_AB.abort()}
-async function crGen(){var T=window.LIC_I18N,key=localStorage.getItem('op_key');var st=document.getElementById('crImgStatus'),out=document.getElementById('crImgOut'),go=document.getElementById('crImgGo'),sp=document.getElementById('crImgStop');if(!key){st.textContent=T.cr_needkey;st.className='cr-status err';return}var p=document.getElementById('crImgPrompt').value.trim();if(!p){st.textContent=T.cr_prompt_ph;st.className='cr-status err';return}var rem=OPT.remainingBudget();if(rem!=null&&rem<=0){st.textContent=T.tool_budget||'Monthly budget exhausted.';st.className='cr-status err';return}var f=document.getElementById('crImgFile').files[0];go.disabled=true;sp.style.display='';st.textContent=T.cr_running;st.className='cr-status';out.innerHTML='';CR_AB=new AbortController();var optTask=OPT.create('create','crGen','AI Image — '+p.slice(0,80),p,rem);var t0=Date.now();try{var content=p;if(f){var durl=await new Promise(function(res){var r=new FileReader();r.onload=function(){res(r.result)};r.readAsDataURL(f)});content=[{type:'text',text:p},{type:'image_url',image_url:{url:durl}}]}var r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},signal:CR_AB.signal,body:JSON.stringify({model:crImgModel(),messages:[{role:'user',content:content}]})});if(!r.ok){var e=await r.json().catch(function(){return{}});throw new Error((e.error&&e.error.message)||('HTTP '+r.status))}var j=await r.json();var m=(j.choices&&j.choices[0]&&j.choices[0].message)||{};var urls=(m.images||[]).map(function(x){return x.image_url&&x.image_url.url}).filter(Boolean);if(!urls.length&&typeof m.content==='string'&&m.content.indexOf('data:image')>-1){var mm=m.content.match(/data:image\/[a-z]+;base64,[A-Za-z0-9+\/=]+/);if(mm)urls=[mm[0]]}if(!urls.length){out.innerHTML='<div class="cr-status err">'+esc((typeof m.content==='string'?m.content:'No image returned').slice(0,300))+'</div>';OPT.fail(optTask,'no image returned')}urls.forEach(function(u){crAddWork(u,'gen',optTask.local_id)});if(urls.length){var us=j.usage,cost=(us&&us.cost!=null)?us.cost:0;window.opxLog(crImgModel(),us,t0,'[image]',p.length);OPT.finish(optTask,cost);st.textContent=T.cr_saved;st.className='cr-status ok';document.getElementById('crImgFile').value='';document.getElementById('crImgFileName').textContent=''}}catch(e){if(e.name==='AbortError'){OPT.cancel(optTask)}else{OPT.fail(optTask,e.message||'fail');st.textContent=T.cr_fail+(e.message||'fail');st.className='cr-status err'}}go.disabled=false;sp.style.display='none'}
+async function crGen(){var T=window.LIC_I18N,key=localStorage.getItem('op_key');var st=document.getElementById('crImgStatus'),out=document.getElementById('crImgOut'),go=document.getElementById('crImgGo'),sp=document.getElementById('crImgStop');if(!key){st.textContent=T.cr_needkey;st.className='cr-status err';return}var p=document.getElementById('crImgPrompt').value.trim();if(!p){st.textContent=T.cr_prompt_ph;st.className='cr-status err';return}var ref=OPT.newRef(),est=OPT.estimate({model:crImgModel(),inChars:p.length});var res=await OPT.reserve(ref,est);if(!res.ok){st.textContent=T.tool_budget||'Monthly budget exhausted.';st.className='cr-status err';return}var f=document.getElementById('crImgFile').files[0];go.disabled=true;sp.style.display='';st.textContent=T.cr_running;st.className='cr-status';out.innerHTML='';CR_AB=new AbortController();var optTask=OPT.create('create','crGen','AI Image — '+p.slice(0,80),p,res.remaining,{ref:ref,reserved:est});var t0=Date.now();try{var content=p;if(f){var durl=await new Promise(function(res){var r=new FileReader();r.onload=function(){res(r.result)};r.readAsDataURL(f)});content=[{type:'text',text:p},{type:'image_url',image_url:{url:durl}}]}var r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},signal:CR_AB.signal,body:JSON.stringify({model:crImgModel(),messages:[{role:'user',content:content}]})});if(!r.ok){var e=await r.json().catch(function(){return{}});throw new Error((e.error&&e.error.message)||('HTTP '+r.status))}var j=await r.json();var m=(j.choices&&j.choices[0]&&j.choices[0].message)||{};var urls=(m.images||[]).map(function(x){return x.image_url&&x.image_url.url}).filter(Boolean);if(!urls.length&&typeof m.content==='string'&&m.content.indexOf('data:image')>-1){var mm=m.content.match(/data:image\/[a-z]+;base64,[A-Za-z0-9+\/=]+/);if(mm)urls=[mm[0]]}if(!urls.length){out.innerHTML='<div class="cr-status err">'+esc((typeof m.content==='string'?m.content:'No image returned').slice(0,300))+'</div>';OPT.fail(optTask,'no image returned')}urls.forEach(function(u){crAddWork(u,'gen',optTask.local_id)});if(urls.length){var us=j.usage,cost=(us&&us.cost!=null)?us.cost:0;window.opxLog(crImgModel(),us,t0,'[image]',p.length);OPT.finish(optTask,cost);st.textContent=T.cr_saved;st.className='cr-status ok';document.getElementById('crImgFile').value='';document.getElementById('crImgFileName').textContent=''}}catch(e){if(e.name==='AbortError'){OPT.cancel(optTask)}else{OPT.fail(optTask,e.message||'fail');st.textContent=T.cr_fail+(e.message||'fail');st.className='cr-status err'}}go.disabled=false;sp.style.display='none'}
 (function(){var cv=document.getElementById('crCanvas');if(!cv)return;var ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);ctx.lineCap='round';ctx.lineJoin='round';var dr=false;function pos(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]}cv.addEventListener('pointerdown',function(e){dr=true;try{cv.setPointerCapture(e.pointerId)}catch(x){}var p=pos(e);ctx.beginPath();ctx.moveTo(p[0],p[1])});cv.addEventListener('pointermove',function(e){if(!dr)return;var p=pos(e);ctx.lineTo(p[0],p[1]);ctx.strokeStyle=document.getElementById('crPenColor').value;ctx.lineWidth=4;ctx.stroke()});['pointerup','pointercancel','pointerleave'].forEach(function(ev){cv.addEventListener(ev,function(){dr=false})})})();
 function crClear(){var cv=document.getElementById('crCanvas');var ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height)}
 function crSaveCanvas(){crAddWork(document.getElementById('crCanvas').toDataURL('image/png'),'draw')}

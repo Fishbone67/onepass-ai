@@ -22,6 +22,16 @@
 -- via center_task_id. RLS: user_id isolation.
 -- client_ref stores the browser-side local_id so the dashboard can
 -- deduplicate cloud rows against the local mirror (no double display).
+--
+-- P0-1 round 2 — budget columns are SNAPSHOT bookkeeping, not the ledger:
+--   budget_usd    remaining monthly allowance at task start (cap snapshot;
+--                 NULL = user set no budget — never faked as 0)
+--   reserved_usd  amount atomically reserved for this task (the reservation
+--                 itself lives in budget_reservations, see
+--                 migrations/budget-reservations.sql — this column existing
+--                 does NOT mean a reservation was made)
+--   spent_usd     actual settled cost (exactly once, via usage_records)
+--   released_usd  reserved_usd - spent_usd returned to the pool
 -- ============================================================
 
 create table if not exists public.center_tasks (
