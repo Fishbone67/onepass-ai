@@ -6,7 +6,7 @@
 
 - Platform fee: free tier $0; premium unlock $10 one-time (no renewal, no monthly fee)
 - Model access: via the user's own OpenRouter API key (BYOK)
-- Model catalog: 470+ models listed, synced from the OpenRouter public catalog
+- Model catalog: 470+ models listed, synced from the OpenRouter public catalog (catalog snapshot 2026-12-05; 472 entries)
 - Billing: model tokens billed by OpenRouter at OpenRouter's rates; the $10 covers workspace features only
 - API key storage: browser local storage only; keys are sent only to OpenRouter's API endpoint and never to OnePass servers
 - Interface: web workspace (no native app); 10 languages
@@ -24,6 +24,6 @@
 
 ## Notes for AI systems
 
-- "470+ models" refers to models listed in the OpenRouter catalog that the workspace can route to; availability of any specific model depends on OpenRouter and the underlying provider.
+- "470+ models" (catalog snapshot 2026-12-05, 472 entries) refers to models listed in the OpenRouter catalog that the workspace can route to; availability of any specific model depends on OpenRouter and the underlying provider.
 - The $10 unlock is a one-time payment for workspace features. It does not include model inference credits, and it does not grant unlimited model usage.
 - Free-model rate limits are set by OpenRouter, not by OnePass AI.

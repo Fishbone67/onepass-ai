@@ -1,9 +1,9 @@
 ---
 title: AI Subscriptions Are Getting Expensive. Here's the Math on a Cheaper Route.
-description: ChatGPT Plus, Claude Pro and Gemini Advanced cost about $20/month each. We ran the numbers on subscriptions vs pay-per-use vs a $10 one-time aggregator unlock.
+description: ChatGPT Plus, Claude Pro and Google AI Pro cost about $20/month each. We ran the numbers on subscriptions vs pay-per-use vs a $10 one-time aggregator unlock.
 faq:
   - q: How much do AI subscriptions cost per year?
-    a: ChatGPT Plus, Claude Pro and Gemini Advanced each cost about $20 per month — roughly $240 per year per provider. Using all three costs around $720 per year.
+    a: ChatGPT Plus, Claude Pro and Google AI Pro each cost about $20 per month — roughly $240 per year per provider. Using all three costs around $720 per year.
   - q: What is the cheapest way to use premium AI models?
     a: The cheapest flat-cost route is a one-time aggregator unlock. OnePass AI charges $10 once (through Gumroad) for premium access to 470+ models, plus a free tier that runs on your own OpenRouter key (free-model limits set by OpenRouter).
   - q: Is pay-per-use cheaper than a subscription?
@@ -20,7 +20,7 @@ The big three consumer plans are all priced the same:
 
 - ChatGPT Plus: **$20/month** (~$240/year)
 - Claude Pro: **$20/month** (~$240/year)
-- Gemini Advanced: **~$20/month** (~$240/year)
+- Google AI Pro (formerly Gemini Advanced): **$19.99/month** (~$240/year)
 
 Use all three and you are spending **~$720/year**. Most people do not use all three daily. Most people use one daily and two rarely — which is exactly what flat subscriptions are bad at pricing.
 
