@@ -16,7 +16,7 @@ Subscriptions have quietly become the default way to pay for AI — but they are
 
 ## The subscription problem in one number
 
-ChatGPT Plus, Claude Pro and Gemini Advanced each cost about **$20/month**. That is **$240/year per provider**. The pricing works well for people who use one assistant intensively every day. It works badly for everyone else: the occasional writer, the student with exam-week spikes, the developer who needs Claude on Tuesdays and GPT on Fridays.
+ChatGPT Plus, Claude Pro and Google AI Pro (formerly Gemini Advanced) each cost about **$20/month**. That is **$240/year per provider**. The pricing works well for people who use one assistant intensively every day. It works badly for everyone else: the occasional writer, the student with exam-week spikes, the developer who needs Claude on Tuesdays and GPT on Fridays.
 
 The core mismatch is simple — a subscription charges you for *time*, but AI value comes from *usage*. If your usage is uneven, you are paying for idle weeks.
 

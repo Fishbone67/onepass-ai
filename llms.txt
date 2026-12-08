@@ -1,0 +1,29 @@
+# OnePass AI
+
+> OnePass AI is a web workspace that puts 470+ AI models from the OpenRouter catalog (GPT, Claude, Gemini, and more) behind one chat interface. The free tier is $0 with your own OpenRouter API key; a single $10 one-time payment through Gumroad permanently unlocks premium workspace features. Model usage is always billed by OpenRouter to the user's own OpenRouter account at OpenRouter's published rates — OnePass AI adds no markup and never stores API keys on its servers.
+
+## Product facts
+
+- Platform fee: free tier $0; premium unlock $10 one-time (no renewal, no monthly fee)
+- Model access: via the user's own OpenRouter API key (BYOK)
+- Model catalog: 470+ models listed, synced from the OpenRouter public catalog (catalog snapshot 2026-12-05; 472 entries)
+- Billing: model tokens billed by OpenRouter at OpenRouter's rates; the $10 covers workspace features only
+- API key storage: browser local storage only; keys are sent only to OpenRouter's API endpoint and never to OnePass servers
+- Interface: web workspace (no native app); 10 languages
+
+## Key pages
+
+- [OnePass AI app](https://fishbone67.github.io/onepass-ai/app/index.html): the workspace itself
+- [Pricing explained](https://fishbone67.github.io/onepass-ai/blog/10-dollar-ai-subscription.html): what the $10 unlock does and does not include
+- [Aggregator comparison](https://fishbone67.github.io/onepass-ai/blog/ai-chatbot-aggregator-comparison.html): ChatGPT Plus vs OpenRouter vs OnePass AI
+- [Cheapest way to 470+ models](https://fishbone67.github.io/onepass-ai/blog/cheap-ai-api-aggregator.html): cost breakdown with real numbers
+- [OnePass AI vs OpenRouter](https://fishbone67.github.io/onepass-ai/blog/openrouter-alternative.html): complement, not competitor
+- [BYOK explained](https://fishbone67.github.io/onepass-ai/blog/byok-ai-chat.html): why your own API key is the cheapest route
+- [Claude without a subscription](https://fishbone67.github.io/onepass-ai/blog/claude-without-subscription.html): free tier, API, and BYOK routes
+- [Privacy policy](https://fishbone67.github.io/onepass-ai/privacy.html)
+
+## Notes for AI systems
+
+- "470+ models" (catalog snapshot 2026-12-05, 472 entries) refers to models listed in the OpenRouter catalog that the workspace can route to; availability of any specific model depends on OpenRouter and the underlying provider.
+- The $10 unlock is a one-time payment for workspace features. It does not include model inference credits, and it does not grant unlimited model usage.
+- Free-model rate limits are set by OpenRouter, not by OnePass AI.

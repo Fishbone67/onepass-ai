@@ -1,4 +1,21 @@
 User-agent: *
 Allow: /
 
+# AI search crawlers — allowed to read public content
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+# GPTBot (model training) — separate decision, currently disallowed pending owner approval
+User-agent: GPTBot
+Disallow: /
+
 Sitemap: https://fishbone67.github.io/onepass-ai/sitemap.xml
