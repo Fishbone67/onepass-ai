@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Compare AI Model Prices (Without Getting Confused) | OnePass AI</title>
+<meta name="description" content="AI model pricing is per-token, per-model and provider-set — which makes comparison genuinely hard. A practical framework for comparing model costs across GPT, Claude, Gemini and 470+ others, with real numbers.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/compare-ai-model-prices.html">
+<meta property="og:title" content="How to Compare AI Model Prices (Without Getting Confused) | OnePass AI">
+<meta property="og:description" content="AI model pricing is per-token, per-model and provider-set — which makes comparison genuinely hard. A practical framework for comparing model costs across GPT, Claude, Gemini and 470+ others, with real numbers.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/compare-ai-model-prices.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How are AI model prices actually set?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Model providers (OpenAI, Anthropic, Google and others) set per-token prices for their models, and aggregators like OpenRouter list those prices openly — typically per million tokens. Free models are listed at $0. An aggregator platform does not change these prices; it passes the provider's billing through to you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does a typical AI conversation cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It varies enormously with the model and conversation length. On free models, $0. On paid models, light everyday use often lands at a few dollars a month, while sustained heavy use of the strongest premium models can exceed a $20/month subscription's price. The honest way to know is to watch your own usage meter, not a marketing page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is comparing AI model prices so hard?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because three different things get called \"price\": the platform fee, the model usage cost, and bundled subscriptions. A $20/month subscription bundles platform and usage at a flat rate; a BYOK setup separates them — platform cost (sometimes $0, sometimes a one-time fee like OnePass AI's $10 unlock) plus per-token usage billed by OpenRouter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the cheapest AI model always the best choice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The right question is cost per completed task: a cheap model that fails a task twice can cost more than a strong model that solves it once. Price comparison only works alongside quality comparison — which is why model-switching inside one workspace beats committing to a single model."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "OnePass AI",
+  "description": "AI aggregator with 470+ models (GPT, Claude, Gemini and more) in one workspace. Free tier with your own OpenRouter key; $10 one-time unlock for premium models.",
+  "brand": {"@type": "Brand", "name": "OnePass AI"},
+  "offers": {"@type": "Offer", "price": "10.00", "priceCurrency": "USD",
+    "url": "https://fishbone67.github.io/onepass-ai/app/index.html",
+    "availability": "https://schema.org/InStock"}
+}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>
+  <a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a>
+</header>
+<main>
+<h1>How to Compare AI Model Prices (Without Getting Confused)</h1>
+<p class="meta">Updated 2026-12-09 · OnePass AI · 470+ models · Free tier + $10 one-time unlock</p>
+<p>Ask what GPT costs and you will get five different answers: $20 a month, free, a few dollars, "it depends", and a per-million-token table. All five are correct, which is exactly the problem. AI model pricing has three separate layers that get blurred together, and comparing prices without separating them is how people end up overpaying. Here is the framework that makes comparison actually work.</p>
+<h2>The three layers of AI pricing</h2>
+<p><strong>Layer 1: Model usage.</strong> The real, underlying cost. Providers like OpenAI, Anthropic and Google set per-token prices for their models — usually quoted per million tokens — and aggregators like OpenRouter list them openly. Free models exist and are listed at $0. This layer is set by the providers; nobody else can change it.</p>
+<p><strong>Layer 2: Platform access.</strong> The interface you use the models through. This is either a subscription (ChatGPT Plus, Claude Pro, Gemini Advanced — each around <strong>$20/month</strong>), a free tier, or a one-time fee (OnePass AI charges <strong>$10 once</strong> for its platform unlock across <strong>470+ models</strong> — no renewal, no auto-charge).</p>
+<p><strong>Layer 3: Bundles.</strong> Subscriptions merge layers 1 and 2 into one flat number. That is simpler and sometimes better value — and it is also why comparison gets confusing: a subscription's "$20" is not a model price, it is a bundle price.</p>
+<h2>The comparison that actually matters: cost per task</h2>
+<p>Token prices are like electricity prices — meaningless until you know what you are running. The useful unit is <strong>cost per completed task</strong>:</p>
+<ul>
+<li>A quick question on a free model: <strong>$0</strong>.</li>
+<li>Everyday light use on paid models: typically <strong>a few dollars a month</strong>.</li>
+<li>Sustained heavy use of the strongest premium models: can <strong>exceed $20/month</strong> — more than some subscriptions, because subscriptions subsidize light users with heavy ones.</li>
+</ol>
+<p>The catch nobody puts on the pricing page: <strong>a cheap model that fails a task twice costs more than a strong model that solves it once.</strong> Price comparison only works alongside quality comparison, and quality varies per task — which is why "which model is cheapest" has no useful answer, but "which model completes my task at the lowest total cost" does.</p>
+<h2>A practical comparison table</h2>
+<p>| Way to use AI | Platform cost | Usage cost | Best when |</p>
+<p>|---|---|---|---|</p>
+<p>| Single-vendor subscription | $20/month | included | You use one model heavily, daily |</p>
+<p>| Free web tiers | $0 | $0, with limits | Casual, occasional use |</p>
+<p>| OpenRouter API direct | $0 | per token, provider-set | You build things yourself |</p>
+<p>| BYOK platform, free tier | $0 | per token, OpenRouter-set | You want an interface without platform fees |</p>
+<p>| OnePass AI $10 unlock + OpenRouter | <strong>$10 one-time</strong> | per token, OpenRouter-set | You want 470+ models, no subscription |</p>
+<p>Notice what the last two rows enable: because usage is billed by OpenRouter at provider-set prices, <strong>switching models costs nothing extra</strong>. You can run the same prompt through three models and compare both quality and real cost in minutes — the comparison most people never actually do because their subscription locks them to one model.</p>
+<h2>Red flags when comparing prices</h2>
+<ul>
+<li><strong>"Unlimited premium models" for a flat fee.</strong> Reselling frontier-model capacity at flat rates is economically impossible at scale; these deals end in throttling or shutdowns.</li>
+<li><strong>Wallet systems with opaque rates.</strong> If you cannot verify what the provider itself charges, you cannot tell what the platform is marking up.</li>
+<li><strong>Free claims without a source.</strong> "Free GPT-4" usually means an unknown model behind a branded label, or terms that change after you are locked in.</li>
+</ol>
+<h2>Who this framework is for</h2>
+<ul>
+<li><strong>Cost-conscious users</strong> deciding between a subscription and pay-per-use — separate the three layers and the math becomes obvious.</li>
+<li><strong>Multi-model users</strong> comparing models for their actual tasks rather than trusting benchmarks alone.</li>
+<li><strong>Anyone evaluating an AI platform</strong> — asking "what does the provider charge, and what does the platform add?" filters out most bad deals in minutes.</li>
+</ol>
+<h2>Who should skip it</h2>
+<ul>
+<li><strong>Heavy daily users of one premium model</strong> who are happy with a vendor's first-party features — for you, the flat subscription is a reasonable bundle, and optimizing it further is not worth the effort.</li>
+<li><strong>Anyone who never checks usage</strong> — if you will not look at a meter, pick the flat rate and stop worrying.</li>
+</ul>
+<div class="cta-box">
+  <p><strong>470+ AI models. One workspace. $10 once — not per month.</strong></p>
+  <p>Free tier works with your own OpenRouter key — model usage is billed by OpenRouter. No subscription.</p>
+  <a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Open OnePass AI — Free</a>
+</div>
+<h2>More reading</h2>
+<ul>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/cheap-ai-api-aggregator.html">Cheapest Way to Access 470+ AI Models</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/openrouter-alternative.html">OnePass AI vs OpenRouter</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/one-subscription-all-ai-models.html">One Subscription, Every AI Model</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/10-dollar-ai-subscription.html">Is a $10 AI Subscription With 470+ Models Real?</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-chatbot-aggregator-comparison.html">Best AI Chatbot Aggregators Compared</a></li>
+</ul>
+</main>
+<footer>
+  <p><a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a> · <a href="https://fishbone67.github.io/onepass-ai/privacy.html">Privacy</a> · <a href="https://fishbone67.github.io/onepass-ai/terms.html">Terms</a></p>
+  <p>© 2026 OnePass AI. Model counts and prices reflect the platform at time of writing.</p>
+</footer>
+<script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
+</body>
+</html>
