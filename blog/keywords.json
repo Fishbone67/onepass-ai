@@ -63,7 +63,8 @@
       "kw": "pay per use AI models",
       "intent": "commercial",
       "title": "Pay-Per-Use AI vs Monthly Subscriptions: Which Saves Money?",
-      "status": "pending"
+      "status": "published",
+      "slug": "pay-per-use-ai-models"
     },
     {
       "kw": "OpenRouter free alternative",
@@ -75,7 +76,8 @@
       "kw": "AI aggregator with free tier",
       "intent": "commercial",
       "title": "AI Aggregators With a Real Free Tier (No Credit Card)",
-      "status": "pending"
+      "status": "published",
+      "slug": "ai-aggregator-with-free-tier"
     },
     {
       "kw": "bring your own API key AI chat",
@@ -179,7 +181,8 @@
       "kw": "use multiple AI models free",
       "intent": "transactional",
       "title": "How to Use Multiple AI Models for Free (Legitimately)",
-      "status": "pending"
+      "status": "published",
+      "slug": "use-multiple-ai-models-free"
     },
     {
       "kw": "AI API key management platform",
