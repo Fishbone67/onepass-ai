@@ -57,7 +57,8 @@
       "kw": "AI models without subscription",
       "intent": "commercial",
       "title": "How to Use Premium AI Models Without a Monthly Subscription",
-      "status": "pending"
+      "status": "published",
+      "slug": "ai-models-without-subscription"
     },
     {
       "kw": "pay per use AI models",
@@ -70,7 +71,8 @@
       "kw": "OpenRouter free alternative",
       "intent": "commercial",
       "title": "Free Alternatives to OpenRouter for Accessing 470+ Models",
-      "status": "pending"
+      "status": "published",
+      "slug": "openrouter-free-alternative"
     },
     {
       "kw": "AI aggregator with free tier",
@@ -102,7 +104,8 @@
       "kw": "GPT-4o vs Claude comparison",
       "intent": "informational",
       "title": "GPT-4o vs Claude vs Gemini: Which Model Should You Use for What?",
-      "status": "pending"
+      "status": "published",
+      "slug": "gpt-4o-vs-claude-comparison"
     },
     {
       "kw": "cheapest way to use GPT-4",
@@ -200,7 +203,8 @@
       "kw": "compare AI model prices",
       "intent": "informational",
       "title": "AI Model Prices Compared: Subscriptions vs Aggregators vs BYOK",
-      "status": "pending"
+      "status": "published",
+      "slug": "compare-ai-model-prices"
     },
     {
       "kw": "best AI aggregator 2026",
@@ -212,19 +216,22 @@
       "kw": "Claude without subscription",
       "intent": "commercial",
       "title": "How to Use Claude Without a Monthly Subscription",
-      "status": "pending"
+      "status": "published",
+      "slug": "claude-without-subscription"
     },
     {
       "kw": "Gemini without subscription",
       "intent": "commercial",
       "title": "How to Use Gemini Without a Monthly Subscription",
-      "status": "pending"
+      "status": "published",
+      "slug": "gemini-without-subscription"
     },
     {
       "kw": "AI tools one time payment",
       "intent": "commercial",
       "title": "AI Tools With One-Time Payment (No Recurring Fees)",
-      "status": "pending"
+      "status": "published",
+      "slug": "ai-tools-one-time-payment"
     },
     {
       "kw": "affordable AI chatbot for small business",
