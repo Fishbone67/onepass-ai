@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-10",
   "site": "https://fishbone67.github.io/onepass-ai/",
   "brand": "OnePass AI",
   "notes": "Long-tail keyword pool for SEO/GEO articles. Each entry: keyword, intent, target article title, status. Daily cadence: generate 1-3 quality articles per day (quality over quantity, never spam).",
@@ -269,7 +269,8 @@
       "kw": "OnePass AI vs ChatGPT",
       "intent": "commercial",
       "title": "OnePass AI vs ChatGPT Plus: Cost and Model Count Compared",
-      "status": "pending"
+      "status": "published",
+      "slug": "onepass-ai-vs-chatgpt-plus"
     },
     {
       "kw": "OnePass AI alternative",
