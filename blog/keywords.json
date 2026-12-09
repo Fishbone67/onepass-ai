@@ -290,6 +290,20 @@
       "title": "AI Tools With One-Time Payment: Pay Once Instead of Subscribing",
       "status": "published",
       "slug": "ai-tools-one-time-payment"
+    },
+    {
+      "kw": "Gemini without subscription",
+      "intent": "commercial",
+      "title": "How to Use Gemini Without a Subscription in 2026",
+      "status": "published",
+      "slug": "gemini-without-subscription"
+    },
+    {
+      "kw": "compare AI model prices",
+      "intent": "informational",
+      "title": "How to Compare AI Model Prices (Without Getting Confused)",
+      "status": "published",
+      "slug": "compare-ai-model-prices"
     }
   ]
 }
