@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OnePass 首页改版设计稿 v1 · AI 大模型改名 + 结构重排（设计稿，未上线）</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.75;padding:24px}
+.wrap{max-width:960px;margin:0 auto}
+h1{font-size:26px;margin-bottom:6px}
+h2{font-size:20px;margin:36px 0 12px;border-left:4px solid #1a1a1a;padding-left:10px}
+h3{font-size:16px;margin:18px 0 8px}
+p{margin:8px 0}
+.meta{color:#6b6b6b;font-size:13px;margin-bottom:24px}
+.tag{display:inline-block;background:#1a1a1a;color:#fff;font-size:12px;padding:2px 10px;border-radius:10px;margin-right:6px}
+.tag.warn{background:#b45309}
+.spec{background:#fff;border:1px solid #e5e2dc;border-radius:10px;padding:16px 20px;margin:12px 0}
+.spec table{width:100%;border-collapse:collapse;font-size:14px}
+.spec th,.spec td{border:1px solid #e5e2dc;padding:7px 10px;text-align:left;vertical-align:top}
+.spec th{background:#f3f1ec}
+.wire{border:2px dashed #9a958c;border-radius:12px;padding:14px 16px;margin:14px 0;background:#fff}
+.wire .blk{border:1.5px solid #c9c4ba;border-radius:8px;padding:12px 14px;margin:10px 0;background:#fbfaf8}
+.wire .blk.hero{background:#fff;border-color:#1a1a1a}
+.wire .order{display:inline-block;background:#1a1a1a;color:#fff;border-radius:50%;width:22px;height:22px;line-height:22px;text-align:center;font-size:13px;margin-right:8px}
+.wire small{color:#6b6b6b}
+.note{background:#fff8e6;border:1px solid #e8d48b;border-radius:8px;padding:10px 14px;margin:10px 0;font-size:14px}
+ul{margin:8px 0 8px 22px}
+li{margin:4px 0}
+code{background:#f0eee9;padding:1px 6px;border-radius:4px;font-size:13px}
+.grid11{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.grid11 .c{border:1px solid #d8d3c9;border-radius:8px;padding:8px 10px;font-size:13px;background:#fbfaf8}
+.grid11 .c b{display:block;font-size:13.5px}
+.grid11 .c span{color:#8a8a8a;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>OnePass 首页改版设计稿 v1</h1>
+<p class="meta"><span class="tag warn">设计稿 · 未上线</span>依据：用户 2026-12-09 21:52/21:53 拍板（改名「AI 大模型」+ 首页六段结构）· 分支 feature/homepage-ai-models-redesign · 待用户确认后才进入开发</p>
+
+<h2>一、改名方案：「AI 对话体验」→「AI 大模型」</h2>
+<div class="spec">
+<table>
+<tr><th>项</th><th>方案</th></tr>
+<tr><td>入口名称</td><td><strong>AI 大模型</strong>（导航、中心入口、页内标题统一用此名）</td></tr>
+<tr><td>副文案（点题能力）</td><td>聊天 · 看图 · 看视频 · 听语音 · 写代码 —— 一个工作台用全 470+ 大模型</td></tr>
+<tr><td>定位</td><td>维持第二阶段降级定位：是「辅助入口」，不是主推中心；11 个功能中心仍是主体</td></tr>
+<tr><td>入口位置</td><td>① 首页保留可见入口（聊天小入口区，见结构第 5 段）；② 免费AI工具中心内保留入口</td></tr>
+<tr><td>价格口径</td><td>不变：免费档 $0（自带 OpenRouter Key）+ $10 一次性解锁，无订阅</td></tr>
+<tr><td>禁改项</td><td>不出现「无限免费」「包月」等表述；能力描述与真实功能对齐（未上线能力如实标注）</td></tr>
+</table>
+</div>
+
+<h2>二、首页六段结构（自上而下，用户已确认顺序）</h2>
+<div class="wire">
+<div class="blk hero"><span class="order">1</span><strong>品牌 + 主导航</strong><br><small>OnePass AI 品牌 logo/名称；主导航：中心（下拉11中心）/ 定价 / 博客 / 语言切换。右侧 CTA「免费开始」。</small></div>
+<div class="blk"><span class="order">2</span><strong>平台定位</strong><br><small>一句话定位 + 模型星系（保留真实厂商官方图标，副文案点名列厂商：GPT·OpenAI / Claude·Anthropic / Gemini·Google 等）；CTA：免费开始 / $10 解锁说明。</small></div>
+<div class="blk"><span class="order">3</span><strong>11 个功能中心主入口</strong><br><small>每中心一张卡片：图标 + 名称 + 一句话说明 + 真实状态标注（可用/部分/规划中）。点击进入对应中心或深链接。</small>
+<div class="grid11">
+<div class="c"><b>1 AI智能体与专业工作流</b><span>可用 v1</span></div>
+<div class="c"><b>2 AI视频与短剧创作</b><span>部分（文本工具可用）</span></div>
+<div class="c"><b>3 AI图片创作</b><span>部分（生成可用）</span></div>
+<div class="c"><b>4 AI游戏制作</b><span>规划中</span></div>
+<div class="c"><b>5 AI产品开发</b><span>规划中</span></div>
+<div class="c"><b>6 AI跨境电商</b><span>部分（4工具可用）</span></div>
+<div class="c"><b>7 AI自动化</b><span>规划中（含社媒子中心）</span></div>
+<div class="c"><b>8 AI编程工具</b><span>规划中</span></div>
+<div class="c"><b>9 AI研究中心</b><span>规划中（有雏形视图）</span></div>
+<div class="c"><b>10 免费AI工具中心</b><span>规划中</span></div>
+<div class="c"><b>11 AI社媒运营中心</b><span>规划中（待平台授权）</span></div>
+</div>
+<small>状态口径沿用 centers-inventory-sprint.md（486787d），不许把规划标成可用。</small></div>
+<div class="blk"><span class="order">4</span><strong>统一工作台</strong><br><small>公共管理层入口（不算第 12 个中心）：说明「一个工作台管所有中心」，含密钥自持（BYOK）与预算保护说明。</small></div>
+<div class="blk"><span class="order">5</span><strong>聊天小入口（AI 大模型）</strong><br><small>改名后的入口区：标题「AI 大模型」+ 副文案（聊天·看图·看视频·听语音·写代码）+「快速开聊」按钮；视觉尺寸小于中心区，体现辅助定位。</small></div>
+<div class="blk"><span class="order">6</span><strong>页脚</strong><br><small>隐私 / 条款 / 博客 / 联系；语言切换副本；版权与免责（模型用量由 OpenRouter 计费）。</small></div>
+</div>
+
+<h2>三、实现要点（给开发）</h2>
+<ul>
+<li>单页结构重排：现有 <code>app/index.html</code> 落地页区块按上述顺序重排；11 中心卡片区为新增区块，数据建议抽成 <code>CENTERS</code> 常量（名称/状态/深链接），10 个语言页同步。</li>
+<li>「AI 大模型」改名涉及 i18n 字典键（原「AI 对话体验」相关 key），10 语言同步改，不留英文死角；国际品牌（GPT/Claude/Gemini）保留英文。</li>
+<li>模型星系图标继续用真实厂商官方图标（用户界面偏好，12-04 起）；不得用占位图冒充。</li>
+<li>未上线中心一律标「规划中」，点击进入说明页或等待列表，不做空壳入口（OnePass 长期约束）。</li>
+<li>浅色护眼、高对比（用户持久偏好）；移动端单列堆叠，中心卡片 2 列。</li>
+<li>上线方式：分支开发 → GPT 验收 → 用户批准 → 热替换上线（网站永不下线规则）。</li>
+</ul>
+
+<h2>四、本设计稿待用户拍板的点</h2>
+<div class="note">
+1) 「AI 大模型」副文案措辞（上面给了一版，可改）；<br>
+2) 11 中心卡片是否按上表状态如实标注（建议是）；<br>
+3) 聊天小入口的尺寸/位置是否按第 5 段（小于中心区，保持辅助定位）。
+</div>
+<p class="meta" style="margin-top:28px">OnePass 夜班分身 onepass_night_shift2 · 2026-12-10 05:20 CST · 本页仅为设计稿，线上未做任何改动</p>
+</div>
+</body>
+</html>
