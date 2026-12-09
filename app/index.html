@@ -1715,11 +1715,23 @@ async function wsRun(){
   var res=await OPT.reserve(ref,est);
   if(!res.ok){go.disabled=false;stop.style.display='none';wsSetStatus('err',T.tool_budget||'Monthly budget exhausted.');return}
   window.WS_T0=Date.now();WS_AB=new AbortController();
+  /* P0-1 round 2: 180s no-response timeout, same policy as agents.html.
+     Merged with the user-cancel signal; a timeout releases the reservation
+     via OPT.fail (no charge) and is distinguished from user cancel. */
+  var wsTimedOut=false,wsSig=null;
+  if(typeof AbortSignal!=='undefined'&&AbortSignal.timeout&&typeof AbortSignal.any==='function'){
+    wsSig=AbortSignal.any([WS_AB.signal,AbortSignal.timeout(180000)]);
+  }else if(typeof AbortController!=='undefined'){
+    var wsCtl=new AbortController();wsSig=wsCtl.signal;
+    if(WS_AB.signal.aborted)wsCtl.abort();
+    else if(WS_AB.signal.addEventListener)WS_AB.signal.addEventListener('abort',function(){wsCtl.abort()},{once:true});
+    setTimeout(function(){wsTimedOut=true;wsCtl.abort()},180000);
+  }else wsSig=WS_AB.signal;
   var lang=document.getElementById('trLang').value;
   var full='';
   var optTask=OPT.create('workspace',(WS_TOOL&&WS_TOOL.id)||'',(WS_TOOL&&WS_TOOL.nm&&T[WS_TOOL.nm]?T[WS_TOOL.nm]:'workspace tool')+' — '+p.slice(0,80),p,res.remaining,{ref:ref,reserved:est});
   try{
-    var r=await fetch(API,{method:'POST',signal:WS_AB.signal,headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
+    var r=await fetch(API,{method:'POST',signal:wsSig,headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
       body:JSON.stringify({model:model,messages:[{role:'system',content:WS_TOOL.sys+' Respond in '+lang+'.'},{role:'user',content:p}],stream:true})});
     if(!r.ok){var e=await r.json().catch(function(){return{}});throw new Error((e.error&&e.error.message)||'HTTP '+r.status)}
     var rd=r.body.getReader(),dec=new TextDecoder(),buf='';
@@ -1738,7 +1750,8 @@ async function wsRun(){
     OPT.finish(optTask,runCost||0);
     wsSetStatus('ok',T.tool_done);
   }catch(e){
-    if(e&&e.name==='AbortError'){OPT.cancel(optTask);wsSetStatus('ok',T.tool_stop)}
+    if(e&&e.name==='AbortError'&&wsTimedOut){OPT.fail(optTask,'request timeout: no response in 180s');wsSetStatus('err',T.tool_fail+'timeout (180s)')}
+    else if(e&&e.name==='AbortError'){OPT.cancel(optTask);wsSetStatus('ok',T.tool_stop)}
     else{OPT.fail(optTask,e.message||'fail');out.textContent='';out.classList.remove('show');wsSetStatus('err',T.tool_fail+(e.message||'fail'))}
   }finally{
     go.disabled=false;stop.style.display='none';WS_AB=null;
