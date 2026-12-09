@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-07",
   "site": "https://fishbone67.github.io/onepass-ai/",
   "brand": "OnePass AI",
   "notes": "Long-tail keyword pool for SEO/GEO articles. Each entry: keyword, intent, target article title, status. Daily cadence: generate 1-3 quality articles per day (quality over quantity, never spam).",
@@ -63,8 +63,7 @@
       "kw": "pay per use AI models",
       "intent": "commercial",
       "title": "Pay-Per-Use AI vs Monthly Subscriptions: Which Saves Money?",
-      "status": "published",
-      "slug": "pay-per-use-ai-models"
+      "status": "pending"
     },
     {
       "kw": "OpenRouter free alternative",
@@ -76,8 +75,7 @@
       "kw": "AI aggregator with free tier",
       "intent": "commercial",
       "title": "AI Aggregators With a Real Free Tier (No Credit Card)",
-      "status": "published",
-      "slug": "ai-aggregator-with-free-tier"
+      "status": "pending"
     },
     {
       "kw": "bring your own API key AI chat",
