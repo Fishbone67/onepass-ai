@@ -31,6 +31,8 @@
 - [Cheap AI writing assistant](https://fishbone67.github.io/onepass-ai/blog/cheap-ai-writing-assistant.html): metered tokens vs writing-tool subscriptions, with real cost math
 - [AI platforms with no monthly fee](https://fishbone67.github.io/onepass-ai/blog/no-monthly-fee-ai-platform.html): what "no monthly fee" honestly means, layer by layer
 - [Switch between AI models](https://fishbone67.github.io/onepass-ai/blog/switch-between-ai-models-easily.html): one-click model switching mid-conversation with one OpenRouter key
+- [AI chat with image and file uploads](https://fishbone67.github.io/onepass-ai/blog/ai-chat-image-file-uploads.html): multimodal on a budget, with vision-support pre-checks and per-reply costs
+- [AI usage tracking](https://fishbone67.github.io/onepass-ai/blog/ai-usage-cost-tracking.html): per-reply token and cost readouts plus a usage dashboard
 - [Cheaper alternative to ChatGPT Plus](https://fishbone67.github.io/onepass-ai/blog/chatgpt-plus-alternative-cheaper.html): $20/month vs BYOK metered tokens plus a $10 one-time unlock, trade-offs included
 - [AI API key management](https://fishbone67.github.io/onepass-ai/blog/ai-api-key-management-platform.html): how a BYOK workspace stores, limits and rotates your OpenRouter key
 - [Best AI value for money](https://fishbone67.github.io/onepass-ai/blog/best-ai-value-for-money.html): cost per real task vs list price, with a worked example

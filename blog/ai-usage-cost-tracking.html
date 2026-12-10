@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Usage Tracking: See What Every Reply Costs Before the Bill Surprises You | OnePass AI</title>
+<meta name="description" content="Why AI bills surprise people — long contexts, leftover premium models, silent loops — and how per-reply token and cost tracking plus a usage dashboard in a BYOK workspace keeps spend visible.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/ai-usage-cost-tracking.html">
+<meta property="og:title" content="AI Usage Tracking: See What Every Reply Costs Before the Bill Surprises You | OnePass AI">
+<meta property="og:description" content="Why AI bills surprise people — long contexts, leftover premium models, silent loops — and how per-reply token and cost tracking plus a usage dashboard in a BYOK workspace keeps spend visible.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/ai-usage-cost-tracking.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I track how much I'm spending on AI?", "acceptedAnswer": {"@type": "Answer", "text": "In a BYOK workspace like OnePass AI, every reply shows its token count and estimated cost, and a usage dashboard rolls up your activity. Your OpenRouter dashboard remains the authoritative bill; the workspace readouts tell you which request caused which charge."}}, {"@type": "Question", "name": "Why did my AI bill go up all of a sudden?", "acceptedAnswer": {"@type": "Answer", "text": "The usual causes: a long conversation whose full history is re-sent every turn, a premium model left selected after a one-off task, or an automated loop retrying failures. Per-reply cost readouts make the expensive turn visible the moment it happens, instead of at the monthly bill."}}, {"@type": "Question", "name": "Does usage tracking cost extra?", "acceptedAnswer": {"@type": "Answer", "text": "No. The token and cost figures come from the provider's own API responses and the workspace simply displays them. Tracking what you spend is a feature of the workspace, not a metered add-on."}}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Product", "name": "OnePass AI", "description": "AI aggregator with 470+ models (GPT, Claude, Gemini and more) in one workspace. Free tier with your own OpenRouter key; $10 one-time unlock for premium models.", "brand": {"@type": "Brand", "name": "OnePass AI"}, "offers": {"@type": "Offer", "price": "10.00", "priceCurrency": "USD", "url": "https://fishbone67.github.io/onepass-ai/app/index.html", "availability": "https://schema.org/InStock"}}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0;background:#fff}
+th,td{border:1px solid #e5e2dc;padding:10px 12px;text-align:left;font-size:15px}
+th{background:#f1efe9}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>
+  <a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a>
+</header>
+<main>
+<h1>AI Usage Tracking: See What Every Reply Costs Before the Bill Surprises You</h1>
+<p class="meta">Updated 2026-12-10 · OnePass AI · 470+ models · Free tier + $10 one-time unlock</p>
+<p><strong>Short answer:</strong> surprise AI bills come from invisible metering — you find out what a month of chat cost when the invoice arrives. In a BYOK workspace like OnePass AI, every reply carries its token count and estimated cost, a usage dashboard rolls up your activity, and your OpenRouter spend cap bounds the worst case. You stop guessing and start seeing.</p>
+
+<h2>Where surprise bills actually come from</h2>
+<p>Almost nobody gets a shocking AI bill from one big request. It accumulates from three quiet habits:</p>
+<ul>
+<li><strong>Long conversations.</strong> Most chat APIs re-send the entire conversation history with every new message. Turn 40 costs far more than turn 1, and nothing in the interface tells you.</li>
+<li><strong>Leftover premium models.</strong> You switch to a top-tier model for one hard task, forget to switch back, and every casual question since then bills at the premium rate.</li>
+<li><strong>Silent loops.</strong> Scripts or automated workflows retrying failures can multiply a modest per-request cost into a real charge overnight.</li>
+</ul>
+<p>Flat-fee subscriptions hide all of this inside a fixed price — which is simpler, but also why heavy users hit usage limits and light users overpay. Metered BYOK billing makes the truth visible; the missing piece is a workspace that shows it to you.</p>
+
+<h2>What per-reply tracking shows</h2>
+<p>In OnePass AI, each reply is annotated with the tokens it consumed and its estimated cost at the provider's rate. That single readout changes behavior in a way no monthly statement can:</p>
+<ul>
+<li>You see immediately that the 30-turn conversation is the expensive one, not the model itself.</li>
+<li>You notice the premium model still selected from yesterday's hard task — the cost per reply jumps and you switch back in one click.</li>
+<li>You can compare two models on the same prompt and see the actual price difference of the answers, not marketing claims.</li>
+</ul>
+
+<h2>The usage dashboard and the spend cap</h2>
+<p>Beyond the per-reply readout, a usage dashboard summarizes your activity over time — which models you actually use, and roughly what they cost. Combined with two OpenRouter-side controls, this forms a complete budget system:</p>
+<ol>
+<li><strong>Per-key spend cap.</strong> Set a monthly limit on the OpenRouter key you use in the workspace; the worst case is bounded no matter what you do in the chat.</li>
+<li><strong>Per-tool keys.</strong> One key per tool means one tool's misbehavior can never drain your whole balance.</li>
+<li><strong>Dashboard review.</strong> A weekly glance at the usage dashboard tells you which model to default to — most people find 80% of their tasks don't need the premium model.</li>
+</ol>
+
+<h2>Honest limits of workspace-side tracking</h2>
+<p>The per-reply figures are estimates computed from the provider's own API responses; your OpenRouter dashboard remains the authoritative bill, and small rounding differences are normal. The dashboard tracks what happens inside the workspace — it cannot see usage you make of the same key in other tools, which is exactly why per-tool keys are worth the setup. And tracking, by itself, saves nothing; it saves what you act on.</p>
+<div class="cta-box">
+  <p><strong>470+ AI models. One workspace. $10 once — not per month.</strong></p>
+  <p>Free tier works with your own OpenRouter key — model usage is billed by OpenRouter. No subscription.</p>
+  <a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Open OnePass AI — Free</a>
+</div>
+<h2>More reading</h2>
+<ul>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/compare-ai-model-prices.html">Compare AI Model Prices: What You Actually Pay Per Task</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/openrouter-pricing-explained.html">OpenRouter Pricing Explained: Credits, Rates and Markup</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/best-ai-value-for-money.html">Best AI Value for Money in 2026: Cost Per Task, Not Cost Per Hype</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/pay-per-use-ai-models.html">Pay-Per-Use AI Models: When Metered Beats Monthly</a></li>
+</ul>
+</main>
+<footer>
+  <p><a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a> · <a href="https://fishbone67.github.io/onepass-ai/privacy.html">Privacy</a> · <a href="https://fishbone67.github.io/onepass-ai/terms.html">Terms</a></p>
+  <p>© 2026 OnePass AI. Model counts and prices reflect the platform at time of writing.</p>
+</footer>
+<script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
+</body>
+</html>

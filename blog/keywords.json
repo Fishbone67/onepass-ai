@@ -351,6 +351,20 @@
       "title": "How to Keep Your AI API Keys Safe: 8 Rules That Actually Matter",
       "status": "published",
       "slug": "how-to-keep-ai-api-keys-safe"
+    },
+    {
+      "kw": "AI chat with image upload",
+      "intent": "informational",
+      "title": "AI Chat With Image and File Uploads: Multimodal on a Budget",
+      "status": "published",
+      "slug": "ai-chat-image-file-uploads"
+    },
+    {
+      "kw": "AI usage tracking",
+      "intent": "informational",
+      "title": "AI Usage Tracking: See What Every Reply Costs",
+      "status": "published",
+      "slug": "ai-usage-cost-tracking"
     }
   ]
 }

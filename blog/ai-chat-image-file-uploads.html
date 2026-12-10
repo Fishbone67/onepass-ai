@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Chat With Image and File Uploads: Multimodal on a Budget | OnePass AI</title>
+<meta name="description" content="How multimodal AI chat works in a BYOK workspace: attach images and files to a message, get a vision-support check before you send, and see the token cost on every reply — no premium plan required.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/ai-chat-image-file-uploads.html">
+<meta property="og:title" content="AI Chat With Image and File Uploads: Multimodal on a Budget | OnePass AI">
+<meta property="og:description" content="How multimodal AI chat works in a BYOK workspace: attach images and files to a message, get a vision-support check before you send, and see the token cost on every reply — no premium plan required.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/ai-chat-image-file-uploads.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I upload images to an AI chat for free?", "acceptedAnswer": {"@type": "Answer", "text": "In a BYOK (bring-your-own-key) workspace like OnePass AI, attaching an image is a workspace feature, not a paid add-on: the free tier works with your own OpenRouter key, and you pay only the provider's token rate for the vision model you use. There is no separate multimodal subscription."}}, {"@type": "Question", "name": "Which AI models can read images?", "acceptedAnswer": {"@type": "Answer", "text": "Vision-capable models — including many GPT, Claude and Gemini variants — accept image input. OnePass AI checks whether the model you selected supports image input before your message is sent, so a text-only model fails fast with a clear message instead of silently ignoring your attachment."}}, {"@type": "Question", "name": "How much does it cost to send an image to an AI model?", "acceptedAnswer": {"@type": "Answer", "text": "Images are converted to tokens and billed at the provider's rate, which varies by model and image size. OnePass AI shows the token and cost total on each reply, so you see the real price of every image-plus-prompt request as you make it."}}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Product", "name": "OnePass AI", "description": "AI aggregator with 470+ models (GPT, Claude, Gemini and more) in one workspace. Free tier with your own OpenRouter key; $10 one-time unlock for premium models.", "brand": {"@type": "Brand", "name": "OnePass AI"}, "offers": {"@type": "Offer", "price": "10.00", "priceCurrency": "USD", "url": "https://fishbone67.github.io/onepass-ai/app/index.html", "availability": "https://schema.org/InStock"}}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0;background:#fff}
+th,td{border:1px solid #e5e2dc;padding:10px 12px;text-align:left;font-size:15px}
+th{background:#f1efe9}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>
+  <a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a>
+</header>
+<main>
+<h1>AI Chat With Image and File Uploads: Multimodal on a Budget</h1>
+<p class="meta">Updated 2026-12-10 · OnePass AI · 470+ models · Free tier + $10 one-time unlock</p>
+<p><strong>Short answer:</strong> in a BYOK workspace like OnePass AI you can attach images and files to a chat message, the workspace checks that your selected model actually supports image input before sending, and every reply shows its token and cost total. You pay the provider's metered rate for the vision model you use — there is no separate "multimodal tier" to subscribe to.</p>
+
+<h2>What "multimodal" means in practice</h2>
+<p>A multimodal chat is one where a message can contain more than text: a screenshot you want explained, a photo of an error message, a chart you want read, a document you want summarized. The model receives the image (converted to tokens) alongside your prompt and answers about both. Nothing mystical — but it changes what you can use AI for, from "describe this" to "look at this and tell me what's wrong."</p>
+
+<h2>The premium-plan gate — and the BYOK alternative</h2>
+<p>Many consumer AI apps put image understanding behind their top subscription tier, so multimodal becomes a reason to pay $20+ per month whether or not you use it. The BYOK route unbundles this: the workspace itself costs $0 to start (you bring your own OpenRouter key) with a $10 one-time unlock for premium workspace features, and image usage is billed by OpenRouter at the provider's rate for whichever vision model you pick. If you send two screenshots a week, you pay for two screenshots a week — not for a month of a plan that includes them.</p>
+
+<h2>How it works in OnePass AI, step by step</h2>
+<ol>
+<li><strong>Attach.</strong> Add an image or a file to your message in the chat input, together with your prompt.</li>
+<li><strong>Vision pre-check.</strong> Before anything is sent, the workspace checks whether the selected model supports image input. Pick a text-only model with an image attached and you get a clear warning instead of a silently ignored file.</li>
+<li><strong>Send and see the cost.</strong> The reply comes back with its token count and estimated cost attached, so an expensive image request is visible immediately — not at the end of the month.</li>
+<li><strong>Switch models freely.</strong> If one vision model is pricier than you expected, switching to another mid-conversation is one click; the cost readout updates with each reply.</li>
+</ol>
+
+<h2>What it actually costs</h2>
+<p>Vision tokens are billed at the provider's rate, and image token counts vary by model and image size — a small screenshot costs less than a full-page photo, and rates differ between models. That is exactly why the per-reply readout matters more than any published table: you see what <em>your</em> image cost on <em>your</em> model, every time. For budgeting, the same rules as text chat apply — use a cheaper model for routine reads and reserve premium vision models for images that matter.</p>
+
+<h2>Limits, stated plainly</h2>
+<p>OnePass AI is a browser-based workspace (10 languages, no native app), so uploads happen within what a browser page can attach — very large files are better split or excerpted. Answer quality depends entirely on the model you pick: a weak vision model gives weak readings of dense charts. And as with all BYOK setups, model usage requires your own OpenRouter account; the workspace routes to it and adds no markup.</p>
+<div class="cta-box">
+  <p><strong>470+ AI models. One workspace. $10 once — not per month.</strong></p>
+  <p>Free tier works with your own OpenRouter key — model usage is billed by OpenRouter. No subscription.</p>
+  <a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Open OnePass AI — Free</a>
+</div>
+<h2>More reading</h2>
+<ul>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/best-ai-value-for-money.html">Best AI Value for Money in 2026: Cost Per Task, Not Cost Per Hype</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/chat-with-multiple-ai-models.html">Chat With Multiple AI Models in One Place: How It Works</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/how-to-keep-ai-api-keys-safe.html">How to Keep Your AI API Keys Safe: 8 Rules That Actually Matter</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/pay-per-use-ai-models.html">Pay-Per-Use AI Models: When Metered Beats Monthly</a></li>
+</ul>
+</main>
+<footer>
+  <p><a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a> · <a href="https://fishbone67.github.io/onepass-ai/privacy.html">Privacy</a> · <a href="https://fishbone67.github.io/onepass-ai/terms.html">Terms</a></p>
+  <p>© 2026 OnePass AI. Model counts and prices reflect the platform at time of writing.</p>
+</footer>
+<script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
+</body>
+</html>
