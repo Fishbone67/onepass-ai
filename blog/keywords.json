@@ -152,7 +152,8 @@
       "kw": "cheap AI writing assistant",
       "intent": "commercial",
       "title": "Cheap AI Writing Assistant: 470+ Models From $10 One-Time",
-      "status": "pending"
+      "status": "published",
+      "slug": "cheap-ai-writing-assistant"
     },
     {
       "kw": "AI tools for freelancers cheap",
@@ -171,7 +172,8 @@
       "kw": "no monthly fee AI platform",
       "intent": "commercial",
       "title": "AI Platforms With No Monthly Fee: OnePass AI's One-Time Unlock",
-      "status": "pending"
+      "status": "published",
+      "slug": "no-monthly-fee-ai-platform"
     },
     {
       "kw": "how to save money on AI subscriptions",
@@ -257,7 +259,8 @@
       "kw": "switch between AI models easily",
       "intent": "transactional",
       "title": "Switch Between GPT, Claude and Gemini in One Click",
-      "status": "pending"
+      "status": "published",
+      "slug": "switch-between-ai-models-easily"
     },
     {
       "kw": "AI workspace multiple providers",
