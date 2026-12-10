@@ -3,12 +3,341 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OnePass AI</title>
-<meta http-equiv="refresh" content="0;url=./app/">
-<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/app/">
-<script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="https://sdk.51.la/js-sdk-pro.min.js",n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
+<title>OnePass AI — One Platform, Your Entire AI World</title>
+<meta name="description" content="OnePass AI unifies 10 AI capability centers — agents, video, image, game, product, e-commerce, automation, coding, research and free tools — in one BYOK workspace with 470+ models. $10 one-time, no subscription.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/">
+<link rel="icon" href="./app/favicon.ico">
+<link rel="apple-touch-icon" href="./app/apple-touch-icon.png">
+<script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="https://sdk.51.la/js-sdk-pro.min.js",n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
+<style>
+:root{
+  --bg:#070b16;--bg2:#0a1022;--ink:#eef1f8;--muted:#9aa4b8;--faint:#6b7488;
+  --line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.13);
+  --glass:rgba(255,255,255,.035);--glass2:rgba(255,255,255,.06);
+  --vio:#8b5cf6;--vio-d:#6d28d9;--blue:#3b82f6;--blue-d:#1d4ed8;
+  --grad:linear-gradient(135deg,#8b5cf6 0%,#6366f1 55%,#3b82f6 100%);
+  --ok:#34d399;--okbg:rgba(52,211,153,.12);--part:#fbbf24;--partbg:rgba(251,191,36,.12);
+  --r:16px;--r-lg:22px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Helvetica Neue",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+/* ---------- ambient background ---------- */
+.orb{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;opacity:.5}
+.orb-a{width:560px;height:560px;top:-180px;left:-120px;background:radial-gradient(circle,rgba(109,40,217,.55),transparent 70%)}
+.orb-b{width:480px;height:480px;top:30vh;right:-160px;background:radial-gradient(circle,rgba(37,99,235,.4),transparent 70%)}
+.orb-c{width:420px;height:420px;bottom:-140px;left:22vw;background:radial-gradient(circle,rgba(139,92,246,.28),transparent 70%)}
+main,header.nav,footer{position:relative;z-index:1}
+/* ---------- nav ---------- */
+header.nav{position:sticky;top:0;z-index:60;background:rgba(7,11,22,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.2px}
+.brand svg{border-radius:8px}
+.nav-links{display:flex;gap:26px;margin-left:auto;font-size:14.5px;font-weight:600;color:var(--muted)}
+.nav-links a{transition:color .15s}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{background:var(--grad);color:#fff;padding:9px 18px;border-radius:10px;font-size:14px;font-weight:700;box-shadow:0 4px 18px rgba(109,40,217,.35)}
+.nav-cta:hover{filter:brightness(1.08)}
+.nav-burger{display:none;margin-left:auto;background:none;border:1px solid var(--line2);border-radius:10px;padding:8px 10px;cursor:pointer}
+.nav-burger svg{width:20px;height:20px;stroke:var(--ink)}
+.nav-mob{display:none;flex-direction:column;gap:4px;padding:10px 24px 18px;border-bottom:1px solid var(--line);background:rgba(7,11,22,.96)}
+.nav-mob a{padding:10px 4px;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line)}
+.nav-mob a:last-child{border-bottom:none}
+.nav-mob.open{display:flex}
+@media(max-width:860px){.nav-links{display:none}.nav-burger{display:block}}
+/* ---------- hero ---------- */
+.hero{padding:96px 0 72px;text-align:center}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#c4b5fd;background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.3);padding:6px 16px;border-radius:999px}
+.hero .kicker .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.hero h1{font-size:clamp(34px,6vw,62px);line-height:1.12;letter-spacing:-1.2px;font-weight:800;max-width:880px;margin:26px auto 0}
+.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{max-width:660px;margin:22px auto 0;font-size:clamp(16px,2vw,19px);color:var(--muted)}
+.hero .cta-row{display:flex;gap:14px;justify-content:center;margin-top:36px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:12px;font-weight:700;font-size:15.5px;transition:transform .15s,box-shadow .15s,filter .15s}
+.btn:active{transform:scale(.98)}
+.btn-pri{background:var(--grad);color:#fff;box-shadow:0 8px 28px rgba(99,102,241,.4)}
+.btn-pri:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn-ghost{border:1px solid var(--line2);background:var(--glass);color:var(--ink)}
+.btn-ghost:hover{border-color:rgba(139,92,246,.6);background:var(--glass2)}
+.hero .stats{display:flex;gap:0;justify-content:center;margin-top:56px;flex-wrap:wrap}
+.stat{padding:0 34px;text-align:center}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat b{display:block;font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.5px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:12.5px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--faint)}
+@media(max-width:640px){.stat{padding:10px 18px}.stat+.stat{border-left:none}}
+/* ---------- sections ---------- */
+section{padding:72px 0}
+.sec-head{max-width:660px;margin:0 auto 44px;text-align:center}
+.sec-head .tag{font-size:12.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#a78bfa}
+.sec-head h2{font-size:clamp(24px,3.6vw,36px);letter-spacing:-.6px;margin-top:10px;font-weight:800}
+.sec-head p{color:var(--muted);margin-top:12px;font-size:16px}
+/* ---------- centers grid ---------- */
+.grid10{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:980px){.grid10{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.grid10{grid-template-columns:1fr}}
+.ccard{position:relative;display:flex;flex-direction:column;gap:10px;background:var(--glass);border:1px solid var(--line);border-radius:var(--r);padding:24px;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
+.ccard:hover{transform:translateY(-3px);border-color:rgba(139,92,246,.45);background:var(--glass2);box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.ccard .ic{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,rgba(139,92,246,.22),rgba(59,130,246,.22));border:1px solid rgba(139,92,246,.25);display:flex;align-items:center;justify-content:center}
+.ccard .ic svg{width:22px;height:22px;stroke:#c4b5fd}
+.ccard h3{font-size:16.5px;letter-spacing:-.2px;font-weight:700}
+.ccard p{font-size:13.8px;color:var(--muted);flex:1}
+.badge{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:4px 11px;border-radius:999px}
+.badge.ok{color:var(--ok);background:var(--okbg);border:1px solid rgba(52,211,153,.3)}
+.badge.part{color:var(--part);background:var(--partbg);border:1px solid rgba(251,191,36,.3)}
+.ccard .go{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:#a78bfa}
+.ccard .go svg{width:14px;height:14px;stroke:currentColor}
+/* ---------- featured creation ---------- */
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:980px){.feat{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.feat{grid-template-columns:1fr}}
+.fcard{position:relative;overflow:hidden;border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(160deg,rgba(139,92,246,.14),rgba(59,130,246,.07) 60%,rgba(255,255,255,.02));padding:26px;min-height:170px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;transition:transform .2s,border-color .2s}
+.fcard:hover{transform:translateY(-3px);border-color:rgba(139,92,246,.5)}
+.fcard::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 160px at 85% -20%,rgba(139,92,246,.28),transparent 70%);pointer-events:none}
+.fcard h3{font-size:17px;font-weight:700;letter-spacing:-.2px}
+.fcard p{font-size:13.5px;color:var(--muted)}
+.fcard .go{font-size:13px;font-weight:700;color:#c4b5fd;margin-top:6px}
+/* ---------- workspace band ---------- */
+.wsband{border-radius:var(--r-lg);border:1px solid var(--line);background:linear-gradient(140deg,rgba(109,40,217,.16),rgba(29,78,216,.12) 55%,rgba(255,255,255,.03));padding:44px 36px}
+@media(max-width:620px){.wsband{padding:32px 22px}}
+.wsband h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.4px;font-weight:800}
+.wsband>p{color:var(--muted);margin-top:10px;max-width:620px}
+.ws-feats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+@media(max-width:980px){.ws-feats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.ws-feats{grid-template-columns:1fr}}
+.wf{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px}
+.wf svg{width:17px;height:17px;stroke:#a78bfa;flex:none}
+.ws-cta{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+/* ---------- resources ---------- */
+.res{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+@media(max-width:980px){.res{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){.res{grid-template-columns:repeat(2,1fr)}}
+.rcard{background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:20px 18px;display:flex;flex-direction:column;gap:6px;transition:border-color .2s,background .2s,transform .2s}
+.rcard:hover{border-color:rgba(139,92,246,.45);background:var(--glass2);transform:translateY(-2px)}
+.rcard b{font-size:14.5px}
+.rcard span{font-size:12.5px;color:var(--faint)}
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:44px 0 40px;color:var(--faint);font-size:13.5px}
+.foot{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.foot nav{display:flex;gap:18px;flex-wrap:wrap}
+.foot a:hover{color:var(--ink)}
+.foot .brandline{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--muted)}
+</style>
 </head>
 <body>
-<p style="font-family:system-ui,sans-serif;padding:24px">Opening OnePass AI… <a href="./app/">Continue</a></p>
+<div class="orb orb-a"></div><div class="orb orb-b"></div><div class="orb orb-c"></div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="./" aria-label="OnePass AI home">
+      <svg viewBox="0 0 48 48" width="28" height="28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="lgN" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lgN)"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3.4"/><ellipse cx="24" cy="24" rx="16" ry="6.6" fill="none" stroke="#fff" stroke-width="2" transform="rotate(-22 24 24)"/><circle cx="37.5" cy="16.5" r="2.8" fill="#fff"/></svg>
+      OnePass&nbsp;AI
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="./app/">Product Center</a>
+      <a href="#centers">Capability Centers</a>
+      <a href="#resources">AI Resources</a>
+      <a href="./app/workspace.html">Unified Workspace</a>
+      <a class="nav-cta" href="./app/">Sign in / Get started</a>
+    </nav>
+    <button class="nav-burger" id="burger" aria-label="Open menu" aria-expanded="false" onclick="var m=document.getElementById('mobnav');var o=m.classList.toggle('open');this.setAttribute('aria-expanded',o)">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <nav class="nav-mob" id="mobnav" aria-label="Mobile">
+    <a href="./app/">Product Center</a>
+    <a href="#centers" onclick="document.getElementById('mobnav').classList.remove('open')">Capability Centers</a>
+    <a href="#resources" onclick="document.getElementById('mobnav').classList.remove('open')">AI Resources</a>
+    <a href="./app/workspace.html">Unified Workspace</a>
+    <a href="./app/">Sign in / Get started</a>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="kicker"><span class="dot"></span> 10 capability centers · 470+ models · BYOK</span>
+      <h1>One platform.<br><em>Create your entire AI world.</em></h1>
+      <p class="sub">From agent collaboration and video creation to game development and product building — let AI genuinely do the work, all in one workspace.</p>
+      <div class="cta-row">
+        <a class="btn btn-pri" href="./app/">Start creating
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#centers">Explore capability centers</a>
+      </div>
+      <div class="stats" role="list">
+        <div class="stat" role="listitem"><b>470+</b><span>AI models</span></div>
+        <div class="stat" role="listitem"><b>10</b><span>Capability centers</span></div>
+        <div class="stat" role="listitem"><b>$10</b><span>One-time unlock</span></div>
+        <div class="stat" role="listitem"><b>10</b><span>Languages</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 10 CENTERS ============ -->
+  <section id="centers">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Capability Centers</span>
+        <h2>Ten centers. Every kind of AI work.</h2>
+        <p>Each center is a focused workspace with real tools. Bring your own API key — your models, your spend, your data.</p>
+      </div>
+      <div class="grid10">
+        <a class="ccard" href="./app/agents.html">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 7V4M8 4h8"/><circle cx="9" cy="13" r="1.2"/><circle cx="15" cy="13" r="1.2"/><path d="M9.5 16.5h5"/></svg></span>
+          <h3>AI Agents &amp; Pro Workflows</h3>
+          <p>A Master agent plus six specialist agents that plan, delegate and execute real multi-step work.</p>
+          <span class="badge ok">Live</span>
+          <span class="go">Open center <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="ccard" href="./app/index.html?ws=drama">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5M17 15h5"/></svg></span>
+          <h3>AI Video &amp; Short Drama</h3>
+          <p>Script, storyboard, translation and SRT subtitles today; AI video generation is in development.</p>
+          <span class="badge part">Partial · video gen in dev</span>
+          <span class="go">Open center <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="ccard" href="./app/index.html?ws=create">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></span>
+          <h3>AI Image Creation</h3>
+          <p>Text-to-image generation, an infinite canvas and a personal gallery. Inspiration plaza is planned.</p>
+          <span class="badge part">Partial · plaza in dev</span>
+          <span class="go">Open center <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="ccard" href="./app/index.html?ws=game">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="4"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".9"/><circle cx="18.5" cy="14" r=".9"/></svg></span>
+          <h3>AI Game Development</h3>
+          <p>Design docs, worldbuilding, quests and balance tools. Engine-level UE5/Unity tooling is planned.</p>
+          <span class="badge part">Partial · engine tools in dev</span>
+          <span class="go">Open center <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="ccard" href="./app/index.html?ws=prod">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3v18M13 8h4M13 12h4"/></svg></span>
+          <h3>AI Product Development</h3>
+          <p>PRDs, specs, landing copy and launch docs. App &amp; mini-program generators are planned.</p>
+          <span class="badge part">Partial · generators in dev</span>
+          <span class="go">Open center <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="ccard" href="./app/index.html?ws=ecom">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2.5 3h2l2.6 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L21.5 7H6"/></svg></span>
+          <h3>AI Cross-border E-commerce</h3>
+          <p>Listings, localization and ad copy in ten languages. Marketing video awaits a video channel.</p>
+          <span class="badge part">Partial · video pending</span>
+          <span class="go">Open center <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="ccard" href="./app/index.html?ws=auto">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/><path d="M9 18h6"/></svg></span>
+          <h3>AI Automation</h3>
+          <p>Batch runner that processes item lists through any model with templates and one-click export.</p>
+          <span class="badge part">Partial · more flows in dev</span>
+          <span class="go">Open center <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="ccard" href="./app/index.html?ws=code">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+          <h3>AI Coding Tools</h3>
+          <p>Explain, refactor, review and translate code across 470+ models — with per-reply cost readouts.</p>
+          <span class="badge ok">Live</span>
+          <span class="go">Open center <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="ccard" href="./app/index.html?ws=research">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+          <h3>AI Research Center</h3>
+          <p>Deep-dive briefs, literature scans and a local token-cost calculator for research budgets.</p>
+          <span class="badge ok">Live</span>
+          <span class="go">Open center <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="ccard" href="./app/index.html?ws=free">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></span>
+          <h3>Free AI Tools</h3>
+          <p>No key, no account, no cost — translation, rewriting, formatting and other everyday utilities.</p>
+          <span class="badge ok">Live · zero key</span>
+          <span class="go">Open center <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURED CREATION ============ -->
+  <section id="create">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Create</span>
+        <h2>Built for making things.</h2>
+        <p>The creation-first surfaces of OnePass — from a blank canvas to a finished short drama.</p>
+      </div>
+      <div class="feat">
+        <a class="fcard" href="./app/index.html?ws=drama"><h3>AI Video &amp; Short Drama</h3><p>Script → storyboard → subtitles, one pipeline.</p><span class="go">Create a drama →</span></a>
+        <a class="fcard" href="./app/index.html?ws=create"><h3>AI Infinite Canvas</h3><p>Sketch, paint and iterate on an endless board.</p><span class="go">Open canvas →</span></a>
+        <a class="fcard" href="./app/index.html?ws=drama"><h3>AI Storyboard &amp; Props</h3><p>Shot lists and prop sheets from a single idea.</p><span class="go">Generate boards →</span></a>
+        <a class="fcard" href="./app/index.html?ws=create"><h3>AI Image Creation</h3><p>Text-to-image with your own key, your own style.</p><span class="go">Generate images →</span></a>
+        <a class="fcard" href="./app/index.html?ws=game"><h3>AI Game Development</h3><p>Worlds, quests and balance sheets for your game.</p><span class="go">Build a game →</span></a>
+        <a class="fcard" href="./app/index.html?ws=prod"><h3>AI Product Development</h3><p>From one-line idea to spec, copy and launch plan.</p><span class="go">Start a product →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ UNIFIED WORKSPACE ============ -->
+  <section id="workspace">
+    <div class="wrap">
+      <div class="wsband">
+        <span class="tag" style="font-size:12.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#a78bfa">Unified Workspace</span>
+        <h2 style="margin-top:10px">One workspace runs the whole show.</h2>
+        <p>The Master agent coordinates specialists, executes tasks, tracks progress and delivers results — while your account, quota and assets stay in one place.</p>
+        <div class="ws-feats">
+          <span class="wf"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 7V4M8 4h8"/></svg>Master agent</span>
+          <span class="wf"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><circle cx="10" cy="17" r="2.4"/><path d="M10.5 10.5 15 15.5M14.8 9.6l-3.6 5"/></svg>Agent collaboration</span>
+          <span class="wf"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>Task execution</span>
+          <span class="wf"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Task progress</span>
+          <span class="wf"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Deliverables</span>
+          <span class="wf"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 20V9"/></svg>Asset library</span>
+          <span class="wf"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Account &amp; quota</span>
+          <a class="wf" href="./app/dashboard.html" style="color:#c4b5fd"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Open dashboard</a>
+        </div>
+        <div class="ws-cta">
+          <a class="btn btn-pri" href="./app/agents.html">Launch agent workspace</a>
+          <a class="btn btn-ghost" href="./app/workspace.html">Open unified workspace</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESOURCES ============ -->
+  <section id="resources">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">AI Resources</span>
+        <h2>Everything around the work.</h2>
+        <p>Chat stays in its place — a helper, not the headline. The resources around it do the heavy lifting.</p>
+      </div>
+      <div class="res">
+        <a class="rcard" href="./app/index.html?ws=models"><b>AI Models &amp; Tools</b><span>Browse 470+ models with live pricing</span></a>
+        <a class="rcard" href="./app/"><b>AI Chat</b><span>Multi-model chat in one workspace</span></a>
+        <a class="rcard" href="./blog/index.html"><b>Prompt &amp; Playbooks</b><span>Guides on agents, cost and workflows</span></a>
+        <a class="rcard" href="./app/index.html?ws=create"><b>Creation Assets</b><span>Gallery, canvas saves and exports</span></a>
+        <a class="rcard" href="https://github.com/Fishbone67/onepass-ai"><b>Developer Resources</b><span>Open repo, docs and schema</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="brandline">
+      <svg viewBox="0 0 48 48" width="20" height="20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="48" height="48" rx="13" fill="url(#lgN)"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3.4"/><ellipse cx="24" cy="24" rx="16" ry="6.6" fill="none" stroke="#fff" stroke-width="2" transform="rotate(-22 24 24)"/></svg>
+      OnePass AI
+    </span>
+    <nav aria-label="Footer">
+      <a href="./app/">Product</a>
+      <a href="./blog/index.html">Blog</a>
+      <a href="./privacy.html">Privacy</a>
+      <a href="./terms.html">Terms</a>
+      <a href="./refund.html">Refund</a>
+      <a href="https://github.com/Fishbone67/onepass-ai">GitHub</a>
+    </nav>
+    <span>© 2026 OnePass AI · BYOK · $10 one-time</span>
+  </div>
+</footer>
 </body>
 </html>
