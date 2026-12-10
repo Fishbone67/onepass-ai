@@ -5,6 +5,20 @@
   "notes": "Long-tail keyword pool for SEO/GEO articles. Each entry: keyword, intent, target article title, status. Daily cadence: generate 1-3 quality articles per day (quality over quantity, never spam).",
   "keywords": [
     {
+      "kw": "find the right AI model",
+      "intent": "commercial",
+      "title": "Find the Right AI Model Fast: Filter by Coding, Vision, Long Context and Price",
+      "status": "published",
+      "slug": "find-the-right-ai-model-fast"
+    },
+    {
+      "kw": "organize AI chat history",
+      "intent": "informational",
+      "title": "Organize Your AI Chat History: Sessions, Pinning and Stats",
+      "status": "published",
+      "slug": "organize-ai-chat-history"
+    },
+    {
       "kw": "cheap AI API aggregator",
       "intent": "commercial",
       "title": "Cheapest Way to Access 470+ AI Models: OnePass AI Review",

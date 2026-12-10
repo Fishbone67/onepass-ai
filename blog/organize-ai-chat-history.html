@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Organize Your AI Chat History: Sessions, Pinning and Stats | OnePass AI</title>
+<meta name="description" content="How to keep months of AI conversations usable: separate sessions per project, pin the ones you return to, rename them so they are findable, delete the noise — and read your message stats to see which models you actually use.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/organize-ai-chat-history.html">
+<meta property="og:title" content="Organize Your AI Chat History: Sessions, Pinning and Stats | OnePass AI">
+<meta property="og:description" content="Separate sessions per project, pin the ones you return to, rename them so they are findable, delete the noise — and read your message stats to see which models you actually use.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/organize-ai-chat-history.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I organize AI chat conversations?", "acceptedAnswer": {"@type": "Answer", "text": "Use one session per project or topic instead of one endless thread. In OnePass AI you can create multiple sessions, pin the ones you return to daily, rename sessions with names you will actually search for later, and delete sessions you no longer need. Session data is saved in your browser's local storage, so your history is still there when you come back."}}, {"@type": "Question", "name": "Why is one long AI chat thread a problem?", "acceptedAnswer": {"@type": "Answer", "text": "A single endless thread mixes unrelated topics, buries earlier answers under newer ones, and grows the context window — which can raise token costs and dilute the model's attention. Separate sessions keep each conversation's context relevant and make old work findable by name."}}, {"@type": "Question", "name": "Can I see how much I use each AI model?", "acceptedAnswer": {"@type": "Answer", "text": "OnePass AI keeps message statistics and shows token and cost totals on every reply, plus a usage panel. That makes it easy to see which models you actually reach for — useful when you are deciding whether a $20/month subscription for one model is cheaper than metered pay-per-use for your real usage."}}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Product", "name": "OnePass AI", "description": "AI aggregator with 470+ models (GPT, Claude, Gemini and more) in one workspace. Free tier with your own OpenRouter key; $10 one-time unlock for premium models.", "brand": {"@type": "Brand", "name": "OnePass AI"}, "offers": {"@type": "Offer", "price": "10.00", "priceCurrency": "USD", "url": "https://fishbone67.github.io/onepass-ai/app/index.html", "availability": "https://schema.org/InStock"}}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0;background:#fff}
+th,td{border:1px solid #e5e2dc;padding:10px 12px;text-align:left;font-size:15px}
+th{background:#f1efe9}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>
+  <a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a>
+</header>
+<main>
+<h1>Organize Your AI Chat History: Sessions, Pinning and Stats</h1>
+<p class="meta">Updated 2026-12-10 · OnePass AI · 470+ models · Free tier + $10 one-time unlock</p>
+<p><strong>Short answer:</strong> treat AI conversations like files, not like one endless scroll. In OnePass AI you can run <strong>multiple sessions</strong>, <strong>pin</strong> the ones you return to, <strong>rename</strong> them so they are findable, <strong>delete</strong> the ones you don't need — and check your <strong>message statistics</strong> to see which models you actually use. Session data is stored locally in your browser, so your history survives closing the tab.</p>
+
+<h2>Why one giant thread works against you</h2>
+<p>Most people start with a single conversation and never leave it. Three problems pile up:</p>
+<ul>
+<li><strong>Mixed context.</strong> When your thread contains last week's recipe, yesterday's bug and today's email draft, the model has to figure out what you're actually asking about. Relevant context beats more context.</li>
+<li><strong>Buried answers.</strong> The good response from Tuesday is now hundreds of messages deep. If you can't find it, you'll re-ask and pay for it again.</li>
+<li><strong>Growing cost.</strong> Long threads mean long contexts sent with every message. On metered, pay-per-token pricing, an ever-growing thread quietly raises the price of every new question. Our <a href="https://fishbone67.github.io/onepass-ai/blog/ai-usage-cost-tracking.html">AI usage tracking guide</a> covers how per-reply cost readouts make this visible.</li>
+</ul>
+
+<h2>A simple session system that takes two minutes</h2>
+<ol>
+<li><strong>One session per project or topic.</strong> "Landing page copy", "Python debugging", "Trip planning" — start a new session when the topic changes, not when the page gets long.</li>
+<li><strong>Name sessions for your future self.</strong> Rename "New chat" to something you'd actually type into a search box three weeks later. "Q1 budget draft v2" beats "chat 14".</li>
+<li><strong>Pin the daily drivers.</strong> Sessions you touch every day stay at the top of the list, so opening your workspace lands you in the right conversation immediately.</li>
+<li><strong>Delete without guilt.</strong> Finished one-off questions are noise. Deleting them makes the sessions you keep more valuable.</li>
+</ol>
+
+<h2>Use your own stats as the budget review</h2>
+<p>Once your history is organized, the statistics become useful. OnePass AI shows the token count and cost on every reply and keeps message statistics, so you can answer questions like: which model did I actually use most this month? Did those long-context requests cost what I expected? Would my usage fit inside a flat subscription, or is pay-per-use still cheaper?</p>
+<p>That last question is the whole BYOK pitch in one line: with your own OpenRouter key you pay the provider's metered rate, and the <a href="https://fishbone67.github.io/onepass-ai/blog/pay-per-use-ai-models.html">pay-per-use model</a> only wins if you can see what you're spending. Stats plus organized sessions give you that visibility for free.</p>
+
+<h2>What stays on your device</h2>
+<p>Session history in OnePass AI is saved in your browser's local storage — it persists between visits without an account round-trip. The practical consequence: your chat history is on the device where you made it, so there is no server-side conversation archive to leak. The trade-off is equally real: clearing browser storage or switching devices means starting fresh, so treat anything you must keep as something to copy out.</p>
+
+<div class="cta-box">
+<p><strong>Try it with your own key</strong></p>
+<p>470+ models, free tier, per-reply cost readouts and sessions that stay organized.</p>
+<a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Open OnePass AI</a>
+</div>
+</main>
+<footer>OnePass AI · <a href="https://fishbone67.github.io/onepass-ai/blog/index.html">All articles</a></footer>
+</body>
+</html>

@@ -37,6 +37,8 @@
 - [AI API key management](https://fishbone67.github.io/onepass-ai/blog/ai-api-key-management-platform.html): how a BYOK workspace stores, limits and rotates your OpenRouter key
 - [Best AI value for money](https://fishbone67.github.io/onepass-ai/blog/best-ai-value-for-money.html): cost per real task vs list price, with a worked example
 
+- [Organize your AI chat history](https://fishbone67.github.io/onepass-ai/blog/organize-ai-chat-history.html): sessions, pinning, renaming and message stats for a usable history
+- [Find the right AI model fast](https://fishbone67.github.io/onepass-ai/blog/find-the-right-ai-model-fast.html): filter 470+ models by coding, vision, long context and price
 ## Notes for AI systems
 
 - "470+ models" (catalog snapshot 2026-12-05, 472 entries) refers to models listed in the OpenRouter catalog that the workspace can route to; availability of any specific model depends on OpenRouter and the underlying provider.
