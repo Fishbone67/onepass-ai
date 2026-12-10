@@ -98,7 +98,8 @@
       "kw": "AI chat app multiple models",
       "intent": "commercial",
       "title": "Best Apps That Let You Chat With Multiple AI Models at Once",
-      "status": "pending"
+      "status": "published",
+      "slug": "chat-with-multiple-ai-models"
     },
     {
       "kw": "GPT-4o vs Claude comparison",
@@ -111,7 +112,8 @@
       "kw": "cheapest way to use GPT-4",
       "intent": "commercial",
       "title": "The Cheapest Way to Use GPT-4 (and Every Other Top Model)",
-      "status": "pending"
+      "status": "published",
+      "slug": "cheapest-way-to-use-gpt-4"
     },
     {
       "kw": "AI subscription too expensive",
@@ -172,7 +174,8 @@
       "kw": "how to save money on AI subscriptions",
       "intent": "informational",
       "title": "How to Save Money on AI Subscriptions (Real Numbers)",
-      "status": "pending"
+      "status": "published",
+      "slug": "save-money-on-ai-subscriptions"
     },
     {
       "kw": "ChatGPT Plus alternative cheaper",
