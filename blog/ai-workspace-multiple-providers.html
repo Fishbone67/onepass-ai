@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One AI Workspace, Multiple Providers: How It Works | OnePass AI</title>
+<meta name="description" content="How one BYOK workspace routes GPT, Claude, Gemini, DeepSeek and 470+ models through a single OpenRouter key — one bill, one chat history, mid-conversation switching — and what vendor-exclusive features you'd still be giving up.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/ai-workspace-multiple-providers.html">
+<meta property="og:title" content="One AI Workspace, Multiple Providers: How It Works | OnePass AI">
+<meta property="og:description" content="How one BYOK workspace routes GPT, Claude, Gemini and 470+ models through a single OpenRouter key — one bill, one history, mid-conversation switching.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/ai-workspace-multiple-providers.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I use GPT, Claude and Gemini in one workspace?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. OnePass AI is a web workspace that loads the OpenRouter catalog live — usually 470+ models from OpenAI, Anthropic, Google, DeepSeek, Qwen, Meta, Mistral, xAI and more. You connect one OpenRouter API key, and every model in the catalog is reachable from the same chat interface, with the same history."}}, {"@type": "Question", "name": "How does billing work with multiple providers in one place?", "acceptedAnswer": {"@type": "Answer", "text": "There is one bill, not one per provider. All model usage is billed by OpenRouter at OpenRouter's published rates, deducted from your OpenRouter balance — you top up from $5 at openrouter.ai. OnePass AI adds no markup and never touches your money or your key."}}, {"@type": "Question", "name": "Can I switch providers mid-conversation?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Model switching is one click and works mid-conversation, so you can start a task on one model and continue on another without losing the thread. Compare mode can also send the same prompt to up to four models in parallel, showing response time, token count and cost for each."}}, {"@type": "Question", "name": "What do I give up by using a multi-provider workspace instead of each vendor's own app?", "acceptedAnswer": {"@type": "Answer", "text": "Vendor-exclusive extras that live outside the raw model API — things like a vendor's first-party voice mode, cloud file sync or project workspaces — are not part of a BYOK chat workspace. Chats also stay in your browser's local storage on one device rather than syncing to a vendor cloud. If you depend on those specific extras, keep the vendor's app for them and use the workspace for everything else."}}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Product", "name": "OnePass AI", "description": "AI workspace with 470+ models from multiple providers (GPT, Claude, Gemini and more) behind one interface. Free tier with your own OpenRouter key; $10 one-time unlock for premium features.", "brand": {"@type": "Brand", "name": "OnePass AI"}, "offers": {"@type": "Offer", "price": "10.00", "priceCurrency": "USD", "url": "https://fishbone67.github.io/onepass-ai/app/index.html", "availability": "https://schema.org/InStock"}}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0;background:#fff}
+th,td{border:1px solid #e5e2dc;padding:10px 12px;text-align:left;font-size:15px}
+th{background:#f1efe9}
+code{background:#fff;border:1px solid #e5e2dc;border-radius:4px;padding:1px 5px;font-size:14px}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>
+  <a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a>
+</header>
+<main>
+<h1>One AI Workspace, Multiple Providers: How It Works</h1>
+<p class="meta">Updated 2026-12-10 · OnePass AI · 470+ models · Free tier + $10 one-time unlock</p>
+<p><strong>Short answer:</strong> a multi-provider workspace puts every major model — GPT, Claude, Gemini, DeepSeek, Qwen, Llama and more — behind <strong>one interface, one key and one bill</strong>. OnePass AI does this by loading the OpenRouter catalog live: connect your own OpenRouter API key once, and the whole catalog, usually <strong>470+ models</strong>, is reachable from a single chat. Usage is billed by OpenRouter at its published rates with no markup. The trade-offs are real too, and we'll name them plainly below.</p>
+
+<h2>The problem it solves: five providers, five apps, five bills</h2>
+<p>Using several AI providers the default way means juggling separate accounts and subscriptions: one app for GPT, another for Claude, a third for Gemini — each with its own chat history, its own monthly fee, its own export options, and no way to answer "which model is actually better for this task?" without copy-pasting the same prompt between tabs.</p>
+<p>The costs stack up in three ways:</p>
+<ul>
+<li><strong>Money:</strong> two or three $20/month subscriptions run $480–$720 a year, whether or not you use them daily.</li>
+<li><strong>Context:</strong> your project knowledge is fragmented across apps — the brief lives in one chat, the draft in another.</li>
+<li><strong>Judgment:</strong> without a shared interface, comparing models fairly is tedious enough that most people just don't do it.</li>
+</ul>
+
+<h2>How one workspace routes many providers</h2>
+<p>A BYOK (bring-your-own-key) workspace sits on top of an aggregator — in this case OpenRouter — which maintains the connections to every provider. The architecture is deliberately thin:</p>
+<ol>
+<li><strong>One key.</strong> You create an OpenRouter account, top up from $5, and paste the API key into Settings. It's saved in your browser's local storage and sent only to OpenRouter — never to OnePass servers.</li>
+<li><strong>Live catalog.</strong> The model list loads from OpenRouter, so it's always current: new models appear as providers launch them, with inline pricing on each card. Filter by coding, image input, long context (200K+) or price.</li>
+<li><strong>One chat, any model.</strong> Switch models with one click — including <strong>mid-conversation</strong>, keeping the context intact. Your history lives in one place, in your browser.</li>
+<li><strong>Fair comparison.</strong> Compare mode sends one prompt to up to four models in parallel and shows response time, token count and cost for each answer — so "which model for this task" becomes a five-minute experiment instead of a guess.</li>
+</ol>
+<p>Because routing happens through your own key, the workspace never re-sells model access: what you pay per token is exactly what OpenRouter charges, visible on every model card and in your OpenRouter dashboard.</p>
+
+<h2>What you give up — said plainly</h2>
+<p>An honest multi-provider workspace is not a replacement for everything every vendor ships:</p>
+<ul>
+<li><strong>Vendor-exclusive extras.</strong> Features that live outside the raw model API — a vendor's first-party voice mode, cloud project workspaces, deep integrations with their own tool suite — aren't part of a BYOK chat workspace. If you rely on one specific extra, keep that vendor's app for it.</li>
+<li><strong>No cloud sync.</strong> Chats and settings stay in your browser's local storage on one device. That's a privacy feature (no server holds your history), but it means no cross-device sync.</li>
+<li><strong>Web only.</strong> OnePass AI is a mobile-first web app — nothing to install — but there's no native desktop or phone app.</li>
+<li><strong>Free-model limits.</strong> Free models cost $0 per token, but rate limits are set by OpenRouter, not by OnePass AI. Hit the limit and you wait or switch to a paid model.</li>
+</ul>
+<blockquote>The honest framing: a multi-provider workspace replaces the <em>access-and-compare</em> layer for every provider at once. It does not try to clone each vendor's whole ecosystem.</blockquote>
+
+<h2>What it costs</h2>
+<p>The pricing has two separate parts, and keeping them separate is the point:</p>
+<table>
+<tr><th>Layer</th><th>Cost</th><th>What it covers</th></tr>
+<tr><td>OnePass AI workspace</td><td>$0 free tier; $10 one-time unlock</td><td>The software: interface, compare mode, history, tools. No renewal, no monthly fee.</td></tr>
+<tr><td>Model usage</td><td>OpenRouter's published rates</td><td>Tokens, deducted from your OpenRouter balance. Zero markup from OnePass.</td></tr>
+</table>
+<p>For a worked comparison against a $20/month subscription — including the usage levels where a flat plan actually wins — see <a href="https://fishbone67.github.io/onepass-ai/blog/pay-per-use-ai-models.html">pay-per-use AI models</a> and the <a href="https://fishbone67.github.io/onepass-ai/blog/best-ai-value-for-money.html">cost-per-task method</a>.</p>
+
+<h2>Who this fits — and who should skip it</h2>
+<p><strong>Fits:</strong> people who use two or more providers and are tired of context-switching; anyone who wants to test models against each other before committing; developers and writers who want one history and one usage bill; privacy-minded users who don't want chats on yet another cloud.</p>
+<p><strong>Skip it if:</strong> you use exactly one provider and love that vendor's first-party extras; you need cloud sync across devices (BYOK workspaces are device-local by design); or you want a single flat monthly bill with unlimited usage — metered tokens reward light-to-medium use, not heavy unlimited consumption. For the deeper cost math, start from <a href="https://fishbone67.github.io/onepass-ai/blog/byok-ai-chat.html">how BYOK works</a> or the <a href="https://fishbone67.github.io/onepass-ai/blog/onepass-ai-review.html">full OnePass AI review</a>.</p>
+
+<div class="cta-box">
+<p><strong>Try 470+ models from one workspace, free</strong></p>
+<p>Your own OpenRouter key, one interface, mid-conversation switching. Free tier — no subscription.</p>
+<a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Open OnePass AI — Free</a>
+</div>
+</main>
+<footer>OnePass AI · <a href="https://fishbone67.github.io/onepass-ai/blog/index.html">All articles</a></footer>
+</body>
+</html>

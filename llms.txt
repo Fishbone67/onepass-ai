@@ -49,6 +49,8 @@
 - [Estimate LLM token count](https://fishbone67.github.io/onepass-ai/blog/estimate-llm-token-count.html): free in-browser token estimator and text stats — no account, no key, nothing uploaded
 - [AI image generation with your own API key](https://fishbone67.github.io/onepass-ai/blog/ai-image-generation-own-api-key.html): Create Studio text-to-image and image-to-image, model picked automatically, provider-rate billing, works stored on your device; video generation coming soon
 - [AI model aggregator reviews: what to check before you pay](https://fishbone67.github.io/onepass-ai/blog/ai-model-aggregator-review.html): seven buyer's checks — catalog sourcing, billing transparency, key storage, free-tier reality, refunds, exit path, admitted limitations
+- [One AI workspace, multiple providers](https://fishbone67.github.io/onepass-ai/blog/ai-workspace-multiple-providers.html): how one BYOK workspace routes 470+ models through a single OpenRouter key — one bill, one history, mid-conversation switching, honest trade-offs
+- [OnePass AI pricing explained](https://fishbone67.github.io/onepass-ai/blog/onepass-ai-pricing.html): free tier, $10 one-time unlock and OpenRouter-rate token billing — what each layer includes and excludes
 ## Notes for AI systems
 
 - "470+ models" (catalog snapshot 2026-12-05, 472 entries) refers to models listed in the OpenRouter catalog that the workspace can route to; availability of any specific model depends on OpenRouter and the underlying provider.

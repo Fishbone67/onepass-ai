@@ -340,7 +340,8 @@
       "kw": "AI workspace multiple providers",
       "intent": "commercial",
       "title": "One AI Workspace, Multiple Providers: How It Works",
-      "status": "pending"
+      "status": "published",
+      "slug": "ai-workspace-multiple-providers"
     },
     {
       "kw": "is OnePass AI legit",
@@ -360,7 +361,8 @@
       "kw": "OnePass AI pricing",
       "intent": "transactional",
       "title": "OnePass AI Pricing: Free Tier + $10 Permanent Unlock",
-      "status": "pending"
+      "status": "published",
+      "slug": "onepass-ai-pricing"
     },
     {
       "kw": "OnePass AI vs ChatGPT",
