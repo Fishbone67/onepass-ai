@@ -22,7 +22,7 @@ def rec(name, status, detail=""):
     RESULTS.append((name, status))
     print(f"[{status}] {name}" + (f" — {detail}" if detail else ""))
 
-VIEWS = ["ecom", "drama", "studio", "create", "prod", "game", "free"]
+VIEWS = ["ecom", "drama", "studio", "create", "prod", "game", "free", "auto"]
 APP = os.path.join(os.path.dirname(__file__), "..", "app", "index.html")
 
 with sync_playwright() as p:
@@ -45,11 +45,11 @@ with sync_playwright() as p:
 
     # T-NAV-01: rail has 8 buttons (chat + 7 centers)
     n = page.locator(".ws-rail-btn").count()
-    rec("T-NAV-01 rail has 8 buttons (chat + 7 centers)", "PASS" if n == 8 else "FAIL", f"count={n}")
+    rec("T-NAV-01 rail has 9 buttons (chat + 8 centers)", "PASS" if n == 9 else "FAIL", f"count={n}")
 
     # T-NAV-02: tabs row has 8 buttons
     n = page.locator(".ws-tab").count()
-    rec("T-NAV-02 tabs row has 8 buttons", "PASS" if n == 8 else "FAIL", f"count={n}")
+    rec("T-NAV-02 tabs row has 9 buttons", "PASS" if n == 9 else "FAIL", f"count={n}")
 
     # T-NAV-03: chat visible by default, wsPanel hidden
     ok = page.locator("#chat").is_visible() and page.locator("#wsPanel").is_hidden()
@@ -68,7 +68,7 @@ with sync_playwright() as p:
 
     # T-NAV-08: labels resolved via i18n (non-empty)
     labels = page.locator(".ws-rail-btn span").all_text_contents()
-    ok = len(labels) == 8 and all(t.strip() for t in labels)
+    ok = len(labels) == 9 and all(t.strip() for t in labels)
     rec("T-NAV-08 all rail labels resolved via i18n", "PASS" if ok else "FAIL", str(labels))
 
     # T-NAV-09: back to chat
