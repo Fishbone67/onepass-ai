@@ -22,7 +22,7 @@ def rec(name, status, detail=""):
     RESULTS.append((name, status))
     print(f"[{status}] {name}" + (f" — {detail}" if detail else ""))
 
-VIEWS = ["ecom", "drama", "studio", "create", "prod", "game", "free", "auto"]
+VIEWS = ["ecom", "drama", "studio", "create", "prod", "game", "free", "auto", "code"]
 APP = os.path.join(os.path.dirname(__file__), "..", "app", "index.html")
 
 with sync_playwright() as p:
@@ -45,11 +45,11 @@ with sync_playwright() as p:
 
     # T-NAV-01: rail has 8 buttons (chat + 7 centers)
     n = page.locator(".ws-rail-btn").count()
-    rec("T-NAV-01 rail has 9 buttons (chat + 8 centers)", "PASS" if n == 9 else "FAIL", f"count={n}")
+    rec("T-NAV-01 rail has 10 buttons (chat + 9 centers)", "PASS" if n == 10 else "FAIL", f"count={n}")
 
     # T-NAV-02: tabs row has 8 buttons
     n = page.locator(".ws-tab").count()
-    rec("T-NAV-02 tabs row has 9 buttons", "PASS" if n == 9 else "FAIL", f"count={n}")
+    rec("T-NAV-02 tabs row has 10 buttons", "PASS" if n == 10 else "FAIL", f"count={n}")
 
     # T-NAV-03: chat visible by default, wsPanel hidden
     ok = page.locator("#chat").is_visible() and page.locator("#wsPanel").is_hidden()
@@ -68,7 +68,7 @@ with sync_playwright() as p:
 
     # T-NAV-08: labels resolved via i18n (non-empty)
     labels = page.locator(".ws-rail-btn span").all_text_contents()
-    ok = len(labels) == 9 and all(t.strip() for t in labels)
+    ok = len(labels) == 10 and all(t.strip() for t in labels)
     rec("T-NAV-08 all rail labels resolved via i18n", "PASS" if ok else "FAIL", str(labels))
 
     # T-NAV-09: back to chat
@@ -132,6 +132,12 @@ with sync_playwright() as p:
     page.wait_for_timeout(300)
     n = page.locator("#grid-free .tool-card").count()
     rec("T-NAV-18 free renders 8 tool cards", "PASS" if n == 8 else "FAIL", f"cards={n}")
+
+    # T-NAV-19: code center renders 6 BYOK tool cards
+    page.locator('.ws-rail-btn[data-ws="code"]').click()
+    page.wait_for_timeout(300)
+    n = page.locator("#grid-code .tool-card").count()
+    rec("T-NAV-19 code renders 6 tool cards", "PASS" if n == 6 else "FAIL", f"cards={n}")
 
     browser.close()
 
