@@ -1,0 +1,154 @@
+name: IndexNow submit
+
+# Notify IndexNow (Bing / Seznam / Naver) about new or changed public pages.
+# Triggered on pushes to main that touch published pages; workflow_dispatch
+# with full=true submits the whole public URL set once (baseline).
+# Zero cost: runs in the public repo's free Actions minutes (~1 min per run).
+# The IndexNow key is a public verification file (indexnow.txt at site root),
+# not a secret. Dedupe: the same URL is submitted at most once per 24h
+# (state kept in the Actions cache).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "blog/*.html"
+      - "index.html"
+      - "app/*.html"
+      - "sitemap.xml"
+      - "llms.txt"
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Submit the full public URL set (baseline)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  SITE: https://fishbone67.github.io/onepass-ai
+  STATE_DIR: .indexnow-state
+  STATE_FILE: .indexnow-state/submitted.txt
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Today's date for the dedupe cache
+        id: date
+        run: echo "date=$(date -u +%F)" >> $GITHUB_OUTPUT
+
+      - name: Restore submitted-URLs state (24h dedupe)
+        uses: actions/cache/restore@v4
+        with:
+          path: .indexnow-state
+          key: indexnow-${{ steps.date.outputs.date }}-${{ github.run_id }}
+          restore-keys: |
+            indexnow-${{ steps.date.outputs.date }}-
+            indexnow-
+
+      - name: Collect URLs to submit
+        id: urls
+        run: |
+          mkdir -p "$STATE_DIR"
+          touch "$STATE_FILE"
+          COLLECTED=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.full }}" = "true" ]; then
+            # Full baseline: every published page
+            COLLECTED="$(ls blog/*.html 2>/dev/null | grep -v 'index.html' | sed "s|^|$SITE/|"; echo "$SITE/index.html"; ls app/*.html 2>/dev/null | sed "s|^|$SITE/|")"
+          else
+            # Push mode: pages added or changed in this push (HEAD~1..HEAD)
+            CHANGED=$(git diff --name-only HEAD~1 HEAD 2>/dev/null || git diff --name-only "$(git hash-object /dev/null)" HEAD)
+            COLLECTED=$(echo "$CHANGED" | grep -E '\.html$' | while read -r f; do
+              case "$f" in
+                blog/index.html) ;; # hub page: skip, article URLs matter
+                blog/*.html) echo "$SITE/$f";;
+                app/*.html) echo "$SITE/$f";;
+                index.html) echo "$SITE/index.html";;
+              esac
+            done)
+          fi
+          # sort -u dedupe + drop URLs submitted in the last 24h
+          TODAY=$(date -u +%F)
+          SUBMIT=$(printf '%s\n' "$COLLECTED" | sort -u | while read -r u; do
+            [ -z "$u" ] && continue
+            if grep -qxF "$TODAY $u" "$STATE_FILE"; then
+              echo "skip (already submitted today): $u" >&2
+            else
+              echo "$u"
+            fi
+          done)
+          {
+            echo "count=$(printf '%s\n' "$SUBMIT" | grep -c . || true)"
+            echo "urls<<EOF"
+            printf '%s\n' "$SUBMIT"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Submit to IndexNow (retry 10s/30s/90s)
+        if: steps.urls.outputs.count != '0'
+        run: |
+          KEY=$(tr -d '[:space:]' < indexnow.txt)
+          python3 - <<'PY'
+          import json, os, time, urllib.request, urllib.error
+
+          site = os.environ["SITE"]
+          key = open("indexnow.txt").read().strip()
+          urls = [u for u in os.environ["URLS"].replace("\r", "").split("\n") if u.strip()]
+          payload = {
+              "host": "fishbone67.github.io",
+              "key": key,
+              "keyLocation": f"{site}/indexnow.txt",
+              "urlList": urls,
+          }
+          data = json.dumps(payload).encode()
+          delays = [0, 10, 30, 90]
+          for attempt, delay in enumerate(delays):
+              if delay:
+                  time.sleep(delay)
+              req = urllib.request.Request(
+                  "https://api.indexnow.org/indexnow",
+                  data=data,
+                  headers={"Content-Type": "application/json; charset=utf-8"},
+                  method="POST",
+              )
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as resp:
+                      print(f"attempt {attempt + 1}: HTTP {resp.status} for {len(urls)} URL(s)")
+                      for u in urls:
+                          print("submitted:", u)
+                  with open(os.environ["STATE_FILE"], "a") as f:
+                      today = time.strftime("%Y-%m-%d", time.gmtime())
+                      for u in urls:
+                          f.write(f"{today} {u}\n")
+                  break
+              except urllib.error.HTTPError as e:
+                  print(f"attempt {attempt + 1}: HTTP {e.code} {e.reason}")
+                  if e.code in (400, 403, 422):
+                      raise SystemExit(f"IndexNow rejected the payload (HTTP {e.code}) — check key/URL format")
+                  body = e.read()[:300]
+                  print("body:", body)
+              except Exception as e:
+                  print(f"attempt {attempt + 1}: {e}")
+          else:
+              raise SystemExit("IndexNow submit failed after all retries")
+          PY
+        env:
+          URLS: ${{ steps.urls.outputs.urls }}
+
+      - name: Save submitted-URLs state
+        if: always() && steps.urls.outputs.count != '0'
+        uses: actions/cache/save@v4
+        with:
+          path: .indexnow-state
+          key: indexnow-${{ steps.date.outputs.date }}-${{ github.run_id }}
+
+      - name: Nothing to submit
+        if: steps.urls.outputs.count == '0'
+        run: echo "No new/changed public pages to submit (all already submitted in the last 24h)."
