@@ -18,7 +18,7 @@ from playwright.sync_api import sync_playwright
 
 APP_DIR = os.path.join(os.path.dirname(__file__), "..", "app")
 PAGES = ["index.html", "zh.html", "ja.html", "ko.html", "de.html", "fr.html", "es.html", "pt.html", "ru.html", "ar.html"]
-VIEWS = ["ecom", "drama", "studio", "create", "prod", "game", "free", "auto", "code"]
+VIEWS = ["ecom", "drama", "studio", "create", "prod", "game", "free", "auto", "code", "research"]
 
 RESULTS = []
 def rec(name, status, detail=""):
@@ -42,7 +42,7 @@ with sync_playwright() as p:
         rail = page.locator(".ws-rail-btn").count()
         tabs = page.locator(".ws-tab").count()
         labels = page.locator(".ws-rail-btn span").all_text_contents()
-        labeled_ok = len(labels) == 10 and all(t.strip() for t in labels)
+        labeled_ok = len(labels) == 11 and all(t.strip() for t in labels)
         # real click-through on every page
         click_ok = True
         for w in VIEWS:
@@ -54,7 +54,7 @@ with sync_playwright() as p:
         page.wait_for_timeout(120)
         if not page.locator("#chat").is_visible():
             click_ok = False
-        ok = rail == 10 and tabs == 10 and labeled_ok and click_ok and not errors
+        ok = rail == 11 and tabs == 11 and labeled_ok and click_ok and not errors
         rec(f"NAV {pg}", "PASS" if ok else "FAIL",
             f"rail={rail} tabs={tabs} labels={labels} click_ok={click_ok} js_errors={errors[:2]}")
         page.close()
