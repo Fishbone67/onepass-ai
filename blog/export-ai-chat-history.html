@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Export Your AI Chat History to Markdown or JSON (and Why It Matters) | OnePass AI</title>
+<meta name="description" content="Your AI conversations are work product, but most tools hold them hostage in a proprietary timeline. Here is why exporting chat history to Markdown or JSON matters, and how OnePass AI does it — per session or all at once, from a history that lives in your browser.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/export-ai-chat-history.html">
+<meta property="og:title" content="Export Your AI Chat History to Markdown or JSON (and Why It Matters) | OnePass AI">
+<meta property="og:description" content="Your AI conversations are work product, but most tools hold them hostage in a proprietary timeline. Here is why exporting chat history to Markdown or JSON matters, and how OnePass AI does it — per session or all at once, from a history that lives in your browser.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/export-ai-chat-history.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why should I export my AI chat history?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Three practical reasons: backup, because a browser-based history can be lost to cleared storage; reuse, because prompts and answers that worked become reusable notes and templates; and portability, because an export in an open format keeps a tool change from erasing your work."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Markdown or JSON — which export format should I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Markdown when the destination is a human or a notes app: it pastes cleanly into Obsidian, Notion or a docs page. JSON when the destination is a machine: it preserves the full structure — sessions, messages, model and cost metadata — for archiving or scripted processing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where does OnePass AI store my chat history?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In your browser's local storage on your own device — sessions, messages and their metadata are not uploaded to OnePass servers. That is good for privacy and makes exporting genuinely important: the export is your backup, because clearing browser data clears the history."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I export a single conversation or only everything?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both. Each session can be exported individually as Markdown or JSON, and there is a one-click export of all sessions at once — useful for a periodic backup or when moving to a new machine."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "OnePass AI",
+  "description": "AI workspace with 470+ models (GPT, Claude, Gemini and more) behind one interface, with per-session and full chat-history export to Markdown or JSON, and history stored locally in your browser. Free tier with your own OpenRouter key; $10 one-time unlock for premium features.",
+  "brand": {"@type": "Brand", "name": "OnePass AI"},
+  "offers": {"@type": "Offer", "price": "10.00", "priceCurrency": "USD",
+    "url": "https://fishbone67.github.io/onepass-ai/app/index.html",
+    "availability": "https://schema.org/InStock"}
+}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>
+  <a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a>
+</header>
+<main>
+<h1>Export Your AI Chat History to Markdown or JSON (and Why It Matters)</h1>
+<p class="meta">Updated 2026-12-11 · OnePass AI · 470+ models · Free tier + $10 one-time unlock</p>
+<p>A year into heavy AI use, your chat history is not a log — it is <strong>work product</strong>. The prompt that finally produced the right contract clause, the debugging session that saved an afternoon, the translation pass you still reference. Most tools treat all of it as a proprietary timeline: viewable inside the app, awkward to get out, and gone if the account or the storage goes. An export to Markdown or JSON flips that. This article covers why exporting matters, which format fits which job, and how it works in OnePass AI as the working example.</p>
+<h2>Three reasons export actually matters</h2>
+<ul>
+<li><strong>Backup.</strong> This is the least glamorous and most important reason. A history that lives in your browser's local storage is fast and private, but clearing browser data, reinstalling, or switching machines erases it. If the export does not exist, the history does not exist.</li>
+<li><strong>Reuse.</strong> The most valuable thing in a chat history is rarely the answer — it is the <em>prompt</em> that produced it. Exported to Markdown, a good session becomes a reusable recipe in your notes app instead of a scroll-back archaeology project.</li>
+<li><strong>Portability.</strong> Tools change, prices change, and your stack will too. An export in an open format means switching costs you a file copy, not your accumulated work. It is also the honest exit path: a tool that lets you leave cleanly is telling you something about how it treats you while you stay.</li>
+</ul>
+<h2>Markdown or JSON?</h2>
+<p>The two formats answer different calls:</p>
+<ul>
+<li><strong>Markdown</strong> is for humans and the tools humans use. It pastes cleanly into Obsidian, Notion, a docs page or an issue tracker, keeps the formatting of code blocks and lists, and reads well a year later. Use it when the destination is your notes or a colleague.</li>
+<li><strong>JSON</strong> is for machines and archives. It preserves the full structure — sessions, individual messages, model and metadata — so a script can process it, a backup can restore from it, and nothing is lost in formatting. Use it when the destination is long-term storage or code.</li>
+</ul>
+<p>A sensible habit: JSON for the periodic full backup, Markdown for the individual sessions worth keeping as notes. They take one click each and cover both futures.</p>
+<h2>How OnePass AI does it</h2>
+<p>OnePass AI stores chat history in your browser's local storage — sessions and messages stay on your own device and are not uploaded to OnePass servers. The same design that makes that private makes the export genuinely load-bearing:</p>
+<ol>
+<li><strong>Per-session export.</strong> Any session can be exported on its own, as Markdown or JSON, from the session's menu — the right granularity for "this conversation is a deliverable."</li>
+<li><strong>Export everything.</strong> A one-click export of all sessions at once produces a full archive — the right granularity for a monthly backup or a machine migration.</li>
+<li><strong>Local-first means you are the backup.</strong> Because the history is not on a server, the export is not a nice-to-have; it is the only copy beyond your browser. Treat it like you treat your documents folder.</li>
+</ol>
+<p>A workable routine: end each week by exporting that week's keeper sessions to Markdown into your notes, and once a month run the full JSON export into the same folder where you keep everything else you would hate to lose.</p>
+<h2>What it honestly cannot do</h2>
+<p>The export captures your conversations and their metadata; it is not a one-click restore into a fresh browser — re-importing sessions is not a current feature, so treat the JSON as an archive and reference rather than a sync mechanism. And because history lives per browser profile, exporting from the machine you actually use is what counts; an export from a machine that never had the conversations has nothing to give.</p>
+<div class="cta-box">
+  <p><strong>Your conversations, your files. Markdown for notes, JSON for the archive.</strong></p>
+  <p>Free tier works with your own OpenRouter key — history stays in your browser. No subscription.</p>
+  <a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Try the Workspace — Free</a>
+</div>
+<h2>More reading</h2>
+<ul>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/organize-ai-chat-history.html">Organize Your AI Chat History: Sessions, Pinning and Stats</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/how-to-keep-ai-api-keys-safe.html">How to Keep Your AI API Keys Safe: 8 Rules That Actually Matter</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-api-key-management-platform.html">AI API Key Management: How a BYOK Workspace Handles Your Key</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/byok-ai-chat.html">BYOK AI Chat: Why Your Own API Key Is the Cheapest Way to Use AI</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-usage-cost-tracking.html">AI Usage Tracking: See What Every Reply Costs Before the Bill Surprises You</a></li>
+</ul>
+</main>
+<footer>
+  <p><a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a> · <a href="https://fishbone67.github.io/onepass-ai/privacy.html">Privacy</a> · <a href="https://fishbone67.github.io/onepass-ai/terms.html">Terms</a></p>
+  <p>© 2026 OnePass AI. Model counts and prices reflect the platform at time of writing.</p>
+</footer>
+<script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
+</body>
+</html>

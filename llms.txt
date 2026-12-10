@@ -57,6 +57,8 @@
 - [Best AI aggregators in 2026](https://fishbone67.github.io/onepass-ai/blog/best-ai-aggregator-2026.html): OpenRouter, Poe, self-hosted frontends and BYOK workspaces compared on billing and fit
 - [The AI model comparison site that shows real prices](https://fishbone67.github.io/onepass-ai/blog/ai-model-comparison-site.html): provider-set per-token rates inline and filterable, same prompt to four models with time, token and cost readouts
 - [OpenRouter chat interface](https://fishbone67.github.io/onepass-ai/blog/openrouter-chat-interface.html): three ways to get a web UI for your OpenRouter key — chatroom, self-hosted frontends, BYOK workspaces — and what each adds
+- [AI chatbot with a spending limit](https://fishbone67.github.io/onepass-ai/blog/ai-chatbot-with-spending-limit.html): a self-set monthly budget in USD enforced before each model call, per-reply cost readouts and reservation-based checks for parallel tasks
+- [Export your AI chat history](https://fishbone67.github.io/onepass-ai/blog/export-ai-chat-history.html): per-session and full exports to Markdown or JSON from a browser-local history — backup, reusable prompts and portability
 ## Notes for AI systems
 
 - "470+ models" (catalog snapshot 2026-12-05, 472 entries) refers to models listed in the OpenRouter catalog that the workspace can route to; availability of any specific model depends on OpenRouter and the underlying provider.

@@ -1,456 +1,470 @@
 {
-  "updated": "2026-12-11",
-  "site": "https://fishbone67.github.io/onepass-ai/",
-  "brand": "OnePass AI",
-  "notes": "Long-tail keyword pool for SEO/GEO articles. Each entry: keyword, intent, target article title, status. Daily cadence: generate 1-3 quality articles per day (quality over quantity, never spam).",
-  "keywords": [
-    {
-      "kw": "AI image generation with your own API key",
-      "intent": "informational",
-      "title": "AI Image Generation With Your Own API Key: Pay Per Image, Not Per Month",
-      "status": "published",
-      "slug": "ai-image-generation-own-api-key"
-    },
-    {
-      "kw": "AI model aggregator review",
-      "intent": "commercial",
-      "title": "AI Model Aggregator Reviews: What to Look For Before You Pay",
-      "status": "published",
-      "slug": "ai-model-aggregator-review"
-    },
-    {
-      "kw": "AI code review with your own API key",
-      "intent": "informational",
-      "title": "AI Code Review With Your Own API Key: Private, Per-Token, No Subscription",
-      "status": "published",
-      "slug": "ai-code-review-own-api-key"
-    },
-    {
-      "kw": "estimate LLM token count",
-      "intent": "informational",
-      "title": "Estimate LLM Token Count Before You Send (Free, In Your Browser)",
-      "status": "published",
-      "slug": "estimate-llm-token-count"
-    },
-    {
-      "kw": "compare AI models side by side",
-      "intent": "informational",
-      "title": "How to Compare AI Models Side by Side (Before You Commit)",
-      "status": "published",
-      "slug": "compare-ai-models-side-by-side"
-    },
-    {
-      "kw": "batch AI processing",
-      "intent": "informational",
-      "title": "How to Run the Same AI Prompt Over a List (Batch Processing, No Code)",
-      "status": "published",
-      "slug": "batch-ai-processing"
-    },
-    {
-      "kw": "AI for literature review",
-      "intent": "informational",
-      "title": "AI for Literature Review: A Four-Step Workflow That Stays Honest",
-      "status": "published",
-      "slug": "ai-for-literature-review"
-    },
-    {
-      "kw": "chain AI models into a workflow",
-      "intent": "informational",
-      "title": "How to Chain AI Models Into a Workflow (No Code)",
-      "status": "published",
-      "slug": "chain-ai-models-into-a-workflow"
-    },
-    {
-      "kw": "custom AI agent without coding",
-      "intent": "informational",
-      "title": "Build a Custom AI Agent Without Coding",
-      "status": "published",
-      "slug": "custom-ai-agent-without-coding"
-    },
-    {
-      "kw": "find the right AI model",
-      "intent": "commercial",
-      "title": "Find the Right AI Model Fast: Filter by Coding, Vision, Long Context and Price",
-      "status": "published",
-      "slug": "find-the-right-ai-model-fast"
-    },
-    {
-      "kw": "organize AI chat history",
-      "intent": "informational",
-      "title": "Organize Your AI Chat History: Sessions, Pinning and Stats",
-      "status": "published",
-      "slug": "organize-ai-chat-history"
-    },
-    {
-      "kw": "cheap AI API aggregator",
-      "intent": "commercial",
-      "title": "Cheapest Way to Access 470+ AI Models: OnePass AI Review",
-      "status": "published",
-      "slug": "cheap-ai-api-aggregator"
-    },
-    {
-      "kw": "OpenRouter alternative",
-      "intent": "commercial",
-      "title": "OnePass AI vs OpenRouter: Which AI Aggregator Should You Use in 2026?",
-      "status": "published",
-      "slug": "openrouter-alternative"
-    },
-    {
-      "kw": "one subscription all AI models",
-      "intent": "commercial",
-      "title": "One Subscription, Every AI Model: How OnePass AI Works",
-      "status": "published",
-      "slug": "one-subscription-all-ai-models"
-    },
-    {
-      "kw": "unlimited AI chatbot for $10",
-      "intent": "commercial",
-      "title": "Is a $10 AI Subscription With 470+ Models Real? OnePass AI Pricing Explained",
-      "status": "published",
-      "slug": "10-dollar-ai-subscription"
-    },
-    {
-      "kw": "AI chatbot aggregator comparison",
-      "intent": "commercial",
-      "title": "Best AI Chatbot Aggregators Compared: ChatGPT Plus vs OpenRouter vs OnePass AI",
-      "status": "published",
-      "slug": "ai-chatbot-aggregator-comparison"
-    },
-    {
-      "kw": "cheapest ChatGPT alternative",
-      "intent": "commercial",
-      "title": "7 Cheaper ChatGPT Alternatives (Starting at $10 One-Time)",
-      "status": "published",
-      "slug": "cheapest-chatgpt-alternative"
-    },
-    {
-      "kw": "use GPT and Claude in one app",
-      "intent": "transactional",
-      "title": "How to Use GPT, Claude and Gemini in One App",
-      "status": "published",
-      "slug": "use-gpt-and-claude-in-one-app"
-    },
-    {
-      "kw": "AI models without subscription",
-      "intent": "commercial",
-      "title": "How to Use Premium AI Models Without a Monthly Subscription",
-      "status": "published",
-      "slug": "ai-models-without-subscription"
-    },
-    {
-      "kw": "pay per use AI models",
-      "intent": "commercial",
-      "title": "Pay-Per-Use AI vs Monthly Subscriptions: Which Saves Money?",
-      "status": "published",
-      "slug": "pay-per-use-ai-models"
-    },
-    {
-      "kw": "OpenRouter free alternative",
-      "intent": "commercial",
-      "title": "Free Alternatives to OpenRouter for Accessing 470+ Models",
-      "status": "published",
-      "slug": "openrouter-free-alternative"
-    },
-    {
-      "kw": "AI aggregator with free tier",
-      "intent": "commercial",
-      "title": "AI Aggregators With a Real Free Tier (No Credit Card)",
-      "status": "published",
-      "slug": "ai-aggregator-with-free-tier"
-    },
-    {
-      "kw": "bring your own API key AI chat",
-      "intent": "informational",
-      "title": "BYOK AI Chat: Why Your Own API Key Is the Cheapest Way to Use AI",
-      "status": "published",
-      "slug": "byok-ai-chat"
-    },
-    {
-      "kw": "cheap AI tools for developers",
-      "intent": "commercial",
-      "title": "Cheap AI Tools Developers Actually Use in 2026",
-      "status": "published",
-      "slug": "cheap-ai-tools-for-developers"
-    },
-    {
-      "kw": "AI chat app multiple models",
-      "intent": "commercial",
-      "title": "Best Apps That Let You Chat With Multiple AI Models at Once",
-      "status": "published",
-      "slug": "chat-with-multiple-ai-models"
-    },
-    {
-      "kw": "GPT-4o vs Claude comparison",
-      "intent": "informational",
-      "title": "GPT-4o vs Claude vs Gemini: Which Model Should You Use for What?",
-      "status": "published",
-      "slug": "gpt-4o-vs-claude-comparison"
-    },
-    {
-      "kw": "cheapest way to use GPT-4",
-      "intent": "commercial",
-      "title": "The Cheapest Way to Use GPT-4 (and Every Other Top Model)",
-      "status": "published",
-      "slug": "cheapest-way-to-use-gpt-4"
-    },
-    {
-      "kw": "AI subscription too expensive",
-      "intent": "informational",
-      "title": "AI Subscriptions Are Getting Expensive. Here's the Math on a Cheaper Route.",
-      "status": "published",
-      "slug": "ai-subscription-too-expensive"
-    },
-    {
-      "kw": "one AI app instead of many subscriptions",
-      "intent": "commercial",
-      "title": "Replace 5 AI Subscriptions With One $10 Unlock",
-      "status": "published",
-      "slug": "one-ai-app-instead-of-many-subscriptions"
-    },
-    {
-      "kw": "access all AI models one place",
-      "intent": "commercial",
-      "title": "Access All Major AI Models From One Dashboard",
-      "status": "published",
-      "slug": "access-all-ai-models-one-place"
-    },
-    {
-      "kw": "OpenRouter pricing explained",
-      "intent": "informational",
-      "title": "OpenRouter Pricing Explained (and a Flat-Fee Alternative)",
-      "status": "published",
-      "slug": "openrouter-pricing-explained"
-    },
-    {
-      "kw": "cheap AI writing assistant",
-      "intent": "commercial",
-      "title": "Cheap AI Writing Assistant: 470+ Models From $10 One-Time",
-      "status": "published",
-      "slug": "cheap-ai-writing-assistant"
-    },
-    {
-      "kw": "AI tools for freelancers cheap",
-      "intent": "commercial",
-      "title": "Cheap AI Tools for Freelancers: The $10 Stack",
-      "status": "published",
-      "slug": "cheap-ai-tools-for-freelancers"
-    },
-    {
-      "kw": "best AI value for money",
-      "intent": "commercial",
-      "title": "Best AI Value for Money in 2026: Cost per Model Compared",
-      "status": "published",
-      "slug": "best-ai-value-for-money"
-    },
-    {
-      "kw": "no monthly fee AI platform",
-      "intent": "commercial",
-      "title": "AI Platforms With No Monthly Fee: OnePass AI's One-Time Unlock",
-      "status": "published",
-      "slug": "no-monthly-fee-ai-platform"
-    },
-    {
-      "kw": "how to save money on AI subscriptions",
-      "intent": "informational",
-      "title": "How to Save Money on AI Subscriptions (Real Numbers)",
-      "status": "published",
-      "slug": "save-money-on-ai-subscriptions"
-    },
-    {
-      "kw": "ChatGPT Plus alternative cheaper",
-      "intent": "commercial",
-      "title": "Cheaper Alternatives to ChatGPT Plus ($20/mo)",
-      "status": "published",
-      "slug": "chatgpt-plus-alternative-cheaper"
-    },
-    {
-      "kw": "use multiple AI models free",
-      "intent": "transactional",
-      "title": "How to Use Multiple AI Models for Free (Legitimately)",
-      "status": "published",
-      "slug": "use-multiple-ai-models-free"
-    },
-    {
-      "kw": "AI API key management platform",
-      "intent": "informational",
-      "title": "Managing One API Key for 470+ Models: How Aggregators Work",
-      "status": "published",
-      "slug": "ai-api-key-management-platform"
-    },
-    {
-      "kw": "AI chatbot for students cheap",
-      "intent": "commercial",
-      "title": "A Cheap AI Chatbot for Students: $10 Once, 470+ Models",
-      "status": "published",
-      "slug": "ai-chatbot-for-students"
-    },
-    {
-      "kw": "compare AI model prices",
-      "intent": "informational",
-      "title": "AI Model Prices Compared: Subscriptions vs Aggregators vs BYOK",
-      "status": "published",
-      "slug": "compare-ai-model-prices"
-    },
-    {
-      "kw": "best AI aggregator 2026",
-      "intent": "commercial",
-      "title": "Best AI Aggregators in 2026: Full Roundup",
-      "status": "published",
-      "slug": "best-ai-aggregator-2026"
-    },
-    {
-      "kw": "Claude without subscription",
-      "intent": "commercial",
-      "title": "How to Use Claude Without a Monthly Subscription",
-      "status": "published",
-      "slug": "claude-without-subscription"
-    },
-    {
-      "kw": "Gemini without subscription",
-      "intent": "commercial",
-      "title": "How to Use Gemini Without a Monthly Subscription",
-      "status": "published",
-      "slug": "gemini-without-subscription"
-    },
-    {
-      "kw": "AI tools one time payment",
-      "intent": "commercial",
-      "title": "AI Tools With One-Time Payment (No Recurring Fees)",
-      "status": "published",
-      "slug": "ai-tools-one-time-payment"
-    },
-    {
-      "kw": "affordable AI chatbot for small business",
-      "intent": "commercial",
-      "title": "Affordable AI Chatbots for Small Business: The Numbers",
-      "status": "published",
-      "slug": "ai-chatbot-for-small-business"
-    },
-    {
-      "kw": "AI model comparison site",
-      "intent": "informational",
-      "title": "The AI Model Comparison Site That Shows Real Prices",
-      "status": "published",
-      "slug": "ai-model-comparison-site"
-    },
-    {
-      "kw": "switch between AI models easily",
-      "intent": "transactional",
-      "title": "Switch Between GPT, Claude and Gemini in One Click",
-      "status": "published",
-      "slug": "switch-between-ai-models-easily"
-    },
-    {
-      "kw": "AI workspace multiple providers",
-      "intent": "commercial",
-      "title": "One AI Workspace, Multiple Providers: How It Works",
-      "status": "published",
-      "slug": "ai-workspace-multiple-providers"
-    },
-    {
-      "kw": "is OnePass AI legit",
-      "intent": "informational",
-      "title": "Is OnePass AI Legit? An Honest Look at Pricing, Models and Limits",
-      "status": "published",
-      "slug": "is-onepass-ai-legit"
-    },
-    {
-      "kw": "OnePass AI review",
-      "intent": "informational",
-      "title": "OnePass AI Review (2026): What $10 and Your Own API Key Actually Get You",
-      "status": "published",
-      "slug": "onepass-ai-review"
-    },
-    {
-      "kw": "OnePass AI pricing",
-      "intent": "transactional",
-      "title": "OnePass AI Pricing: Free Tier + $10 Permanent Unlock",
-      "status": "published",
-      "slug": "onepass-ai-pricing"
-    },
-    {
-      "kw": "OnePass AI vs ChatGPT",
-      "intent": "commercial",
-      "title": "OnePass AI vs ChatGPT Plus: Cost and Model Count Compared",
-      "status": "published",
-      "slug": "onepass-ai-vs-chatgpt-plus"
-    },
-    {
-      "kw": "OnePass AI alternative",
-      "intent": "commercial",
-      "title": "OnePass AI Alternatives: What Else Is Out There?",
-      "status": "published",
-      "slug": "onepass-ai-alternative"
-    },
-    {
-      "kw": "Claude without subscription",
-      "intent": "commercial",
-      "title": "How to Use Claude Without a Subscription in 2026",
-      "status": "published",
-      "slug": "claude-without-subscription"
-    },
-    {
-      "kw": "AI tools one time payment",
-      "intent": "commercial",
-      "title": "AI Tools With One-Time Payment: Pay Once Instead of Subscribing",
-      "status": "published",
-      "slug": "ai-tools-one-time-payment"
-    },
-    {
-      "kw": "Gemini without subscription",
-      "intent": "commercial",
-      "title": "How to Use Gemini Without a Subscription in 2026",
-      "status": "published",
-      "slug": "gemini-without-subscription"
-    },
-    {
-      "kw": "compare AI model prices",
-      "intent": "informational",
-      "title": "How to Compare AI Model Prices (Without Getting Confused)",
-      "status": "published",
-      "slug": "compare-ai-model-prices"
-    },
-    {
-      "kw": "best AI tools for content creators",
-      "intent": "commercial",
-      "title": "Best AI Tools for Content Creators in 2026: A Stack Without Monthly Fees",
-      "status": "published",
-      "slug": "best-ai-tools-for-content-creators"
-    },
-    {
-      "kw": "OpenRouter vs direct API",
-      "intent": "commercial",
-      "title": "OpenRouter vs Direct API: Which Costs Less in 2026?",
-      "status": "published",
-      "slug": "openrouter-vs-direct-api"
-    },
-    {
-      "kw": "how to keep AI API keys safe",
-      "intent": "informational",
-      "title": "How to Keep Your AI API Keys Safe: 8 Rules That Actually Matter",
-      "status": "published",
-      "slug": "how-to-keep-ai-api-keys-safe"
-    },
-    {
-      "kw": "AI chat with image upload",
-      "intent": "informational",
-      "title": "AI Chat With Image and File Uploads: Multimodal on a Budget",
-      "status": "published",
-      "slug": "ai-chat-image-file-uploads"
-    },
-    {
-      "kw": "AI usage tracking",
-      "intent": "informational",
-      "title": "AI Usage Tracking: See What Every Reply Costs",
-      "status": "published",
-      "slug": "ai-usage-cost-tracking"
-    },
-    {
-      "kw": "OpenRouter chat interface",
-      "intent": "informational",
-      "title": "OpenRouter Chat Interface: A Ready-Made Web UI for Your Key",
-      "status": "published",
-      "slug": "openrouter-chat-interface"
-    }
-  ]
+ "updated": "2026-12-11",
+ "site": "https://fishbone67.github.io/onepass-ai/",
+ "brand": "OnePass AI",
+ "notes": "Long-tail keyword pool for SEO/GEO articles. Each entry: keyword, intent, target article title, status. Daily cadence: generate 1-3 quality articles per day (quality over quantity, never spam).",
+ "keywords": [
+  {
+   "kw": "AI chatbot with spending limit",
+   "intent": "commercial",
+   "title": "AI Chatbot With a Spending Limit: Set a Budget Before You Chat",
+   "status": "published",
+   "slug": "ai-chatbot-with-spending-limit"
+  },
+  {
+   "kw": "export AI chat history",
+   "intent": "informational",
+   "title": "Export Your AI Chat History to Markdown or JSON (and Why It Matters)",
+   "status": "published",
+   "slug": "export-ai-chat-history"
+  },
+  {
+   "kw": "AI image generation with your own API key",
+   "intent": "informational",
+   "title": "AI Image Generation With Your Own API Key: Pay Per Image, Not Per Month",
+   "status": "published",
+   "slug": "ai-image-generation-own-api-key"
+  },
+  {
+   "kw": "AI model aggregator review",
+   "intent": "commercial",
+   "title": "AI Model Aggregator Reviews: What to Look For Before You Pay",
+   "status": "published",
+   "slug": "ai-model-aggregator-review"
+  },
+  {
+   "kw": "AI code review with your own API key",
+   "intent": "informational",
+   "title": "AI Code Review With Your Own API Key: Private, Per-Token, No Subscription",
+   "status": "published",
+   "slug": "ai-code-review-own-api-key"
+  },
+  {
+   "kw": "estimate LLM token count",
+   "intent": "informational",
+   "title": "Estimate LLM Token Count Before You Send (Free, In Your Browser)",
+   "status": "published",
+   "slug": "estimate-llm-token-count"
+  },
+  {
+   "kw": "compare AI models side by side",
+   "intent": "informational",
+   "title": "How to Compare AI Models Side by Side (Before You Commit)",
+   "status": "published",
+   "slug": "compare-ai-models-side-by-side"
+  },
+  {
+   "kw": "batch AI processing",
+   "intent": "informational",
+   "title": "How to Run the Same AI Prompt Over a List (Batch Processing, No Code)",
+   "status": "published",
+   "slug": "batch-ai-processing"
+  },
+  {
+   "kw": "AI for literature review",
+   "intent": "informational",
+   "title": "AI for Literature Review: A Four-Step Workflow That Stays Honest",
+   "status": "published",
+   "slug": "ai-for-literature-review"
+  },
+  {
+   "kw": "chain AI models into a workflow",
+   "intent": "informational",
+   "title": "How to Chain AI Models Into a Workflow (No Code)",
+   "status": "published",
+   "slug": "chain-ai-models-into-a-workflow"
+  },
+  {
+   "kw": "custom AI agent without coding",
+   "intent": "informational",
+   "title": "Build a Custom AI Agent Without Coding",
+   "status": "published",
+   "slug": "custom-ai-agent-without-coding"
+  },
+  {
+   "kw": "find the right AI model",
+   "intent": "commercial",
+   "title": "Find the Right AI Model Fast: Filter by Coding, Vision, Long Context and Price",
+   "status": "published",
+   "slug": "find-the-right-ai-model-fast"
+  },
+  {
+   "kw": "organize AI chat history",
+   "intent": "informational",
+   "title": "Organize Your AI Chat History: Sessions, Pinning and Stats",
+   "status": "published",
+   "slug": "organize-ai-chat-history"
+  },
+  {
+   "kw": "cheap AI API aggregator",
+   "intent": "commercial",
+   "title": "Cheapest Way to Access 470+ AI Models: OnePass AI Review",
+   "status": "published",
+   "slug": "cheap-ai-api-aggregator"
+  },
+  {
+   "kw": "OpenRouter alternative",
+   "intent": "commercial",
+   "title": "OnePass AI vs OpenRouter: Which AI Aggregator Should You Use in 2026?",
+   "status": "published",
+   "slug": "openrouter-alternative"
+  },
+  {
+   "kw": "one subscription all AI models",
+   "intent": "commercial",
+   "title": "One Subscription, Every AI Model: How OnePass AI Works",
+   "status": "published",
+   "slug": "one-subscription-all-ai-models"
+  },
+  {
+   "kw": "unlimited AI chatbot for $10",
+   "intent": "commercial",
+   "title": "Is a $10 AI Subscription With 470+ Models Real? OnePass AI Pricing Explained",
+   "status": "published",
+   "slug": "10-dollar-ai-subscription"
+  },
+  {
+   "kw": "AI chatbot aggregator comparison",
+   "intent": "commercial",
+   "title": "Best AI Chatbot Aggregators Compared: ChatGPT Plus vs OpenRouter vs OnePass AI",
+   "status": "published",
+   "slug": "ai-chatbot-aggregator-comparison"
+  },
+  {
+   "kw": "cheapest ChatGPT alternative",
+   "intent": "commercial",
+   "title": "7 Cheaper ChatGPT Alternatives (Starting at $10 One-Time)",
+   "status": "published",
+   "slug": "cheapest-chatgpt-alternative"
+  },
+  {
+   "kw": "use GPT and Claude in one app",
+   "intent": "transactional",
+   "title": "How to Use GPT, Claude and Gemini in One App",
+   "status": "published",
+   "slug": "use-gpt-and-claude-in-one-app"
+  },
+  {
+   "kw": "AI models without subscription",
+   "intent": "commercial",
+   "title": "How to Use Premium AI Models Without a Monthly Subscription",
+   "status": "published",
+   "slug": "ai-models-without-subscription"
+  },
+  {
+   "kw": "pay per use AI models",
+   "intent": "commercial",
+   "title": "Pay-Per-Use AI vs Monthly Subscriptions: Which Saves Money?",
+   "status": "published",
+   "slug": "pay-per-use-ai-models"
+  },
+  {
+   "kw": "OpenRouter free alternative",
+   "intent": "commercial",
+   "title": "Free Alternatives to OpenRouter for Accessing 470+ Models",
+   "status": "published",
+   "slug": "openrouter-free-alternative"
+  },
+  {
+   "kw": "AI aggregator with free tier",
+   "intent": "commercial",
+   "title": "AI Aggregators With a Real Free Tier (No Credit Card)",
+   "status": "published",
+   "slug": "ai-aggregator-with-free-tier"
+  },
+  {
+   "kw": "bring your own API key AI chat",
+   "intent": "informational",
+   "title": "BYOK AI Chat: Why Your Own API Key Is the Cheapest Way to Use AI",
+   "status": "published",
+   "slug": "byok-ai-chat"
+  },
+  {
+   "kw": "cheap AI tools for developers",
+   "intent": "commercial",
+   "title": "Cheap AI Tools Developers Actually Use in 2026",
+   "status": "published",
+   "slug": "cheap-ai-tools-for-developers"
+  },
+  {
+   "kw": "AI chat app multiple models",
+   "intent": "commercial",
+   "title": "Best Apps That Let You Chat With Multiple AI Models at Once",
+   "status": "published",
+   "slug": "chat-with-multiple-ai-models"
+  },
+  {
+   "kw": "GPT-4o vs Claude comparison",
+   "intent": "informational",
+   "title": "GPT-4o vs Claude vs Gemini: Which Model Should You Use for What?",
+   "status": "published",
+   "slug": "gpt-4o-vs-claude-comparison"
+  },
+  {
+   "kw": "cheapest way to use GPT-4",
+   "intent": "commercial",
+   "title": "The Cheapest Way to Use GPT-4 (and Every Other Top Model)",
+   "status": "published",
+   "slug": "cheapest-way-to-use-gpt-4"
+  },
+  {
+   "kw": "AI subscription too expensive",
+   "intent": "informational",
+   "title": "AI Subscriptions Are Getting Expensive. Here's the Math on a Cheaper Route.",
+   "status": "published",
+   "slug": "ai-subscription-too-expensive"
+  },
+  {
+   "kw": "one AI app instead of many subscriptions",
+   "intent": "commercial",
+   "title": "Replace 5 AI Subscriptions With One $10 Unlock",
+   "status": "published",
+   "slug": "one-ai-app-instead-of-many-subscriptions"
+  },
+  {
+   "kw": "access all AI models one place",
+   "intent": "commercial",
+   "title": "Access All Major AI Models From One Dashboard",
+   "status": "published",
+   "slug": "access-all-ai-models-one-place"
+  },
+  {
+   "kw": "OpenRouter pricing explained",
+   "intent": "informational",
+   "title": "OpenRouter Pricing Explained (and a Flat-Fee Alternative)",
+   "status": "published",
+   "slug": "openrouter-pricing-explained"
+  },
+  {
+   "kw": "cheap AI writing assistant",
+   "intent": "commercial",
+   "title": "Cheap AI Writing Assistant: 470+ Models From $10 One-Time",
+   "status": "published",
+   "slug": "cheap-ai-writing-assistant"
+  },
+  {
+   "kw": "AI tools for freelancers cheap",
+   "intent": "commercial",
+   "title": "Cheap AI Tools for Freelancers: The $10 Stack",
+   "status": "published",
+   "slug": "cheap-ai-tools-for-freelancers"
+  },
+  {
+   "kw": "best AI value for money",
+   "intent": "commercial",
+   "title": "Best AI Value for Money in 2026: Cost per Model Compared",
+   "status": "published",
+   "slug": "best-ai-value-for-money"
+  },
+  {
+   "kw": "no monthly fee AI platform",
+   "intent": "commercial",
+   "title": "AI Platforms With No Monthly Fee: OnePass AI's One-Time Unlock",
+   "status": "published",
+   "slug": "no-monthly-fee-ai-platform"
+  },
+  {
+   "kw": "how to save money on AI subscriptions",
+   "intent": "informational",
+   "title": "How to Save Money on AI Subscriptions (Real Numbers)",
+   "status": "published",
+   "slug": "save-money-on-ai-subscriptions"
+  },
+  {
+   "kw": "ChatGPT Plus alternative cheaper",
+   "intent": "commercial",
+   "title": "Cheaper Alternatives to ChatGPT Plus ($20/mo)",
+   "status": "published",
+   "slug": "chatgpt-plus-alternative-cheaper"
+  },
+  {
+   "kw": "use multiple AI models free",
+   "intent": "transactional",
+   "title": "How to Use Multiple AI Models for Free (Legitimately)",
+   "status": "published",
+   "slug": "use-multiple-ai-models-free"
+  },
+  {
+   "kw": "AI API key management platform",
+   "intent": "informational",
+   "title": "Managing One API Key for 470+ Models: How Aggregators Work",
+   "status": "published",
+   "slug": "ai-api-key-management-platform"
+  },
+  {
+   "kw": "AI chatbot for students cheap",
+   "intent": "commercial",
+   "title": "A Cheap AI Chatbot for Students: $10 Once, 470+ Models",
+   "status": "published",
+   "slug": "ai-chatbot-for-students"
+  },
+  {
+   "kw": "compare AI model prices",
+   "intent": "informational",
+   "title": "AI Model Prices Compared: Subscriptions vs Aggregators vs BYOK",
+   "status": "published",
+   "slug": "compare-ai-model-prices"
+  },
+  {
+   "kw": "best AI aggregator 2026",
+   "intent": "commercial",
+   "title": "Best AI Aggregators in 2026: Full Roundup",
+   "status": "published",
+   "slug": "best-ai-aggregator-2026"
+  },
+  {
+   "kw": "Claude without subscription",
+   "intent": "commercial",
+   "title": "How to Use Claude Without a Monthly Subscription",
+   "status": "published",
+   "slug": "claude-without-subscription"
+  },
+  {
+   "kw": "Gemini without subscription",
+   "intent": "commercial",
+   "title": "How to Use Gemini Without a Monthly Subscription",
+   "status": "published",
+   "slug": "gemini-without-subscription"
+  },
+  {
+   "kw": "AI tools one time payment",
+   "intent": "commercial",
+   "title": "AI Tools With One-Time Payment (No Recurring Fees)",
+   "status": "published",
+   "slug": "ai-tools-one-time-payment"
+  },
+  {
+   "kw": "affordable AI chatbot for small business",
+   "intent": "commercial",
+   "title": "Affordable AI Chatbots for Small Business: The Numbers",
+   "status": "published",
+   "slug": "ai-chatbot-for-small-business"
+  },
+  {
+   "kw": "AI model comparison site",
+   "intent": "informational",
+   "title": "The AI Model Comparison Site That Shows Real Prices",
+   "status": "published",
+   "slug": "ai-model-comparison-site"
+  },
+  {
+   "kw": "switch between AI models easily",
+   "intent": "transactional",
+   "title": "Switch Between GPT, Claude and Gemini in One Click",
+   "status": "published",
+   "slug": "switch-between-ai-models-easily"
+  },
+  {
+   "kw": "AI workspace multiple providers",
+   "intent": "commercial",
+   "title": "One AI Workspace, Multiple Providers: How It Works",
+   "status": "published",
+   "slug": "ai-workspace-multiple-providers"
+  },
+  {
+   "kw": "is OnePass AI legit",
+   "intent": "informational",
+   "title": "Is OnePass AI Legit? An Honest Look at Pricing, Models and Limits",
+   "status": "published",
+   "slug": "is-onepass-ai-legit"
+  },
+  {
+   "kw": "OnePass AI review",
+   "intent": "informational",
+   "title": "OnePass AI Review (2026): What $10 and Your Own API Key Actually Get You",
+   "status": "published",
+   "slug": "onepass-ai-review"
+  },
+  {
+   "kw": "OnePass AI pricing",
+   "intent": "transactional",
+   "title": "OnePass AI Pricing: Free Tier + $10 Permanent Unlock",
+   "status": "published",
+   "slug": "onepass-ai-pricing"
+  },
+  {
+   "kw": "OnePass AI vs ChatGPT",
+   "intent": "commercial",
+   "title": "OnePass AI vs ChatGPT Plus: Cost and Model Count Compared",
+   "status": "published",
+   "slug": "onepass-ai-vs-chatgpt-plus"
+  },
+  {
+   "kw": "OnePass AI alternative",
+   "intent": "commercial",
+   "title": "OnePass AI Alternatives: What Else Is Out There?",
+   "status": "published",
+   "slug": "onepass-ai-alternative"
+  },
+  {
+   "kw": "Claude without subscription",
+   "intent": "commercial",
+   "title": "How to Use Claude Without a Subscription in 2026",
+   "status": "published",
+   "slug": "claude-without-subscription"
+  },
+  {
+   "kw": "AI tools one time payment",
+   "intent": "commercial",
+   "title": "AI Tools With One-Time Payment: Pay Once Instead of Subscribing",
+   "status": "published",
+   "slug": "ai-tools-one-time-payment"
+  },
+  {
+   "kw": "Gemini without subscription",
+   "intent": "commercial",
+   "title": "How to Use Gemini Without a Subscription in 2026",
+   "status": "published",
+   "slug": "gemini-without-subscription"
+  },
+  {
+   "kw": "compare AI model prices",
+   "intent": "informational",
+   "title": "How to Compare AI Model Prices (Without Getting Confused)",
+   "status": "published",
+   "slug": "compare-ai-model-prices"
+  },
+  {
+   "kw": "best AI tools for content creators",
+   "intent": "commercial",
+   "title": "Best AI Tools for Content Creators in 2026: A Stack Without Monthly Fees",
+   "status": "published",
+   "slug": "best-ai-tools-for-content-creators"
+  },
+  {
+   "kw": "OpenRouter vs direct API",
+   "intent": "commercial",
+   "title": "OpenRouter vs Direct API: Which Costs Less in 2026?",
+   "status": "published",
+   "slug": "openrouter-vs-direct-api"
+  },
+  {
+   "kw": "how to keep AI API keys safe",
+   "intent": "informational",
+   "title": "How to Keep Your AI API Keys Safe: 8 Rules That Actually Matter",
+   "status": "published",
+   "slug": "how-to-keep-ai-api-keys-safe"
+  },
+  {
+   "kw": "AI chat with image upload",
+   "intent": "informational",
+   "title": "AI Chat With Image and File Uploads: Multimodal on a Budget",
+   "status": "published",
+   "slug": "ai-chat-image-file-uploads"
+  },
+  {
+   "kw": "AI usage tracking",
+   "intent": "informational",
+   "title": "AI Usage Tracking: See What Every Reply Costs",
+   "status": "published",
+   "slug": "ai-usage-cost-tracking"
+  },
+  {
+   "kw": "OpenRouter chat interface",
+   "intent": "informational",
+   "title": "OpenRouter Chat Interface: A Ready-Made Web UI for Your Key",
+   "status": "published",
+   "slug": "openrouter-chat-interface"
+  }
+ ]
 }
