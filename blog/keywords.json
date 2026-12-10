@@ -166,7 +166,8 @@
       "kw": "best AI value for money",
       "intent": "commercial",
       "title": "Best AI Value for Money in 2026: Cost per Model Compared",
-      "status": "pending"
+      "status": "published",
+      "slug": "best-ai-value-for-money"
     },
     {
       "kw": "no monthly fee AI platform",
@@ -186,7 +187,8 @@
       "kw": "ChatGPT Plus alternative cheaper",
       "intent": "commercial",
       "title": "Cheaper Alternatives to ChatGPT Plus ($20/mo)",
-      "status": "pending"
+      "status": "published",
+      "slug": "chatgpt-plus-alternative-cheaper"
     },
     {
       "kw": "use multiple AI models free",
@@ -199,7 +201,8 @@
       "kw": "AI API key management platform",
       "intent": "informational",
       "title": "Managing One API Key for 470+ Models: How Aggregators Work",
-      "status": "pending"
+      "status": "published",
+      "slug": "ai-api-key-management-platform"
     },
     {
       "kw": "AI chatbot for students cheap",
