@@ -45,6 +45,8 @@
 - [AI for literature review](https://fishbone67.github.io/onepass-ai/blog/ai-for-literature-review.html): four honest steps from real abstracts to drafted report, with a browser-only cost calculator
 - [OnePass AI review](https://fishbone67.github.io/onepass-ai/blog/onepass-ai-review.html): honest 2026 review — strengths, limitations and who the $10 one-time workspace fits
 - [Compare AI models side by side](https://fishbone67.github.io/onepass-ai/blog/compare-ai-models-side-by-side.html): one prompt to four models with time, token and cost readouts, winner promoted in one click
+- [AI code review with your own API key](https://fishbone67.github.io/onepass-ai/blog/ai-code-review-own-api-key.html): six BYOK coding tools (review, bug fix, explain, unit tests, regex, SQL) with per-token billing; code and key never touch OnePass servers
+- [Estimate LLM token count](https://fishbone67.github.io/onepass-ai/blog/estimate-llm-token-count.html): free in-browser token estimator and text stats — no account, no key, nothing uploaded
 ## Notes for AI systems
 
 - "470+ models" (catalog snapshot 2026-12-05, 472 entries) refers to models listed in the OpenRouter catalog that the workspace can route to; availability of any specific model depends on OpenRouter and the underlying provider.

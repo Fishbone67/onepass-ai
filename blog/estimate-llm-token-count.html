@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estimate LLM Token Count Before You Send (Free, In Your Browser) | OnePass AI</title>
+<meta name="description" content="Check roughly how many tokens your prompt costs before you send it: a free in-browser token estimator with word, character and reading-time stats — no account, no API key, nothing leaves your device — plus how to turn the estimate into an actual price.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/estimate-llm-token-count.html">
+<meta property="og:title" content="Estimate LLM Token Count Before You Send (Free, In Your Browser) | OnePass AI">
+<meta property="og:description" content="Check roughly how many tokens your prompt costs before you send it: a free in-browser token estimator with word, character and reading-time stats — no account, no key, nothing leaves your device.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/estimate-llm-token-count.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I estimate how many tokens my prompt is?", "acceptedAnswer": {"@type": "Answer", "text": "Use a free in-browser token estimator: paste the prompt and read the approximate token count instantly. OnePass AI's Token Estimator runs entirely in your browser — no account, no API key, and the text never leaves your device. As a rule of thumb, English text runs about 4 characters or 0.75 words per token, but punctuation, code and non-English scripts shift the ratio, so a paste-in estimate beats mental math."}}, {"@type": "Question", "name": "Is an in-browser token estimate exactly accurate?", "acceptedAnswer": {"@type": "Answer", "text": "No, and an honest tool says so. The estimator gives a rough approximation, not an exact tokenizer output — different models use different tokenizers, and the same text can split differently between them. Treat the estimate as an order-of-magnitude check for cost and context-length planning, not an exact billing figure; the per-reply token counts in your chat history are the exact numbers."}}, {"@type": "Question", "name": "Why does token count matter for cost?", "acceptedAnswer": {"@type": "Answer", "text": "API models bill per token, both for what you send and what the model replies. At $3 per million input tokens, a 2,000-token prompt costs half a cent; at $15 per million it costs three cents. Estimating before you send tells you whether a big paste is cheap, and whether a repeated prompt is worth trimming."}}, {"@type": "Question", "name": "Does estimating tokens send my text anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "Not in OnePass AI's Free Tools. The Token Estimator, along with the text stats, case converter, JSON formatter and other utilities, runs 100% in your browser with JavaScript — no key, no account, and nothing is uploaded to any server."}}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Product", "name": "OnePass AI", "description": "AI aggregator with 470+ models (GPT, Claude, Gemini and more) in one workspace. Free tier with your own OpenRouter key; $10 one-time unlock for premium models.", "brand": {"@type": "Brand", "name": "OnePass AI"}, "offers": {"@type": "Offer", "price": "10.00", "priceCurrency": "USD", "url": "https://fishbone67.github.io/onepass-ai/app/index.html", "availability": "https://schema.org/InStock"}}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0;background:#fff}
+th,td{border:1px solid #e5e2dc;padding:10px 12px;text-align:left;font-size:15px}
+th{background:#f1efe9}
+code{background:#fff;border:1px solid #e5e2dc;border-radius:4px;padding:1px 5px;font-size:14px}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>
+  <a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a>
+</header>
+<main>
+<h1>Estimate LLM Token Count Before You Send (Free, In Your Browser)</h1>
+<p class="meta">Updated 2026-12-10 · OnePass AI · 470+ models · Free tier + $10 one-time unlock</p>
+<p><strong>Short answer:</strong> paste your prompt into a token estimator before you send it. OnePass AI's <strong>Token Estimator</strong> — one of eight Free Tools that run 100% in your browser — shows an approximate token count instantly, with no account, no API key, and no upload: the text never leaves your device. It's a rough estimate, not an exact tokenizer reading, and that's exactly what you want for the two questions that matter: <em>will this fit?</em> and <em>what will this cost?</em></p>
+
+<h2>Why estimate tokens at all</h2>
+<p>Token count is the invisible variable behind both limits and bills:</p>
+<ul>
+<li><strong>Context limits.</strong> A model with a 128K context can't fit your 150K-token document dump. Estimating first tells you what to summarize instead of discovering it in an error message.</li>
+<li><strong>Cost per send.</strong> API models bill per token in and per token out. At $3 per million input tokens a 2,000-token prompt costs half a cent; at $15 per million it's three cents. Small numbers — until a prompt that big runs ten times a day, every day.</li>
+<li><strong>Repeated prompts.</strong> The prompt you paste twenty times a day is the one worth trimming. An estimate turns "my bill feels high" into "that 4,000-token preamble is 60% of my spend."</li>
+</ul>
+
+<h2>How the estimator works — and how honest it is</h2>
+<p>Open <strong>Free Tools → Token Estimator</strong> in the OnePass AI workspace and paste your text. You get, instantly:</p>
+<ul>
+<li>An <strong>estimated token count</strong> — a rough approximation, not an exact tokenizer output. Different models use different tokenizers, so no single in-browser number can be exact for all 470+ models; the tool says so plainly rather than pretending otherwise.</li>
+<li><strong>Text stats alongside:</strong> characters, characters without spaces, words, lines, CJK characters and estimated reading time — useful on their own when you're trimming a prompt.</li>
+</ul>
+<blockquote>Privacy is structural, not promised: the Free Tools run entirely in your browser with JavaScript. No key, no account, nothing sent to any server — the paste never leaves your device.</blockquote>
+<p>For exact numbers, use the per-reply token readouts in the chat itself: every answer shows the tokens actually consumed. The estimator is for <em>before</em> you send; the readouts are the <em>after</em> that calibrates your intuition.</p>
+
+<h2>Rules of thumb while you're at it</h2>
+<table>
+<tr><th>Text type</th><th>Rough token ratio</th></tr>
+<tr><td>English prose</td><td>~4 characters or ~0.75 words per token</td></tr>
+<tr><td>Code</td><td>Denser — symbols and identifiers split into more tokens</td></tr>
+<tr><td>Chinese, Japanese, Korean</td><td>Often ~1 token per character or more, depending on the tokenizer</td></tr>
+<tr><td>JSON / logs</td><td>Punctuation-heavy; expect noticeably more tokens than the word count suggests</td></tr>
+</table>
+<p>These ratios are why guessing by word count fails, especially outside English — and why a three-second paste-in check beats mental math.</p>
+
+<h2>From estimate to actual price</h2>
+<ol>
+<li>Estimate the prompt's tokens in the Free Tools (say it comes out at ~2,500).</li>
+<li>Look up the model's input price per million tokens — the <a href="https://fishbone67.github.io/onepass-ai/blog/find-the-right-ai-model-fast.html">model catalog shows inline pricing</a> for all 470+ models.</li>
+<li>Multiply: 2,500 tokens × $3/M = $0.0075 per send. Run it 100 times a month and that's $0.75 — or $7.50 if the model costs $30/M. The same prompt, priced.</li>
+<li>After sending, compare with the exact per-reply token count in your <a href="https://fishbone67.github.io/onepass-ai/blog/ai-usage-cost-tracking.html">usage dashboard</a> and adjust.</li>
+</ol>
+<p>That loop — estimate, price, send, verify — is the whole discipline of keeping AI costs intentional. The estimator is free and runs offline in your browser, so there's no reason not to make it a reflex. For the other seven utilities (JSON formatter, Base64, case converter, timestamp converter and more), see the Free Tools center — same rule: no key, no account, nothing leaves your device.</p>
+
+<div class="cta-box">
+<p><strong>Check your next prompt's token count free</strong></p>
+<p>Token Estimator + 7 more browser-only utilities. No account, no API key, nothing uploaded.</p>
+<a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Open OnePass AI — Free</a>
+</div>
+</main>
+<footer>OnePass AI · <a href="https://fishbone67.github.io/onepass-ai/blog/index.html">All articles</a></footer>
+</body>
+</html>

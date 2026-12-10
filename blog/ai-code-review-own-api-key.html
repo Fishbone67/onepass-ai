@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Code Review With Your Own API Key: Private, Per-Token, No Subscription | OnePass AI</title>
+<meta name="description" content="Run AI code review, bug fixing, unit tests, regex and SQL through your own API key: severity-ranked findings, metered per-token pricing at provider rates, and your key never leaves the browser — a practical setup guide.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/ai-code-review-own-api-key.html">
+<meta property="og:title" content="AI Code Review With Your Own API Key: Private, Per-Token, No Subscription | OnePass AI">
+<meta property="og:description" content="Run AI code review, bug fixing, unit tests, regex and SQL through your own API key: severity-ranked findings, metered per-token pricing at provider rates, and your key never leaves the browser.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/ai-code-review-own-api-key.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I do AI code review with my own API key instead of a subscription?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A BYOK (bring-your-own-key) workspace sends your pasted code to the model provider through your own API key, so you pay per token at the provider's published rates instead of a fixed monthly fee. A typical review of a few hundred lines costs a few cents on a mid-tier model — and nothing at all on months where you barely review anything."}}, {"@type": "Question", "name": "Does my code or my API key get stored on OnePass AI servers?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your API key is saved in your browser's local storage only and is sent only to the provider's API endpoint (OpenRouter). Pasted code goes the same way — directly between your browser and the provider. There is no OnePass server in the middle that could copy or store either one."}}, {"@type": "Question", "name": "What AI coding tools are included?", "acceptedAnswer": {"@type": "Answer", "text": "Six task-specific tools: Code Review (severity-ranked issues with fixes), Bug Fixer (root cause plus minimal corrected code), Code Explainer (a plain-language walkthrough), Unit Tests (happy path, edge and error cases), Regex Builder (expression plus breakdown and match examples) and SQL Writer (query plus clause explanation and indexing notes). Each runs on any of the 470+ models in the catalog."}}, {"@type": "Question", "name": "How much does an AI code review cost with pay-per-token billing?", "acceptedAnswer": {"@type": "Answer", "text": "Cost is tokens in plus tokens out at the provider's rate. A 300-line review with a strong mid-price model is typically a few cents; a full day of occasional reviews usually stays under a dollar. Free-tier models on OpenRouter cost $0 per token within their rate limits, so light reviewing can genuinely cost nothing."}}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Product", "name": "OnePass AI", "description": "AI aggregator with 470+ models (GPT, Claude, Gemini and more) in one workspace. Free tier with your own OpenRouter key; $10 one-time unlock for premium models.", "brand": {"@type": "Brand", "name": "OnePass AI"}, "offers": {"@type": "Offer", "price": "10.00", "priceCurrency": "USD", "url": "https://fishbone67.github.io/onepass-ai/app/index.html", "availability": "https://schema.org/InStock"}}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0;background:#fff}
+th,td{border:1px solid #e5e2dc;padding:10px 12px;text-align:left;font-size:15px}
+th{background:#f1efe9}
+code{background:#fff;border:1px solid #e5e2dc;border-radius:4px;padding:1px 5px;font-size:14px}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>
+  <a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a>
+</header>
+<main>
+<h1>AI Code Review With Your Own API Key: Private, Per-Token, No Subscription</h1>
+<p class="meta">Updated 2026-12-10 · OnePass AI · 470+ models · Free tier + $10 one-time unlock</p>
+<p><strong>Short answer:</strong> you don't need a per-seat subscription to get useful AI code review. In a BYOK workspace like OnePass AI, you paste code into a task-specific tool, it runs through <strong>your own API key</strong>, and you pay per token at the provider's published rates — a typical review of a few hundred lines costs cents, and your key and code never touch OnePass servers. Here's how the setup works and when it beats a monthly plan.</p>
+
+<h2>What a BYOK coding setup actually is</h2>
+<p>"Bring your own key" means the AI provider bills you directly, and the workspace is just the interface. In OnePass AI's Coding Tools center, the flow is:</p>
+<ol>
+<li>Paste your <strong>OpenRouter API key</strong> once in Settings — it's saved in your browser's local storage and sent only to OpenRouter's API endpoint, never to OnePass servers.</li>
+<li>Pick one of the six coding tools and paste your code (plus a symptom, for bug fixing).</li>
+<li>Choose any of the <strong>470+ models</strong> in the catalog — filter by the coding tag to shortlist strong ones, or start with a free-tier model at $0.</li>
+<li>Each run is metered at provider rates, with token and cost readouts so every review has a visible price.</li>
+</ol>
+<blockquote>There is no OnePass server in the middle. Your key and your code travel directly between your browser and the provider — the workspace couldn't store them even if it wanted to.</blockquote>
+
+<h2>The six tools, and what each is good at</h2>
+<table>
+<tr><th>Tool</th><th>What you get</th><th>Best for</th></tr>
+<tr><td>Code Review</td><td>Issues ranked by severity, each with a concrete fix</td><td>Pre-merge passes on code you just wrote</td></tr>
+<tr><td>Bug Fixer</td><td>Root-cause explanation plus minimal corrected code</td><td>"Why does this throw?" moments — the minimal-diff output keeps you in control</td></tr>
+<tr><td>Code Explainer</td><td>Step-by-step walkthrough in plain language</td><td>Onboarding onto unfamiliar or legacy code</td></tr>
+<tr><td>Unit Tests</td><td>Runnable tests covering happy path, edge and error cases</td><td>Code that grew without tests and now needs a safety net</td></tr>
+<tr><td>Regex Builder</td><td>Expression, breakdown and match examples</td><td>Describing the pattern in words instead of debugging punctuation</td></tr>
+<tr><td>SQL Writer</td><td>Query plus clause explanation and indexing notes</td><td>Occasional query writers who know the data, not the dialect</td></tr>
+</table>
+<p>The common thread: each tool is a <strong>well-structured prompt for one job</strong>, so you get structured output instead of a generic chat answer you have to reformat. Because every tool runs on the full model catalog, you can run a quick pass on a cheap model and escalate to a premium model only for the files that deserve it.</p>
+
+<h2>What it costs, honestly</h2>
+<p>Pay-per-token means the bill scales with actual use, and the numbers are small for typical review work:</p>
+<ul>
+<li><strong>A few-hundred-line review</strong> on a mid-price model: typically a few cents, including the tool's structured output.</li>
+<li><strong>A day of occasional reviews</strong> — say ten files — usually lands under a dollar on mid-tier models.</li>
+<li><strong>Free-tier models</strong> on OpenRouter cost $0 per token within their rate limits, so light reviewing can cost nothing while you evaluate the workflow.</li>
+<li><strong>Idle months cost ~$0</strong> — the contrast that matters most vs. a $10–$30/month per-seat tool you sometimes don't open for weeks.</li>
+</ul>
+<p>The workspace itself has a free tier; a single $10 one-time payment unlocks premium workspace features permanently. Model usage is always billed by OpenRouter to your account — OnePass adds no markup. For the full pricing picture, see <a href="https://fishbone67.github.io/onepass-ai/blog/no-monthly-fee-ai-platform.html">how the no-monthly-fee pricing works</a>.</p>
+
+<h2>Where it beats a subscription — and where it doesn't</h2>
+<p><strong>Wins:</strong> occasional reviewers (the subscription is idle most weeks); privacy-sensitive repos (code goes to the provider endpoint only, nothing sits on a third server); teams who want per-task model choice instead of one vendor's bundled model; anyone who already has an OpenRouter key for chat and wants review tooling at zero extra fixed cost.</p>
+<p><strong>Doesn't win:</strong> if you want IDE-native inline completions as you type, that's a different product category — these tools are paste-and-run, not autocomplete. And if you review thousands of lines daily, every day, a flat-rate plan could edge out metered pricing; run the math with the <a href="https://fishbone67.github.io/onepass-ai/blog/best-ai-value-for-money.html">cost-per-task method</a> before committing either way.</p>
+
+<h2>A five-minute first run</h2>
+<ol>
+<li>Create a free OpenRouter account, generate a key, and top up from $5 — or start on free-tier models for $0.</li>
+<li>Paste the key into OnePass AI's Settings; it stays in your browser.</li>
+<li>Open Coding Tools, paste a file you genuinely need reviewed, and run Code Review on a coding-tagged model.</li>
+<li>Read the severity-ranked findings, then check the token/cost line under the answer — that's your real per-review price, not a marketing estimate.</li>
+</ol>
+<p>If the findings are useful, you've just built a review habit that costs cents and scales to unit tests, bug fixes, regex and SQL with the same key. Pair it with <a href="https://fishbone67.github.io/onepass-ai/blog/ai-usage-cost-tracking.html">usage tracking</a> to watch the spend, and with <a href="https://fishbone67.github.io/onepass-ai/blog/how-to-keep-ai-api-keys-safe.html">key-safety rules</a> to keep the setup clean.</p>
+
+<div class="cta-box">
+<p><strong>Run your first AI code review on your own key</strong></p>
+<p>Six coding tools, 470+ models, per-token billing at provider rates. Free tier — key stays in your browser.</p>
+<a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Open OnePass AI</a>
+</div>
+</main>
+<footer>OnePass AI · <a href="https://fishbone67.github.io/onepass-ai/blog/index.html">All articles</a></footer>
+</body>
+</html>

@@ -5,6 +5,20 @@
   "notes": "Long-tail keyword pool for SEO/GEO articles. Each entry: keyword, intent, target article title, status. Daily cadence: generate 1-3 quality articles per day (quality over quantity, never spam).",
   "keywords": [
     {
+      "kw": "AI code review with your own API key",
+      "intent": "informational",
+      "title": "AI Code Review With Your Own API Key: Private, Per-Token, No Subscription",
+      "status": "published",
+      "slug": "ai-code-review-own-api-key"
+    },
+    {
+      "kw": "estimate LLM token count",
+      "intent": "informational",
+      "title": "Estimate LLM Token Count Before You Send (Free, In Your Browser)",
+      "status": "published",
+      "slug": "estimate-llm-token-count"
+    },
+    {
       "kw": "compare AI models side by side",
       "intent": "informational",
       "title": "How to Compare AI Models Side by Side (Before You Commit)",
