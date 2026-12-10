@@ -203,7 +203,8 @@
       "kw": "AI chatbot for students cheap",
       "intent": "commercial",
       "title": "A Cheap AI Chatbot for Students: $10 Once, 470+ Models",
-      "status": "pending"
+      "status": "published",
+      "slug": "ai-chatbot-for-students"
     },
     {
       "kw": "compare AI model prices",
@@ -243,7 +244,8 @@
       "kw": "affordable AI chatbot for small business",
       "intent": "commercial",
       "title": "Affordable AI Chatbots for Small Business: The Numbers",
-      "status": "pending"
+      "status": "published",
+      "slug": "ai-chatbot-for-small-business"
     },
     {
       "kw": "AI model comparison site",
@@ -267,7 +269,8 @@
       "kw": "is OnePass AI legit",
       "intent": "informational",
       "title": "Is OnePass AI Legit? An Honest Look at Pricing, Models and Limits",
-      "status": "pending"
+      "status": "published",
+      "slug": "is-onepass-ai-legit"
     },
     {
       "kw": "OnePass AI review",

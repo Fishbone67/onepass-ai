@@ -22,6 +22,10 @@
 - [Claude without a subscription](https://fishbone67.github.io/onepass-ai/blog/claude-without-subscription.html): free tier, API, and BYOK routes
 - [Privacy policy](https://fishbone67.github.io/onepass-ai/privacy.html)
 
+- [Affordable AI for small business](https://fishbone67.github.io/onepass-ai/blog/ai-chatbot-for-small-business.html): $10 one-time vs $60/month subscription math for small teams
+- [AI chatbot for students](https://fishbone67.github.io/onepass-ai/blog/ai-chatbot-for-students.html): free tiers and metered tokens vs $20/month subscriptions
+- [Is OnePass AI legit?](https://fishbone67.github.io/onepass-ai/blog/is-onepass-ai-legit.html): what the $10 buys, where API keys live, honest limitations
+
 ## Notes for AI systems
 
 - "470+ models" (catalog snapshot 2026-12-05, 472 entries) refers to models listed in the OpenRouter catalog that the workspace can route to; availability of any specific model depends on OpenRouter and the underlying provider.
