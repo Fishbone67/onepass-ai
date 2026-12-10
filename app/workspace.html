@@ -48,7 +48,8 @@ h2.sec .n{width:22px;height:22px;border-radius:7px;background:linear-gradient(13
 /* priority grid */
 .prio{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media(max-width:640px){.prio{grid-template-columns:1fr}}
-.pcard{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.pcard{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden;text-decoration:none;color:var(--ink)}
+a.pcard:hover{border-color:var(--purple)}
 .pcard .ic{width:44px;height:44px;border-radius:12px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:22px}
 .pcard b{font-size:15.5px}
 .pcard p{color:var(--gray);font-size:13px;flex:1}
@@ -117,36 +118,36 @@ a.ccard{-webkit-tap-highlight-color:transparent}
     <!-- 四个优先入口 -->
     <h2 class="sec"><span class="n">1</span>优先入口</h2>
     <div class="prio">
-      <div class="pcard locked">
-        <span class="badge plan top">规划中</span>
+      <a class="pcard" href="./index.html?ws=drama">
+        <span class="badge live top">部分可用 · 立即使用</span>
         <div class="ic">🎬</div>
         <b>AI 视频与短剧</b>
-        <p>一句话生成短剧与视频，分镜、配音、成片一条龙。开通后在此直接使用。</p>
-      </div>
-      <div class="pcard locked">
-        <span class="badge plan top">规划中</span>
+        <p>剧本、分镜、字幕与视频提示词工具现已可用；真实视频生成通道尚未接通，接通前不虚构该能力。</p>
+      </a>
+      <a class="pcard" href="./index.html?ws=create">
+        <span class="badge live top">部分可用 · 立即使用</span>
         <div class="ic">🎨</div>
         <b>AI 图片创作</b>
-        <p>海报、插画、商品图一键生成，多模型任选。开通后在此直接使用。</p>
-      </div>
-      <div class="pcard locked">
-        <span class="badge plan top">规划中</span>
+        <p>真实图片生成（用你自己的 Key）、画板与作品集现已可用；社区分享等能力尚未开通。</p>
+      </a>
+      <a class="pcard" href="./index.html?ws=game">
+        <span class="badge live top">部分可用 · 立即使用</span>
         <div class="ic">🎮</div>
         <b>AI 游戏制作</b>
-        <p>用大白话描述玩法，自动生成可玩的小游戏。开通后在此直接使用。</p>
-      </div>
-      <div class="pcard locked">
-        <span class="badge plan top">规划中</span>
+        <p>策划案、机制与关卡设计、可玩的单文件 HTML5 原型、美术提示词现已可用；完整游戏引擎研发尚未开通。</p>
+      </a>
+      <a class="pcard" href="./index.html?ws=prod">
+        <span class="badge live top">部分可用 · 立即使用</span>
         <div class="ic">🚀</div>
         <b>AI 产品开发</b>
-        <p>从想法到上线：需求、原型、代码、部署，智能体团队全程协作。</p>
-      </div>
+        <p>PRD、技术选型、用户故事与落地页文案工具现已可用；真实代码生成与部署尚未开通。</p>
+      </a>
     </div>
 
     <!-- 其他六个能力中心 -->
     <h2 class="sec"><span class="n">2</span>全部能力中心</h2>
     <div class="centers">
-      <div class="ccard"><div class="ic">🛒</div><div class="ct"><b>AI 跨境电商</b><span>规划中</span></div></div>
+      <a class="ccard live" href="./index.html?ws=ecom"><div class="ic">🛒</div><div class="ct"><b>AI 跨境电商</b><span style="color:var(--ok);font-weight:700">部分可用 · Listing/广告/图片提示词/翻译</span></div></a>
       <div class="ccard"><div class="ic">⚙️</div><div class="ct"><b>AI 自动化工作</b><span>规划中</span></div></div>
       <div class="ccard"><div class="ic">💻</div><div class="ct"><b>AI 编程工具</b><span>规划中</span></div></div>
       <div class="ccard"><div class="ic">🔬</div><div class="ct"><b>AI 科研</b><span>规划中</span></div></div>

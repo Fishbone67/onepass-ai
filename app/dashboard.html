@@ -218,6 +218,7 @@ footer{padding:26px 0 40px;text-align:center;font-size:12px;color:var(--gray)}
       <button class="tab on" data-t="overview" id="tabOverview">Overview</button>
       <button class="tab" data-t="balance" id="tabBalance">Balance</button>
       <button class="tab" data-t="usage" id="tabUsage">Usage</button>
+      <button class="tab" data-t="tasks" id="tabTasks">Tasks</button>
       <button class="tab" data-t="assets" id="tabAssets">Assets</button>
       <button class="tab" data-t="history" id="tabHistory">History</button>
       <button class="tab" data-t="keys" id="tabKeys">API Keys</button>
@@ -255,6 +256,22 @@ footer{padding:26px 0 40px;text-align:center;font-size:12px;color:var(--gray)}
           <input id="fModel" placeholder="Filter by model…">
         </div>
         <div id="usageList"></div>
+      </div>
+    </section>
+
+    <!-- tasks (P0-1 unified center tasks) -->
+    <section id="sec-tasks" class="hidden">
+      <div class="card">
+        <h3 id="hTasks">My tasks</h3>
+        <p class="note" id="tasksNote" style="margin-top:-4px"></p>
+        <div class="filters" id="taskFilters">
+          <button class="btn btn-ghost btn-sm tf-on" data-f="all">All</button>
+          <button class="btn btn-ghost btn-sm" data-f="running">Running</button>
+          <button class="btn btn-ghost btn-sm" data-f="completed">Completed</button>
+          <button class="btn btn-ghost btn-sm" data-f="failed">Failed</button>
+          <button class="btn btn-ghost btn-sm" data-f="cancelled">Cancelled</button>
+        </div>
+        <div id="taskList"></div>
       </div>
     </section>
 
@@ -319,6 +336,7 @@ var T = {
     usage_h: 'Every call, on the record', export_csv: 'Export CSV',
     legend: '<span class="pill plat">Platform</span> = every call is billed through OnePass, on the record.',
     assets_h: 'Your assets', assets_note: 'Images, videos and drama pipelines you create will be stored here.',
+    task_local: 'local only', task_cloud: 'cloud-synced', tasks_note: 'Every task you launch from any feature center — status, cost and deliverables in one place.',
     jobs_h: 'Generation history', keys_h: 'Your API keys (BYOK vault)',
     keys_note: 'Keys are encrypted before storage and shown masked. “Check” tests the key against the provider.',
     settings_h: 'Settings', lang: 'Language', lang_s: 'Interface language',
@@ -341,6 +359,7 @@ var T = {
     usage_h: '每一笔调用，清清楚楚', export_csv: '导出 CSV',
     legend: '<span class="pill plat">平台</span> = 每一笔调用都通过 OnePass 平台计费，笔笔有记录。',
     assets_h: '我的资产', assets_note: '你生成的图片、视频和短剧编排都会存放在这里。',
+    task_local: '仅本机', task_cloud: '云端同步', tasks_note: '你在各功能中心发起的每个任务——状态、费用和交付成果都在这里。',
     jobs_h: '生成历史', keys_h: '我的 API Key（BYOK 保险库）',
     keys_note: 'Key 加密后存储，界面仅显示掩码。“测活”会向服务商验证该 Key 是否可用。',
     settings_h: '设置', lang: '语言', lang_s: '界面显示语言',
@@ -571,7 +590,7 @@ function applyI18n() {
   $('btnVerifyCode').textContent = lang === 'zh' ? '验证并登录' : 'Verify & sign in';
   $('modeSignIn').textContent = t('signin');
   $('modeSignUp').textContent = t('signup');
-  var tabs = [['overview', 'overview'], ['balance', 'balance'], ['usage', 'usage'], ['assets', 'assets'], ['history', 'history'], ['keys', 'keys'], ['settings', 'settings']];
+  var tabs = [['overview', 'overview'], ['balance', 'balance'], ['usage', 'usage'], ['tasks', 'tasks'], ['assets', 'assets'], ['history', 'history'], ['keys', 'keys'], ['settings', 'settings']];
   tabs.forEach(function (p) { $('tab' + p[1].charAt(0).toUpperCase() + p[1].slice(1)).textContent = t(p[0]); });
   $('kBal').textContent = t('byok_k'); $('kMonth').textContent = t('month_k');
   $('hRecent').textContent = t('recent'); $('byokBalK').textContent = t('byok_k');
@@ -603,7 +622,36 @@ function getData(uid) {
 function saveData(uid, d) { try { localStorage.setItem(dataKey(uid), JSON.stringify(d)); } catch (e) {} }
 /* empty data shell: used when the real data layer fails — NEVER fall back to demo data */
 function emptyData() {
-  return { usage: [], assets: [], jobs: [], keys: [], settings: {} };
+  return { usage: [], assets: [], jobs: [], keys: [], tasks: [], settings: {} };
+}
+/* P0-1: merge real local center tasks (written by OPT in index.html) into demo/local view.
+   Dedup: cloud rows carry client_ref (the browser local_id they were created from);
+   a local record whose local_id already exists as a cloud row is skipped, so the
+   same task never shows twice.
+   Latest status: when the local mirror reached a final state more recently than
+   the cloud row was last updated (e.g. the cloud update failed and is pending
+   retry), the local final state is shown — the cloud row is refreshed on reload. */
+var LOCAL_FINAL = { completed: 1, failed: 1, cancelled: 1, paused: 1 };
+function mergeLocalTasks(d) {
+  var local = [];
+  try { local = JSON.parse(localStorage.getItem('op_center_tasks') || '[]'); } catch (e) {}
+  (d.tasks || []).forEach(function (x) {
+    if (!x.client_ref) return;
+    var loc = local.filter(function (l) { return l.local_id === x.client_ref; })[0];
+    if (!loc) return;
+    var lt = Date.parse(loc.finished_at) || 0, ct = x.updated || 0;
+    if (loc.status && LOCAL_FINAL[loc.status] && lt > ct) {
+      x.status = loc.status; x.spent = loc.spent_usd || 0; x.error = loc.error || null;
+    }
+  });
+  var cloudRefs = {};
+  (d.tasks || []).forEach(function (x) { if (x.client_ref) cloudRefs[x.client_ref] = true; });
+  (local || []).slice(0, 100).forEach(function (x, idx) {
+    if (x.local_id && cloudRefs[x.local_id]) return; /* already in cloud rows — skip duplicate */
+    d.tasks.push({ id: 'local-' + (x.local_id || idx), client_ref: x.local_id || null, center: x.center || 'workspace', tool: x.tool || '', title: x.title || '', status: x.status || 'running', spent: x.spent_usd || 0, error: x.error || null, t: Date.parse(x.created_at) || Date.now() });
+  });
+  d.tasks.sort(function (a, b) { return b.t - a.t; });
+  return d;
 }
 function seedData() {
   var now = Date.now(), H = 3600e3;
@@ -626,6 +674,7 @@ function seedData() {
       { id: 'j3', feature: 'chat', model: 'deepseek/deepseek-chat-v3.1', prompt: 'Summarize my notes', status: 'done', cost: 0.0006, t: now - 2 * H }
     ],
     keys: [],
+    tasks: [],
     settings: { lang: null, notify_email: true, notify_usage: true }
   };
 }
@@ -663,7 +712,8 @@ function sbLoad(sess) {
       c.from('usage_records').select('*').eq('user_id', sess.id).order('created_at', { ascending: false }).limit(300),
       c.from('assets').select('*').eq('user_id', sess.id).order('created_at', { ascending: false }).limit(100),
       c.from('generation_jobs').select('*').eq('user_id', sess.id).order('created_at', { ascending: false }).limit(100),
-      c.from('api_keys').select('id,label,provider,key_hint,status,last_checked_at,created_at').eq('user_id', sess.id).order('created_at', { ascending: false })
+      c.from('api_keys').select('id,label,provider,key_hint,status,last_checked_at,created_at').eq('user_id', sess.id).order('created_at', { ascending: false }),
+      c.from('center_tasks').select('*').eq('user_id', sess.id).order('created_at', { ascending: false }).limit(100)
     ]).then(function (r) {
       var e = r.find(function (x) { return x.error; });
       if (e && e.error) throw e.error;
@@ -672,6 +722,7 @@ function sbLoad(sess) {
         assets: (r[1].data || []).map(function (x) { return { id: x.id, type: x.type, title: x.title || 'Untitled', t: Date.parse(x.created_at), grad: 'linear-gradient(135deg,#7c3aed,#0ea5e9)', url: x.storage_path || '' }; }),
         jobs: (r[2].data || []).map(function (x) { return { id: x.id, feature: x.feature, model: x.model, prompt: x.prompt || '', status: x.status, cost: x.cost_usd, t: Date.parse(x.created_at) }; }),
         keys: (r[3].data || []).map(function (x) { return { id: x.id, label: x.label, provider: x.provider, hint: x.key_hint, status: x.status, checked: x.last_checked_at }; }),
+        tasks: (r[4].data || []).map(function (x) { return { id: x.id, center: x.center, tool: x.tool, title: x.title, status: x.status, spent: x.spent_usd, reserved: x.reserved_usd, released: x.released_usd, error: x.error, client_ref: x.client_ref || null, t: Date.parse(x.created_at), updated: Date.parse(x.updated_at) || 0, finished: x.finished_at ? Date.parse(x.finished_at) : null }; }),
         settings: {}
       };
     });
@@ -729,7 +780,24 @@ function renderApp() {
   $('uAvatar').textContent = (sess.name || sess.ident || 'U').charAt(0).toUpperCase();
   renderAll();
 }
-function renderAll() { renderOverview(); renderBalance(); renderUsage(); renderAssets(); renderJobs(); renderKeys(); }
+function renderAll() { renderOverview(); renderBalance(); renderUsage(); renderTasks(); renderAssets(); renderJobs(); renderKeys(); }
+
+/* ---------- P0-1 unified center tasks ---------- */
+var TASK_FILTER = 'all';
+var TASK_ST = { planning: ['warn', '…'], running: ['warn', '●'], paused: ['warn', '‖'], review: ['warn', '◐'], completed: ['ok', '✓'], failed: ['bad', '✗'], cancelled: ['bad', '⨯'] };
+function renderTasks() {
+  var list = (D.tasks || []).filter(function (x) { return TASK_FILTER === 'all' || x.status === TASK_FILTER; });
+  $('taskList').innerHTML = list.length ? list.map(function (x) {
+    var st = TASK_ST[x.status] || ['warn', '?'];
+    var local = String(x.id).indexOf('local-') === 0;
+    return '<div class="lrow"><span class="li"><span class="lt">' + esc(x.title || x.tool || x.center) + '</span>'
+      + '<span class="ls">' + esc(x.center) + (x.tool ? ' · ' + esc(x.tool) : '') + ' · ' + fmtTime(x.t)
+      + (x.spent != null ? ' · $' + (+x.spent).toFixed(4) : '')
+      + (local ? ' · ' + t('task_local') : ' · ' + t('task_cloud'))
+      + (x.error ? ' · ' + esc(x.error).slice(0, 80) : '') + '</span></span>'
+      + '<span class="pill ' + st[0] + '">' + st[1] + '</span></div>';
+  }).join('') : '<div class="empty">' + t('no_data') + '</div>';
+}
 function monthSpend() {
   var now = new Date(), start = new Date(now.getFullYear(), now.getMonth(), 1).getTime(), tot = 0, n = 0;
   D.usage.forEach(function (r) { if (r.t >= start) { tot += (r.cost || 0); n++; } });
@@ -890,9 +958,17 @@ $('btnCsv').onclick = function () {
 $('tabs').addEventListener('click', function (e) {
   var b = e.target.closest('.tab'); if (!b) return;
   document.querySelectorAll('#tabs .tab').forEach(function (x) { x.classList.toggle('on', x === b); });
-  ['overview', 'balance', 'usage', 'assets', 'history', 'keys', 'settings'].forEach(function (s) {
+  ['overview', 'balance', 'usage', 'tasks', 'assets', 'history', 'keys', 'settings'].forEach(function (s) {
     $('sec-' + s).classList.toggle('hidden', s !== b.dataset.t);
   });
+});
+
+/* task filter buttons (P0-1) */
+$('taskFilters').addEventListener('click', function (e) {
+  var b = e.target.closest('[data-f]'); if (!b) return;
+  document.querySelectorAll('#taskFilters [data-f]').forEach(function (x) { x.classList.toggle('tf-on', x === b); });
+  TASK_FILTER = b.dataset.f;
+  renderTasks();
 });
 
 /* auth tabs & modes */
@@ -1007,12 +1083,12 @@ function finish(s) {
      sessions there would let a stale demo record masquerade as a login. */
   if (s.mode === 'demo') { try { localStorage.setItem('opd_session', JSON.stringify(s)); } catch (e) {} }
   if (s.mode === 'demo') {
-    D = mergeLocalUsage(getData(s.id));
+    D = mergeLocalTasks(mergeLocalUsage(getData(s.id)));
     /* keep merged usage for the session (not persisted back to avoid dupes) */
     renderApp();
   } else {
     if (!s || !s.id) { D = emptyData(); renderApp(); return; }
-    sbLoad(s).then(function (d) { D = attachPlain(d); hideLoadError(); renderApp(); })
+    sbLoad(s).then(function (d) { D = attachPlain(mergeLocalTasks(d)); hideLoadError(); renderApp(); })
       .catch(function (e) {
         /* never fall back to demo data in Supabase mode: show an error banner with retry */
         try { console.warn('[dashboard] data load failed:', e && e.message); } catch (err) {}

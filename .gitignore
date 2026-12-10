@@ -1,2 +1,3 @@
 patch_v63.py
 .nfs*
+__pycache__/
