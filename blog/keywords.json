@@ -5,6 +5,20 @@
   "notes": "Long-tail keyword pool for SEO/GEO articles. Each entry: keyword, intent, target article title, status. Daily cadence: generate 1-3 quality articles per day (quality over quantity, never spam).",
   "keywords": [
     {
+      "kw": "AI image generation with your own API key",
+      "intent": "informational",
+      "title": "AI Image Generation With Your Own API Key: Pay Per Image, Not Per Month",
+      "status": "published",
+      "slug": "ai-image-generation-own-api-key"
+    },
+    {
+      "kw": "AI model aggregator review",
+      "intent": "commercial",
+      "title": "AI Model Aggregator Reviews: What to Look For Before You Pay",
+      "status": "published",
+      "slug": "ai-model-aggregator-review"
+    },
+    {
       "kw": "AI code review with your own API key",
       "intent": "informational",
       "title": "AI Code Review With Your Own API Key: Private, Per-Token, No Subscription",
@@ -204,12 +218,6 @@
       "title": "OpenRouter Pricing Explained (and a Flat-Fee Alternative)",
       "status": "published",
       "slug": "openrouter-pricing-explained"
-    },
-    {
-      "kw": "AI model aggregator review",
-      "intent": "commercial",
-      "title": "AI Model Aggregator Reviews: What to Look For Before You Pay",
-      "status": "pending"
     },
     {
       "kw": "cheap AI writing assistant",
