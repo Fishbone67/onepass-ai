@@ -5,6 +5,20 @@
   "notes": "Long-tail keyword pool for SEO/GEO articles. Each entry: keyword, intent, target article title, status. Daily cadence: generate 1-3 quality articles per day (quality over quantity, never spam).",
   "keywords": [
     {
+      "kw": "batch AI processing",
+      "intent": "informational",
+      "title": "How to Run the Same AI Prompt Over a List (Batch Processing, No Code)",
+      "status": "published",
+      "slug": "batch-ai-processing"
+    },
+    {
+      "kw": "AI for literature review",
+      "intent": "informational",
+      "title": "AI for Literature Review: A Four-Step Workflow That Stays Honest",
+      "status": "published",
+      "slug": "ai-for-literature-review"
+    },
+    {
       "kw": "chain AI models into a workflow",
       "intent": "informational",
       "title": "How to Chain AI Models Into a Workflow (No Code)",

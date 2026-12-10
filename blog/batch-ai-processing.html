@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Run the Same AI Prompt Over a List (Batch Processing, No Code) | OnePass AI</title>
+<meta name="description" content="Batch AI processing without code: paste a list of items, write one prompt template with an {item} placeholder, and run every line through the model sequentially — with per-item budget reservations, live progress and a stop button.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/batch-ai-processing.html">
+<meta property="og:title" content="How to Run the Same AI Prompt Over a List (Batch Processing, No Code) | OnePass AI">
+<meta property="og:description" content="Paste a list of items, write one prompt template with an {item} placeholder, and run every line through the model sequentially — with per-item budget reservations, live progress and a stop button.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/batch-ai-processing.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is batch AI processing?", "acceptedAnswer": {"@type": "Answer", "text": "Batch AI processing means running the same prompt against many inputs — 40 product names, 200 sentences, a column of keywords — instead of retyping the prompt once per item. Each item is substituted into one prompt template and sent to the model as its own call, and all results are collected into a single output you can copy."}}, {"@type": "Question", "name": "How do I run the same prompt over a list of items without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "In OnePass AI's Batch Runner you paste your items one per line, write a prompt template that must contain the {item} placeholder — for example 'Translate to Japanese: {item}' — pick the model and output language, and press run. The tool substitutes each line into the template and calls the model sequentially, showing progress as it goes."}}, {"@type": "Question", "name": "How does a batch run keep AI costs under control?", "acceptedAnswer": {"@type": "Answer", "text": "Each item gets its own budget reservation before its model call is made, so a 100-item list cannot silently overspend mid-run, and you can stop the batch at any point — the items already processed keep their results. Because the tool runs on your own API key (BYOK), every line is metered at the provider's rate and shows up in your usage dashboard."}}, {"@type": "Question", "name": "When should I use a batch run instead of a multi-step workflow?", "acceptedAnswer": {"@type": "Answer", "text": "Use a batch run when you have many inputs and one identical instruction for each — translating a list, classifying feedback, generating descriptions. Use a multi-step workflow when you have one input that needs several different steps in sequence, each with its own model and prompt. Batch fans one prompt across many items; a workflow chains several prompts across one item."}}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Product", "name": "OnePass AI", "description": "AI aggregator with 470+ models (GPT, Claude, Gemini and more) in one workspace. Free tier with your own OpenRouter key; $10 one-time unlock for premium models.", "brand": {"@type": "Brand", "name": "OnePass AI"}, "offers": {"@type": "Offer", "price": "10.00", "priceCurrency": "USD", "url": "https://fishbone67.github.io/onepass-ai/app/index.html", "availability": "https://schema.org/InStock"}}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0;background:#fff}
+th,td{border:1px solid #e5e2dc;padding:10px 12px;text-align:left;font-size:15px}
+th{background:#f1efe9}
+code{background:#fff;border:1px solid #e5e2dc;border-radius:4px;padding:1px 5px;font-size:14px}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>
+  <a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a>
+</header>
+<main>
+<h1>How to Run the Same AI Prompt Over a List (Batch Processing, No Code)</h1>
+<p class="meta">Updated 2026-12-10 · OnePass AI · 470+ models · Free tier + $10 one-time unlock</p>
+<p><strong>Short answer:</strong> when the job is "do the same thing to 50 things," do not open 50 chat tabs. Paste the list, write the instruction <strong>once</strong> with an <code>{item}</code> placeholder, and let a batch runner substitute every line and call the model for you — sequentially, with a budget reservation per item, live progress and a stop button. OnePass AI's <strong>Batch Runner</strong> does exactly this, and the whole setup takes about two minutes.</p>
+
+<h2>The task AI is weirdly bad at by default</h2>
+<p>Ask a chatbot to "translate these 40 product names to Japanese" and two things go wrong. First, the model may merge, skip or renumber items — lists inside a chat are surprisingly lossy. Second, you have to copy results back out of one giant reply, by hand, into whatever you actually use them for.</p>
+<p>Batch processing flips the shape: <strong>one model call per item, one prompt each</strong>. Every item gets the model's full attention, results arrive one per item in order, and nothing gets silently dropped in the middle of a long reply.</p>
+
+<h2>How the Batch Runner works</h2>
+<p>The tool in OnePass AI's Automation center has three inputs and one output:</p>
+<ol>
+<li><strong>The items.</strong> Paste them one per line — product names, sentences, keywords, URLs, whatever your list is.</li>
+<li><strong>The prompt template.</strong> One instruction that <em>must</em> contain <code>{item}</code>. Examples: <code>Translate to Japanese: {item}</code>, <code>Classify this customer message as bug, billing or feedback, answer with one word: {item}</code>, <code>Write a 2-sentence product description for: {item}</code>. If the placeholder is missing, the run refuses to start — that check exists so you don't burn tokens on a template that ignores your items.</li>
+<li><strong>The model and output language.</strong> Any model from the catalog, same as chat. Pick a cheap one for mechanical jobs; the <a href="https://fishbone67.github.io/onepass-ai/blog/find-the-right-ai-model-fast.html">model filters</a> sort by price.</li>
+</ol>
+<p>Press run and the tool works through the list <strong>sequentially</strong>: item 1 goes to the model, its result is collected, item 2 goes, and so on. Progress shows <code>7/40</code> style counters as it runs, a stop button halts the batch at any moment (finished items keep their results), and a copy button grabs the whole output at the end.</p>
+
+<h2>Why the per-item budget reservation matters</h2>
+<p>The failure mode of any loop that calls a paid API is the runaway loop: item 73 of 200, bill mounting, nobody watching. The Batch Runner reserves budget <strong>per item before its call is made</strong>, on top of your existing monthly budget cap. A 100-item list simply cannot spend more than 100 reserved slices — and if your remaining budget runs out, the run stops instead of improvising.</p>
+<p>Because the tool is BYOK, every call is metered at the provider's rate on your own key and lands in your <a href="https://fishbone67.github.io/onepass-ai/blog/ai-usage-cost-tracking.html">usage dashboard</a> like any other reply. A batch of 40 short translations on a cheap model typically costs cents — but now you can see it, not guess it.</p>
+
+<h2>Jobs that fit the batch shape</h2>
+<ul>
+<li><strong>Translate or localize a list.</strong> Product names, menu items, UI strings, hashtags — the classic, and the cheapest.</li>
+<li><strong>Classify or tag rows.</strong> Sentiment, category, priority — one word or one tag per item, perfect for a cheap model.</li>
+<li><strong>Generate variations.</strong> 30 products × one description each, in a consistent format, because every item got the identical instruction.</li>
+<li><strong>Clean data.</strong> Fix casing, extract names, normalize dates — one line in, one line out.</li>
+</ul>
+
+<h2>Batch run vs. workflow: which one do you need?</h2>
+<table>
+<tr><th></th><th>Batch Runner</th><th>Multi-step workflow</th></tr>
+<tr><td>Shape</td><td>Many inputs, one instruction</td><td>One input, several instructions</td></tr>
+<tr><td>Example</td><td>Translate 40 product names</td><td>Research → draft → review one topic</td></tr>
+<tr><td>Model calls</td><td>One per item, same prompt</td><td>Several per run, different prompts</td></tr>
+<tr><td>Cost driver</td><td>Number of items × cheap per-item cost</td><td>Sum of each step's model price</td></tr>
+</table>
+<p>They also compose: a <a href="https://fishbone67.github.io/onepass-ai/blog/chain-ai-models-into-a-workflow.html">saved workflow</a> handles the hard per-item thinking, and the batch runner handles the boring repetition around it.</p>
+
+<div class="cta-box">
+<p><strong>Turn that spreadsheet column into done</strong></p>
+<p>Paste a list, one template, sequential runs with per-item budget control. Free tier with your own key.</p>
+<a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Open OnePass AI</a>
+</div>
+</main>
+<footer>OnePass AI · <a href="https://fishbone67.github.io/onepass-ai/blog/index.html">All articles</a></footer>
+</body>
+</html>
