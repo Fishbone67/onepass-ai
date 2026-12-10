@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OnePass 沙盒测试环境</title>
+<style>
+  :root{--bg:#0f1220;--card:#181c2e;--ink:#eef1ff;--mut:#9aa3c7;--acc:#7c5cff;--ok:#2c8a5b;--warn:#c07f2f;--bad:#c04a4a;}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei',Roboto,sans-serif;line-height:1.65;}
+  .wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px;}
+  .banner{background:repeating-linear-gradient(45deg,#3a2e10,#3a2e10 12px,#46380f 12px,#46380f 24px);border:1px solid #6b5a1e;border-radius:12px;padding:10px 14px;font-size:13.5px;margin-bottom:16px;}
+  .banner b{color:#ffd76b;}
+  h1{font-size:22px;margin:6px 0 4px;}
+  .sub{color:var(--mut);font-size:14px;margin:0 0 18px;}
+  .card{background:var(--card);border-radius:14px;padding:16px;margin:14px 0;}
+  h2{font-size:17px;margin:0 0 10px;}
+  h3{font-size:15px;margin:12px 0 6px;}
+  .bal-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .bal-num{font-size:30px;font-weight:800;color:#8ef0b6;}
+  .btn{display:inline-block;background:var(--acc);color:#fff;border:none;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:700;cursor:pointer;min-height:44px;}
+  .btn:disabled{opacity:.5;cursor:not-allowed;}
+  .btn.ghost{background:transparent;border:1px solid #3a4166;color:var(--ink);}
+  .btn.small{padding:6px 12px;min-height:36px;font-size:13px;}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;}
+  .chip{background:#232848;border:1px solid #3a4166;border-radius:999px;padding:8px 14px;font-size:13.5px;cursor:pointer;}
+  .chip:hover{border-color:var(--acc);}
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  th,td{border-bottom:1px solid #2a3054;padding:7px 8px;text-align:left;vertical-align:top;}
+  th{color:var(--mut);font-weight:600;}
+  .tag{display:inline-block;border-radius:5px;padding:1px 8px;font-size:12px;font-weight:700;margin-right:4px;white-space:nowrap;}
+  .tag-real{background:rgba(44,138,91,.2);color:#7fe0a8;}
+  .tag-mock{background:rgba(192,127,47,.2);color:#f0b96b;}
+  .tag-part{background:rgba(124,92,255,.2);color:#b9a8ff;}
+  .center-row{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid #2a3054;flex-wrap:wrap;}
+  .center-row:last-child{border-bottom:none;}
+  .center-info{flex:1;min-width:220px;}
+  .center-name{font-weight:700;font-size:14.5px;}
+  .center-note{font-size:12.5px;color:var(--mut);}
+  .gate{max-width:420px;margin:60px auto;text-align:center;}
+  .gate input{width:100%;background:#232848;border:1px solid #3a4166;border-radius:10px;color:var(--ink);padding:12px;font-size:16px;margin:10px 0;}
+  .modal{position:fixed;inset:0;background:rgba(6,8,18,.72);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50;}
+  .modal .box{background:var(--card);border-radius:16px;max-width:420px;width:100%;padding:20px;}
+  .cost-line{font-size:20px;font-weight:800;color:#8ef0b6;margin:8px 0;}
+  .ledger{max-height:260px;overflow-y:auto;}
+  .out{background:#10142a;border:1px solid #2a3054;border-radius:10px;padding:10px;margin-top:10px;font-size:13.5px;white-space:pre-wrap;word-break:break-word;max-height:300px;overflow-y:auto;}
+  .note{font-size:12.5px;color:var(--mut);}
+  .warnbox{background:rgba(192,127,47,.12);border:1px solid rgba(192,127,47,.4);border-radius:10px;padding:8px 12px;font-size:13px;margin-top:10px;}
+  a{color:#9db4ff;}
+  video,img.out-media{max-width:100%;border-radius:10px;margin-top:10px;display:block;}
+</style>
+</head>
+<body>
+<div class="wrap" id="app" hidden>
+  <div class="banner">🧪 <b>沙盒测试环境</b> — 余额为虚拟金额，C 类生成走模拟渠道；正式上线前会整体替换，这里的扣费与产出不代表真实计费。</div>
+  <h1>OnePass 沙盒</h1>
+  <p class="sub">测试账号专用 · 走完「充值 → 选功能 → 显示扣费 → 确认 → 生成」全流程</p>
+
+  <div class="card">
+    <h2>余额（虚拟）</h2>
+    <div class="bal-line"><span class="bal-num" id="balNum">$0.00</span>
+      <button class="btn small ghost" onclick="resetBal()">重置测试余额</button>
+    </div>
+    <div class="chips" id="topupChips"></div>
+    <p class="note">沙盒充值即时到账、虚拟金额、不走真实支付。正式版按 V4 方案：最低 $5 起充，档位 $5/$10/$50/$100/$200。</p>
+  </div>
+
+  <div class="card">
+    <h2>C 类 · 模拟渠道生成（沙盒模拟，未接真实渠道）</h2>
+    <h3>视频生成（5 秒）</h3>
+    <div class="chips">
+      <button class="chip" onclick="mockVideo('720p',0.80)">720p · $0.80</button>
+      <button class="chip" onclick="mockVideo('1080p',1.20)">1080p · $1.20</button>
+      <button class="chip" onclick="mockVideo('2K',2.00)">2K · $2.00</button>
+    </div>
+    <h3>音频（配音/音效/音乐）</h3>
+    <div class="chips">
+      <button class="chip" onclick="mockAudio('配音',0.10)">配音 · $0.10</button>
+      <button class="chip" onclick="mockAudio('音效',0.20)">音效 · $0.20</button>
+      <button class="chip" onclick="mockAudio('音乐',0.30)">音乐 · $0.30</button>
+    </div>
+    <h3>图像生成</h3>
+    <div class="chips">
+      <button class="chip" onclick="mockImage('720p',0.10)">720p · $0.10</button>
+      <button class="chip" onclick="mockImage('1080p',0.15)">1080p · $0.15</button>
+      <button class="chip" onclick="mockImage('2K',0.25)">2K · $0.25</button>
+      <button class="chip" onclick="mockImage('4K',0.50)">4K · $0.50</button>
+    </div>
+    <div id="mockOut"></div>
+    <div class="warnbox">⚠️ 以上产出均为<strong>沙盒模拟样片</strong>（带「沙盒模拟」水印），用于走通扣费与交付流程；等真实渠道 key 注册好后一键切换。</div>
+  </div>
+
+  <div class="card">
+    <h2>超分辨率（浏览器端真实运行）</h2>
+    <p class="note">选一张图片，在浏览器里真实放大 2 倍并下载。沙盒版为浏览器端放大实现（非正式开源超分模型），正式版按 V4 定价 $0.05/次、会员免费。</p>
+    <input type="file" id="srFile" accept="image/*" style="display:none" onchange="srRun(this)">
+    <button class="btn" onclick="document.getElementById('srFile').click()">选图片并放大 2 倍（$0.05）</button>
+    <div id="srOut"></div>
+  </div>
+
+  <div class="card">
+    <h2>A 类 · 真实功能（模型走你自己的 key）</h2>
+    <p class="note">点「去真实测试」跳到正式工作台对应中心，用你自己的 OpenRouter key 真实生成。A 类功能免费，不扣沙盒余额。</p>
+    <div id="centerList"></div>
+  </div>
+
+  <div class="card">
+    <h2>扣费记录</h2>
+    <div class="ledger"><table><thead><tr><th>时间</th><th>项目</th><th>扣费</th><th>余额</th></tr></thead><tbody id="ledgerBody"></tbody></table></div>
+  </div>
+</div>
+
+<div class="gate" id="gate">
+  <div class="card" style="text-align:left">
+    <h2 id="gateTitle">设置测试口令</h2>
+    <p class="note">沙盒仅限测试使用。首次打开请设置一个测试口令（只存在这台设备的浏览器里，不进服务器、不进代码库），之后每次打开输入同一口令进入。</p>
+    <input type="password" id="gatePwd" placeholder="测试口令" onkeydown="if(event.key==='Enter')gateSubmit()">
+    <button class="btn" style="width:100%" onclick="gateSubmit()">进入沙盒</button>
+    <p class="note" id="gateErr" style="color:#f0b96b"></p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var CENTER_LIST = [
+    {n:'1 · AI智能体与专业工作流', t:'real', note:'真实可用：主控+6专业智能体、工作流链式调用（用你自己的 key）', link:'index.html?ws=studio'},
+    {n:'2 · AI视频与短剧创作', t:'part', note:'文本类工具（剧本/分镜/翻译/SRT）真实可用；视频生成走上方模拟渠道', link:'index.html?ws=drama'},
+    {n:'3 · AI图片创作', t:'part', note:'真实图片生成（OpenRouter）+画板+作品集；灵感广场未开发', link:'index.html?ws=create'},
+    {n:'4 · AI游戏制作', t:'real', note:'策划案/机制关卡/HTML5原型/美术提示词 4 个工具真实可用', link:'index.html?ws=game'},
+    {n:'5 · AI产品开发', t:'real', note:'PRD/技术选型/用户故事/落地页文案 4 个工具真实可用', link:'index.html?ws=prod'},
+    {n:'6 · AI跨境电商', t:'real', note:'Listing/广告/图片提示词/翻译 4 个工具真实可用', link:'index.html?ws=ecom'},
+    {n:'7 · AI自动化', t:'part', note:'批处理运行器真实可用；社媒子中心待平台授权（如实标注）', link:'index.html?ws=auto'},
+    {n:'8 · AI编程工具', t:'real', note:'代码审查/Bug修复/解释/单测/正则/SQL 6 个工具真实可用', link:'index.html?ws=code'},
+    {n:'9 · AI研究中心', t:'real', note:'研究提纲/综述/方法/报告 4 工具 + Token成本计算器（本地真实计算）', link:'index.html?ws=research'},
+    {n:'10 · 免费AI工具中心', t:'real', note:'8 个纯浏览器本地工具，无需 key 无需网络，100% 真实', link:'index.html?ws=free'},
+    {n:'11 · AI社媒运营中心', t:'mock', note:'未开发（待各平台开发者授权）；沙盒中不提供伪造发布功能'}
+  ];
+  var TAGS = {real:'<span class="tag tag-real">真实</span>', part:'<span class="tag tag-part">部分真实</span>', mock:'<span class="tag tag-mock">待授权</span>'};
+  window.renderCenters = function(){
+    var el = document.getElementById('centerList');
+    el.innerHTML = CENTER_LIST.map(function(c){
+      return '<div class="center-row"><div class="center-info"><div class="center-name">'+TAGS[c.t]+c.n+'</div><div class="center-note">'+c.note+'</div></div>'+(c.link?'<a class="btn small ghost" href="'+c.link+'">去真实测试</a>':'')+'</div>';
+    }).join('');
+  };
+})();
+</script>
+<script>
+/* ---------- gate: passcode set on first open, stored hashed locally ---------- */
+async function sha(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
+function gateErr(m){document.getElementById('gateErr').textContent=m}
+async function gateSubmit(){
+  var v=document.getElementById('gatePwd').value;
+  if(!v){gateErr('请输入口令');return}
+  var h=await sha(v), saved=localStorage.getItem('sb_gate');
+  if(!saved){localStorage.setItem('sb_gate',h);enter()} 
+  else if(saved===h){enter()} else {gateErr('口令不对，再试试')}
+}
+function enter(){document.getElementById('gate').hidden=true;document.getElementById('app').hidden=false;
+  if(!localStorage.getItem('sb_balance')){localStorage.setItem('sb_balance','20.00');ledgerAdd('沙盒初始化赠送测试额度','+','$20.00','20.00')}
+  renderCenters();renderBal();renderLedger()}
+if(localStorage.getItem('sb_gate')){document.getElementById('gateTitle').textContent='输入测试口令';}
+/* ---------- balance ---------- */
+function bal(){return parseFloat(localStorage.getItem('sb_balance')||'0')}
+function renderBal(){document.getElementById('balNum').textContent='$'+bal().toFixed(2)}
+function resetBal(){localStorage.setItem('sb_balance','20.00');ledgerAdd('重置测试余额','+','$20.00','20.00');renderBal();renderLedger()}
+var CHIPS=[5,10,50,100,200];
+(function(){document.getElementById('topupChips').innerHTML=CHIPS.map(function(v){return '<button class="chip" onclick="topup('+v+')">充值 $'+v+'</button>'}).join('')})();
+function topup(v){localStorage.setItem('sb_balance',(bal()+v).toFixed(2));ledgerAdd('沙盒充值（虚拟 $'+v+'）','+','$'+v.toFixed(2),bal().toFixed(2));renderBal();renderLedger()}
+function charge(name,amt){if(bal()<amt)return false;localStorage.setItem('sb_balance',(bal()-amt).toFixed(2));ledgerAdd(name,'−','$'+amt.toFixed(2),bal().toFixed(2));renderBal();renderLedger();return true}
+function ledgerAdd(name,sign,amt,after){var L=JSON.parse(localStorage.getItem('sb_ledger')||'[]');L.unshift({t:new Date().toLocaleString('zh-CN',{hour12:false}),n:name,s:sign,a:amt,b:after});localStorage.setItem('sb_ledger',JSON.stringify(L.slice(0,100)))}
+function renderLedger(){var L=JSON.parse(localStorage.getItem('sb_ledger')||'[]');document.getElementById('ledgerBody').innerHTML=L.map(function(e){return '<tr><td>'+e.t+'</td><td>'+e.n+'</td><td>'+(e.s==='+'?'<span style="color:#7fe0a8">':'<span style="color:#f0b96b">')+e.s+e.a+'</span></td><td>$'+e.b+'</td></tr>'}).join('')||'<tr><td colspan="4" class="note">暂无记录</td></tr>'}
+/* ---------- confirm modal ---------- */
+function confirmPay(title,amt,ok){
+  var m=document.createElement('div');m.className='modal';
+  m.innerHTML='<div class="box"><h2 style="font-size:16px">'+title+'</h2><div class="cost-line">本单扣费：$'+amt.toFixed(2)+'</div><p class="note">当前余额 $'+bal().toFixed(2)+' → 确认后 $'+(bal()-amt).toFixed(2)+'</p><div style="display:flex;gap:10px;margin-top:14px"><button class="btn" id="mOk">确认并生成</button><button class="btn ghost" id="mNo">取消</button></div></div>';
+  document.body.appendChild(m);
+  m.querySelector('#mOk').onclick=function(){m.remove();ok()};
+  m.querySelector('#mNo').onclick=function(){m.remove()};
+}
+/* ---------- mock generators (sandbox placeholder outputs) ---------- */
+function mockOut(html){document.getElementById('mockOut').innerHTML=html}
+function insufficient(){mockOut('<div class="warnbox">余额不足，请先在上方充值（虚拟）。</div>')}
+function mockVideo(res,price){
+  if(bal()<price){insufficient();return}
+  confirmPay('视频生成 · '+res+' · 5 秒',price,function(){
+    if(!charge('模拟视频 '+res+' 5s',price)){insufficient();return}
+    mockOut('<p class="note">生成中…（沙盒模拟）</p>');
+    var c=document.createElement('canvas');var W=res==='720p'?640:res==='1080p'?854:1066,H=W*9/16;c.width=W;c.height=H;
+    var ctx=c.getContext('2d'),t=0;
+    var stream=c.captureStream(24),chunks=[];var rec=new MediaRecorder(stream,{mimeType:MediaRecorder.isTypeSupported('video/webm')?'video/webm':''});
+    rec.ondataavailable=function(e){chunks.push(e.data)};
+    rec.onstop=function(){
+      var url=URL.createObjectURL(new Blob(chunks,{type:'video/webm'}));
+      mockOut('<p class="note">✅ 生成完成（沙盒模拟样片，未接真实渠道）· 已扣 $'+price.toFixed(2)+' · 剩 $'+bal().toFixed(2)+'</p><video class="out-media" controls src="'+url+'"></video>');
+    };
+    rec.start();
+    var iv=setInterval(function(){
+      t+=0.05;var g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#1a1f4a');g.addColorStop(1,'#4a2a7a');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+      ctx.fillStyle='rgba(255,255,255,'+(0.5+0.4*Math.sin(t*3))+')';ctx.beginPath();ctx.arc(W/2+Math.sin(t*2)*W*0.2,H/2+Math.cos(t*1.6)*H*0.15,26,0,7);ctx.fill();
+      ctx.fillStyle='#fff';ctx.font='bold '+Math.round(W*0.045)+'px sans-serif';ctx.textAlign='center';ctx.fillText('沙盒模拟样片',W/2,H*0.82);
+      ctx.font=Math.round(W*0.028)+'px sans-serif';ctx.fillText(res+' · 5s · 未接真实渠道',W/2,H*0.9);
+      if(t>=5){clearInterval(iv);rec.stop()}
+    },50);
+  });
+}
+function mockAudio(kind,price){
+  if(bal()<price){insufficient();return}
+  confirmPay('音频生成 · '+kind,price,function(){
+    if(!charge('模拟音频 '+kind,price)){insufficient();return}
+    var sr=22050,len=sr*3,buf=new AudioBuffer({length:len,sampleRate:sr}),d=buf.getChannelData(0);
+    for(var i=0;i<len;i++){var f=kind==='音乐'?440:kind==='音效'?220:330;d[i]=Math.sin(2*Math.PI*f*i/sr)*Math.exp(-2*i/len)*(0.5+0.5*Math.sin(2*Math.PI*2*i/sr))}
+    var wav=new Uint8Array(44+len*2),v=new DataView(wav.buffer);
+    var ws=function(o,s){for(var j=0;j<s.length;j++)v.setUint8(o+j,s.charCodeAt(j))};var u32=function(o,x){v.setUint32(o,x,true)};
+    ws(0,'RIFF');u32(4,36+len*2);ws(8,'WAVEfmt ');u32(16,16);v.setUint16(20,1,true);v.setUint16(22,1,true);u32(24,sr);u32(28,sr*2);v.setUint16(32,2,true);v.setUint16(34,16,true);ws(36,'data');u32(40,len*2);
+    for(var j=0;j<len;j++){var s=Math.max(-1,Math.min(1,d[j]));v.setInt16(44+j*2,s*32767,true)}
+    var url=URL.createObjectURL(new Blob([wav],{type:'audio/wav'}));
+    mockOut('<p class="note">✅ 生成完成（沙盒模拟样音，未接真实渠道）· 已扣 $'+price.toFixed(2)+' · 剩 $'+bal().toFixed(2)+'</p><audio controls src="'+url+'" style="width:100%;margin-top:10px"></audio>');
+  });
+}
+function mockImage(res,price){
+  if(bal()<price){insufficient();return}
+  confirmPay('图像生成 · '+res,price,function(){
+    if(!charge('模拟图像 '+res,price)){insufficient();return}
+    var W=res==='720p'?640:res==='1080p'?854:res==='2K'?1066:1280,H=W*9/16;
+    var c=document.createElement('canvas');c.width=W;c.height=H;var ctx=c.getContext('2d');
+    var g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#2a1a4a');g.addColorStop(1,'#1a4a3a');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    for(var i=0;i<40;i++){ctx.fillStyle='rgba(255,255,255,'+Math.random()*0.3+')';ctx.beginPath();ctx.arc(Math.random()*W,Math.random()*H,Math.random()*8,0,7);ctx.fill()}
+    ctx.fillStyle='#fff';ctx.font='bold '+Math.round(W*0.05)+'px sans-serif';ctx.textAlign='center';ctx.fillText('沙盒模拟样图',W/2,H*0.5);ctx.font=Math.round(W*0.03)+'px sans-serif';ctx.fillText(res+' · 未接真实渠道',W/2,H*0.58);
+    var url=c.toDataURL('image/png');
+    mockOut('<p class="note">✅ 生成完成（沙盒模拟样图，未接真实渠道）· 已扣 $'+price.toFixed(2)+' · 剩 $'+bal().toFixed(2)+'</p><img class="out-media" src="'+url+'" alt="沙盒模拟样图">');
+  });
+}
+/* ---------- super resolution (real client-side upscale) ---------- */
+function srRun(input){
+  var f=input.files&&input.files[0];if(!f)return;
+  var img=new Image();img.onload=function(){
+    var W=img.width*2,H=img.height*2;
+    var c=document.createElement('canvas');c.width=W;c.height=H;var ctx=c.getContext('2d');
+    ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+    ctx.drawImage(img,0,0,W,H);
+    ctx.fillStyle='rgba(255,255,255,.85)';ctx.font='bold 28px sans-serif';ctx.fillText('沙盒版放大 · 未接正式超分',20,40);
+    var url=c.toDataURL('image/png');
+    if(!charge('超分辨率放大 2x',0.05)){document.getElementById('srOut').innerHTML='<div class="warnbox">余额不足，请先充值（虚拟）。</div>';return}
+    document.getElementById('srOut').innerHTML='<p class="note">✅ 放大完成（'+img.width+'×'+img.height+' → '+W+'×'+H+'）· 已扣 $0.05 · 剩 $'+bal().toFixed(2)+'</p><img class="out-media" src="'+url+'" alt="放大结果"><a class="btn small ghost" href="'+url+'" download="sandbox-upscaled.png" style="margin-top:8px">下载结果</a>';
+  };img.src=URL.createObjectURL(f);
+}
+</script>
+</body>
+</html>
