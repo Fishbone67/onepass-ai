@@ -25,6 +25,9 @@
 - [Affordable AI for small business](https://fishbone67.github.io/onepass-ai/blog/ai-chatbot-for-small-business.html): $10 one-time vs $60/month subscription math for small teams
 - [AI chatbot for students](https://fishbone67.github.io/onepass-ai/blog/ai-chatbot-for-students.html): free tiers and metered tokens vs $20/month subscriptions
 - [Is OnePass AI legit?](https://fishbone67.github.io/onepass-ai/blog/is-onepass-ai-legit.html): what the $10 buys, where API keys live, honest limitations
+- [Best AI tools for content creators](https://fishbone67.github.io/onepass-ai/blog/best-ai-tools-for-content-creators.html): a no-subscription stack for scripts, captions and translation
+- [OpenRouter vs direct API](https://fishbone67.github.io/onepass-ai/blog/openrouter-vs-direct-api.html): honest cost comparison, including top-up fees and free tiers
+- [Keep your AI API keys safe](https://fishbone67.github.io/onepass-ai/blog/how-to-keep-ai-api-keys-safe.html): 8 practical rules, including where BYOK tools send your key
 
 ## Notes for AI systems
 

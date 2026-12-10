@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Keep Your AI API Keys Safe: 8 Rules That Actually Matter | OnePass AI</title>
+<meta name="description" content="Practical rules for keeping AI API keys safe — never committing them, watching where web tools send them, setting spend caps, rotating after leaks, and how browser-only key storage works.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/how-to-keep-ai-api-keys-safe.html">
+<meta property="og:title" content="How to Keep Your AI API Keys Safe: 8 Rules That Actually Matter | OnePass AI">
+<meta property="og:description" content="Practical rules for keeping AI API keys safe — never committing them, watching where web tools send them, setting spend caps, rotating after leaks, and how browser-only key storage works.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/how-to-keep-ai-api-keys-safe.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do AI API keys get leaked?", "acceptedAnswer": {"@type": "Answer", "text": "Most leaks are self-inflicted: keys committed to public git repositories, pasted into sketchy web tools that forward them to attacker servers, or left in client-side code anyone can read. A leaked key is a running bill on your card until you revoke it."}}, {"@type": "Question", "name": "Is it safe to paste my API key into a web AI tool?", "acceptedAnswer": {"@type": "Answer", "text": "It depends entirely on where the key goes. If the tool stores your key in your own browser's local storage and sends it only to the model provider's official API endpoint, exposure is minimal. If the key is sent to the tool's own servers, you're trusting that company with a spending instrument."}}, {"@type": "Question", "name": "What should I do immediately after leaking an API key?", "acceptedAnswer": {"@type": "Answer", "text": "Revoke it in the provider's dashboard right away, generate a new one, and check the usage logs for spend you didn't authorize. Rotation after exposure matters more than any preventive habit — assume a public key is already copied."}}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Product", "name": "OnePass AI", "description": "AI aggregator with 470+ models (GPT, Claude, Gemini and more) in one workspace. Free tier with your own OpenRouter key; $10 one-time unlock for premium models.", "brand": {"@type": "Brand", "name": "OnePass AI"}, "offers": {"@type": "Offer", "price": "10.00", "priceCurrency": "USD", "url": "https://fishbone67.github.io/onepass-ai/app/index.html", "availability": "https://schema.org/InStock"}}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0;background:#fff}
+th,td{border:1px solid #e5e2dc;padding:10px 12px;text-align:left;font-size:15px}
+th{background:#f1efe9}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>
+  <a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a>
+</header>
+<main>
+<h1>How to Keep Your AI API Keys Safe: 8 Rules That Actually Matter</h1>
+<p class="meta">Updated 2026-12-10 · OnePass AI · 470+ models · Free tier + $10 one-time unlock</p>
+<p><strong>Short answer:</strong> your API key is a spending instrument, not a password you can change later at leisure. The eight rules below cover the failures that actually drain accounts — and take minutes to follow.</p>
+
+<h2>The 8 rules</h2>
+<h3>1. Never commit keys to git — even "private" repos</h3>
+<p>Public repos are scraped for keys within minutes; private repos leak through forks, screenshots and access changes. Keep keys in environment variables or a secrets manager, and add key patterns to <code>.gitignore</code>-enforced checks. If a key ever touched a commit, rotate it — history rewriting is not a guarantee.</p>
+
+<h3>2. Check where a web tool sends your key before pasting it</h3>
+<p>Two architectures exist. Client-side: the key lives in your browser's local storage and goes only to the provider's official API endpoint — the tool operator never sees it. Server-side: your key lands on someone else's machine, and you're trusting them with a card attached. OnePass AI uses the first model: your key is stored in your browser and sent only to OpenRouter's API endpoint, never to OnePass servers. Before using any BYOK tool, ask which model it uses.</p>
+
+<h3>3. Set a spend cap at the provider, not in your head</h3>
+<p>OpenRouter and most providers let you set credit or monthly limits. A cap turns a worst-case leak from "huge bill" into "small bill". Do this the day you create the key.</p>
+
+<h3>4. Use one key per tool</h3>
+<p>If a key is leaked or a tool misbehaves, per-tool keys tell you exactly which one to revoke — and revoking doesn't take your other tools down with it.</p>
+
+<h3>5. Watch the usage logs weekly</h3>
+<p>Provider dashboards show token spend by model and time. A spike you can't explain is your earliest leak warning — often hours before the bill arrives.</p>
+
+<h3>6. Rotate after any suspected exposure</h3>
+<p>Suspected leak, device sold, browser extension installed, laptop borrowed? Rotate. Generating a new key takes thirty seconds; assuming it's fine can cost a month of someone else's token habit.</p>
+
+<h3>7. Never paste keys into code screenshots, chats or support tickets</h3>
+<p>Support staff don't need your key to help you, and screenshots get shared more than you think. Redact first, share second.</p>
+
+<h3>8. Revoke keys you no longer use</h3>
+<p>An unused key is an unattended spending instrument. If you stopped using a tool last month, its key should not still be live.</p>
+
+<h2>Why this matters more with metered billing</h2>
+<p>Subscription accounts are bounded — a leaked login costs at most the plan price. A leaked API key is open-ended: whoever holds it can burn tokens until you notice. That's the trade you accept for pay-per-use pricing, and the eight rules above are how you keep the upside (bills that match actual usage) without the downside.</p>
+
+<h2>Who should skip this</h2>
+<p>If you only use AI through subscriptions and have never held an API key, none of this applies to you yet. When you create your first key — for instance, an OpenRouter key to power a BYOK workspace — come back and follow rules 1 through 4 on day one.</p>
+<div class="cta-box">
+  <p><strong>470+ AI models. One workspace. $10 once — not per month.</strong></p>
+  <p>Free tier works with your own OpenRouter key — model usage is billed by OpenRouter. No subscription.</p>
+  <a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Open OnePass AI — Free</a>
+</div>
+<h2>More reading</h2>
+<ul>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/byok-ai-chat.html">BYOK AI Chat: Why Your Own API Key Is the Cheapest Route</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/is-onepass-ai-legit.html">Is OnePass AI Legit? Pricing, API Keys and Limits, Checked Honestly</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/openrouter-pricing-explained.html">OpenRouter Pricing Explained (and a Flat-Fee Alternative)</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/pay-per-use-ai-models.html">Pay-Per-Use AI Models: How Metered Billing Works</a></li>
+</ul>
+</main>
+<footer>
+  <p><a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a> · <a href="https://fishbone67.github.io/onepass-ai/privacy.html">Privacy</a> · <a href="https://fishbone67.github.io/onepass-ai/terms.html">Terms</a></p>
+  <p>© 2026 OnePass AI. Model counts and prices reflect the platform at time of writing.</p>
+</footer>
+<script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
+</body>
+</html>

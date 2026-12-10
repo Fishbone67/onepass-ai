@@ -324,6 +324,27 @@
       "title": "How to Compare AI Model Prices (Without Getting Confused)",
       "status": "published",
       "slug": "compare-ai-model-prices"
+    },
+    {
+      "kw": "best AI tools for content creators",
+      "intent": "commercial",
+      "title": "Best AI Tools for Content Creators in 2026: A Stack Without Monthly Fees",
+      "status": "published",
+      "slug": "best-ai-tools-for-content-creators"
+    },
+    {
+      "kw": "OpenRouter vs direct API",
+      "intent": "commercial",
+      "title": "OpenRouter vs Direct API: Which Costs Less in 2026?",
+      "status": "published",
+      "slug": "openrouter-vs-direct-api"
+    },
+    {
+      "kw": "how to keep AI API keys safe",
+      "intent": "informational",
+      "title": "How to Keep Your AI API Keys Safe: 8 Rules That Actually Matter",
+      "status": "published",
+      "slug": "how-to-keep-ai-api-keys-safe"
     }
   ]
 }
