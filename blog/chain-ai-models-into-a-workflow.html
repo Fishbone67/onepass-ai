@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Chain AI Models Into a Workflow (No Code) | OnePass AI</title>
+<meta name="description" content="Chain multiple AI models into a repeatable workflow without writing code: give each step its own model and instruction, pass the previous step's output forward, save the pipeline and re-run it. A practical guide to multi-step AI workflows.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/chain-ai-models-into-a-workflow.html">
+<meta property="og:title" content="How to Chain AI Models Into a Workflow (No Code) | OnePass AI">
+<meta property="og:description" content="Give each step its own model and instruction, pass the previous step's output forward, save the pipeline and re-run it. A practical guide to multi-step AI workflows.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/chain-ai-models-into-a-workflow.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does it mean to chain AI models into a workflow?", "acceptedAnswer": {"@type": "Answer", "text": "Instead of one model doing everything in one long chat, you break a job into steps and give each step its own model and its own instruction. The output of each step becomes the input of the next one, so a research step feeds an analysis step, which feeds a review step. The whole chain is saved as a workflow you can re-run any time."}}, {"@type": "Question", "name": "Do I need to write code to build a multi-model AI workflow?", "acceptedAnswer": {"@type": "Answer", "text": "No. In OnePass AI's Workflow Studio you build a chain by filling in plain-text fields: pick a model for each step, write the instruction for that model, and use {{input}} for your task and {{prev}} for the previous step's output. No scripts, no API glue code, no hosting."}}, {"@type": "Question", "name": "Why use different models for different steps?", "acceptedAnswer": {"@type": "Answer", "text": "Models have different strengths and prices. A cheap, fast model is fine for gathering raw material or expanding a bullet list; a stronger reasoning model is worth its cost for the final analysis or synthesis step. Chaining lets you spend tokens where they change the result instead of paying premium rates for every sentence of the pipeline."}}, {"@type": "Question", "name": "How do I keep a chained workflow affordable?", "acceptedAnswer": {"@type": "Answer", "text": "Keep the middle steps on inexpensive models, reserve the premium model for the step that actually needs it, and check the total cost the workflow reports after each run. Because each step's tokens are metered, a saved workflow also makes your per-run cost predictable and comparable."}}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Product", "name": "OnePass AI", "description": "AI aggregator with 470+ models (GPT, Claude, Gemini and more) in one workspace. Free tier with your own OpenRouter key; $10 one-time unlock for premium models.", "brand": {"@type": "Brand", "name": "OnePass AI"}, "offers": {"@type": "Offer", "price": "10.00", "priceCurrency": "USD", "url": "https://fishbone67.github.io/onepass-ai/app/index.html", "availability": "https://schema.org/InStock"}}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0;background:#fff}
+th,td{border:1px solid #e5e2dc;padding:10px 12px;text-align:left;font-size:15px}
+th{background:#f1efe9}
+code{background:#fff;border:1px solid #e5e2dc;border-radius:4px;padding:1px 5px;font-size:14px}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>
+  <a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a>
+</header>
+<main>
+<h1>How to Chain AI Models Into a Workflow (No Code)</h1>
+<p class="meta">Updated 2026-12-10 · OnePass AI · 470+ models · Free tier + $10 one-time unlock</p>
+<p><strong>Short answer:</strong> stop doing multi-step AI work as one endless chat. Break the job into steps, give <strong>each step its own model and its own instruction</strong>, and pass the previous step's output forward automatically. In OnePass AI's <strong>Workflow Studio</strong> you build such a chain by filling in plain-text fields — no scripts, no API glue code — then save it and re-run it whenever the job comes back.</p>
+
+<h2>Why one chat is the wrong shape for multi-step work</h2>
+<p>Ask one model to "research this, then analyze it, then review the analysis, then write it up" and three things go wrong:</p>
+<ul>
+<li><strong>Instruction dilution.</strong> Four jobs in one prompt means the model partially does each. Steps written separately get the model's full attention one at a time.</li>
+<li><strong>Wrong model for the job.</strong> The model that is best at cheap, fast summarizing is rarely the one you want writing the final synthesis — but a single chat locks you into one model for everything.</li>
+<li><strong>No repeatability.</strong> Next week the same task arrives and you re-type the whole ritual from memory, slightly differently.</li>
+</ul>
+<p>A workflow fixes all three: each step has one instruction, one model, and the chain is saved as a named thing you run again with new input.</p>
+
+<h2>The anatomy of a step</h2>
+<p>Every step in a chain needs three decisions, and Workflow Studio gives each one a field:</p>
+<ol>
+<li><strong>A model.</strong> Any model from the live catalog — the same 470+ models you chat with. Pick per step, not per workflow.</li>
+<li><strong>A system prompt.</strong> The instruction for that step's model: what role it plays and what it must produce. "You are a research assistant. List the key facts, numbers and open questions about the topic. Do not write prose."</li>
+<li><strong>A message template.</strong> Where the data comes from. Use <code>{{input}}</code> for the task you type when you run the workflow, and <code>{{prev}}</code> for the output of the previous step. That second placeholder is the whole trick — it is what turns separate steps into a chain.</li>
+</ol>
+<p>A three-step pipeline that turns a rough topic into a reviewed brief looks like this:</p>
+<table>
+<tr><th>Step</th><th>Model choice</th><th>Instruction (system prompt)</th><th>Template</th></tr>
+<tr><td>1 · Gather</td><td>A cheap, fast model</td><td>List key facts, angles and open questions about the topic. Bullet points only.</td><td><code>{{input}}</code></td></tr>
+<tr><td>2 · Draft</td><td>A strong writing model</td><td>Turn these findings into a one-page brief. No new claims that aren't in the source.</td><td><code>{{prev}}</code></td></tr>
+<tr><td>3 · Review</td><td>A strong reasoning model</td><td>Critique this brief: weak claims, missing counterpoints, unsupported numbers. Then output the corrected version.</td><td><code>{{prev}}</code></td></tr>
+</table>
+<p>You type only the topic once. Each step reads the step before it, and the workflow reports the <strong>total cost</strong> of the run when it finishes.</p>
+
+<h2>Where chaining actually pays off</h2>
+<ul>
+<li><strong>Research → analyze → synthesize.</strong> The classic. Cheap model collects, strong model concludes.</li>
+<li><strong>Draft → critique → rewrite.</strong> Having a second model — not the author — play the critic catches the "reads fine to me" failure that self-review in one chat misses.</li>
+<li><strong>Translate → localize → check tone.</strong> Different models, or the same model with three different instructions.</li>
+<li><strong>Extract → format.</strong> Turn messy input into structured output with a cheap model, every time, identically.</li>
+</ul>
+
+<h2>Cost discipline for pipelines</h2>
+<p>A chain multiplies the number of model calls, so keep two habits. First, match model price to step importance: gathering and formatting steps rarely need the premium model — the <a href="https://fishbone67.github.io/onepass-ai/blog/find-the-right-ai-model-fast.html">model filters</a> sort by price so a cheaper substitute is a two-click swap. Second, read the total the workflow reports per run; if a pipeline's cost creeps up, the per-reply <a href="https://fishbone67.github.io/onepass-ai/blog/ai-usage-cost-tracking.html">cost readouts</a> show which step to slim down. Metered BYOK pricing means a saved workflow is also a predictable, budgetable unit of work.</p>
+
+<h2>Save once, run forever</h2>
+<p>The point of a workflow is not the first run — it is the tenth. Name the chain ("Weekly competitor brief", "Blog post polish"), save it, and next time you run it you type only the new input. Editing is the same plain-text form: swap a model, tighten a prompt, add a step. Your process stops living in your head and starts living as a re-runnable artifact.</p>
+
+<div class="cta-box">
+<p><strong>Build your first chain today</strong></p>
+<p>470+ models per step, saved workflows, per-run cost totals. Free tier with your own key.</p>
+<a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Open OnePass AI</a>
+</div>
+</main>
+<footer>OnePass AI · <a href="https://fishbone67.github.io/onepass-ai/blog/index.html">All articles</a></footer>
+</body>
+</html>

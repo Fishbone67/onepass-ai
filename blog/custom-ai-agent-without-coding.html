@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build a Custom AI Agent Without Coding | OnePass AI</title>
+<meta name="description" content="A custom AI agent is mostly a well-written system prompt. How to create one in three plain-text fields, what separates a good persona prompt from a bad one, and why running it on 470+ models beats one locked-in assistant.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/custom-ai-agent-without-coding.html">
+<meta property="og:title" content="Build a Custom AI Agent Without Coding | OnePass AI">
+<meta property="og:description" content="A custom AI agent is mostly a well-written system prompt. Create one in three plain-text fields and run it on any of 470+ models.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/custom-ai-agent-without-coding.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I create a custom AI agent without coding?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. In OnePass AI an agent is defined by three plain-text fields: a name, a short description, and a system prompt that says how it should behave. Fill them in and the agent appears in your agent list, ready to activate in any chat. There is no code, no framework and no deployment step."}}, {"@type": "Question", "name": "What is a system prompt and why does it matter?", "acceptedAnswer": {"@type": "Answer", "text": "The system prompt is the standing instruction the model reads before every message — its role, rules and output format. A good one states who the agent is, what it must never do, and exactly what shape its answers should take. It is the difference between a generic chatbot and an assistant that reliably produces your kind of output."}}, {"@type": "Question", "name": "What agents come built in?", "acceptedAnswer": {"@type": "Answer", "text": "OnePass AI ships with eight ready agents: Writing Coach, Code Helper, Translator, Marketing Copy, Study Tutor, Interviewer, Brainstormer and Email Drafter. Each has a tuned system prompt you can use as-is or treat as a template for your own agents."}}, {"@type": "Question", "name": "Can I run the same agent on different models?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — the agent's behavior comes from its system prompt, while the model is chosen separately in the chat. The same custom agent can run on any of the 470+ models in the live catalog, so you can pick a fast cheap model for routine tasks and a stronger model when it matters, without rebuilding the agent."}}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Product", "name": "OnePass AI", "description": "AI aggregator with 470+ models (GPT, Claude, Gemini and more) in one workspace. Free tier with your own OpenRouter key; $10 one-time unlock for premium models.", "brand": {"@type": "Brand", "name": "OnePass AI"}, "offers": {"@type": "Offer", "price": "10.00", "priceCurrency": "USD", "url": "https://fishbone67.github.io/onepass-ai/app/index.html", "availability": "https://schema.org/InStock"}}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0;background:#fff}
+th,td{border:1px solid #e5e2dc;padding:10px 12px;text-align:left;font-size:15px}
+th{background:#f1efe9}
+code{background:#fff;border:1px solid #e5e2dc;border-radius:4px;padding:1px 5px;font-size:14px}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>
+  <a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a>
+</header>
+<main>
+<h1>Build a Custom AI Agent Without Coding</h1>
+<p class="meta">Updated 2026-12-10 · OnePass AI · 470+ models · Free tier + $10 one-time unlock</p>
+<p><strong>Short answer:</strong> a useful custom agent is mostly a well-written <strong>system prompt</strong> — no framework required. In OnePass AI you create one by filling three plain-text fields (name, description, system prompt), activating it in any chat, and running it on whichever of the <strong>470+ models</strong> fits the job. Eight tuned agents come built in, and they double as templates for your own.</p>
+
+<h2>What "agent" means here (and why it's enough)</h2>
+<p>The word gets used for everything from a chat wrapper to an autonomous software engineer. For daily work, the version that actually saves time is simpler: <strong>a saved persona with standing instructions that applies to every message in a conversation.</strong> You stop re-explaining your context, your format and your rules at the start of each chat — the agent already knows, because its system prompt is read before every reply.</p>
+<p>OnePass AI ships with eight of these, each a tuned system prompt:</p>
+<ul>
+<li>✍️ <strong>Writing Coach</strong> — plans, drafts and polishes text with concrete rewrite suggestions</li>
+<li>💻 <strong>Code Helper</strong> — working code with brief explanations, bugs and edge cases flagged</li>
+<li>🌍 <strong>Translator</strong> — natural translations that preserve tone, with notes on idioms</li>
+<li>📣 <strong>Marketing Copy</strong> — direct-response copy, always 2–3 honest variants</li>
+<li>🎓 <strong>Study Tutor</strong> — small steps, simple analogies, checks understanding instead of just answering</li>
+<li>🎤 <strong>Interviewer</strong> — one question at a time, candid feedback, a stronger sample answer</li>
+<li>💡 <strong>Brainstormer</strong> — many diverse ideas, grouped, with the two best marked and why</li>
+<li>✉️ <strong>Email Drafter</strong> — asks for goal and recipient, returns a ready-to-send draft</li>
+</ul>
+
+<h2>Create your own in three fields</h2>
+<p>Open the agent list, choose to add one, and fill in:</p>
+<ol>
+<li><strong>Name</strong> — short and specific: "Sprint standup summarizer", not "Assistant".</li>
+<li><strong>Description</strong> — one line for your future self scanning the list.</li>
+<li><strong>System prompt</strong> — the actual agent. Up to 2,000 characters is plenty.</li>
+</ol>
+<p>That's the whole build. The agent is saved in your browser, shows up alongside the built-ins, and you can delete it when it has outlived its purpose. No account plumbing, no hosting, no code.</p>
+
+<h2>What separates a good system prompt from a bad one</h2>
+<p>Most custom agents disappoint because their prompt says <em>who</em> the agent is but not <em>how it should behave</em>. A prompt that earns its keep covers four things:</p>
+<ul>
+<li><strong>Role and audience.</strong> "You edit pull-request descriptions for a team of five backend engineers" beats "You are helpful with text".</li>
+<li><strong>Hard rules.</strong> What it must never do: invent facts, exceed 150 words, ask more than one clarifying question.</li>
+<li><strong>Output shape.</strong> The format you want every time — a table, three bullets, a subject line plus body — so results are consistent enough to reuse.</li>
+<li><strong>An example.</strong> One sample of input → desired output teaches style faster than a paragraph of adjectives.</li>
+</ul>
+<blockquote>Weak: "You are a great writing assistant."<br>Strong: "You are my newsletter editor. Given a draft, return: (1) a sharper subject line, (2) the edited draft with cuts marked, (3) one sentence on the biggest weakness left. Never add new claims. Keep my voice — plain, direct, no hype."</blockquote>
+<p>Iterate the same way: when an answer disappoints, fix the rule it violated in the prompt, not the chat.</p>
+
+<h2>One agent, any model</h2>
+<p>Here is where an agent in an aggregator beats one locked inside a single-vendor app: the agent defines <em>behavior</em>, the chat picks the <em>model</em>. The same "Newsletter editor" runs on a fast cheap model for routine drafts and a stronger model for the issue that matters — switch mid-session and the persona stays. If you're not sure which model your agent deserves, run the same prompt through <a href="https://fishbone67.github.io/onepass-ai/blog/chat-with-multiple-ai-models.html">side-by-side comparison</a> once and keep the winner. And when a job is really a <em>sequence</em> of agents — gather, draft, review — that's the territory of <a href="https://fishbone67.github.io/onepass-ai/blog/chain-ai-models-into-a-workflow.html">chaining models into a workflow</a>.</p>
+
+<div class="cta-box">
+<p><strong>Your agent is three fields away</strong></p>
+<p>Eight built-in agents, unlimited custom ones, any of 470+ models. Free tier with your own key.</p>
+<a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Open OnePass AI</a>
+</div>
+</main>
+<footer>OnePass AI · <a href="https://fishbone67.github.io/onepass-ai/blog/index.html">All articles</a></footer>
+</body>
+</html>

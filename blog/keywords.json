@@ -5,6 +5,20 @@
   "notes": "Long-tail keyword pool for SEO/GEO articles. Each entry: keyword, intent, target article title, status. Daily cadence: generate 1-3 quality articles per day (quality over quantity, never spam).",
   "keywords": [
     {
+      "kw": "chain AI models into a workflow",
+      "intent": "informational",
+      "title": "How to Chain AI Models Into a Workflow (No Code)",
+      "status": "published",
+      "slug": "chain-ai-models-into-a-workflow"
+    },
+    {
+      "kw": "custom AI agent without coding",
+      "intent": "informational",
+      "title": "Build a Custom AI Agent Without Coding",
+      "status": "published",
+      "slug": "custom-ai-agent-without-coding"
+    },
+    {
       "kw": "find the right AI model",
       "intent": "commercial",
       "title": "Find the Right AI Model Fast: Filter by Coding, Vision, Long Context and Price",
