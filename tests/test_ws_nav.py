@@ -22,7 +22,7 @@ def rec(name, status, detail=""):
     RESULTS.append((name, status))
     print(f"[{status}] {name}" + (f" — {detail}" if detail else ""))
 
-VIEWS = ["ecom", "drama", "studio", "create", "prod", "game"]
+VIEWS = ["ecom", "drama", "studio", "create", "prod", "game", "free"]
 APP = os.path.join(os.path.dirname(__file__), "..", "app", "index.html")
 
 with sync_playwright() as p:
@@ -43,13 +43,13 @@ with sync_playwright() as p:
     }""")
     page.wait_for_timeout(300)
 
-    # T-NAV-01: rail has 5 buttons (chat + 4 centers)
+    # T-NAV-01: rail has 8 buttons (chat + 7 centers)
     n = page.locator(".ws-rail-btn").count()
-    rec("T-NAV-01 rail has 7 buttons (chat + 6 centers)", "PASS" if n == 7 else "FAIL", f"count={n}")
+    rec("T-NAV-01 rail has 8 buttons (chat + 7 centers)", "PASS" if n == 8 else "FAIL", f"count={n}")
 
-    # T-NAV-02: tabs row has 5 buttons
+    # T-NAV-02: tabs row has 8 buttons
     n = page.locator(".ws-tab").count()
-    rec("T-NAV-02 tabs row has 7 buttons", "PASS" if n == 7 else "FAIL", f"count={n}")
+    rec("T-NAV-02 tabs row has 8 buttons", "PASS" if n == 8 else "FAIL", f"count={n}")
 
     # T-NAV-03: chat visible by default, wsPanel hidden
     ok = page.locator("#chat").is_visible() and page.locator("#wsPanel").is_hidden()
@@ -68,7 +68,7 @@ with sync_playwright() as p:
 
     # T-NAV-08: labels resolved via i18n (non-empty)
     labels = page.locator(".ws-rail-btn span").all_text_contents()
-    ok = len(labels) == 7 and all(t.strip() for t in labels)
+    ok = len(labels) == 8 and all(t.strip() for t in labels)
     rec("T-NAV-08 all rail labels resolved via i18n", "PASS" if ok else "FAIL", str(labels))
 
     # T-NAV-09: back to chat
@@ -126,6 +126,12 @@ with sync_playwright() as p:
     page.wait_for_timeout(300)
     ok = page.locator("#toolRun").is_visible() and page.locator("#trTitle").text_content().strip() != ""
     rec("T-NAV-17 prod tool opens runner with resolved title", "PASS" if ok else "FAIL")
+
+    # T-NAV-18: free center renders 8 client-side tool cards
+    page.locator('.ws-rail-btn[data-ws="free"]').click()
+    page.wait_for_timeout(300)
+    n = page.locator("#grid-free .tool-card").count()
+    rec("T-NAV-18 free renders 8 tool cards", "PASS" if n == 8 else "FAIL", f"cards={n}")
 
     browser.close()
 
