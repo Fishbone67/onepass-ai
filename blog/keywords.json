@@ -330,7 +330,8 @@
       "kw": "AI model comparison site",
       "intent": "informational",
       "title": "The AI Model Comparison Site That Shows Real Prices",
-      "status": "pending"
+      "status": "published",
+      "slug": "ai-model-comparison-site"
     },
     {
       "kw": "switch between AI models easily",
@@ -443,6 +444,13 @@
       "title": "AI Usage Tracking: See What Every Reply Costs",
       "status": "published",
       "slug": "ai-usage-cost-tracking"
+    },
+    {
+      "kw": "OpenRouter chat interface",
+      "intent": "informational",
+      "title": "OpenRouter Chat Interface: A Ready-Made Web UI for Your Key",
+      "status": "published",
+      "slug": "openrouter-chat-interface"
     }
   ]
 }
