@@ -204,7 +204,8 @@
       "kw": "one AI app instead of many subscriptions",
       "intent": "commercial",
       "title": "Replace 5 AI Subscriptions With One $10 Unlock",
-      "status": "pending"
+      "status": "published",
+      "slug": "one-ai-app-instead-of-many-subscriptions"
     },
     {
       "kw": "access all AI models one place",
@@ -375,7 +376,8 @@
       "kw": "OnePass AI alternative",
       "intent": "commercial",
       "title": "OnePass AI Alternatives: What Else Is Out There?",
-      "status": "pending"
+      "status": "published",
+      "slug": "onepass-ai-alternative"
     },
     {
       "kw": "Claude without subscription",
