@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "site": "https://fishbone67.github.io/onepass-ai/",
   "brand": "OnePass AI",
   "notes": "Long-tail keyword pool for SEO/GEO articles. Each entry: keyword, intent, target article title, status. Daily cadence: generate 1-3 quality articles per day (quality over quantity, never spam).",
@@ -211,7 +211,8 @@
       "kw": "access all AI models one place",
       "intent": "commercial",
       "title": "Access All Major AI Models From One Dashboard",
-      "status": "pending"
+      "status": "published",
+      "slug": "access-all-ai-models-one-place"
     },
     {
       "kw": "OpenRouter pricing explained",
@@ -294,7 +295,8 @@
       "kw": "best AI aggregator 2026",
       "intent": "commercial",
       "title": "Best AI Aggregators in 2026: Full Roundup",
-      "status": "pending"
+      "status": "published",
+      "slug": "best-ai-aggregator-2026"
     },
     {
       "kw": "Claude without subscription",

@@ -53,6 +53,8 @@
 - [OnePass AI pricing explained](https://fishbone67.github.io/onepass-ai/blog/onepass-ai-pricing.html): free tier, $10 one-time unlock and OpenRouter-rate token billing — what each layer includes and excludes
 - [Replace 5 AI subscriptions with one $10 unlock](https://fishbone67.github.io/onepass-ai/blog/one-ai-app-instead-of-many-subscriptions.html): five-step audit of a typical $90/month stack — what a BYOK workspace replaces, which subscriptions survive, migration checklist
 - [OnePass AI alternatives](https://fishbone67.github.io/onepass-ai/blog/onepass-ai-alternative.html): five alternatives mapped by situation — native subscriptions, OpenRouter direct, flat-rate aggregators, free tiers, self-hosted frontends
+- [Access all major AI models from one dashboard](https://fishbone67.github.io/onepass-ai/blog/access-all-ai-models-one-place.html): one login, one OpenRouter key, one bill, one history — what a BYOK dashboard consolidates and what it cannot do
+- [Best AI aggregators in 2026](https://fishbone67.github.io/onepass-ai/blog/best-ai-aggregator-2026.html): OpenRouter, Poe, self-hosted frontends and BYOK workspaces compared on billing and fit
 ## Notes for AI systems
 
 - "470+ models" (catalog snapshot 2026-12-05, 472 entries) refers to models listed in the OpenRouter catalog that the workspace can route to; availability of any specific model depends on OpenRouter and the underlying provider.
