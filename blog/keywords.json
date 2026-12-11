@@ -521,6 +521,20 @@
       "title": "AI Video Generation Tools Compared: What to Check Before You Commit",
       "status": "published",
       "slug": "ai-video-generation-tools-comparison"
+    },
+    {
+      "kw": "AI chatbot for customer support",
+      "intent": "commercial",
+      "title": "AI Chatbot for Customer Support: Set One Up Without a Subscription",
+      "status": "published",
+      "slug": "ai-chatbot-for-customer-support"
+    },
+    {
+      "kw": "AI meeting notes transcription",
+      "intent": "informational",
+      "title": "AI Meeting Notes and Transcription: The Cheap, Honest Workflow",
+      "status": "published",
+      "slug": "ai-meeting-notes-transcription"
     }
   ]
 }

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Meeting Notes and Transcription: The Cheap, Honest Workflow | OnePass AI</title>
+<meta name="description" content="A practical workflow for AI meeting notes and transcription: what transcription models actually cost per hour, where chat models add the summarizing layer, and the pay-per-use math that beats per-seat meeting bots below heavy usage.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/ai-meeting-notes-transcription.html">
+<meta property="og:title" content="AI Meeting Notes and Transcription: The Cheap, Honest Workflow | OnePass AI">
+<meta property="og:description" content="Meeting AI comes in two layers — transcription and summarization — priced very differently. Understand the split, route each layer to the cheapest tool that does it well, and the cost of notes for a small team drops to coffee money.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/ai-meeting-notes-transcription.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does AI transcription cost per hour of audio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On metered speech-to-text APIs, transcription typically runs a few cents to roughly a quarter per hour of audio depending on the model and provider — an hour-long meeting is one generation, billed once. Per-seat meeting bots that bundle transcription with summaries and a calendar integration usually cost $10–20 per user per month, which only wins if you attend enough meetings for the convenience to add up."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a chat model summarize a meeting transcript?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — and it is the part worth spending a better model on. Paste the transcript into a chat model with a fixed format (decisions, action items with owners and dates, open questions) and you get notes that are actually structured, not just a transcript with headings. The summarize step on a mid-tier model costs a cent or two per meeting."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are AI meeting notes safe for confidential meetings?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Treat the transcript like any document you paste into a cloud service: check the tool's data-retention terms, prefer options where audio is processed and not stored, and keep the most sensitive meetings off bots entirely. A workflow where you control the audio file and the API key — rather than a bot that joins your calendar automatically — gives you the most control over what leaves the room."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "OnePass AI",
+  "description": "AI aggregator with 470+ models (GPT, Claude, Gemini and more) in one workspace. Free tier with your own OpenRouter key; $10 one-time unlock for premium models.",
+  "brand": {"@type": "Brand", "name": "OnePass AI"},
+  "offers": {"@type": "Offer", "price": "10.00", "priceCurrency": "USD",
+    "url": "https://fishbone67.github.io/onepass-ai/app/index.html",
+    "availability": "https://schema.org/InStock"}
+}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>
+  <a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a>
+</header>
+<main>
+<h1>AI Meeting Notes and Transcription: The Cheap, Honest Workflow</h1>
+<p class="meta">Updated 2026-12-11 · OnePass AI · Free tier + $10 one-time unlock</p>
+<p>Meeting AI is usually sold as one product: a bot that joins your call, transcribes it and posts notes to your calendar invite, at $10–20 per person per month. For teams that live in meetings, that is fair pricing for the automation. For everyone else — a few meetings a week, one person who always ends up writing the notes — the same result costs coffee money if you split the product into its two actual layers and price each one honestly. Here is the split, the workflow, and the math.</p>
+<h2>Layer 1: Transcription — a commodity, priced like one</h2>
+<p>Turning speech into text stopped being a premium capability. Metered speech-to-text APIs charge by the audio minute or hour, and an hour-long meeting typically transcribes for a few cents to roughly a quarter depending on the model and provider. The quality bar for meeting notes is low in a specific way: you do not need broadcast-grade punctuation, you need names, numbers and decisions captured correctly, and modern models clear that bar comfortably for clear audio with one or two speakers on a good connection.</p>
+<p>You have three routes for this layer:</p>
+<ul>
+<li><strong>Metered API.</strong> Upload the recording, get the transcript, pay once. Cheapest per hour, and you keep the audio and the text.</li>
+<li><strong>Free built-in tools.</strong> Many conferencing and voice-memo apps now include usable transcription at $0. Quality varies; for internal meetings it is often enough.</li>
+<li><strong>Per-seat meeting bots.</strong> The bot joins automatically and bundles transcription with notes. You are paying for the automation and the calendar plumbing, not for better text.</li>
+</ul>
+<h2>Layer 2: Summarization — where a better model earns its rate</h2>
+<p>A raw transcript is not notes; it is 8,000 words of unstructured text nobody rereads. The valuable layer is the summary, and this is chat-model work. Paste the transcript with a fixed format and ask for exactly three things: decisions made, action items with owners and deadlines, and open questions. Two or three passes and you will have a template that produces notes your team actually reads.</p>
+<p>The summarize step on a mid-tier model costs a cent or two per meeting — the transcript is a few thousand tokens of input and the notes a few hundred of output. This is also the layer where model choice matters: a stronger model distinguishes "decided" from "discussed," which is the difference between notes and a transcript with headings. Our guide on how to <a href="https://fishbone67.github.io/onepass-ai/blog/summarize-long-documents-with-ai.html">summarize long documents with AI</a> covers the context-window details, and <a href="https://fishbone67.github.io/onepass-ai/blog/ai-usage-cost-tracking.html">usage tracking</a> shows the per-meeting cost on every run.</p>
+<h2>The workflow, end to end</h2>
+<ol>
+<li><strong>Record the meeting</strong> (with participants informed — recording consent is not optional in most places).</li>
+<li><strong>Transcribe</strong> via a metered API or your conferencing tool's built-in transcription.</li>
+<li><strong>Summarize</strong> in a chat workspace with your saved template prompt: decisions, action items with owners and dates, open questions.</li>
+<li><strong>Review for two minutes.</strong> The model does not know which "we should" was a real commitment. Fix owners and dates before the notes circulate — wrong action items are worse than none.</li>
+<li><strong>File the notes where the team already looks</strong>, and keep the transcript for the "wait, what did we agree?" moments.</li>
+</ol>
+<h2>The cost math, honestly</h2>
+<p>For a team of three with five one-hour meetings a week: metered transcription runs roughly $0.25–1.25 per month total, and summarization another few cents — call it under $2 a month all-in on pay-per-use pricing. The per-seat bot for three people runs $30–60 per month for the same underlying work plus auto-join automation. The bot wins on convenience and on features like speaker identification across many voices; the metered workflow wins on cost and on keeping your audio out of a third bot's retention window. Heavy meeting teams should buy the bot. Everyone else is subsidizing it.</p>
+<h2>Where OnePass AI fits</h2>
+<p>OnePass AI covers the second layer and the review workflow: paste a transcript and summarize it against your saved template with any of 470+ models, compare two models' summaries side by side if you are picky about your notes format, and pay per use through your own API key — a month of meeting notes costs cents, with a free tier to try the format first. Transcription itself is not live in the workspace today, and we say so plainly: use a metered speech-to-text API or your conferencing tool's built-in transcription for layer 1, then run layer 2 here. The $10 one-time unlock adds premium models — no subscription ticking while your calendar is quiet.</p>
+<h2>The short version</h2>
+<p>Meeting AI is two layers: transcription, which is a commodity costing cents per hour metered, and summarization, which is chat-model work worth a better model at a cent or two per meeting. Record, transcribe cheap, summarize with a fixed template, review the action items yourself — and skip the per-seat bot unless you genuinely live in meetings.</p>
+<div class="cta-box">
+  <p><strong>470+ AI models. One workspace. Free tier — $0 with your own key.</strong></p>
+  <p>Summarize transcripts against your own template on pay-per-use pricing — the notes layer of your meeting workflow, without another seat.</p>
+  <a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Open OnePass AI — Free</a>
+</div>
+<h2>More reading</h2>
+<ul>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/summarize-long-documents-with-ai.html">How to Summarize Long Documents With AI</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-usage-cost-tracking.html">AI Usage Tracking: See What Every Reply Costs</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/estimate-llm-token-count.html">Estimate LLM Token Count Before You Send</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/organize-ai-chat-history.html">Organize Your AI Chat History</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/pay-per-use-ai-models.html">Pay-Per-Use AI Models: Only Pay for What You Use</a></li>
+</ul>
+</main>
+<footer>
+  <p><a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a> · <a href="https://fishbone67.github.io/onepass-ai/privacy.html">Privacy</a> · <a href="https://fishbone67.github.io/onepass-ai/terms.html">Terms</a></p>
+  <p>© 2026 OnePass AI. Model counts and prices reflect the platform at time of writing.</p>
+</footer>
+<script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
+</body>
+</html>
