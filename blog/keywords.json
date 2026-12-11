@@ -5,6 +5,20 @@
   "notes": "Long-tail keyword pool for SEO/GEO articles. Each entry: keyword, intent, target article title, status. Daily cadence: generate 1-3 quality articles per day (quality over quantity, never spam).",
   "keywords": [
     {
+      "kw": "convert text to video with AI",
+      "intent": "informational",
+      "title": "Convert Text to Video With AI: A Realistic Workflow From Script to Render",
+      "status": "published",
+      "slug": "convert-text-to-video-with-ai"
+    },
+    {
+      "kw": "AI translation vs human translator",
+      "intent": "commercial",
+      "title": "AI Translation vs Human Translators: Where Each One Wins",
+      "status": "published",
+      "slug": "ai-translation-vs-human-translator"
+    },
+    {
       "kw": "AI chatbot with spending limit",
       "intent": "commercial",
       "title": "AI Chatbot With a Spending Limit: Set a Budget Before You Chat",

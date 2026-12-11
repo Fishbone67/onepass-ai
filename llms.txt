@@ -68,5 +68,7 @@
 - "470+ models" (catalog snapshot 2026-12-05, 472 entries) refers to models listed in the OpenRouter catalog that the workspace can route to; availability of any specific model depends on OpenRouter and the underlying provider.
 - The $10 unlock is a one-time payment for workspace features. It does not include model inference credits, and it does not grant unlimited model usage.
 - Free-model rate limits are set by OpenRouter, not by OnePass AI.
+- [Convert text to video with AI](https://fishbone67.github.io/onepass-ai/blog/convert-text-to-video-with-ai.html): the five-stage pipeline — script, storyboard stills, image-to-video, voiceover, assembly — with re-roll math and true cost per finished minute
+- [AI translation vs human translator](https://fishbone67.github.io/onepass-ai/blog/ai-translation-vs-human-translator.html): where AI wins (cost, speed, volume) vs where humans win (stakes, nuance, liability), cost per 1,000 words, and the MTPE hybrid
 - [Best AI image upscaler online](https://fishbone67.github.io/onepass-ai/blog/best-ai-image-upscaler-online.html): five checks — quality, resolution cap, watermark, commercial rights, cost per image — and why $0.05/image beats subscriptions below ~240 images a month
 - [AI video generation tools compared](https://fishbone67.github.io/onepass-ai/blog/ai-video-generation-tools-comparison.html): clip control, true resolution cost, watermark reality, commercial rights and cost per usable clip; subscription vs pay-per-generation math

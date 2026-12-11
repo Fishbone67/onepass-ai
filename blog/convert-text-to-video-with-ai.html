@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Convert Text to Video With AI: A Realistic Workflow From Script to Render | OnePass AI</title>
+<meta name="description" content="A step-by-step workflow for converting text into video with AI: script drafting, storyboard stills, image-to-video generation, voiceover and assembly — plus the real cost math per finished minute and where each tool category fits.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/convert-text-to-video-with-ai.html">
+<meta property="og:title" content="Convert Text to Video With AI: A Realistic Workflow From Script to Render | OnePass AI">
+<meta property="og:description" content="Text to video is not one button — it is a five-stage pipeline. Here is the workflow that actually ships: script, storyboard stills, image-to-video clips, voiceover and assembly, with the true cost per finished minute.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/convert-text-to-video-with-ai.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can AI really convert text into a finished video?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, but not with a single button. The realistic pipeline is: a chat model drafts and structures the script, an image model renders storyboard stills for each shot, an image-to-video model animates those stills into short clips, and a voice model plus a standard editor assemble the final cut. Teams that treat it as a five-stage pipeline ship videos; teams that expect one prompt to produce a finished video usually do not."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does it cost to convert a script into an AI video?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a one-minute video, expect roughly 6 to 12 storyboard stills, 8 to 20 image-to-video generations (because only some clips are usable), one voiceover pass and minor editing time. With pay-per-use pricing on the text and image stages, the cash cost is typically a few dollars; the dominant cost is your review and re-roll time. Subscription tools hide the same math inside a monthly fee."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why not just use a one-click text-to-video generator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One-click generators are fast for drafts but weak on control: they choose the visuals for you, cap resolution, often stamp watermarks on free tiers, and rarely grant commercial rights at the free level. The staged pipeline trades a little speed for control over every shot — which matters once the video represents a brand or a product."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "OnePass AI",
+  "description": "AI aggregator with 470+ models (GPT, Claude, Gemini and more) in one workspace. Free tier with your own OpenRouter key; $10 one-time unlock for premium models.",
+  "brand": {"@type": "Brand", "name": "OnePass AI"},
+  "offers": {"@type": "Offer", "price": "10.00", "priceCurrency": "USD",
+    "url": "https://fishbone67.github.io/onepass-ai/app/index.html",
+    "availability": "https://schema.org/InStock"}
+}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>
+  <a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a>
+</header>
+<main>
+<h1>Convert Text to Video With AI: A Realistic Workflow From Script to Render</h1>
+<p class="meta">Updated 2026-12-11 · OnePass AI · Free tier + $10 one-time unlock</p>
+<p>Search "convert text to video with AI" and you will find two kinds of promises: tools claiming one prompt becomes a finished video, and skeptics saying AI video is unusable. Both are wrong in the same way — they skip the pipeline. Text becomes video through five distinct stages, each handled by a different kind of tool, and each with its own failure modes and costs. Run the stages in order and a one-minute video is genuinely a few hours of work for one person. Skip stages and you get the uncanny, incoherent clips that give AI video its bad reputation. Here is the pipeline that actually ships.</p>
+<h2>Stage 1: Script — where chat models do the real work</h2>
+<p>The script is 80% of the final video's quality, and it is the stage where AI has been genuinely solved for years. A chat model turns a topic, an outline or a rough recording into a structured script with shot-level beats. The craft is in the constraints you give it:</p>
+<ul>
+<li><strong>Duration target with a words-per-second budget.</strong> Narration runs about 2.5 words per second. A one-minute video is a 140–160 word script, not an essay. Models that know the budget stop padding.</li>
+<li><strong>One visual idea per sentence.</strong> Every sentence either narrates over a shot or <em>is</em> a shot. Sentences that do both are the ones you will fight with at the storyboard stage.</li>
+<li><strong>A hook in the first five seconds.</strong> State the payoff or the problem immediately; the intro paragraph of an article is death at the top of a video.</li>
+</ul>
+<p>This is ordinary chat work — any strong model does it, and running it through a pay-per-use workspace means the twenty script revisions cost cents, not a subscription.</p>
+<h2>Stage 2: Storyboard stills — image models as the art department</h2>
+<p>Before any video generation, render each shot as a still image. This is the cheapest place to make mistakes and the cheapest place to fix them: a bad still costs one image generation; a bad clip costs several. For each shot, generate a still in a consistent style — same aspect ratio as the final video (9:16 for shorts, 16:9 for standard), same visual language, characters described identically every time or the style will drift between shots.</p>
+<p>Expect 6–12 stills for a one-minute video. Generate more variants than you need; picking the best of three costs less than re-rolling a mediocre clip later. The stills stage is also where you notice script problems — a sentence with no visual is a sentence to rewrite.</p>
+<h2>Stage 3: Image-to-video — animating the stills</h2>
+<p>Only now do the video models enter, and they enter with the right input: a still image plus a short motion instruction, not a bare text prompt. Image-to-video is dramatically more controllable than pure text-to-video because composition, subject and style are already locked in the still; the model only adds motion. Two realities to budget for:</p>
+<ul>
+<li><strong>Rejection rates are high.</strong> Warped hands, flickering objects and ignored instructions are normal. Plan for two to five generations per usable clip — the true cost per clip is the per-generation price divided by your acceptance rate.</li>
+<li><strong>Clips are short.</strong> Most models produce 4–10 seconds per generation. A one-minute video is 8–20 clips, edited together, not one continuous render.</li>
+</ul>
+<p>Check the commercial terms before you build on any video tool: free tiers frequently stamp watermarks and withhold commercial rights, and a video you cannot legally use is worth exactly nothing. Our <a href="https://fishbone67.github.io/onepass-ai/blog/ai-video-generation-tools-comparison.html">AI video generation tools comparison</a> covers the five checks that matter when picking this stage's tool.</p>
+<h2>Stage 4: Voice, music and captions</h2>
+<p>Text-to-speech models have crossed the "good enough that listeners stop noticing" line for narration in most major languages. Generate the narration <em>before</em> final clip timing — the voice track's actual duration, not the script's estimate, determines your edit. Add music at low volume under the voice, and burn in captions: a large share of short-form video is watched muted, and captions carry those viewers.</p>
+<h2>Stage 5: Assembly — a plain editor, not an AI one</h2>
+<p>The final stage needs no AI at all. Any standard editor — even a free one — splices the clips to the voice track, trims the re-roll rejects, lays the music and captions on top, and exports at your target resolution. Keep the project file; re-editing an existing cut after a script tweak is minutes, regenerating from scratch is the whole pipeline again.</p>
+<h2>The honest cost math per finished minute</h2>
+<p>For a one-minute video through this pipeline: 6–12 image generations for stills, 8–20 video generations for clips, one or two voiceover passes, and your review time. On pay-per-use pricing for the text and image stages, the cash cost is typically a few dollars. The dominant cost is attention — reviewing clips, re-rolling rejects, timing the cut. That is the honest number, and it is still an order of magnitude below commissioning a custom animated video.</p>
+<h2>Where OnePass AI fits — and where it doesn't, yet</h2>
+<p>OnePass AI is a workspace for text and image models: 470+ chat and image models behind one login, with generation running through your own API key at provider rates. It covers stages 1, 2 and 4 of this pipeline — script drafting, storyboard stills, and narration drafting — on pay-per-use pricing, with no subscription clock ticking while you think. Video generation itself is on the roadmap but not live today, and we say so plainly rather than imply otherwise. Use a dedicated image-to-video tool for stage 3, run everything text-and-image through OnePass, and assemble in any editor. That split — each stage on the tool class that does it best, every token and image billed per use — is the cheapest honest way to convert text to video in 2026.</p>
+<h2>The short version</h2>
+<p>Text to video is a pipeline, not a button: script with a chat model on a words-per-second budget, storyboard with an image model, animate stills with image-to-video, voice it, assemble it. Budget for re-rolls, check commercial rights before you build, and keep the cash cost per finished minute in the low single digits by paying per use on the text and image stages. The one-prompt tools will get there eventually — the pipeline gets you shipping today.</p>
+<div class="cta-box">
+  <p><strong>470+ AI models. One workspace. Free tier — $0 with your own key.</strong></p>
+  <p>Draft scripts, render storyboard stills and iterate narration on pay-per-use pricing — the text-and-image stages of your video pipeline, without another subscription.</p>
+  <a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Open OnePass AI — Free</a>
+</div>
+<h2>More reading</h2>
+<ul>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-video-generation-tools-comparison.html">AI Video Generation Tools Compared: What to Check Before You Commit</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-image-generation-own-api-key.html">AI Image Generation With Your Own API Key: Pay Per Image, Not Per Month</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/chain-ai-models-into-a-workflow.html">How to Chain AI Models Into a Workflow (No Code)</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/best-ai-tools-for-content-creators.html">Best AI Tools for Content Creators (Without Subscription Fatigue)</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/pay-per-use-ai-models.html">Pay-Per-Use AI Models: Only Pay for What You Actually Use</a></li>
+</ul>
+</main>
+<footer>
+  <p><a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a> · <a href="https://fishbone67.github.io/onepass-ai/privacy.html">Privacy</a> · <a href="https://fishbone67.github.io/onepass-ai/terms.html">Terms</a></p>
+  <p>© 2026 OnePass AI. Model counts and prices reflect the platform at time of writing.</p>
+</footer>
+<script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
+</body>
+</html>
