@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Context Window Explained: What 8K, 128K and 1M Tokens Actually Mean | OnePass AI</title>
+<meta name="description" content="What an AI context window is and is not: tokens versus words, what actually fits in 8K, 128K and 1M contexts, why bigger windows cost more and can dilute quality, and the practical moves when your document does not fit.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/ai-context-window-explained.html">
+<meta property="og:title" content="AI Context Window Explained: What 8K, 128K and 1M Tokens Actually Mean | OnePass AI">
+<meta property="og:description" content="What an AI context window is and is not: tokens versus words, what actually fits in 8K, 128K and 1M contexts, why bigger windows cost more and can dilute quality, and the practical moves when your document does not fit.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/ai-context-window-explained.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does a context window in AI actually mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is the model's entire working memory for one exchange: system prompt, conversation history, attached documents and previous answers all count against it. Anything outside the window does not exist for the model, which is why long chats forget their beginnings."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many pages is 128K tokens?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Roughly 200 pages of plain English text, using the approximation of one page ≈ 500–600 tokens. Code, tables and non-English text consume more tokens per idea, so the practical capacity is lower for those materials."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do bigger context windows cost more?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, usually in three ways: higher per-token prices on long-context models, input tokens billed on every reply (a 60-page PDF attached to the chat is re-billed with each message), and slower responses. Quality can also dilute on very long contexts as attention thins."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I do if my document exceeds the context window?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In order of preference: summarize sections first and work from the summaries, excerpt only the relevant parts, split the document into chapters and merge outputs, or deliberately choose a larger-window model knowing the per-reply cost. Pasting everything in pays maximum cost for diluted quality."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "OnePass AI",
+  "description": "AI aggregator with 470+ models (GPT, Claude, Gemini and more) in one workspace. Free tier with your own OpenRouter key; $10 one-time unlock for premium models.",
+  "brand": {"@type": "Brand", "name": "OnePass AI"},
+  "offers": {"@type": "Offer", "price": "10.00", "priceCurrency": "USD",
+    "url": "https://fishbone67.github.io/onepass-ai/app/index.html",
+    "availability": "https://schema.org/InStock"}
+}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+</style>
+</head>
+<body>
+<header><a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a><a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Open Free Workspace</a></header>
+<main>
+<h1>AI Context Window Explained: What 8K, 128K and 1M Tokens Actually Mean</h1>
+<p class="meta">Updated 2026-12-11 · OnePass AI · Free tier + $10 one-time unlock</p>
+
+<p>Every AI model card advertises a context window — 8K, 128K, sometimes a million tokens — and most explanations stop at "it is how much the model can read." That is technically true and practically useless, because it does not tell you whether your 90-page PDF fits, why the model forgot the instruction you gave it an hour ago, or why the long-context model costs ten times more per reply. This guide explains what the window really is, what the common sizes hold, and what to do when your material does not fit.</p>
+
+<h2>What a context window actually is</h2>
+<p>The context window is the model's entire working memory for one exchange: your system prompt, the conversation so far, any attached documents, and the model's own previous answers all live inside it. Nothing outside the window exists for the model — not your earlier chat, not last week's conversation, not the file you discussed yesterday. This is why AI chats "forget": they do not lose memory, they run out of room, and the oldest content silently drops out as new messages push it past the edge. Everything the model knows about you must be re-presented inside the window every session.</p>
+
+<h2>Tokens, not words — the conversions that matter</h2>
+<p>Context is measured in tokens, the word fragments models actually process. For English, the working approximations are: one token ≈ three-quarters of a word, one page of plain text ≈ 500 to 600 tokens, one hour of meeting transcript ≈ 9,000 to 12,000 tokens, and a 90-page PDF ≈ 45,000 to 60,000 tokens before formatting overhead. Code, non-English languages and dense tables run higher per idea — code can double the token count of its English explanation. When a model card says 128K, read it as roughly 200 pages of plain text, not 128,000 of your words. Estimating before you send turns the advertised number into a yes-or-no answer for your actual document.</p>
+
+<h2>What fits in 8K, 128K and 1M tokens</h2>
+<p>An 8K window holds about 12 pages: a few long emails, a short report, a solid code file. It is the budget tier — cheap, fast, fine for chat and quick edits, useless for whole documents. A 128K window holds roughly 200 pages or a mid-sized codebase slice: most books, dissertations, and the full history of a long working session. It is the modern default and the right home for document Q&A. A 1M window holds thousands of pages — an entire repository, a legal discovery dump, a season of transcripts. It exists for jobs nothing smaller can touch, and it is priced accordingly.</p>
+
+<h2>Why bigger is not automatically better</h2>
+<p>Three costs follow the window size. First, money: most providers bill on input tokens, so a 1M-context model reading your 60-page PDF charges you for all 60 pages on every single reply, even the one-word ones. Second, quality: models degrade on very long contexts — attention thins, instructions given early get lost, and the model starts missing details it technically "had in view." The industry calls this context rotting; the practical version is a model that quotes your document accurately at 20 pages and hallucinates at 200. Third, speed: long contexts mean slower first tokens. A smaller window with a smarter workflow often beats a giant window with a lazy one.</p>
+
+<h2>What to do when your document does not fit</h2>
+<p>The professional moves, in order of preference: summarize first — have a model digest each section, then work from the summaries; excerpt — paste only the sections relevant to your question, which also improves answer accuracy; split — process a long document chapter by chapter and merge the outputs; or pick a bigger window and pay for it deliberately, knowing the per-reply cost. What does not work is pasting everything in and hoping: you pay maximum input cost for maximum dilution. Match the document to the window the way you match a tool to a job.</p>
+
+<h2>Where OnePass AI fits</h2>
+<p>OnePass AI shows the context window and per-token price of every model in its 470+ catalog inline, so matching material to window is a filter, not a research project. Attach PDFs and files directly to a chat, see the token cost of every reply before the bill surprises you, and switch to a longer-window model mid-conversation when the material outgrows the current one. A free in-browser token estimator helps you check fit before you send. The free tier runs on free models; the $10 one-time unlock opens the full catalog with no renewal.</p>
+
+<h2>The short version</h2>
+<p>A context window is the model's total working memory per exchange, measured in tokens — roughly 750 words per 1,000 tokens for English text. 8K holds about 12 pages, 128K about 200, and 1M whole repositories. Bigger windows cost more per reply, answer more slowly, and can quietly dilute quality, so the skill is matching material to window: summarize, excerpt or split before paying for a million-token context you do not need.</p>
+<div class="cta-box">
+  <p><strong>470+ AI models. One workspace. Free tier — $0 with your own key.</strong></p>
+  <p>Run the text and image stages of your pipeline on metered provider rates — no subscription ticking while you re-roll.</p>
+  <a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Open OnePass AI — Free</a>
+</div>
+<h2>More reading</h2>
+<ul>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/estimate-llm-token-count.html">Estimate LLM Token Count Before You Send (Free, In Your Browser)</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/summarize-long-documents-with-ai.html">How to Summarize Long Documents With AI (Without a Premium Plan)</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/chat-with-pdf-own-api-key.html">Chat With PDF Documents Using Your Own API Key (No Subscription)</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/compare-ai-model-prices.html">AI Model Prices Compared: Subscriptions vs Aggregators vs BYOK</a></li>
+</ul>
+</main>
+<footer>
+  <p><a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a> · <a href="https://fishbone67.github.io/onepass-ai/privacy.html">Privacy</a> · <a href="https://fishbone67.github.io/onepass-ai/terms.html">Terms</a></p>
+  <p>© 2026 OnePass AI. Model counts and prices reflect the platform at time of writing.</p>
+</footer>
+<script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
+</body>
+</html>
