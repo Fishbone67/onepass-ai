@@ -221,6 +221,7 @@ footer{padding:26px 0 40px;text-align:center;font-size:12px;color:var(--gray)}
       <button class="tab" data-t="tasks" id="tabTasks">Tasks</button>
       <button class="tab" data-t="assets" id="tabAssets">Assets</button>
       <button class="tab" data-t="history" id="tabHistory">History</button>
+      <button class="tab" data-t="billing" id="tabBilling">Billing</button>
       <button class="tab" data-t="keys" id="tabKeys">API Keys</button>
       <button class="tab" data-t="settings" id="tabSettings">Settings</button>
     </div>
@@ -292,6 +293,24 @@ footer{padding:26px 0 40px;text-align:center;font-size:12px;color:var(--gray)}
     <!-- history -->
     <section id="sec-history" class="hidden">
       <div class="card"><h3 id="hJobs">Generation history</h3><div id="jobList"></div></div>
+    </section>
+
+    <!-- billing (A2/A3): topup orders, history, subscription -->
+    <section id="sec-billing" class="hidden">
+      <div class="card">
+        <h3 id="blTopH">Top up wallet</h3>
+        <p class="note" id="blTopNote"></p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap" id="blSkus"></div>
+        <p class="note" id="blTopMsg" style="display:none"></p>
+      </div>
+      <div class="card">
+        <h3 id="blSubH">Subscription</h3>
+        <div id="blSubBody"><p class="note" id="blSubNone"></p></div>
+      </div>
+      <div class="card">
+        <h3 id="blHistH">Top-up history</h3>
+        <div id="blHistList"></div>
+      </div>
     </section>
 
     <!-- keys -->
@@ -791,7 +810,143 @@ function renderApp() {
   $('uAvatar').textContent = (sess.name || sess.ident || 'U').charAt(0).toUpperCase();
   renderAll();
 }
-function renderAll() { renderOverview(); renderWallet(); renderBalance(); renderUsage(); renderTasks(); renderAssets(); renderJobs(); renderKeys(); }
+function renderAll() { renderOverview(); renderWallet(); renderBilling(); renderBalance(); renderUsage(); renderTasks(); renderAssets(); renderJobs(); renderKeys(); }
+
+/* ---------- billing (A2/A3): topup orders + subscription ----------
+   Zero-advance: creating an order only records PENDING — the wallet is
+   credited exclusively by the payment webhook (service role). Until the
+   webhook endpoint is deployed (boss approval), orders stay pending and
+   the UI says so honestly. Subscription cancel is user-callable
+   (subscription_cancel); activation is service-role only. */
+var BL_L = {
+  en: { topH:'Top up wallet', topNote:'Pick an amount — an order is recorded as pending and confirmed only after the payment provider verifies it. Pending orders never credit your wallet.',
+        subH:'Subscription', subNone:'No active subscription. Members get pro tools, monthly task allowance and priority support.',
+        histH:'Top-up history', noHist:'No top-up orders yet.',
+        pay:'Pay', pending:'Pending', paid:'Paid', refunded:'Refunded', failed:'Failed',
+        cancel:'Cancel auto-renew', canceled:'Canceled — active until {end}', subActive:'{plan} · renews {end}',
+        created:'Order {no} recorded (pending). Complete payment to activate — the wallet is credited only after provider confirmation.',
+        demoMode:'Billing runs in Supabase mode only. Sign in with a real account to manage orders.' },
+  zh: { topH:'钱包充值', topNote:'选择金额——订单先记为待支付，只有支付服务商核验通过后才确认。待支付订单绝不会为钱包入账。',
+        subH:'订阅管理', subNone:'暂无有效订阅。会员享全部专业工具、每月任务额度和优先支持。',
+        histH:'充值记录', noHist:'还没有充值订单。',
+        pay:'支付', pending:'待支付', paid:'已支付', refunded:'已退款', failed:'失败',
+        cancel:'取消自动续费', canceled:'已取消——{end} 前仍有效', subActive:'{plan} · {end} 续期',
+        created:'订单 {no} 已记录（待支付）。完成支付后生效——钱包只会在服务商确认后入账。',
+        demoMode:'账单功能仅在 Supabase 模式下可用，请用真实账号登录后管理订单。' },
+  ja: { topH:'ウォレットへチャージ', topNote:'金額を選択 — 注文は保留として記録され、決済プロバイダーの確認後にのみ確定します。保留中の注文が入金されることはありません。',
+        subH:'サブスクリプション', subNone:'有効なサブスクはありません。メンバーは全プロツール・月間タスク枠・優先サポートを利用できます。',
+        histH:'チャージ履歴', noHist:'チャージ注文はまだありません。',
+        pay:'支払う', pending:'保留中', paid:'支払済', refunded:'返金済', failed:'失敗',
+        cancel:'自動更新をキャンセル', canceled:'キャンセル済み — {end} まで有効', subActive:'{plan} · {end} に更新',
+        created:'注文 {no} を記録しました（保留中）。支払いを完了すると有効化されます — 入金はプロバイダー確認後のみです。',
+        demoMode:'課金機能は Supabase モードのみで利用できます。' },
+  ko: { topH:'지갑 충전', topNote:'금액을 선택하세요 — 주문은 대기 상태로 기록되며 결제 대행사가 확인한 후에만 확정됩니다. 대기 중인 주문은 입금되지 않습니다.',
+        subH:'구독 관리', subNone:'활성 구독이 없습니다. 멤버는 모든 프로 도구, 월간 작업 한도, 우선 지원을 이용할 수 있습니다.',
+        histH:'충전 기록', noHist:'충전 주문이 아직 없습니다.',
+        pay:'결제', pending:'대기 중', paid:'결제됨', refunded:'환불됨', failed:'실패',
+        cancel:'자동 갱신 취소', canceled:'취소됨 — {end}까지 유효', subActive:'{plan} · {end} 갱신',
+        created:'주문 {no}이(가) 기록되었습니다(대기 중). 결제를 완료하면 활성화됩니다 — 입금은 대행사 확인 후에만 됩니다.',
+        demoMode:'과금 기능은 Supabase 모드에서만 사용할 수 있습니다.' },
+  de: { topH:'Guthaben aufladen', topNote:'Betrag wählen — die Bestellung wird als ausstehend erfasst und erst nach Bestätigung des Zahlungsanbieters abgeschlossen. Ausstehende Bestellungen gutschreiben nie.',
+        subH:'Abonnement', subNone:'Kein aktives Abo. Mitglieder erhalten alle Pro-Tools, monatliche Aufgabenkontingente und Prioritätssupport.',
+        histH:'Ladeverlauf', noHist:'Noch keine Aufladungen.',
+        pay:'Zahlen', pending:'Ausstehend', paid:'Bezahlt', refunded:'Erstattet', failed:'Fehlgeschlagen',
+        cancel:'Auto-Verlängerung kündigen', canceled:'Gekündigt — gültig bis {end}', subActive:'{plan} · verlängert {end}',
+        created:'Bestellung {no} erfasst (ausstehend). Zahlung abschließen zur Aktivierung — Gutschrift erst nach Anbieterbestätigung.',
+        demoMode:'Abrechnung nur im Supabase-Modus verfügbar.' },
+  fr: { topH:'Recharger le portefeuille', topNote:'Choisissez un montant — la commande est enregistrée en attente et confirmée uniquement après vérification par le prestataire. Les commandes en attente ne créditent jamais le solde.',
+        subH:'Abonnement', subNone:'Aucun abonnement actif. Les membres bénéficient de tous les outils pro, du quota mensuel et du support prioritaire.',
+        histH:'Historique des recharges', noHist:'Aucune recharge pour le moment.',
+        pay:'Payer', pending:'En attente', paid:'Payé', refunded:'Remboursé', failed:'Échec',
+        cancel:'Annuler le renouvellement', canceled:'Annulé — actif jusqu’au {end}', subActive:'{plan} · renouvelé le {end}',
+        created:'Commande {no} enregistrée (en attente). Finalisez le paiement pour activer — crédit uniquement après confirmation du prestataire.',
+        demoMode:'Facturation disponible uniquement en mode Supabase.' },
+  es: { topH:'Recargar monedero', topNote:'Elige un importe — el pedido se registra como pendiente y solo se confirma tras la verificación del proveedor de pago. Los pedidos pendientes nunca acreditan saldo.',
+        subH:'Suscripción', subNone:'Sin suscripción activa. Los miembros obtienen todas las herramientas pro, cuota mensual y soporte prioritario.',
+        histH:'Historial de recargas', noHist:'Aún no hay recargas.',
+        pay:'Pagar', pending:'Pendiente', paid:'Pagado', refunded:'Reembolsado', failed:'Fallido',
+        cancel:'Cancelar renovación automática', canceled:'Cancelada — activa hasta {end}', subActive:'{plan} · renueva el {end}',
+        created:'Pedido {no} registrado (pendiente). Completa el pago para activar — el saldo solo se acredita tras la confirmación del proveedor.',
+        demoMode:'La facturación solo está disponible en modo Supabase.' },
+  pt: { topH:'Recarregar carteira', topNote:'Escolha um valor — o pedido é registrado como pendente e confirmado apenas após verificação do provedor de pagamento. Pedidos pendentes nunca creditam saldo.',
+        subH:'Assinatura', subNone:'Sem assinatura ativa. Membros têm todas as ferramentas pro, cota mensal e suporte prioritário.',
+        histH:'Histórico de recargas', noHist:'Ainda sem recargas.',
+        pay:'Pagar', pending:'Pendente', paid:'Pago', refunded:'Reembolsado', failed:'Falhou',
+        cancel:'Cancelar renovação automática', canceled:'Cancelada — ativa até {end}', subActive:'{plan} · renova em {end}',
+        created:'Pedido {no} registrado (pendente). Conclua o pagamento para ativar — o saldo só é creditado após confirmação do provedor.',
+        demoMode:'Faturamento disponível apenas no modo Supabase.' },
+  ru: { topH:'Пополнить кошелёк', topNote:'Выберите сумму — заказ регистрируется как ожидающий и подтверждается только после проверки платёжным провайдером. Ожидающие заказы не зачисляют средства.',
+        subH:'Подписка', subNone:'Нет активной подписки. Участники получают все про-инструменты, месячную квоту задач и приоритетную поддержку.',
+        histH:'История пополнений', noHist:'Пополнений пока нет.',
+        pay:'Оплатить', pending:'Ожидает', paid:'Оплачено', refunded:'Возвращено', failed:'Ошибка',
+        cancel:'Отменить автопродление', canceled:'Отменена — активна до {end}', subActive:'{plan} · продление {end}',
+        created:'Заказ {no} зарегистрирован (ожидает). Завершите оплату для активации — зачисление только после подтверждения провайдера.',
+        demoMode:'Платежи доступны только в режиме Supabase.' },
+  ar: { topH:'شحن المحفظة', topNote:'اختر مبلغًا — يُسجَّل الطلب كمعلّق ولا يُؤكد إلا بعد تحقق مزود الدفع. الطلبات المعلقة لا تُضاف للمحفظة أبدًا.',
+        subH:'الاشتراك', subNone:'لا اشتراك نشط. يحصل الأعضاء على جميع الأدوات الاحترافية وحصة المهام الشهرية والدعم ذي الأولوية.',
+        histH:'سجل الشحن', noHist:'لا طلبات شحن بعد.',
+        pay:'ادفع', pending:'معلّق', paid:'مدفوع', refunded:'مسترد', failed:'فشل',
+        cancel:'إلغاء التجديد التلقائي', canceled:'ملغى — فعال حتى {end}', subActive:'{plan} · يتجدد {end}',
+        created:'تم تسجيل الطلب {no} (معلّق). أكمل الدفع للتفعيل — الإضافة فقط بعد تأكيد المزود.',
+        demoMode:'الفوترة متاحة في وضع Supabase فقط.' }
+};
+var BL_SKUS = [
+  { sku: 'topup_5', cents: 500 }, { sku: 'topup_10', cents: 1000 }, { sku: 'topup_50', cents: 5000 },
+  { sku: 'topup_100', cents: 10000 }, { sku: 'topup_200', cents: 20000 }
+];
+function renderBilling() {
+  var L = BL_L[lang] || BL_L.en;
+  $('blTopH').textContent = L.topH; $('blTopNote').textContent = L.topNote;
+  $('blSubH').textContent = L.subH; $('blHistH').textContent = L.histH;
+  var isSb = sess && sess.mode !== 'demo';
+  $('blSkus').innerHTML = isSb ? BL_SKUS.map(function (s) {
+    return '<button class="tab" data-sku="' + s.sku + '" data-cents="' + s.cents + '">' + money(s.cents) + '</button>';
+  }).join('') : '';
+  $('blTopMsg').style.display = 'none';
+  if (!isSb) { $('blHistList').innerHTML = '<div class="empty">' + L.demoMode + '</div>'; $('blSubBody').innerHTML = '<p class="note">' + L.demoMode + '</p>'; return; }
+  var C = window.OP_AUTH_CONFIG.supabase;
+  var client = window.supabase.createClient(C.url, C.anonKey);
+  /* top-up history (own rows only, RLS-enforced) */
+  client.from('topup_orders').select('order_no,sku,amount_cents,status,created_at').eq('user_id', sess.id).order('created_at', { ascending: false }).limit(20)
+    .then(function (r) {
+      var rows = r.data || [];
+      $('blHistList').innerHTML = rows.length ? rows.map(function (o) {
+        var st = o.status === 'paid' ? L.paid : o.status === 'refunded' ? L.refunded : o.status === 'failed' ? L.failed : L.pending;
+        return '<div class="lrow"><span class="li"><span class="lt">' + money(o.amount_cents) + ' · ' + esc(o.order_no) + '</span>'
+          + '<span class="ls">' + fmtTime(o.created_at) + '</span></span><span class="pill ' + (o.status === 'paid' ? 'ok' : 'warn') + '">' + st + '</span></div>';
+      }).join('') : '<div class="empty">' + L.noHist + '</div>';
+    });
+  /* subscription state */
+  client.from('subscriptions').select('id,plan,status,auto_renew,period_end').eq('user_id', sess.id).order('period_end', { ascending: false }).limit(1)
+    .then(function (r) {
+      var s = (r.data || [])[0];
+      if (!s || s.status !== 'active') { $('blSubBody').innerHTML = '<p class="note">' + L.subNone + '</p>'; return; }
+      var end = String(s.period_end).slice(0, 10);
+      var plan = s.plan === 'yearly' ? 'Yearly $79' : s.plan === 'team' ? 'Team $29/mo' : 'Monthly $9.9';
+      var html = '<p class="note">' + L.subActive.replace('{plan}', plan).replace('{end}', end) + '</p>';
+      if (s.auto_renew) html += '<button class="tab" id="blCancelSub">' + L.cancel + '</button>';
+      else html += '<p class="note">' + L.canceled.replace('{end}', end) + '</p>';
+      $('blSubBody').innerHTML = html;
+      var btn = $('blCancelSub');
+      if (btn) btn.onclick = function () {
+        client.rpc('subscription_cancel', { p_id: s.id }).then(function () { renderBilling(); });
+      };
+    });
+}
+$('blSkus').addEventListener('click', function (e) {
+  var b = e.target.closest('[data-sku]'); if (!b || !sess || sess.mode === 'demo') return;
+  var L = BL_L[lang] || BL_L.en;
+  var orderNo = 'op_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+  OPComm.createTopupOrder(orderNo, b.dataset.sku, +b.dataset.cents).then(function () {
+    var msg = $('blTopMsg');
+    msg.textContent = L.created.replace('{no}', orderNo);
+    msg.style.display = '';
+    renderBilling();
+  }).catch(function () {
+    var msg = $('blTopMsg');
+    msg.textContent = '—'; msg.style.display = '';
+  });
+});
 
 /* Platform wallet: server-verified balance/holds via get_entitlement().
    Distinct from the BYOK provider balance above. */
@@ -1012,7 +1167,7 @@ $('btnCsv').onclick = function () {
 $('tabs').addEventListener('click', function (e) {
   var b = e.target.closest('.tab'); if (!b) return;
   document.querySelectorAll('#tabs .tab').forEach(function (x) { x.classList.toggle('on', x === b); });
-  ['overview', 'balance', 'usage', 'tasks', 'assets', 'history', 'keys', 'settings'].forEach(function (s) {
+  ['overview', 'balance', 'usage', 'tasks', 'assets', 'history', 'billing', 'keys', 'settings'].forEach(function (s) {
     $('sec-' + s).classList.toggle('hidden', s !== b.dataset.t);
   });
 });
