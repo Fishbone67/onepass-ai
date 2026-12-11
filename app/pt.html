@@ -764,7 +764,37 @@ html.dark #hero{background:#070b16}
 <link rel="alternate" hreflang="sv" href="https://fishbone67.github.io/onepass-ai/app/sv.html">
 <link rel="alternate" hreflang="uk" href="https://fishbone67.github.io/onepass-ai/app/uk.html">
 <link rel="alternate" hreflang="x-default" href="https://fishbone67.github.io/onepass-ai/app/index.html">
-</head>
+<style id="polish1212Css">
+/* ---- polish 1212 ---- */
+.langbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:1160px;margin:20px auto 0;padding:0 24px}
+.langbar a{font-size:12.5px;font-weight:700;padding:6px 13px;border-radius:99px;border:1px solid var(--line);background:var(--glass);color:var(--muted);text-decoration:none;transition:color .15s,border-color .15s}
+.langbar a:hover{color:var(--ink);border-color:#a78bfa}
+.langbar a.cur{background:linear-gradient(135deg,#8b5cf6,#3b82f6);color:#fff;border-color:transparent}
+.theme-pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;line-height:1}
+.theme-pill svg{width:15px;height:15px;flex-shrink:0}
+html.dark .theme-pill{background:#1a1a24;border-color:#2a2a38;color:#e5e5ee}
+.cc-hub{cursor:pointer;border:1.5px solid rgba(139,92,246,.55);background:linear-gradient(160deg,rgba(139,92,246,.10),rgba(59,130,246,.08));animation:hubGlow 2.6s ease-in-out infinite;font:inherit;color:inherit;text-align:start;width:100%}
+@keyframes hubGlow{0%,100%{box-shadow:0 0 14px rgba(139,92,246,.18)}50%{box-shadow:0 0 30px rgba(139,92,246,.45)}}
+.cc-hub .hub-ic{background:linear-gradient(135deg,#8b5cf6,#3b82f6);border:0}
+.cc-hub .hub-ic svg{stroke:#fff;filter:drop-shadow(0 0 6px rgba(255,255,255,.85))}
+#crGallery.op-wm .cr-item::after{content:var(--opwm,'Free trial');position:absolute;right:8px;bottom:8px;background:rgba(15,15,20,.62);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;pointer-events:none;z-index:2}
+
+/* hero-scope fixes: universal reset kills generic paddings/margins */
+#hero #pricing{max-width:none;padding:72px 0}
+#hero .price-card{margin:26px auto 0;padding:32px 26px;max-width:420px;text-align:center}
+#hero .price-card .badge2{display:inline-block;padding:6px 14px;font-size:12.5px;font-weight:700;border-radius:99px;background:rgba(139,92,246,.16);color:#c4b5fd}
+#hero .price-num{font-size:56px;font-weight:700;letter-spacing:-.03em;margin:14px 0 4px}
+#hero .price-card .inc{list-style:none;padding:0;margin:20px 0;text-align:start}
+#hero .price-card .inc li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;font-size:14px;border-bottom:1px solid var(--line);line-height:1.6;color:var(--muted)}
+#hero .price-card .inc li:last-child{border-bottom:0}
+#hero .price-card .inc svg{color:#4ade80;flex-shrink:0;margin-top:2px}
+#hero .price-card .refund{display:inline-block;margin-top:12px;font-size:13px;color:var(--muted)}
+#hero .price-note{margin:18px auto 0;max-width:520px;font-size:13px;line-height:1.75;text-align:center;color:var(--muted)}
+/* nav pills: hero scope uses light text on dark glass */
+#hero .theme-pill{background:var(--glass);border:1px solid var(--line2);color:var(--ink)}
+#hero .lang-sw summary{background:var(--glass);border:1px solid var(--line2);color:var(--ink)}
+html.dark #hero .theme-pill,html.dark #hero .lang-sw summary{background:#1a1a24;border-color:#2a2a38;color:#e5e5ee}
+</style><script id="polish1212Data">window.OP_TLBL={dark:"Escuro",light:"Claro"};window.OP_QT_TXT={ex:"Teste gratuito esgotado (3/3). Ative uma licença para uso ilimitado sem marca d'água.",left:"{n} testes gratuitos restantes",wm:"Teste gratuito"};window.OP_PRICE={tag:"Preços",h2:"Um pagamento. Tudo desbloqueado.",badge:"Pagamento único · Vitalício",buy:"Comprar licença — $10",refund:"Política de reembolso",note:"Usuários gratuitos têm 3 execuções grátis por ferramenta (com pequena marca d'água). Uma licença vitalícia de $10 desbloqueia uso ilimitado sem marca d'água. Modelos gratuitos continuam grátis com sua própria chave OpenRouter.",inc:["Execuções ilimitadas, sem marca d'água","Todos os 10 centros + Hub de modelos IA","470+ modelos com sua própria chave"]};window.OP_HUB={t:"Hub de modelos de IA",d:"Converse com GPT, Claude, Gemini e mais de 470 modelos num só lugar."};</script></head>
 <body>
 
 <div id="hero">
@@ -777,10 +807,11 @@ html.dark #hero{background:#070b16}
       <a href="#create">Criação</a>
       <a href="#workspace">Espaço de trabalho unificado</a>
       <a href="#resources">Recursos de IA</a>
+      <a href="#pricing">Preços</a>
       <a class="nav-cta" onclick="enterApp()">Começar</a>
     </nav>
     <div class="nav-right">
-      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Theme" style="width:38px;height:38px"></button>
+      <button class="theme-pill" id="themeBtn" onclick="toggleTheme()" aria-label="Theme"></button>
       <details class="lang-sw"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> <bdi>Idioma</bdi></summary><div class="lang-menu"><a href="index.html">English</a><a href="zh.html">中文</a><a href="ja.html">日本語</a><a href="ko.html">한국어</a><a href="de.html">Deutsch</a><a href="fr.html">Français</a><a href="es.html">Español</a><a href="pt.html" class="cur">Português</a><a href="ru.html">Русский</a><a href="ar.html">العربية</a><a href="it.html">Italiano</a><a href="tr.html">Türkçe</a><a href="id.html">Bahasa Indonesia</a><a href="th.html">ไทย</a><a href="vi.html">Tiếng Việt</a><a href="hi.html">हिन्दी</a><a href="pl.html">Polski</a><a href="nl.html">Nederlands</a><a href="sv.html">Svenska</a><a href="uk.html">Українська</a></div></details>
       <button class="nav-burger" id="burger" aria-label="Abrir menu" aria-expanded="false" onclick="var m=document.getElementById('mobnav');var o=m.classList.toggle('open');this.setAttribute('aria-expanded',o)"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
@@ -794,8 +825,10 @@ html.dark #hero{background:#070b16}
   </nav>
 </header>
 <main>
+  <div class="langbar" aria-label="Languages"><a href="index.html">English</a><a href="zh.html">中文</a><a href="ja.html">日本語</a><a href="ko.html">한국어</a><a href="de.html">Deutsch</a><a href="fr.html">Français</a><a href="es.html">Español</a><a href="pt.html" class="cur">Português</a><a href="ru.html">Русский</a><a href="ar.html">العربية</a><a href="it.html">Italiano</a><a href="tr.html">Türkçe</a><a href="id.html">Bahasa Indonesia</a><a href="th.html">ไทย</a><a href="vi.html">Tiếng Việt</a><a href="hi.html">हिन्दी</a><a href="pl.html">Polski</a><a href="nl.html">Nederlands</a><a href="sv.html">Svenska</a><a href="uk.html">Українська</a></div>
   <section class="hero">
     <div class="wrap">
+      <div class="galaxy-hero" aria-hidden="true"><div class="galaxy" id="galaxy"></div></div>
       <span class="kicker"><span class="dot"></span> 10 centros de capacidades · mais de 470 modelos · BYOK</span>
       <h1>Uma plataforma.<br><em>Crie todo o seu mundo de IA.</em></h1>
       <p class="sub">Da colaboração de agentes à criação de vídeo, do desenvolvimento de jogos à construção de produtos — deixe a IA trabalhar de verdade, tudo num só espaço.</p>
@@ -810,6 +843,8 @@ html.dark #hero{background:#070b16}
       </div>
     </div>
   </section>
+  <div class="marquee" aria-hidden="true"><div class="mq-track" id="mqTrack"></div></div>
+
   <section id="centers">
     <div class="wrap">
       <div class="sec-head"><span class="tag">Centros de capacidades</span><h2>Dez centros. Todo tipo de trabalho com IA.</h2><p>Cada centro é um espaço focado com ferramentas reais. Traga a sua própria chave de API — seus modelos, seus gastos, seus dados.</p></div>
@@ -817,73 +852,74 @@ html.dark #hero{background:#070b16}
         <a class="ccard" href="agents.html">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 7V4M8 4h8"/><circle cx="9" cy="13" r="1.2"/><circle cx="15" cy="13" r="1.2"/><path d="M9.5 16.5h5"/></svg></span>
           <h3>Agentes de IA e fluxos pro</h3>
-          <p>Um agente mestre mais seis agentes especialistas que planejam, delegam e executam trabalho real em várias etapas.</p>
+          <p>Automatize trabalho em várias etapas — um agente mestre planeja, seis especialistas executam.</p>
           <span class="badge ok">Live</span>
           <span class="go">Abrir centro <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a class="ccard" href="index.html?ws=drama">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5M17 15h5"/></svg></span>
           <h3>Vídeo IA e curtas</h3>
-          <p>Roteiro, storyboard, tradução e legendas SRT já disponíveis; a geração de vídeo por IA está em desenvolvimento.</p>
+          <p>Escreva roteiros, crie storyboards e exporte legendas SRT num único fluxo.</p>
           <span class="badge part">Parcial · Geração de vídeo em desenvolvimento</span>
           <span class="go">Abrir centro <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a class="ccard" href="index.html?ws=create">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></span>
           <h3>Criação de imagens IA</h3>
-          <p>Geração de texto para imagem, tela de esboços e galeria pessoal. O quadro infinito está planejado.</p>
+          <p>Gere imagens a partir de texto, esboce no canvas e salve na sua galeria.</p>
           <span class="badge part">Parcial · Praça em desenvolvimento</span>
           <span class="go">Abrir centro <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a class="ccard" href="index.html?ws=game">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="4"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".9"/><circle cx="18.5" cy="14" r=".9"/></svg></span>
           <h3>Desenvolvimento de jogos IA</h3>
-          <p>Documentos de design, worldbuilding, missões e ferramentas de balanceamento. Ferramentas de engine UE5/Unity planejadas.</p>
+          <p>Elabore documentos de design, quests e tabelas de balanceamento do seu jogo.</p>
           <span class="badge part">Parcial · Ferramentas de motor em desenvolvimento</span>
           <span class="go">Abrir centro <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a class="ccard" href="index.html?ws=prod">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3v18M13 8h4M13 12h4"/></svg></span>
           <h3>Desenvolvimento de produto IA</h3>
-          <p>PRDs, especificações, textos de landing e documentos de lançamento. Geradores de apps planejados.</p>
+          <p>Transforme uma ideia em PRD, histórias de usuário e copy de landing.</p>
           <span class="badge part">Parcial · Geradores em desenvolvimento</span>
           <span class="go">Abrir centro <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a class="ccard" href="index.html?ws=ecom">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2.5 3h2l2.6 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L21.5 7H6"/></svg></span>
           <h3>E-commerce transfronteiriço IA</h3>
-          <p>Listings, localização e textos de anúncios em dez idiomas. O vídeo de marketing aguarda um canal de vídeo.</p>
+          <p>Escreva anúncios, descrições e copy localizada em dez idiomas.</p>
           <span class="badge part">Parcial · Vídeo em preparação</span>
           <span class="go">Abrir centro <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a class="ccard" href="index.html?ws=auto">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/><path d="M9 18h6"/></svg></span>
           <h3>Automação IA</h3>
-          <p>Executor em lote que processa listas com qualquer modelo, com modelos de prompt e exportação em um clique.</p>
+          <p>Execute qualquer modelo sobre uma lista e exporte com um clique.</p>
           <span class="badge part">Parcial · Mais fluxos em desenvolvimento</span>
           <span class="go">Abrir centro <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a class="ccard" href="index.html?ws=code">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
           <h3>Ferramentas de código IA</h3>
-          <p>Explicar, refatorar, revisar e traduzir código com mais de 470 modelos — com custo por resposta.</p>
+          <p>Revise, depure e explique código em mais de 470 modelos.</p>
           <span class="badge ok">Live</span>
           <span class="go">Abrir centro <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a class="ccard" href="index.html?ws=research">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
           <h3>Centro de pesquisa IA</h3>
-          <p>Briefings aprofundados, varreduras de literatura e calculadora local de custos em tokens.</p>
+          <p>Elabore estudos, examine a literatura e estime custos de tokens.</p>
           <span class="badge ok">Live</span>
           <span class="go">Abrir centro <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a class="ccard" href="index.html?ws=free">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></span>
           <h3>Ferramentas de IA gratuitas</h3>
-          <p>Sem chave, sem conta, sem custo — tradução, reescrita, formatação e mais utilitários.</p>
+          <p>Traduza, reescreva e formate textos — sem chave, sem conta, de graça.</p>
           <span class="badge ok">Live · zero key</span>
           <span class="go">Abrir centro <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
+        <button class="ccard cc-hub" type="button" onclick="enterApp()" aria-label="Hub de modelos de IA"><span class="ic hub-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M16.9 16.9l2.1 2.1M4.9 19.1l2.1-2.1M16.9 7.1l2.1-2.1"/></svg></span><h3>Hub de modelos de IA</h3><p>Converse com GPT, Claude, Gemini e mais de 470 modelos num só lugar.</p><span class="badge ok">470+</span><span class="go">Open hub <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
       </div>
     </div>
   </section>
@@ -935,6 +971,7 @@ html.dark #hero{background:#070b16}
       </div>
     </div>
   </section>
+<section class="sect" id="pricing"><div class="wrap"><div class="sec-head"><span class="tag">Preços</span><h2>Um pagamento. Tudo desbloqueado.</h2></div><div class="price-card"><span class="badge2">Pagamento único · Vitalício</span><div class="price-num">$10</div><ul class="inc"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M20 6 9 17l-5-5"/></svg>Execuções ilimitadas, sem marca d'água</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M20 6 9 17l-5-5"/></svg>Todos os 10 centros + Hub de modelos IA</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M20 6 9 17l-5-5"/></svg>470+ modelos com sua própria chave</li></ul><a class="btn btn-primary" style="width:100%" href="https://fyuvision.gumroad.com/l/ovygbq" target="_blank" rel="noopener noreferrer">Comprar licença — $10</a><a class="refund" href="../refund.html" target="_blank" rel="noopener">Política de reembolso</a></div><p class="price-note">Usuários gratuitos têm 3 execuções grátis por ferramenta (com pequena marca d'água). Uma licença vitalícia de $10 desbloqueia uso ilimitado sem marca d'água. Modelos gratuitos continuam grátis com sua própria chave OpenRouter.</p></div></section>
 </main>
 <footer>
   <div class="wrap foot">
@@ -950,7 +987,7 @@ html.dark #hero{background:#070b16}
     <span>© 2026 OnePass AI · BYOK · <a href="../about.html">Sobre</a> · <a href="mailto:support@onepassai.app">support@onepassai.app</a></span>
   </div>
 </footer>
-<div id="galaxy" style="display:none"></div>
+
 <div id="lbx" style="display:none;position:fixed;inset:0;background:rgba(15,15,20,.85);z-index:80;align-items:center;justify-content:center;padding:20px;cursor:zoom-out" onclick="this.style.display='none'"><img src="" alt="" style="max-width:100%;max-height:100%;border-radius:16px"></div>
 </div><div id="app">
   <aside class="ws-rail" aria-label="Workspaces"><div class="brandline"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" width="24" height="24" aria-hidden="true"><defs><linearGradient id="lgR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lgR)"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3.4"/><ellipse cx="24" cy="24" rx="16" ry="6.6" fill="none" stroke="#fff" stroke-width="2" transform="rotate(-22 24 24)"/><circle cx="37.5" cy="16.5" r="2.8" fill="#fff"/></svg><span>OnePass</span></div><button class="ws-rail-btn on" data-ws="chat" onclick="switchWS('chat')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span data-ws-i="ws_chat"></span></button><button class="ws-rail-btn" data-ws="ecom" onclick="switchWS('ecom')" aria-label="E-commerce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2.5 3h2l2.6 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L21.5 7H6"/></svg><span data-ws-i="ws_ecom"></span></button><button class="ws-rail-btn" data-ws="drama" onclick="switchWS('drama')" aria-label="AI Short Drama"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5M17 15h5"/></svg><span data-ws-i="ws_drama"></span></button><button class="ws-rail-btn" data-ws="studio" onclick="switchWS('studio')" aria-label="AI Studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><path d="M10 6.5h4a2 2 0 0 1 2 2V14"/></svg><span data-ws-i="ws_studio"></span></button><button class="ws-rail-btn" data-ws="create" onclick="switchWS('create')" aria-label="Create"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg><span data-ws-i="ws_create"></span></button><button class="ws-rail-btn" data-ws="prod" onclick="switchWS('prod')" aria-label="AI Product Development"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3v18"/><path d="M13 8h4M13 12h4"/></svg><span data-ws-i="ws_prod"></span></button><button class="ws-rail-btn" data-ws="game" onclick="switchWS('game')" aria-label="AI Game Development"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="4"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".8"/><circle cx="18.5" cy="14" r=".8"/></svg><span data-ws-i="ws_game"></span></button><button class="ws-rail-btn" data-ws="free" onclick="switchWS('free')" aria-label="Free Tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg><span data-ws-i="ws_free"></span></button><button class="ws-rail-btn" data-ws="auto" onclick="switchWS('auto')" aria-label="AI Automation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/><path d="M9 18h6"/></svg><span data-ws-i="ws_auto"></span></button><button class="ws-rail-btn" data-ws="code" onclick="switchWS('code')" aria-label="AI Coding Tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span data-ws-i="ws_code"></span></button><button class="ws-rail-btn" data-ws="research" onclick="switchWS('research')" aria-label="AI Research Center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span data-ws-i="ws_research"></span></button></aside><div class="app-main">
@@ -1388,8 +1425,8 @@ function loadAct(){const k=localStorage.getItem('op_key');if(!k)return;const ul=
 function closeUsage(){document.getElementById('ov3').style.display='none';document.getElementById('m3').style.display='none'}
 
 /* ---- theme ---- */
-function toggleTheme(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('op_theme',d?'dark':'light')}catch(e){}var b=document.getElementById('themeBtn');if(b)b.innerHTML=d?"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"17\" height=\"17\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/></svg>":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"17\" height=\"17\" aria-hidden=\"true\"><path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/></svg>"}
-function initThemeBtn(){var b=document.getElementById('themeBtn');if(b)b.innerHTML=document.documentElement.classList.contains('dark')?"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"17\" height=\"17\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/></svg>":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"17\" height=\"17\" aria-hidden=\"true\"><path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/></svg>"}
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('op_theme',d?'dark':'light')}catch(e){}var L=window.OP_TLBL||{dark:'Dark',light:'Light'};var b=document.getElementById('themeBtn');if(b)b.innerHTML=(d?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>')+'<span>'+(d?L.dark:L.light)+'</span>'}
+function initThemeBtn(){var L=window.OP_TLBL||{dark:'Dark',light:'Light'};var d=document.documentElement.classList.contains('dark');var b=document.getElementById('themeBtn');if(b)b.innerHTML=(d?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>')+'<span>'+(d?L.dark:L.light)+'</span>'}
 /* ---- smart filters ---- */
 let MF=null;
 function mfOK(m){if(!MF)return true;if(MF==='code')return capTags(m).indexOf('c7')>=0;if(MF==='vision')return capTags(m).indexOf('c0')>=0;if(MF==='long')return (m.context_length||0)>=200000;if(MF==='cheap'){var p=m.pricing||{};return isFree(m)||(parseFloat(p.prompt||'0')*1e6)<0.5}if(MF==='audio')return capTags(m).indexOf('c2')>=0;if(MF==='video')return capTags(m).indexOf('c6')>=0;if(MF==='reason')return capTags(m).indexOf('c4')>=0;if(MF==='agents')return capTags(m).indexOf('c5')>=0;return true}
@@ -1580,6 +1617,7 @@ async function wsRun(){
   var key=localStorage.getItem('op_key');
   if(!key){wsSetStatus('err',T.tool_needkey);openSettings();return}
   if(!localStorage.getItem('opc_lic')){var mm=models.find(function(x){return x.id===model});if(!isFree(mm)){openGate();return}}
+  if(window.OP_QT&&!OP_QT.gate('ws_'+((WS_TOOL&&WS_TOOL.id)||'x')))return;
   var p=document.getElementById('trInput').value.trim();
   if(!p){document.getElementById('trInput').focus();return}
   var out=document.getElementById('trOut');out.textContent='';out.classList.add('show');
@@ -1605,7 +1643,8 @@ async function wsRun(){
       }
     }
     if(!full)out.textContent='—';
-    if(window.opxLog)opxLog(model,null,window.WS_T0||0,full,document.getElementById('trInput').value.length);wsSetStatus('ok',T.tool_done);
+    if(window.opxLog)opxLog(model,null,window.WS_T0||0,full,document.getElementById('trInput').value.length);if(window.OP_QT&&!OP_QT.paid()){var _qid='ws_'+((WS_TOOL&&WS_TOOL.id)||'x');OP_QT.consume(_qid);out.textContent+='\n\n— '+(OP_QT_TXT.wm||'Free trial')+' —';wsSetStatus('ok',(OP_QT_TXT.left||'').replace('{n}',OP_QT.left(_qid)))}
+    wsSetStatus('ok',T.tool_done);
   }catch(e){
     if(e&&e.name==='AbortError'){wsSetStatus('ok',T.tool_stop)}
     else{out.textContent='';out.classList.remove('show');wsSetStatus('err',T.tool_fail+(e.message||'fail'))}
@@ -1704,6 +1743,7 @@ async function atRun(){
   var key=localStorage.getItem('op_key');
   if(!key){atSetStatus('err',T.tool_needkey);openSettings();return}
   if(!localStorage.getItem('opc_lic')){var mm=models.find(function(x){return x.id===model});if(!isFree(mm)){openGate();return}}
+  if(window.OP_QT&&!OP_QT.gate('auto_batch'))return;
   var items=document.getElementById('atItems').value.split(/\r?\n/).map(function(s){return s.trim()}).filter(function(s){return s});
   var tpl=document.getElementById('atTpl').value;
   if(!items.length){document.getElementById('atItems').focus();return}
@@ -1745,6 +1785,7 @@ async function atRun(){
   if(AT_STOP)atSetStatus('ok',T.tool_stop);
   else if(failN&&!doneN)atSetStatus('err',(T.at_item_fail||'failed:')+' ×'+failN);
   else atSetStatus('ok',(T.at_done||'Done.').replace('{d}',doneN).replace('{t}',items.length));
+  if(window.OP_QT&&!OP_QT.paid()&&doneN>0){OP_QT.consume('auto_batch');out.textContent+='\n— '+(OP_QT_TXT.wm||'Free trial')+' —';if(!AT_STOP)atSetStatus('ok',(OP_QT_TXT.left||'').replace('{n}',OP_QT.left('auto_batch')))}
 }
 function wsStop(){if(WS_AB){try{WS_AB.abort()}catch(e){}}}
 function wsCopy(){
@@ -1926,6 +1967,7 @@ window.flowRun=function(){
   if(!task){document.getElementById('flowTask').focus();return}
   var key=localStorage.getItem('op_key');
   if(!key){if(window.openSettings)openSettings();return}
+  if(window.OP_QT&&!OP_QT.gate('studio_flow'))return;
   var go=document.getElementById('flowGo'),stop=document.getElementById('flowStopB');
   go.disabled=true;stop.style.display='';
   var out=document.getElementById('flowOut');out.innerHTML='';
@@ -1976,6 +2018,7 @@ window.flowRun=function(){
   p0.catch(function(){}).finally(function(){
     go.disabled=false;stop.style.display='none';FLOW_AB=null;
     document.getElementById('flowTotal').textContent=t('flow_total')+': '+fmtC(total.c)+' · '+(total.s/1000).toFixed(1)+'s · '+t('flow_done');
+    if(window.OP_QT&&!OP_QT.paid()&&total.c>0){OP_QT.consume('studio_flow');var _fte=document.getElementById('flowTotal');if(_fte)_fte.textContent+=' · '+(OP_QT_TXT.wm||'Free trial')}
   });
 };
 /* ---- Model Intelligence ---- */
@@ -2104,7 +2147,7 @@ function crDel(id){var T=window.LIC_I18N;if(!confirm(T.cr_confirm_del||'Delete?'
 function crDl(id){var w=crFind(id);if(!w)return;var a=document.createElement('a');a.href=w.src;a.download='onepass-'+w.id+'.png';document.body.appendChild(a);a.click();a.remove()}
 function crImgModel(){try{var c=JSON.parse(localStorage.getItem('op_models')||'null');if(c&&c.d){var img=c.d.filter(function(m){return m.architecture&&m.architecture.output_modalities&&m.architecture.output_modalities.indexOf('image')>=0&&m.id.indexOf('gemini')>-1});if(img.length)return img[0].id}}catch(e){}return 'google/gemini-2.5-flash-image-preview'}
 function crStop(){if(CR_AB)CR_AB.abort()}
-async function crGen(){var T=window.LIC_I18N,key=localStorage.getItem('op_key');var st=document.getElementById('crImgStatus'),out=document.getElementById('crImgOut'),go=document.getElementById('crImgGo'),sp=document.getElementById('crImgStop');if(!key){st.textContent=T.cr_needkey;st.className='cr-status err';return}var p=document.getElementById('crImgPrompt').value.trim();if(!p){st.textContent=T.cr_prompt_ph;st.className='cr-status err';return}var f=document.getElementById('crImgFile').files[0];go.disabled=true;sp.style.display='';st.textContent=T.cr_running;st.className='cr-status';out.innerHTML='';CR_AB=new AbortController();try{var content=p;if(f){var durl=await new Promise(function(res){var r=new FileReader();r.onload=function(){res(r.result)};r.readAsDataURL(f)});content=[{type:'text',text:p},{type:'image_url',image_url:{url:durl}}]}var r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},signal:CR_AB.signal,body:JSON.stringify({model:crImgModel(),messages:[{role:'user',content:content}]})});if(!r.ok){var e=await r.json().catch(function(){return{}});throw new Error((e.error&&e.error.message)||('HTTP '+r.status))}var j=await r.json();var m=(j.choices&&j.choices[0]&&j.choices[0].message)||{};var urls=(m.images||[]).map(function(x){return x.image_url&&x.image_url.url}).filter(Boolean);if(!urls.length&&typeof m.content==='string'&&m.content.indexOf('data:image')>-1){var mm=m.content.match(/data:image\/[a-z]+;base64,[A-Za-z0-9+\/=]+/);if(mm)urls=[mm[0]]}if(!urls.length){out.innerHTML='<div class="cr-status err">'+esc((typeof m.content==='string'?m.content:'No image returned').slice(0,300))+'</div>'}urls.forEach(function(u){crAddWork(u,'gen')});if(urls.length){st.textContent=T.cr_saved;st.className='cr-status ok';document.getElementById('crImgFile').value='';document.getElementById('crImgFileName').textContent=''}}catch(e){if(e.name!=='AbortError'){st.textContent=T.cr_fail+(e.message||'fail');st.className='cr-status err'}}go.disabled=false;sp.style.display='none'}
+async function crGen(){var T=window.LIC_I18N,key=localStorage.getItem('op_key');var st=document.getElementById('crImgStatus'),out=document.getElementById('crImgOut'),go=document.getElementById('crImgGo'),sp=document.getElementById('crImgStop');if(!key){st.textContent=T.cr_needkey;st.className='cr-status err';return}if(window.OP_QT&&!OP_QT.gate('create_img'))return;var p=document.getElementById('crImgPrompt').value.trim();if(!p){st.textContent=T.cr_prompt_ph;st.className='cr-status err';return}var f=document.getElementById('crImgFile').files[0];go.disabled=true;sp.style.display='';st.textContent=T.cr_running;st.className='cr-status';out.innerHTML='';CR_AB=new AbortController();try{var content=p;if(f){var durl=await new Promise(function(res){var r=new FileReader();r.onload=function(){res(r.result)};r.readAsDataURL(f)});content=[{type:'text',text:p},{type:'image_url',image_url:{url:durl}}]}var r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},signal:CR_AB.signal,body:JSON.stringify({model:crImgModel(),messages:[{role:'user',content:content}]})});if(!r.ok){var e=await r.json().catch(function(){return{}});throw new Error((e.error&&e.error.message)||('HTTP '+r.status))}var j=await r.json();var m=(j.choices&&j.choices[0]&&j.choices[0].message)||{};var urls=(m.images||[]).map(function(x){return x.image_url&&x.image_url.url}).filter(Boolean);if(!urls.length&&typeof m.content==='string'&&m.content.indexOf('data:image')>-1){var mm=m.content.match(/data:image\/[a-z]+;base64,[A-Za-z0-9+\/=]+/);if(mm)urls=[mm[0]]}if(!urls.length){out.innerHTML='<div class="cr-status err">'+esc((typeof m.content==='string'?m.content:'No image returned').slice(0,300))+'</div>'}urls.forEach(function(u){crAddWork(u,'gen')});if(urls.length){if(window.OP_QT&&!OP_QT.paid()){OP_QT.consume('create_img');st.textContent=(OP_QT_TXT.left||'').replace('{n}',OP_QT.left('create_img'));st.className='cr-status ok';var _gal=document.getElementById('crGallery');if(_gal){_gal.classList.add('op-wm');_gal.style.setProperty('--opwm','"'+(OP_QT_TXT.wm||'Free trial')+'"')}}else{st.textContent=T.cr_saved;st.className='cr-status ok';}document.getElementById('crImgFile').value='';document.getElementById('crImgFileName').textContent=''}}catch(e){if(e.name!=='AbortError'){st.textContent=T.cr_fail+(e.message||'fail');st.className='cr-status err'}}go.disabled=false;sp.style.display='none'}
 (function(){var cv=document.getElementById('crCanvas');if(!cv)return;var ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);ctx.lineCap='round';ctx.lineJoin='round';var dr=false;function pos(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]}cv.addEventListener('pointerdown',function(e){dr=true;try{cv.setPointerCapture(e.pointerId)}catch(x){}var p=pos(e);ctx.beginPath();ctx.moveTo(p[0],p[1])});cv.addEventListener('pointermove',function(e){if(!dr)return;var p=pos(e);ctx.lineTo(p[0],p[1]);ctx.strokeStyle=document.getElementById('crPenColor').value;ctx.lineWidth=4;ctx.stroke()});['pointerup','pointercancel','pointerleave'].forEach(function(ev){cv.addEventListener(ev,function(){dr=false})})})();
 function crClear(){var cv=document.getElementById('crCanvas');var ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height)}
 function crSaveCanvas(){crAddWork(document.getElementById('crCanvas').toDataURL('image/png'),'draw')}
@@ -2114,5 +2157,16 @@ function crSaveCanvas(){crAddWork(document.getElementById('crCanvas').toDataURL(
 /* P1-6 premium landing: drama prop-tool i18n overlay (15 keys) */
 Object.assign(window.LIC_I18N, {"drama_sub": "Roteiros, storyboards, adereços, legendas e prompts de vídeo — com a sua própria chave.", "tl_proplist": "Lista de adereços", "dl_proplist": "Extraia todos os adereços do roteiro, com cenas e notas de uso", "ph_proplist": "Cole seu roteiro ou o esboço do episódio…", "tl_propspec": "Ficha de adereço", "dl_propspec": "Aparência, materiais, cores, variações e notas de continuidade", "ph_propspec": "Descreva o adereço e seu papel na história…", "tl_propprompt": "Prompts de imagem de adereços", "dl_propprompt": "Prompts prontos para colar em ferramentas de imagem IA externas — a geração de imagens de adereços no app está planejada", "ph_propprompt": "ex. Um relógio de bolso de latão com mostrador rachado e correia de couro gasta…", "tl_proplink": "Adereços–cenas", "dl_proplink": "Mapeie adereços para personagens, cenas e planos para continuidade", "ph_proplink": "Cole seu roteiro ou lista de planos para vincular adereços…", "tl_propmgr": "Biblioteca de adereços", "dl_propmgr": "Abra a galeria de ativos de criação para gerenciar imagens salvas de adereços"});
 </script>
-<script src="assets/model-count.js?v=v20261207-63" defer></script><script src="auth-config.js"></script><script src="auth.js?v=v20261207-63" defer></script><script src="visitor-gate.js?v=v20261207-63" defer></script></body>
+<script src="assets/model-count.js?v=v20261207-63" defer></script><script src="auth-config.js"></script><script src="auth.js?v=v20261207-63" defer></script><script src="visitor-gate.js?v=v20261207-63" defer></script><script id="polish1212Quota">
+(function(){
+  var LIMIT=3;
+  function paid(){try{return !!localStorage.getItem('opc_lic')}catch(e){return false}}
+  function used(id){try{return parseInt(localStorage.getItem('op_q_'+id)||'0',10)||0}catch(e){return 0}}
+  function left(id){return paid()?Infinity:Math.max(0,LIMIT-used(id))}
+  function consume(id){if(paid())return;try{localStorage.setItem('op_q_'+id,String(used(id)+1))}catch(e){}}
+  function gate(id){if(paid())return true;if(left(id)<=0){var t=window.OP_QT_TXT||{};try{alert(t.ex||'Free trial used up (3/3).')}catch(e){}try{openGate()}catch(e){}return false}return true}
+  window.OP_QT={paid:paid,left:left,consume:consume,gate:gate,LIMIT:LIMIT};
+})();
+</script>
+</body>
 </html>
