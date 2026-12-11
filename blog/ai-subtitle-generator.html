@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Subtitle Generator: From Raw Video to Clean SRT | OnePass AI</title>
+<meta name="description" content="How AI subtitle generation actually works — speech-to-text accuracy on real footage, the formatting pass that turns raw transcripts into readable SRT, timing and line-length rules platforms expect, and the per-minute cost math that beats per-seat captioning subscriptions.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/ai-subtitle-generator.html">
+<meta property="og:title" content="AI Subtitle Generator: From Raw Video to Clean SRT | OnePass AI">
+<meta property="og:description" content="How AI subtitle generation actually works — speech-to-text accuracy on real footage, the formatting pass that turns raw transcripts into readable SRT, timing and line-length rules platforms expect, and the per-minute cost math that beats per-seat captioning subscriptions.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/ai-subtitle-generator.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+{"@type": "Question", "name": "How accurate are AI-generated subtitles?", "acceptedAnswer": {"@type": "Answer", "text": "On clear speech with minimal background noise, modern speech-to-text models typically land in the mid-to-high ninety percent range word accuracy. Accuracy drops with crosstalk, heavy accents outside the model's training mix, music beds, and domain jargon \u2014 a glossary of names and terms passed with the audio recovers most of the gap."}}
+{"@type": "Question", "name": "What is an SRT file and why does it matter?", "acceptedAnswer": {"@type": "Answer", "text": "SRT is the plain-text subtitle format almost every platform accepts: numbered blocks with start and end timestamps and the caption text. Because it is text, you can fix a misheard word in any text editor, and the corrected file re-attaches to the video without re-rendering anything."}}
+{"@type": "Question", "name": "Can AI subtitles handle multiple speakers?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with a diarization pass that separates speakers by voice and labels each line. Diarization is good but not perfect \u2014 it confuses similar voices and overlaps \u2014 so spot-check speaker labels at scene changes, where most mislabels cluster."}}
+{"@type": "Question", "name": "How much does AI subtitling cost?", "acceptedAnswer": {"@type": "Answer", "text": "Speech-to-text APIs are typically billed per minute of audio at commodity rates, often around a few cents per hour of audio, and the formatting pass on a chat model costs a cent or two per video. Occasional creators almost never need a monthly captioning subscription."}}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "OnePass AI",
+  "description": "Web workspace for 470+ AI models via your own OpenRouter key, with a free tier and a $10 one-time unlock.",
+  "brand": {"@type": "Brand", "name": "OnePass AI"},
+  "offers": {
+    "@type": "Offer",
+    "price": "10.00",
+    "priceCurrency": "USD",
+    "url": "https://fishbone67.github.io/onepass-ai/app/index.html",
+    "availability": "https://schema.org/InStock"}
+}
+</script>
+<style>
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+
+</style>
+</head>
+<body>
+<header><a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a><a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Open Free Workspace</a></header>
+<main>
+<h1>AI Subtitle Generator: From Raw Video to Clean SRT</h1>
+<p class="meta">Updated 2026-12-11 · OnePass AI · Free tier + $10 one-time unlock</p>
+
+<p>Subtitles used to be the most tedious hour of video production: play, pause, type, rewind, repeat. AI has collapsed that hour to minutes — upload the audio, get a timestamped transcript, clean it up, export an SRT file the platform accepts. But the gap between a raw AI transcript and subtitles people can actually read is where most creators get stuck. This guide walks the full pipeline: what the transcription step gets right, the formatting pass that makes captions readable, the platform rules worth knowing, and the cost math for occasional and regular uploaders.</p>
+
+<h2>Step one: the transcription pass</h2>
+<p>The core of any AI subtitle generator is a speech-to-text model. Feed it the audio track and it returns words with timestamps, usually to within a fraction of a second. On clean footage — a talking-head video, a screen recording with a good mic, an interview in a quiet room — word accuracy is high enough that your editing job is spot-checking, not re-transcribing.</p>
+<p>Accuracy degrades predictably, and knowing the failure modes tells you where to check:</p>
+<ul>
+<li><strong>Music beds and sound effects.</strong> Lyrics get transcribed as if they were dialogue; heavy background music makes the model guess. Mute or lower music before transcribing, or expect to clean those lines.</li>
+<li><strong>Crosstalk and overlaps.</strong> Two people talking at once produces a merged or dropped line. Interviews need more review than monologues.</li>
+<li><strong>Names, jargon and brand terms.</strong> The model writes what it hears — "Kubernetes" might come back as several plausible wrong spellings. Pass a glossary of names and terms with the audio when the tool supports it; otherwise run a find-and-fix pass afterward.</li>
+<li><strong>Numbers and units.</strong> "Fifteen percent" versus "15%" is a formatting choice, but "fifteen" versus "fifty" is an error. Check every number against the source.</li>
+</ul>
+
+<h2>Step two: the formatting pass that makes captions readable</h2>
+<p>A raw transcript is not subtitles. The transformation is mechanical but matters enormously for readability, and it is exactly the kind of text reshaping a chat model does well. The rules most platforms and style guides converge on:</p>
+<ul>
+<li><strong>Line length:</strong> roughly 32–42 characters per line, two lines maximum per caption block. Longer lines force viewers to read ahead of the scene.</li>
+<li><strong>Block duration:</strong> one to seven seconds per block. Blocks that flash past in under a second cannot be read; blocks that linger feel broken.</li>
+<li><strong>Reading speed:</strong> around 15–17 characters per second is the comfortable ceiling. Fast dialogue sometimes needs light compression — captions can be slightly condensed, never paraphrased into something the speaker did not say.</li>
+<li><strong>Speaker changes:</strong> start a new block when the speaker changes, and use dashes for overlapping dialogue.</li>
+<li><strong>Sound cues:</strong> non-speech audio that matters — [door slams], [music swells] — goes in brackets on its own line.</li>
+</ul>
+<p>Give a chat model the raw transcript with timestamps and these rules as a prompt, and it returns a formatted SRT in one pass. Keep the instruction with your <a href="https://fishbone67.github.io/onepass-ai/blog/ai-prompt-library.html">saved prompt library</a> so every video uses the same standard.</p>
+
+<h2>What about translating subtitles?</h2>
+<p>The same pipeline extends to translation: transcribe in the source language, then have a strong chat model translate the SRT block by block, keeping timestamps untouched. For informational content this works well and costs cents. For anything with stakes — marketing, legal, comedy, where nuance is the product — a human review pass stays non-negotiable, for the same <a href="https://fishbone67.github.io/onepass-ai/blog/ai-translation-vs-human-translator.html">failure-mode reasons that separate AI and human translation generally</a>: fluent output, silent errors.</p>
+
+<h2>Platform rules worth knowing</h2>
+<p>YouTube accepts SRT and VTT uploads and auto-generates its own captions — but auto-captions are exactly what you think of when you see mangled auto-captions on someone else's video. Uploading your own cleaned file replaces them and immediately reads as more professional. TikTok and Instagram burn captions into the video at export or accept SRT on some upload paths; check the current behavior for each platform you publish to, because it changes. For course platforms and client deliverables, SRT plus a burned-in variant covers every request.</p>
+
+<h2>The cost math</h2>
+<p>Speech-to-text APIs bill per minute of audio at commodity rates — often around a few cents per <em>hour</em> of audio. The formatting pass on a chat model costs a cent or two per video. A ten-minute video therefore costs single-digit cents to subtitle, end to end.</p>
+<p>Compare that to per-seat captioning subscriptions at $10–30 a month: if you publish fewer than a handful of videos a month, metered pay-per-use wins by an order of magnitude. If you run a studio with daily output, a subscription with unlimited transcription may pencil out — but even then, the formatting pass is the part worth keeping under your own control, because it is where quality is won. The <a href="https://fishbone67.github.io/onepass-ai/blog/ai-api-cost-calculator.html">same per-use cost math that applies to chat and image work</a> applies here: match the billing shape to your actual volume.</p>
+
+<h3>A realistic quality bar</h3>
+<p>AI subtitles in 2026 are good enough to ship after review, not good enough to ship blind. Budget ten minutes of review for a ten-minute video: numbers, names, speaker labels, and the two or three lines the music bed mangled. That is the honest trade — ninety-five percent of the labor removed, five percent of judgment kept where it matters.</p>
+
+<div class="cta-box"><p><strong>Run the transcription and formatting passes on 470+ models with your own API key.</strong></p><p>Free tier to start, per-use billing at provider rates, a $10 one-time unlock for premium workspace features.</p><a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Open Free Workspace</a></div>
+
+</main>
+</body>
+</html>

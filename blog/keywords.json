@@ -631,6 +631,20 @@
       "title": "AI Voiceover Generator: Where It Works and Where It Doesn't",
       "status": "published",
       "slug": "ai-voiceover-generator"
+    },
+    {
+      "kw": "AI subtitle generator",
+      "intent": "commercial",
+      "title": "AI Subtitle Generator: From Raw Video to Clean SRT",
+      "status": "published",
+      "slug": "ai-subtitle-generator"
+    },
+    {
+      "kw": "AI background remover",
+      "intent": "commercial",
+      "title": "AI Background Remover: Clean Cutouts Without a Design Subscription",
+      "status": "published",
+      "slug": "ai-background-remover"
     }
   ]
 }
