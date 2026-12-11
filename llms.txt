@@ -13,6 +13,8 @@
 
 ## Key pages
 
+- [AI video generator without watermark](https://fishbone67.github.io/onepass-ai/blog/ai-video-generator-without-watermark.html): watermark vs commercial rights separated — the three honest routes, re-roll math and the disclosure step most people forget
+- [cheapest AI image generator API](https://fishbone67.github.io/onepass-ai/blog/cheapest-ai-image-generator-api.html): per-image pricing with the re-roll multiplier, free-tier checks and the subscription vs metered break-even
 - [OnePass AI app](https://fishbone67.github.io/onepass-ai/app/index.html): the workspace itself
 - [Pricing explained](https://fishbone67.github.io/onepass-ai/blog/10-dollar-ai-subscription.html): what the $10 unlock does and does not include
 - [Aggregator comparison](https://fishbone67.github.io/onepass-ai/blog/ai-chatbot-aggregator-comparison.html): ChatGPT Plus vs OpenRouter vs OnePass AI

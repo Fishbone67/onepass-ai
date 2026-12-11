@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Cheapest AI Image Generator API: How Image Pricing Actually Works | OnePass AI</title>
+<meta name="description" content="How AI image generation is priced per image — why resolution and steps change the bill, what a realistic per-image budget looks like across free tiers, subscriptions and metered APIs, and the re-roll math most people forget.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/cheapest-ai-image-generator-api.html">
+<meta property="og:title" content="The Cheapest AI Image Generator API: How Image Pricing Actually Works | OnePass AI">
+<meta property="og:description" content="The cheapest image API is the one whose pricing model matches your re-roll rate. Understand per-image billing, the resolution trap in subscriptions, and the break-even math between free tiers, flat plans and metered APIs.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/cheapest-ai-image-generator-api.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is AI image generation priced on APIs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Almost always per image, with the price set by resolution and quality tier — roughly $0.003–0.02 for small or standard-quality images on mainstream APIs, up to $0.04–0.20 for high-resolution or premium tiers. Unlike text models, there is no token math to learn: you pay a flat rate per generated image, and rejected or discarded generations count the same as keepers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a subscription cheaper than a metered image API?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Below roughly 100–300 images a month, metered pay-per-image billing is usually cheaper because a typical $10–25 subscription equals hundreds of API images you may not use. The subscription wins when you generate steadily every month, need the subscription-only features such as faster queues or editing tools, or value predictable costs. The honest comparison uses your actual monthly volume and re-roll rate, not the advertised per-image rate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I generate AI images for free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, within limits: most providers and aggregators offer free daily or monthly image quotas, and some open-weight models run free on community GPU spaces. Free tiers suit drafts and personal use, but check three things before relying on them — commercial-use rights, resolution caps, and whether outputs are private or publicly visible. For steady production work, a metered API through your own key is usually the cheapest reliable route."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "OnePass AI",
+  "description": "AI aggregator with 470+ models (GPT, Claude, Gemini and more) in one workspace. Free tier with your own OpenRouter key; $10 one-time unlock for premium models.",
+  "brand": {"@type": "Brand", "name": "OnePass AI"},
+  "offers": {"@type": "Offer", "price": "10.00", "priceCurrency": "USD",
+    "url": "https://fishbone67.github.io/onepass-ai/app/index.html",
+    "availability": "https://schema.org/InStock"}
+}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>
+  <a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a>
+</header>
+<main>
+<h1>The Cheapest AI Image Generator API: How Image Pricing Actually Works</h1>
+<p class="meta">Updated 2026-12-11 · OnePass AI · Free tier + $10 one-time unlock</p>
+<p>Every image generator claims to be cheap, and the claims are technically true and practically useless. The cheapest AI image generator API for you depends on three numbers most comparisons skip: your actual monthly volume, your re-roll rate, and the resolution you actually need. A "cheap" subscription that bills $20 a month is expensive for thirty images; a metered API at two cents an image is expensive for a team generating ten thousand. This guide explains how image pricing works, then gives you the arithmetic to place yourself.</p>
+<h2>Per-image billing: the simple part</h2>
+<p>Image APIs are mercifully simpler than text models. There are no tokens to estimate — you pay a flat rate per generated image, set by two dials: resolution and quality tier. On mainstream provider APIs, small or standard-quality images typically cost a fraction of a cent to about two cents, while high-resolution or premium-tier images run from roughly four cents to twenty cents or more. Editing and inpainting calls are usually priced the same as generations. The rate is published per model, so comparing two providers is a five-minute exercise — our guide on how to <a href="https://fishbone67.github.io/onepass-ai/blog/compare-ai-model-prices.html">compare AI model prices</a> covers the mechanics.</p>
+<p>The number that pricing pages omit is the re-roll rate. Image models are probabilistic: hands, text, and composition fail often enough that a finished image typically costs two to five generations, not one. If your keeper rate is one in three, your real per-image cost is triple the advertised rate. Budget with the re-roll multiplier, or your first real project will blow through the estimate.</p>
+<h2>Free tiers: genuinely useful, honestly limited</h2>
+<p>Three free routes exist in 2026, and each has a distinct catch:</p>
+<ul>
+<li><strong>Provider free quotas.</strong> Most image APIs include a small monthly credit — enough for evaluation, rarely enough for production.</li>
+<li><strong>Aggregator free tiers.</strong> A BYOK workspace with a free tier lets you generate on free or cheap models at $0 while you learn; OnePass AI works this way, with your own key billed at provider rates once you go past the free models.</li>
+<li><strong>Community-hosted open weights.</strong> Open-weight models on free community GPU spaces cost nothing but queue time, and the license is usually permissive. Reliability and speed are the trade.</li>
+</ul>
+<p>Before building on any free tier, check the three things that actually bite: commercial-use rights (some free tiers are personal-use only), resolution caps, and whether your generations are private or publicly visible. A free tier that forbids commercial use is a drafting tool, not a production tool — the same distinction that applies to <a href="https://fishbone67.github.io/onepass-ai/blog/ai-video-generator-without-watermark.html">watermark-free AI video</a>.</p>
+<h2>Subscriptions vs metered APIs: the break-even</h2>
+<p>The arithmetic is straightforward once you have your volume. A $10–25 monthly subscription buys a bundle of fast generations, editing features and a predictable bill. A metered API at, say, $0.02–0.04 per finished image (after re-rolls) costs $2–12 for the same hundred images a light user actually produces. The subscription breaks even somewhere in the low hundreds of images per month — and only if you keep generating in quiet months, because it bills anyway.</p>
+<p>Two subscription features can still justify the flat fee at lower volume: heavily used editing tools (inpainting, upscaling, background removal) bundled into the plan, and queue priority that matters when you generate in bursts. If you need neither, the metered route is almost always cheaper below a few hundred images a month, and it scales down to zero in an idle month instead of billing you for nothing.</p>
+<h2>The workflow that keeps the bill low</h2>
+<ol>
+<li><strong>Draft on free.</strong> Iterate prompts on a free tier or free models until the composition is right. Most re-rolls should cost $0.</li>
+<li><strong>Finalize on metered.</strong> Run only the finished prompt on a quality model through your own API key, paying cents for the keepers and their re-rolls.</li>
+<li><strong>Upscale separately.</strong> Generate at base resolution and upscale the winners — our <a href="https://fishbone67.github.io/onepass-ai/blog/best-ai-image-upscaler-online.html">AI image upscaler comparison</a> covers options around $0.05 per image — instead of paying premium rates for 4K generation on every attempt.</li>
+<li><strong>Track per-image cost.</strong> Use a workspace that shows the cost of every generation so the re-roll multiplier is visible, not discovered on the invoice. <a href="https://fishbone67.github.io/onepass-ai/blog/ai-usage-cost-tracking.html">Usage tracking</a> makes the number impossible to ignore.</li>
+</ol>
+<h2>Where OnePass AI fits</h2>
+<p>OnePass AI is the metered route with a workspace on top: text-to-image and image-to-image in the Create Studio, an image-capable model picked automatically, provider-rate billing through your own API key, and works stored on your own device. The free tier lets you draft on free models at $0, and the $10 one-time unlock adds premium models with no renewal — the subscription that only bills once. Video generation is on the roadmap and marked as coming soon, not live.</p>
+<h2>The short version</h2>
+<p>Image APIs bill per generation at rates set by resolution and quality, and re-rolls multiply the advertised price by two to five. Free tiers cover drafts; metered APIs through your own key are cheapest below a few hundred images a month; subscriptions win for steady, feature-heavy volume. Multiply your keeper count by your re-roll rate, price it at the published rate, and the "cheapest" answer is usually whatever route makes your re-rolls free.</p>
+<div class="cta-box">
+  <p><strong>470+ AI models. One workspace. Free tier — $0 with your own key.</strong></p>
+  <p>Draft on free models, finalize on premium ones, and see the cost of every generation — image generation without a monthly bill ticking in the background.</p>
+  <a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Open OnePass AI — Free</a>
+</div>
+<h2>More reading</h2>
+<ul>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-image-generation-own-api-key.html">AI Image Generation With Your Own API Key: Pay Per Image, Not Per Month</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/best-ai-image-upscaler-online.html">Best AI Image Upscaler Online: How to Compare Them Before You Pay</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/compare-ai-model-prices.html">Compare AI Model Prices Before You Generate</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-usage-cost-tracking.html">AI Usage Tracking: See What Every Reply Costs</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-tools-one-time-payment.html">AI Tools With One-Time Payment: What $10 Once Actually Buys</a></li>
+</ul>
+</main>
+<footer>
+  <p><a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a> · <a href="https://fishbone67.github.io/onepass-ai/privacy.html">Privacy</a> · <a href="https://fishbone67.github.io/onepass-ai/terms.html">Terms</a></p>
+  <p>© 2026 OnePass AI. Model counts and prices reflect the platform at time of writing.</p>
+</footer>
+<script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
+</body>
+</html>

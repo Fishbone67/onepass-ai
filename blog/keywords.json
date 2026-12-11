@@ -535,6 +535,20 @@
       "title": "AI Meeting Notes and Transcription: The Cheap, Honest Workflow",
       "status": "published",
       "slug": "ai-meeting-notes-transcription"
+    },
+    {
+      "kw": "AI video generator without watermark",
+      "intent": "commercial",
+      "title": "AI Video Generator Without Watermark: What Free and Paid Options Actually Promise",
+      "status": "published",
+      "slug": "ai-video-generator-without-watermark"
+    },
+    {
+      "kw": "cheapest AI image generator API",
+      "intent": "commercial",
+      "title": "The Cheapest AI Image Generator API: How Image Pricing Actually Works",
+      "status": "published",
+      "slug": "cheapest-ai-image-generator-api"
     }
   ]
 }
