@@ -254,7 +254,7 @@ $('btnGate').onclick = function () {
 $('gateKey').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('btnGate').click(); });
 $('btnLock').onclick = function () { location.reload(); };
 $('btnTheme').onclick = function () { document.documentElement.classList.toggle('light'); };
-try { if (localStorage.getItem('op_theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+try { if (localStorage.getItem('op_theme') !== 'dark') document.documentElement.classList.add('light'); } catch (e) { document.documentElement.classList.add('light'); }
 })();
 </script>
 </body>
