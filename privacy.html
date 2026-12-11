@@ -18,6 +18,9 @@ ul{padding-left:22px;margin:8px 0}
 a{color:var(--acc);text-decoration:none}
 footer{border-top:1px solid var(--line);color:var(--dim);padding:24px 0;font-size:12.5px;text-align:center;margin-top:40px}
 footer a{margin:0 8px}
+html:not(.dark){--bg:#f6f7fb;--panel:#ffffff;--line:#e4e7f0;--txt:#171c2b;--dim:#5c6577;--acc:#3b6ef6;color-scheme:light}
+html:not(.dark) p,html:not(.dark) li{color:#3d4658}
+#themeFix{position:fixed;top:14px;right:14px;z-index:99;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--txt);cursor:pointer;font-size:15px}
 </style>
 <script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
 </head>
@@ -64,5 +67,6 @@ footer a{margin:0 8px}
 
 <footer>© 2026 OnePass AI · <a href="index.html">Home</a> · <a href="terms.html">Terms of Service</a> · <a href="refund.html">Refund Policy</a></footer>
 </div>
+<script>try{if(localStorage.getItem('op_theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script><button id="themeFix" onclick="toggleTheme()" aria-label="Theme">\u25d0</button><script>function toggleTheme(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('op_theme',d?'dark':'light')}catch(e){}var b=document.getElementById('themeFix');if(b)b.textContent=d?'\u2605':'\u25d0';}(function(){var b=document.getElementById('themeFix');if(b)b.textContent=document.documentElement.classList.contains('dark')?'\u2605':'\u25d0';})();</script>
 </body>
 </html>

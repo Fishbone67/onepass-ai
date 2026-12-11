@@ -127,7 +127,48 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px;color:var(--faint);f
 .foot nav{display:flex;gap:18px;flex-wrap:wrap}
 .foot a:hover{color:var(--ink)}
 .foot .brandline{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--muted)}
+
+/* ---------- language switcher ---------- */
+.lang-sw{position:relative;display:inline-block}
+.lang-sw summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--muted);border:1px solid var(--line2);border-radius:10px;padding:8px 13px;transition:color .15s,border-color .15s}
+.lang-sw summary::-webkit-details-marker{display:none}
+.lang-sw summary:hover{color:var(--ink);border-color:rgba(139,92,246,.5)}
+.lang-menu{position:absolute;right:0;top:calc(100% + 8px);background:var(--bg2);border:1px solid var(--line2);border-radius:14px;padding:6px;min-width:190px;box-shadow:0 18px 44px rgba(0,0,0,.35);z-index:80;display:flex;flex-direction:column;max-height:70vh;overflow-y:auto}
+.lang-menu a{padding:8px 12px;border-radius:9px;font-size:14px;font-weight:600;color:var(--muted)}
+.lang-menu a:hover{background:var(--glass);color:var(--ink)}
+.lang-menu a.cur{color:var(--ink);background:var(--glass2)}
+.icon-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line2);background:var(--glass);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;flex-shrink:0}
+.icon-btn:hover{border-color:rgba(139,92,246,.5)}
+@media(max-width:860px){.nav-in .icon-btn{margin-left:auto}.nav-in .nav-burger{margin-left:0}}
+.nav-mob .lang-sw{display:block;margin:6px 0}
+.nav-mob .lang-sw summary{width:100%;justify-content:space-between}
+.nav-mob .lang-menu{position:static;box-shadow:none;margin-top:6px;max-height:none}
+/* ---------- light theme (default) ---------- */
+html:not(.dark){
+  --bg:#f6f7fb;--bg2:#ffffff;--ink:#141a2a;--muted:#5a6478;--faint:#8a93a6;
+  --line:rgba(15,23,42,.09);--line2:rgba(15,23,42,.15);
+  --glass:rgba(255,255,255,.78);--glass2:rgba(255,255,255,.95);
+  --ok:#059669;--okbg:rgba(5,150,105,.10);--part:#b45309;--partbg:rgba(217,119,6,.12);
+}
+html:not(.dark) body{background:var(--bg)}
+html:not(.dark) .orb{opacity:.35}
+html:not(.dark) .orb-a{background:radial-gradient(circle,rgba(109,40,217,.30),transparent 70%)}
+html:not(.dark) .orb-b{background:radial-gradient(circle,rgba(37,99,235,.22),transparent 70%)}
+html:not(.dark) .orb-c{background:radial-gradient(circle,rgba(139,92,246,.16),transparent 70%)}
+html:not(.dark) header.nav{background:rgba(246,247,251,.82)}
+html:not(.dark) .nav-mob{background:rgba(246,247,251,.97)}
+html:not(.dark) .hero .kicker{color:#6d28d9;background:rgba(139,92,246,.08);border-color:rgba(139,92,246,.25)}
+html:not(.dark) .ccard .ic svg{stroke:#6d28d9}
+html:not(.dark) .ccard .go{color:#6d28d9}
+html:not(.dark) .ccard:hover{box-shadow:0 14px 40px rgba(15,23,42,.12)}
+html:not(.dark) .fcard{background:linear-gradient(160deg,rgba(139,92,246,.10),rgba(59,130,246,.06) 60%,rgba(255,255,255,.6))}
+html:not(.dark) .fcard .go{color:#6d28d9}
+html:not(.dark) .wsband{background:linear-gradient(140deg,rgba(109,40,217,.10),rgba(29,78,216,.08) 55%,rgba(255,255,255,.5))}
+html:not(.dark) .wf{background:rgba(255,255,255,.75)}
+html:not(.dark) .wf svg{stroke:#6d28d9}
+html:not(.dark) .sec-head .tag{color:#6d28d9}
 </style>
+<script>try{if(localStorage.getItem('op_theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script><script>function toggleTheme(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('op_theme',d?'dark':'light')}catch(e){}var b=document.getElementById('themeBtn');if(b)b.innerHTML=d?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="17" height="17" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';}</script>
 </head>
 <body>
 <div class="orb orb-a"></div><div class="orb orb-b"></div><div class="orb orb-c"></div>
@@ -143,9 +184,10 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px;color:var(--faint);f
       <a href="#centers">Capability Centers</a>
       <a href="#resources">AI Resources</a>
       <a href="./app/workspace.html">Unified Workspace</a>
-      <a href="./app/zh.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+      <details class="lang-sw"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> <bdi>Language</bdi></summary><div class="lang-menu"><a href="./app/index.html" lang="en" hreflang="en" class="cur">English</a><a href="./app/zh.html" lang="zh-CN" hreflang="zh-CN">中文</a><a href="./app/ja.html" lang="ja" hreflang="ja">日本語</a><a href="./app/ko.html" lang="ko" hreflang="ko">한국어</a><a href="./app/de.html" lang="de" hreflang="de">Deutsch</a><a href="./app/fr.html" lang="fr" hreflang="fr">Français</a><a href="./app/es.html" lang="es" hreflang="es">Español</a><a href="./app/pt.html" lang="pt" hreflang="pt">Português</a><a href="./app/ru.html" lang="ru" hreflang="ru">Русский</a><a href="./app/ar.html" lang="ar" hreflang="ar">العربية</a><a href="./app/it.html" lang="it" hreflang="it">Italiano</a><a href="./app/tr.html" lang="tr" hreflang="tr">Türkçe</a><a href="./app/id.html" lang="id" hreflang="id">Bahasa Indonesia</a><a href="./app/th.html" lang="th" hreflang="th">ไทย</a><a href="./app/vi.html" lang="vi" hreflang="vi">Tiếng Việt</a><a href="./app/hi.html" lang="hi" hreflang="hi">हिन्दी</a><a href="./app/pl.html" lang="pl" hreflang="pl">Polski</a><a href="./app/nl.html" lang="nl" hreflang="nl">Nederlands</a><a href="./app/sv.html" lang="sv" hreflang="sv">Svenska</a><a href="./app/uk.html" lang="uk" hreflang="uk">Українська</a></div></details>
       <a class="nav-cta" href="./app/">Sign in / Get started</a>
     </nav>
+    <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Theme" style="width:38px;height:38px"></button>
     <button class="nav-burger" id="burger" aria-label="Open menu" aria-expanded="false" onclick="var m=document.getElementById('mobnav');var o=m.classList.toggle('open');this.setAttribute('aria-expanded',o)">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
@@ -155,7 +197,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px;color:var(--faint);f
     <a href="#centers" onclick="document.getElementById('mobnav').classList.remove('open')">Capability Centers</a>
     <a href="#resources" onclick="document.getElementById('mobnav').classList.remove('open')">AI Resources</a>
     <a href="./app/workspace.html" onclick="document.getElementById('mobnav').classList.remove('open')">Unified Workspace</a>
-    <a href="./app/zh.html" lang="zh-CN" hreflang="zh-CN" onclick="document.getElementById('mobnav').classList.remove('open')">中文</a>
+    <details class="lang-sw lang-sw-mob"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> <bdi>Language</bdi></summary><div class="lang-menu"><a href="./app/index.html" lang="en" hreflang="en" class="cur">English</a><a href="./app/zh.html" lang="zh-CN" hreflang="zh-CN">中文</a><a href="./app/ja.html" lang="ja" hreflang="ja">日本語</a><a href="./app/ko.html" lang="ko" hreflang="ko">한국어</a><a href="./app/de.html" lang="de" hreflang="de">Deutsch</a><a href="./app/fr.html" lang="fr" hreflang="fr">Français</a><a href="./app/es.html" lang="es" hreflang="es">Español</a><a href="./app/pt.html" lang="pt" hreflang="pt">Português</a><a href="./app/ru.html" lang="ru" hreflang="ru">Русский</a><a href="./app/ar.html" lang="ar" hreflang="ar">العربية</a><a href="./app/it.html" lang="it" hreflang="it">Italiano</a><a href="./app/tr.html" lang="tr" hreflang="tr">Türkçe</a><a href="./app/id.html" lang="id" hreflang="id">Bahasa Indonesia</a><a href="./app/th.html" lang="th" hreflang="th">ไทย</a><a href="./app/vi.html" lang="vi" hreflang="vi">Tiếng Việt</a><a href="./app/hi.html" lang="hi" hreflang="hi">हिन्दी</a><a href="./app/pl.html" lang="pl" hreflang="pl">Polski</a><a href="./app/nl.html" lang="nl" hreflang="nl">Nederlands</a><a href="./app/sv.html" lang="sv" hreflang="sv">Svenska</a><a href="./app/uk.html" lang="uk" hreflang="uk">Українська</a></div></details>
     <a href="./app/" onclick="document.getElementById('mobnav').classList.remove('open')">Sign in / Get started</a>
   </nav>
 </header>
@@ -175,7 +217,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px;color:var(--faint);f
       <div class="stats" role="list">
         <div class="stat" role="listitem"><b>470+</b><span>AI models</span></div>
         <div class="stat" role="listitem"><b>10</b><span>Capability centers</span></div>
-        <div class="stat" role="listitem"><b>10</b><span>Languages</span></div>
+        <div class="stat" role="listitem"><b>20</b><span>Languages</span></div>
       </div>
     </div>
   </section>
@@ -343,5 +385,6 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px;color:var(--faint);f
     <span>© 2026 OnePass AI · BYOK · <a href="./about.html">About</a> · <a href="mailto:support@onepassai.app">support@onepassai.app</a></span>
   </div>
 </footer>
+<script>(function(){var b=document.getElementById('themeBtn');if(b)b.innerHTML=document.documentElement.classList.contains('dark')?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="17" height="17" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';})();</script>
 </body>
 </html>

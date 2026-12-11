@@ -68,6 +68,23 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px;color:var(--faint);f
 .foot nav{display:flex;gap:18px;flex-wrap:wrap}
 .foot a:hover{color:var(--ink)}
 .foot .brandline{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--muted)}
+
+/* light theme (default) — dark only when html.dark */
+html:not(.dark){
+  --bg:#f6f7fb;--bg2:#ffffff;--ink:#141a2a;--muted:#5a6478;--faint:#8a93a6;
+  --line:rgba(15,23,42,.09);--line2:rgba(15,23,42,.15);
+  --glass:rgba(255,255,255,.78);--glass2:rgba(255,255,255,.95);
+  --ok:#059669;--okbg:rgba(5,150,105,.10);--part:#b45309;--partbg:rgba(217,119,6,.12);
+}
+html:not(.dark) body{background:var(--bg)}
+html:not(.dark) .orb{opacity:.35}
+html:not(.dark) .orb-a{background:radial-gradient(circle,rgba(109,40,217,.30),transparent 70%)}
+html:not(.dark) .orb-b{background:radial-gradient(circle,rgba(37,99,235,.22),transparent 70%)}
+html:not(.dark) header.nav{background:rgba(246,247,251,.82)}
+html:not(.dark) .band{background:linear-gradient(140deg,rgba(109,40,217,.10),rgba(29,78,216,.08) 55%,rgba(255,255,255,.5))}
+html:not(.dark) .kicker{color:#6d28d9;background:rgba(139,92,246,.08);border-color:rgba(139,92,246,.25)}
+.icon-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line2);background:var(--glass);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;flex-shrink:0}
+@media(max-width:860px){.nav-in .icon-btn{margin-left:auto}}
 </style>
 </head>
 <body>
@@ -85,6 +102,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px;color:var(--faint);f
       <a href="./blog/index.html">Blog</a>
       <a class="nav-cta" href="./app/workspace.html">Open workspace</a>
     </nav>
+    <button class="icon-btn" id="btnTheme" onclick="toggleTheme()" aria-label="Theme" style="width:38px;height:38px"></button>
   </div>
 </header>
 
@@ -181,5 +199,6 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px;color:var(--faint);f
     <span>© 2026 OnePass AI · BYOK · <a href="./about.html">About</a> · <a href="mailto:support@onepassai.app">support@onepassai.app</a></span>
   </div>
 </footer>
+<script>try{if(localStorage.getItem('op_theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script><script>function toggleTheme(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('op_theme',d?'dark':'light')}catch(e){}var b=document.getElementById('btnTheme');if(b)b.innerHTML=d?'\u2605':'\u25d0';}(function(){var b=document.getElementById('btnTheme');if(b)b.textContent=document.documentElement.classList.contains('dark')?'\u2605':'\u25d0';})();</script>
 </body>
 </html>
