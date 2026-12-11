@@ -16,14 +16,21 @@ for page in PAGES:
     with open(os.path.join(APP, page), encoding="utf-8") as f:
         s = f.read()
 
-    # 1) langbar: 20 links, correct cur
-    m = re.search(r'<div class="langbar"[^>]*>(.*?)</div>', s, re.S)
-    check(bool(m), page, "langbar missing")
-    if m:
-        links = re.findall(r'<a href="([^"]+)"( class="cur")?>', m.group(1))
-        check(len(links) == 20, page, "langbar links=%d" % len(links))
-        cur = [h for h, c in re.findall(r'<a href="([^"]+)"( class="cur")?>', m.group(1)) if c]
-        check(cur == [page], page, "langbar cur=%s" % cur)
+    # 1) flat langbar removed; nav dropdown shows current language; fix block present
+    check('class="langbar"' not in s, page, "flat langbar still present")
+    check('id="onepassFix1212"' in s, page, "onepassFix1212 style missing")
+    check('id="onepassFix1212Js"' in s, page, "onepassFix1212 js missing")
+    m = re.search(r'<details class="lang-sw"><summary>.*?<bdi>([^<]*)</bdi>', s, re.S)
+    check(bool(m) and m.group(1) == LANG_CHIPS[PAGES.index(page)][1], page,
+          "dropdown label=%s" % (m.group(1) if m else None))
+    mm = re.search(r'<details class="lang-sw">.*?</details>', s, re.S)
+    if mm:
+        links = re.findall(r'<a href="([^"]+)"', mm.group(0))
+        check(len(links) == 20, page, "dropdown links=%d" % len(links))
+        check('class="cur" href="%s"' % page in mm.group(0) or 'href="%s" class="cur"' % page in mm.group(0),
+              page, "dropdown cur missing")
+    else:
+        check(False, page, "lang dropdown missing")
 
     # 2) theme pill + labels
     check('class="theme-pill" id="themeBtn"' in s, page, "theme pill missing")

@@ -34,12 +34,22 @@ with sync_playwright() as p:
     pg.wait_for_timeout(300); bypass_gate(pg)
     pg.wait_for_timeout(1200)
 
-    # 1) langbar
+    # 1) flat langbar removed; single nav dropdown control instead
     lb = pg.locator(".langbar")
-    rec("PL-01 langbar present", "PASS" if lb.count() == 1 else "FAIL")
-    n = lb.locator("a").count()
-    cur = lb.locator("a.cur")
-    rec("PL-02 langbar 20 chips + cur", "PASS" if n == 20 and cur.count() == 1 and cur.get_attribute("href") == "index.html" else "FAIL", f"n={n}")
+    rec("PL-01 flat langbar removed", "PASS" if lb.count() == 0 else "FAIL", f"count={lb.count()}")
+    dd = pg.locator("header.nav details.lang-sw")
+    dd_ok = dd.count() == 1 and "English" in dd.inner_text() and dd.locator(".lang-menu a").count() == 20
+    rec("PL-02 nav lang dropdown globe+English+20 items", "PASS" if dd_ok else "FAIL")
+    # dropdown opens, closes on outside click, closes on second click
+    dd.locator("summary").click(); pg.wait_for_timeout(150)
+    opened = dd.get_attribute("open") is not None
+    pg.locator("#centers .sec-head .tag").first.click(); pg.wait_for_timeout(150)
+    closed_outside = dd.get_attribute("open") is None
+    dd.locator("summary").click(); pg.wait_for_timeout(150)
+    dd.locator("summary").click(); pg.wait_for_timeout(150)
+    closed_toggle = dd.get_attribute("open") is None
+    rec("PL-02b dropdown open/outside-close/reclick-close", "PASS" if (opened and closed_outside and closed_toggle) else "FAIL",
+        f"open={opened} outside={closed_outside} toggle={closed_toggle}")
 
     # 2) theme pill
     pill = pg.locator("#themeBtn")
@@ -131,9 +141,10 @@ with sync_playwright() as p:
     pg2.goto(url("zh.html"))
     pg2.wait_for_timeout(300); bypass_gate(pg2)
     pg2.wait_for_timeout(1000)
-    cur2 = pg2.locator(".langbar a.cur")
+    cur2 = pg2.locator("header.nav details.lang-sw summary bdi")
     pill2 = pg2.locator("#themeBtn")
-    rec("PL-17 zh langbar cur", "PASS" if cur2.count() == 1 and cur2.get_attribute("href") == "zh.html" else "FAIL")
+    rec("PL-17 zh dropdown shows current language 中文", "PASS" if cur2.count() == 1 and cur2.inner_text().strip() == "中文" else "FAIL",
+        cur2.inner_text().strip() if cur2.count() else "n/a")
     rec("PL-18 zh theme label", "PASS" if pill2.inner_text().strip() in ("浅色", "深色") else "FAIL", pill2.inner_text().strip())
     rec("PL-19 zh hub card", "PASS" if pg2.locator(".cc-hub").count() == 1 and "AI 大模型" in pg2.locator(".cc-hub h3").inner_text() else "FAIL")
     rec("PL-20 zh no JS errors", "PASS" if not errors2 else "FAIL", "; ".join(errors2[:2]))

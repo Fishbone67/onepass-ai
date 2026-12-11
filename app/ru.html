@@ -766,10 +766,6 @@ html.dark #hero{background:#070b16}
 <link rel="alternate" hreflang="x-default" href="https://fishbone67.github.io/onepass-ai/app/index.html">
 <style id="polish1212Css">
 /* ---- polish 1212 ---- */
-.langbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:1160px;margin:20px auto 0;padding:0 24px}
-.langbar a{font-size:12.5px;font-weight:700;padding:6px 13px;border-radius:99px;border:1px solid var(--line);background:var(--glass);color:var(--muted);text-decoration:none;transition:color .15s,border-color .15s}
-.langbar a:hover{color:var(--ink);border-color:#a78bfa}
-.langbar a.cur{background:linear-gradient(135deg,#8b5cf6,#3b82f6);color:#fff;border-color:transparent}
 .theme-pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;line-height:1}
 .theme-pill svg{width:15px;height:15px;flex-shrink:0}
 html.dark .theme-pill{background:#1a1a24;border-color:#2a2a38;color:#e5e5ee}
@@ -794,7 +790,47 @@ html.dark .theme-pill{background:#1a1a24;border-color:#2a2a38;color:#e5e5ee}
 #hero .theme-pill{background:var(--glass);border:1px solid var(--line2);color:var(--ink)}
 #hero .lang-sw summary{background:var(--glass);border:1px solid var(--line2);color:var(--ink)}
 html.dark #hero .theme-pill,html.dark #hero .lang-sw summary{background:#1a1a24;border-color:#2a2a38;color:#e5e5ee}
-</style><script id="polish1212Data">window.OP_TLBL={dark:"Тёмная",light:"Светлая"};window.OP_QT_TXT={ex:"Бесплатные попытки исчерпаны (3/3). Активируйте лицензию для неограниченного использования без водяного знака.",left:"Осталось бесплатных попыток: {n}",wm:"Бесплатная версия"};window.OP_PRICE={tag:"Цены",h2:"Одна покупка. Всё разблокировано.",badge:"Разовая покупка · Навсегда",buy:"Купить лицензию — $10",refund:"Политика возврата",note:"Бесплатным пользователям доступно 3 бесплатных запуска на инструмент (с небольшим водяным знаком). Лицензия за $10 навсегда открывает неограниченное использование без водяных знаков. Бесплатные модели остаются бесплатными с вашим ключом OpenRouter.",inc:["Неограниченные запуски, без водяных знаков","Все 10 центров + хаб ИИ-моделей","470+ моделей с вашим ключом"]};window.OP_HUB={t:"Хаб ИИ-моделей",d:"Общайтесь с GPT, Claude, Gemini и 470+ моделями в одном месте."};</script></head>
+</style><script id="polish1212Data">window.OP_TLBL={dark:"Тёмная",light:"Светлая"};window.OP_QT_TXT={ex:"Бесплатные попытки исчерпаны (3/3). Активируйте лицензию для неограниченного использования без водяного знака.",left:"Осталось бесплатных попыток: {n}",wm:"Бесплатная версия"};window.OP_PRICE={tag:"Цены",h2:"Одна покупка. Всё разблокировано.",badge:"Разовая покупка · Навсегда",buy:"Купить лицензию — $10",refund:"Политика возврата",note:"Бесплатным пользователям доступно 3 бесплатных запуска на инструмент (с небольшим водяным знаком). Лицензия за $10 навсегда открывает неограниченное использование без водяных знаков. Бесплатные модели остаются бесплатными с вашим ключом OpenRouter.",inc:["Неограниченные запуски, без водяных знаков","Все 10 центров + хаб ИИ-моделей","470+ моделей с вашим ключом"]};window.OP_HUB={t:"Хаб ИИ-моделей",d:"Общайтесь с GPT, Claude, Gemini и 470+ моделями в одном месте."};</script><style id="onepassFix1212">
+/* 1) lang dropdown: scrollable, above content, label never overflows */
+.lang-menu{max-height:70vh;overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:90}
+.lang-sw summary bdi{display:inline-block;vertical-align:middle;max-width:32vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:360px){.lang-sw summary bdi{display:none}.lang-sw summary{padding:7px 11px}}
+/* 2) theme pill: one line; icon-only when narrow */
+.theme-pill{white-space:nowrap;flex-shrink:0}
+@media(max-width:560px){.theme-pill span{display:none}.theme-pill{padding:7px 11px}}
+/* 3) galaxy + marquee: monochrome black silhouette until further notice */
+.galaxy .ring{border-color:rgba(0,0,0,.16)}
+.galaxy .orb{background:#fff;border-color:rgba(0,0,0,.12);animation:opMonoPulse 3.8s ease-in-out infinite}
+.galaxy .orb img{filter:grayscale(1) brightness(0);opacity:.88}
+.galaxy .twk{background:rgba(0,0,0,.4);box-shadow:0 0 6px 1px rgba(0,0,0,.22)}
+.galaxy .met{background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,0));filter:none}
+@keyframes opMonoPulse{0%,100%{box-shadow:0 5px 16px rgba(0,0,0,.10)}50%{box-shadow:0 6px 22px rgba(0,0,0,.22)}}
+.mq-track img{filter:grayscale(1) brightness(0);opacity:.55}
+.marquee:hover .mq-track img{filter:grayscale(1) brightness(0);opacity:.85}
+html.dark .galaxy .ring{border-color:rgba(255,255,255,.18)}
+html.dark .galaxy .orb{background:#1a1a24;border-color:rgba(255,255,255,.14)}
+html.dark .galaxy .orb img{filter:grayscale(1) brightness(0) invert(1)}
+html.dark .galaxy .twk{background:rgba(255,255,255,.5);box-shadow:0 0 6px 1px rgba(255,255,255,.28)}
+html.dark .galaxy .met{background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,0))}
+html.dark .mq-track img{filter:grayscale(1) brightness(0) invert(1)}
+html.dark .marquee:hover .mq-track img{filter:grayscale(1) brightness(0) invert(1);opacity:.85}
+/* 4) hero: spinning animation must never cover badge/title/subtitle.
+   NOTE: "#hero,#hero *{margin:0}" (universal reset) kills class-level margins,
+   so orb negative margins and hero spacing must be re-established ID-scoped. */
+#hero .galaxy-hero{margin:0 auto 36px}
+#hero .galaxy-hero .galaxy{transform:none}
+@media(max-width:420px){#hero .galaxy-hero .galaxy{transform:none}}
+#hero .galaxy .orb{margin:-17px}
+#hero .galaxy .orb.big{margin:-26px}
+#hero .galaxy .orb.sm{margin:-14px}
+@media(max-width:420px){#hero .galaxy .orb{margin:-16px}}
+#hero .hero .wrap>*{position:relative;z-index:2}
+</style>
+<script id="onepassFix1212Js">
+/* close any open language dropdown when clicking outside it */
+(function(){document.addEventListener('click',function(e){var els=document.querySelectorAll('details.lang-sw[open]');for(var i=0;i<els.length;i++){if(!els[i].contains(e.target))els[i].removeAttribute('open')}})})();
+</script>
+</head>
 <body>
 
 <div id="hero">
@@ -812,7 +848,7 @@ html.dark #hero .theme-pill,html.dark #hero .lang-sw summary{background:#1a1a24;
     </nav>
     <div class="nav-right">
       <button class="theme-pill" id="themeBtn" onclick="toggleTheme()" aria-label="Theme"></button>
-      <details class="lang-sw"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> <bdi>Язык</bdi></summary><div class="lang-menu"><a href="index.html">English</a><a href="zh.html">中文</a><a href="ja.html">日本語</a><a href="ko.html">한국어</a><a href="de.html">Deutsch</a><a href="fr.html">Français</a><a href="es.html">Español</a><a href="pt.html">Português</a><a href="ru.html" class="cur">Русский</a><a href="ar.html">العربية</a><a href="it.html">Italiano</a><a href="tr.html">Türkçe</a><a href="id.html">Bahasa Indonesia</a><a href="th.html">ไทย</a><a href="vi.html">Tiếng Việt</a><a href="hi.html">हिन्दी</a><a href="pl.html">Polski</a><a href="nl.html">Nederlands</a><a href="sv.html">Svenska</a><a href="uk.html">Українська</a></div></details>
+      <details class="lang-sw"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> <bdi>Русский</bdi></summary><div class="lang-menu"><a href="index.html">English</a><a href="zh.html">中文</a><a href="ja.html">日本語</a><a href="ko.html">한국어</a><a href="de.html">Deutsch</a><a href="fr.html">Français</a><a href="es.html">Español</a><a href="pt.html">Português</a><a href="ru.html" class="cur">Русский</a><a href="ar.html">العربية</a><a href="it.html">Italiano</a><a href="tr.html">Türkçe</a><a href="id.html">Bahasa Indonesia</a><a href="th.html">ไทย</a><a href="vi.html">Tiếng Việt</a><a href="hi.html">हिन्दी</a><a href="pl.html">Polski</a><a href="nl.html">Nederlands</a><a href="sv.html">Svenska</a><a href="uk.html">Українська</a></div></details>
       <button class="nav-burger" id="burger" aria-label="Открыть меню" aria-expanded="false" onclick="var m=document.getElementById('mobnav');var o=m.classList.toggle('open');this.setAttribute('aria-expanded',o)"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
@@ -825,7 +861,7 @@ html.dark #hero .theme-pill,html.dark #hero .lang-sw summary{background:#1a1a24;
   </nav>
 </header>
 <main>
-  <div class="langbar" aria-label="Languages"><a href="index.html">English</a><a href="zh.html">中文</a><a href="ja.html">日本語</a><a href="ko.html">한국어</a><a href="de.html">Deutsch</a><a href="fr.html">Français</a><a href="es.html">Español</a><a href="pt.html">Português</a><a href="ru.html" class="cur">Русский</a><a href="ar.html">العربية</a><a href="it.html">Italiano</a><a href="tr.html">Türkçe</a><a href="id.html">Bahasa Indonesia</a><a href="th.html">ไทย</a><a href="vi.html">Tiếng Việt</a><a href="hi.html">हिन्दी</a><a href="pl.html">Polski</a><a href="nl.html">Nederlands</a><a href="sv.html">Svenska</a><a href="uk.html">Українська</a></div>
+  
   <section class="hero">
     <div class="wrap">
       <div class="galaxy-hero" aria-hidden="true"><div class="galaxy" id="galaxy"></div></div>
