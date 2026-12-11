@@ -231,6 +231,15 @@ footer{padding:26px 0 40px;text-align:center;font-size:12px;color:var(--gray)}
         <div class="stat"><div class="k" id="kBal">Balance</div><div class="v" id="ovBal">$0.00</div><div class="s" id="ovBalS">Platform credits</div></div>
         <div class="stat"><div class="k" id="kMonth">This month</div><div class="v" id="ovMonth">$0.00</div><div class="s" id="ovMonthS">0 calls</div></div>
       </div>
+      <div class="card" id="walletCard">
+        <h3 id="walletH">Platform wallet</h3>
+        <div class="grid2">
+          <div class="stat"><div class="k" id="wBalK">Available</div><div class="v" id="wBalV">—</div><div class="s" id="wBalS">server-verified</div></div>
+          <div class="stat"><div class="k" id="wFroK">On hold</div><div class="v" id="wFroV">—</div><div class="s" id="wFroS">reserved for running tasks</div></div>
+        </div>
+        <p class="note" id="wEntNote"></p>
+        <p class="note" id="wTopNote"></p>
+      </div>
       <div class="card"><h3 id="hRecent">Recent activity</h3><div id="ovRecent"></div></div>
     </section>
 
@@ -314,6 +323,8 @@ footer{padding:26px 0 40px;text-align:center;font-size:12px;color:var(--gray)}
 </div>
 
 <script src="auth-config.js"></script>
+<script src="assets/op-comm-i18n.js?v=cv1"></script>
+<script src="assets/op-commercial.js?v=cv1"></script>
 <script src="auth.js"></script>
 <script>
 /* ================= dashboard app ================= */
@@ -780,7 +791,50 @@ function renderApp() {
   $('uAvatar').textContent = (sess.name || sess.ident || 'U').charAt(0).toUpperCase();
   renderAll();
 }
-function renderAll() { renderOverview(); renderBalance(); renderUsage(); renderTasks(); renderAssets(); renderJobs(); renderKeys(); }
+function renderAll() { renderOverview(); renderWallet(); renderBalance(); renderUsage(); renderTasks(); renderAssets(); renderJobs(); renderKeys(); }
+
+/* Platform wallet: server-verified balance/holds via get_entitlement().
+   Distinct from the BYOK provider balance above. */
+var WALLET_L = {
+  en: { h: 'Platform wallet', bal: 'Available', fro: 'On hold', balS: 'server-verified', froS: 'reserved for running tasks',
+        ent: 'License: {lic} · Subscription: {sub}', topup: 'Top-up orders are confirmed by the payment provider only — pending orders never credit your wallet.' },
+  zh: { h: '平台钱包', bal: '可用余额', fro: '预留中', balS: '服务端核验', froS: '执行中任务预留',
+        ent: '许可证：{lic} · 订阅：{sub}', topup: '充值订单仅由支付服务商确认——待支付订单不会为钱包入账。' },
+  ja: { h: 'プラットフォームウォレット', bal: '利用可能', fro: '保留中', balS: 'サーバー検証済み', froS: '実行中タスクの予約',
+        ent: 'ライセンス：{lic} · サブスク：{sub}', topup: 'チャージ注文は決済プロバイダーのみが確定します——保留中の注文は入金されません。' },
+  ko: { h: '플랫폼 지갑', bal: '사용 가능', fro: '보류 중', balS: '서버 검증됨', froS: '실행 중 작업 예약',
+        ent: '라이선스: {lic} · 구독: {sub}', topup: '충전 주문은 결제 대행사만 확정합니다—대기 중 주문은 입금되지 않습니다.' },
+  de: { h: 'Plattform-Guthaben', bal: 'Verfügbar', fro: 'Reserviert', balS: 'serververifiziert', froS: 'für laufende Aufgaben reserviert',
+        ent: 'Lizenz: {lic} · Abo: {sub}', topup: 'Aufladungen werden nur vom Zahlungsanbieter bestätigt — ausstehende Bestellungen gutschreiben nie.' },
+  fr: { h: 'Portefeuille plateforme', bal: 'Disponible', fro: 'En réserve', balS: 'vérifié côté serveur', froS: 'réservé aux tâches en cours',
+        ent: 'Licence : {lic} · Abonnement : {sub}', topup: 'Les recharges ne sont confirmées que par le prestataire de paiement — aucune commande en attente n’est créditée.' },
+  es: { h: 'Monedero de plataforma', bal: 'Disponible', fro: 'En reserva', balS: 'verificado por el servidor', froS: 'reservado para tareas en curso',
+        ent: 'Licencia: {lic} · Suscripción: {sub}', topup: 'Las recargas solo las confirma el proveedor de pago — los pedidos pendientes nunca acreditan saldo.' },
+  pt: { h: 'Carteira da plataforma', bal: 'Disponível', fro: 'Em reserva', balS: 'verificado pelo servidor', froS: 'reservado para tarefas em execução',
+        ent: 'Licença: {lic} · Assinatura: {sub}', topup: 'As recargas só são confirmadas pelo provedor de pagamento — pedidos pendentes nunca creditam saldo.' },
+  ru: { h: 'Кошелёк платформы', bal: 'Доступно', fro: 'В резерве', balS: 'проверено сервером', froS: 'резерв под запущенные задачи',
+        ent: 'Лицензия: {lic} · Подписка: {sub}', topup: 'Пополнения подтверждает только платёжный провайдер — ожидающие заказы не зачисляются.' },
+  ar: { h: 'محفظة المنصة', bal: 'المتاح', fro: 'محجوز', balS: 'موثق من الخادم', froS: 'محجوز للمهام الجارية',
+        ent: 'الترخيص: {lic} · الاشتراك: {sub}', topup: 'لا يؤكد عمليات الشحن إلا مزود الدفع — الطلبات المعلقة لا تُضاف أبداً.' }
+};
+function renderWallet() {
+  var L = WALLET_L[lang] || WALLET_L.en;
+  var H = $('walletH'); if (H) H.textContent = L.h;
+  $('wBalK').textContent = L.bal; $('wFroK').textContent = L.fro;
+  $('wBalS').textContent = L.balS; $('wFroS').textContent = L.froS;
+  $('wTopNote').textContent = L.topup;
+  var done = function (e) {
+    if (!e) { $('wBalV').textContent = '—'; $('wFroV').textContent = '—'; $('wEntNote').textContent = ''; return; }
+    var b = e.balance || {};
+    $('wBalV').textContent = b.balance_cents == null ? '—' : '$' + (b.balance_cents / 100).toFixed(2);
+    $('wFroV').textContent = b.frozen_cents == null ? '—' : '$' + (b.frozen_cents / 100).toFixed(2);
+    var lic = e.license ? '✓' : '—';
+    var sub = e.subscription ? (e.subscription.plan + ' ≤ ' + String(e.subscription.period_end).slice(0, 10)) : '—';
+    $('wEntNote').textContent = L.ent.replace('{lic}', lic).replace('{sub}', sub);
+  };
+  if (window.OPComm) { OPComm.refresh().then(done).catch(function () { done(null); }); }
+  else done(null);
+}
 
 /* ---------- P0-1 unified center tasks ---------- */
 var TASK_FILTER = 'all';
