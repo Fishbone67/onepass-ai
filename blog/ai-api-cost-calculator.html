@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI API Cost Calculator: Price Any Prompt Before You Send It | OnePass AI</title>
+<meta name="description" content="How AI API pricing actually accumulates — input versus output tokens, per-million rates, the re-roll and long-context multipliers — and how to turn any prompt into a real per-send cost estimate before the bill surprises you.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/ai-api-cost-calculator.html">
+<meta property="og:title" content="AI API Cost Calculator: Price Any Prompt Before You Send It | OnePass AI">
+<meta property="og:description" content="How AI API pricing actually accumulates — input versus output tokens, per-million rates, the re-roll and long-context multipliers — and how to turn any prompt into a real per-send cost estimate before the bill surprises you.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/ai-api-cost-calculator.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+  {"@type": "Question", "name": "How is an AI API call priced?", "acceptedAnswer": {"@type": "Answer", "text": "You pay separately for input tokens (your prompt, history and attachments) and output tokens (the reply), at per-million-token rates set by each provider. Output rates typically run three to five times higher than input, and the same input is billed again on every follow-up reply in a conversation."}},
+{"@type": "Question", "name": "How much does a 1,000-word AI answer cost?", "acceptedAnswer": {"@type": "Answer", "text": "A 1,000-word reply is roughly 1,300 to 1,500 output tokens. At typical mid-tier rates that is a fraction of a cent; at frontier rates it is usually one to three cents \u2014 before adding the input cost of your prompt and any attached documents."}},
+{"@type": "Question", "name": "Why did my AI bill come out higher than the rate card suggested?", "acceptedAnswer": {"@type": "Answer", "text": "Three multipliers: re-rolls (every regeneration is a fresh billed call), long contexts (attachments and chat history are re-billed as input on every reply), and retries or loops in automated pipelines. The rate card prices one call; your bill prices every call."}},
+{"@type": "Question", "name": "How can I estimate the cost before sending a prompt?", "acceptedAnswer": {"@type": "Answer", "text": "Estimate the token count first \u2014 roughly 1,000 tokens per 750 words of English \u2014 multiply input and output tokens by the model's per-million rates, then add your re-roll habit as a multiplier. A free in-browser estimator can do the token half without sending anything anywhere."}}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "OnePass AI",
+  "description": "AI aggregator with 470+ models (GPT, Claude, Gemini and more) in one workspace. Free tier with your own OpenRouter key; $10 one-time unlock for premium models.",
+  "brand": {"@type": "Brand", "name": "OnePass AI"},
+  "offers": {"@type": "Offer", "price": "10.00", "priceCurrency": "USD",
+    "url": "https://fishbone67.github.io/onepass-ai/app/index.html",
+    "availability": "https://schema.org/InStock"}
+}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+</style>
+</head>
+<body>
+<header><a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a><a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Open Free Workspace</a></header>
+<main>
+<h1>AI API Cost Calculator: Price Any Prompt Before You Send It</h1>
+<p class="meta">Updated 2026-12-11 · OnePass AI · Free tier + $10 one-time unlock</p>
+
+
+<p>AI API pricing looks simple on the rate card — a number per million tokens — and behaves nothing like it on the invoice. The gap is not hidden fees; it is arithmetic that the rate card does not do for you: input billed separately from output, conversation history re-billed on every reply, and re-rolls that quietly multiply the whole thing. This guide turns any prompt into a real per-send cost estimate in under a minute, and shows where estimates go wrong so yours does not.</p>
+
+<h2>What an API call actually charges for</h2>
+<p>Every call has two meters. <strong>Input tokens</strong> cover everything the model reads: your prompt, the system instructions, the conversation history, and any attached documents — each counted in full, every time. <strong>Output tokens</strong> cover the reply, and they typically cost three to five times more per token than input. A model card quoting "$3 / $15 per million tokens" means exactly that: three dollars for a million input tokens, fifteen for a million output tokens. Neither number alone is your cost; the call's cost is (input tokens × input rate) + (output tokens × output rate), and both sides move independently with how you use the model.</p>
+
+<h2>The arithmetic, worked once</h2>
+<p>Take a realistic case: you paste a 2-page brief (about 1,000 input tokens) and ask for a 1,000-word draft (about 1,400 output tokens). At a mid-tier rate of $0.30 input / $1.20 output per million, the call costs roughly $0.0003 + $0.0017 — call it a fifth of a cent. At a frontier rate of $3 / $15, the same call is about $0.003 + $0.021 — two and a half cents. Neither will frighten anyone. The bill shock lives in the multipliers, not the single call:</p>
+<ul>
+<li><strong>Re-rolls:</strong> you rarely keep the first draft. Five generations to get one keeper multiplies the call by five — and the discarded four were billed too.</li>
+<li><strong>Long conversations:</strong> in a 20-reply chat, your 2,000-token history is re-billed as input on every reply. By reply twenty you have paid for the brief forty times.</li>
+<li><strong>Attachments:</strong> a 60-page PDF is 30,000 to 36,000 input tokens, billed again on every follow-up question you ask about it.</li>
+<li><strong>Pipelines and agents:</strong> an automated chain that calls the model ten times per run bills ten times, plus any retries when a step fails.</li>
+</ul>
+<p>One frontier call with a PDF attachment, re-rolled five times and continued for twenty replies, is not two and a half cents. It is dollars — from a rate card that looked free.</p>
+
+<h2>How to estimate before you send</h2>
+<p>The working recipe, in order: <strong>count the tokens</strong> — for English, roughly 1,000 tokens per 750 words, with code and tables running higher; <strong>split input from output</strong> — your prompt and attachments are input, your requested length is output; <strong>apply the model's pair of rates</strong>; <strong>add your re-roll multiplier</strong> honestly (if you keep one draft in three, multiply by three); <strong>multiply conversations by history decay</strong> — for long chats, budget roughly double the naive estimate. A free in-browser token estimator handles the counting half without an account and without sending your text anywhere, turning the estimate into a yes-or-no answer before the send button.</p>
+
+<h2>Where estimates go wrong</h2>
+<p>Three honest caveats. Rates change: providers cut prices often enough that a calculator with last quarter's numbers lies politely — check the current card for anything you bill at volume. Token counting is approximate: the tokenizer's count for your exact text can differ from the words-per-token shortcut by a meaningful fraction, especially outside plain English. And usage beats estimation: the number that matters is the metered readout on each actual reply, which is why a workspace that shows cost per answer in real time outperforms any pre-flight estimate over a month.</p>
+
+<h2>Where OnePass AI fits</h2>
+<p>OnePass AI shows the per-token price of every model in its 470+ catalog inline, displays the token and cost readout on every reply as it streams, and keeps a usage dashboard by model — so the calculator is not a spreadsheet you maintain but a number you see before and after every send. A free in-browser token estimator covers the pre-send check. The free tier runs on free models; the $10 one-time unlock opens the full catalog with no renewal.</p>
+
+<h2>The short version</h2>
+<p>API cost = (input tokens × input rate) + (output tokens × output rate), then multiplied by your real habits: re-rolls, conversation length and attachments. Estimate with the words-per-token shortcut, add an honest re-roll multiplier, and treat the per-reply metered readout as the ground truth. Two and a half cents per call and ten dollars a month can describe the same workflow — the difference is whether you counted the multipliers.</p>
+
+
+<div class="cta-box">
+  <p><strong>470+ AI models. One workspace. Free tier — $0 with your own key.</strong></p>
+  <p>Run the writing and cost-checking stages of your workflow on metered provider rates — no subscription ticking while you re-roll.</p>
+  <a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Open OnePass AI — Free</a>
+</div>
+<h2>More reading</h2>
+<ul>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/estimate-llm-token-count.html">Estimate LLM Token Count Before You Send (Free, In Your Browser)</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/compare-ai-model-prices.html">AI Model Prices Compared: Subscriptions vs Aggregators vs BYOK</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-usage-cost-tracking.html">AI Usage Tracking: See What Every Reply Costs Before the Bill Surprises You</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/openrouter-pricing-explained.html">OpenRouter Pricing Explained: How Metered AI Billing Works</a></li>
+</ul>
+</main>
+<footer>
+  <p><a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a> · <a href="https://fishbone67.github.io/onepass-ai/privacy.html">Privacy</a> · <a href="https://fishbone67.github.io/onepass-ai/terms.html">Terms</a></p>
+  <p>© 2026 OnePass AI. Model counts and prices reflect the platform at time of writing.</p>
+</footer>
+<script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
+</body>
+</html>

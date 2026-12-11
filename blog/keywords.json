@@ -577,6 +577,20 @@
       "title": "AI Context Window Explained: What 8K, 128K and 1M Tokens Actually Mean",
       "status": "published",
       "slug": "ai-context-window-explained"
+    },
+    {
+      "kw": "best AI model for writing",
+      "intent": "commercial",
+      "title": "Best AI Model for Writing in 2026: Match the Model to the Draft",
+      "status": "published",
+      "slug": "best-ai-model-for-writing"
+    },
+    {
+      "kw": "AI API cost calculator",
+      "intent": "informational",
+      "title": "AI API Cost Calculator: Price Any Prompt Before You Send It",
+      "status": "published",
+      "slug": "ai-api-cost-calculator"
     }
   ]
 }
