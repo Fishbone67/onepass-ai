@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Email Writing Assistant: Draft Replies That Sound Like You | OnePass AI</title>
+<meta name="description" content="How an AI email writing assistant earns its keep — drafting from bullets, replying to threads in your voice, tone shifts on demand, follow-ups that actually get sent — with the prompt template, the failure modes to watch, and the per-email cost math.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/ai-email-writing-assistant.html">
+<meta property="og:title" content="AI Email Writing Assistant: Draft Replies That Sound Like You | OnePass AI">
+<meta property="og:description" content="How an AI email writing assistant earns its keep — drafting from bullets, replying to threads in your voice, tone shifts on demand, follow-ups that actually get sent — with the prompt template, the failure modes to watch, and the per-email cost math.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/ai-email-writing-assistant.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+{"@type": "Question", "name": "Can AI write emails that sound like me?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you give it a voice profile and real examples. Paste two or three emails you have actually sent, ask the model to copy their rhythm and level of formality, and save that as a reusable instruction. Drafts without a voice profile read like a polite robot; drafts with one are usually sendable after a one-line edit."}},
+{"@type": "Question", "name": "Is it safe to let AI read my emails?", "acceptedAnswer": {"@type": "Answer", "text": "It depends entirely on where the model runs and who can see the data. In a BYOK workspace the request goes from your browser to the model provider on your own key, so the email content is governed by that provider's data terms — and you can keep confidential threads out of the assistant entirely. Never paste anything you would not paste into a search box."}},
+{"@type": "Question", "name": "How much does AI email drafting cost?", "acceptedAnswer": {"@type": "Answer", "text": "A typical email draft plus one revision is a few hundred to about two thousand tokens. On metered, pay-per-token billing that is usually a fraction of a cent per email — so even heavy users drafting twenty emails a day spend less than a dollar a month, compared with a $20-plus subscription for a dedicated writing tool."}},
+{"@type": "Question", "name": "What are the biggest mistakes with AI-written emails?", "acceptedAnswer": {"@type": "Answer", "text": "Sending without reading. Models invent plausible details — dates, prices, commitments you never agreed to — so every draft needs a fact check on anything specific. The other common mistake is letting the assistant pad short answers; a two-line reply is often the right reply."}}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "OnePass AI",
+  "description": "Web workspace for 470+ AI models via your own OpenRouter key, with a free tier and a $10 one-time unlock.",
+  "brand": {"@type": "Brand", "name": "OnePass AI"},
+  "offers": {
+    "@type": "Offer",
+    "price": "10.00",
+    "priceCurrency": "USD",
+    "url": "https://fishbone67.github.io/onepass-ai/app/index.html",
+    "availability": "https://schema.org/InStock"}
+}
+</script>
+<style>
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+
+</style>
+</head>
+<body>
+<header><a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a><a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Open Free Workspace</a></header>
+<main>
+<h1>AI Email Writing Assistant: Draft Replies That Sound Like You</h1>
+<p class="meta">Updated 2026-12-11 · OnePass AI · Free tier + $10 one-time unlock</p>
+
+
+<p>Email is the highest-ROI writing task you can hand to an AI. The volume is high, the stakes per message are usually moderate, and the format is so conventional that a model given the right instructions produces sendable drafts on the first or second try. The catch is that most people use the assistant badly: they ask for "a professional email" and get a polite, padded, vaguely corporate message they have to rewrite anyway. This guide shows what an AI email assistant is actually good at, the voice profile that makes drafts sound like you, and the cost math that makes a subscription unnecessary.</p>
+
+<h2>What an email assistant is actually good at</h2>
+<p>Four tasks cover most of the real value:</p>
+<ul>
+<li><strong>Drafting from bullets.</strong> You type three rough points — "confirm Tuesday 3pm, ask about the revised quote, mention the invoice is attached" — and the assistant turns them into a coherent message. This is the task models are best at, because you supplied the substance and the model supplies the connective tissue.</li>
+<li><strong>Replying to threads.</strong> Paste the thread, state your position in one sentence, and get a reply that acknowledges what was said. The model is better than you are, at the end of a long day, at not sounding annoyed in reply number seven.</li>
+<li><strong>Tone shifts on demand.</strong> "Same message, but firmer" or "softer — this client is upset" is a one-line follow-up. Rewriting by hand means starting over; rewriting by instruction means the second version takes ten seconds.</li>
+<li><strong>Follow-ups that actually get sent.</strong> The polite nudge you keep postponing is a thirty-second job for an assistant and a twenty-minute psychological hurdle for a human. Most people's unanswered-email pile shrinks for exactly this reason.</li>
+</ul>
+
+<h2>The voice profile that makes drafts sound like you</h2>
+<p>The difference between a draft you send and a draft you rewrite is a voice profile. It takes ten minutes to build once:</p>
+<ol>
+<li>Paste two or three emails you have actually sent — one formal, one casual.</li>
+<li>Ask: "Copy the sentence rhythm, greeting style, sign-off, and level of formality from these examples. List the patterns you observe."</li>
+<li>Save the resulting instruction — "Starts with 'Hi Name', short sentences, no exclamation marks, signs off with 'Best, Alex'" — as a reusable prompt or custom agent.</li>
+</ol>
+<p>From then on, every draft starts from your voice instead of the model's default customer-service register. If your workspace supports <a href="https://fishbone67.github.io/onepass-ai/blog/ai-prompt-library.html">saving prompts as reusable templates</a>, the voice profile is the first thing worth saving; if it supports <a href="https://fishbone67.github.io/onepass-ai/blog/custom-ai-agent-without-coding.html">custom agents</a>, make an "Email — my voice" agent and the profile is loaded in one click.</p>
+
+<h3>A prompt template for replies</h3>
+<blockquote>Here is an email thread: [paste]. My position: [one sentence]. Draft a reply in my voice (profile attached). Constraints: under 120 words, answer every open question explicitly, do not promise anything I have not listed, end with a clear next step.</blockquote>
+<p>The "do not promise anything I have not listed" line matters more than it looks — it is the cheapest guard against the failure mode below.</p>
+
+<h2>Where it fails, and the fixes</h2>
+<p><strong>Invented specifics.</strong> Models will confidently write "I can have that to you by Friday" even when Friday is impossible, because plausible filler is what they are built to produce. Fix: the constraint above, plus a ten-second scan of every date, price and commitment before sending. The assistant drafts; you authorize.</p>
+<p><strong>Padding.</strong> Left alone, the model produces four paragraphs where two lines would do. Fix: state a word budget in the prompt, and prefer models that follow length instructions tightly — <a href="https://fishbone67.github.io/onepass-ai/blog/best-ai-model-for-writing.html">the writing-model comparison</a> notes which tiers do.</p>
+<p><strong>Confidential content.</strong> Anything you paste goes to the model provider. In a BYOK setup the request travels from your browser to the provider on your own key, so the data terms that apply are the provider's — but the practical rule is unchanged: summarize sensitive details instead of pasting them, and keep legal, HR and medical threads out of the assistant entirely.</p>
+
+<h2>The cost math</h2>
+<p>An email draft plus one revision is a few hundred to roughly two thousand tokens, depending on thread length. On metered, pay-per-token billing — the model behind <a href="https://fishbone67.github.io/onepass-ai/blog/ai-api-cost-calculator.html">the API cost calculator</a> — that is a fraction of a cent per email. Draft twenty emails a day, every day, and you will spend well under a dollar a month on a mid-tier model. That is why a dedicated $20-plus monthly subscription is hard to justify for email alone: the task is too small to fill it. A <a href="https://fishbone67.github.io/onepass-ai/blog/cheap-ai-writing-assistant.html">BYOK writing workspace</a> lets the same per-use economics apply across every writing task, and the <a href="https://fishbone67.github.io/onepass-ai/blog/estimate-llm-token-count.html">token estimator</a> tells you the price of a long thread before you send it.</p>
+
+<h2>The short version</h2>
+<p>Use the assistant for drafting from bullets, thread replies, tone shifts and follow-ups. Build a voice profile once from your own sent mail, add a word budget and a no-new-commitments constraint to every prompt, and read every draft for invented specifics before sending. On metered billing the whole habit costs pocket change — which is the honest reason you do not need another subscription for it.</p>
+
+
+<div class="cta-box">
+  <p><strong>470+ AI models. One workspace. Free tier — $0 with your own key.</strong></p>
+  <p>Draft emails on the model that fits the thread, metered at provider rates — no subscription ticking in the background.</p>
+  <a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Open OnePass AI — Free</a>
+</div>
+<h2>More reading</h2>
+<ul>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/cheap-ai-writing-assistant.html">Cheap AI Writing Assistant: What the Options Actually Cost</a></li><li><a href="https://fishbone67.github.io/onepass-ai/blog/best-ai-model-for-writing.html">Best AI Model for Writing in 2026: Match the Model to the Draft</a></li><li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-prompt-library.html">AI Prompt Library: Save and Reuse the Prompts That Work</a></li><li><a href="https://fishbone67.github.io/onepass-ai/blog/custom-ai-agent-without-coding.html">Build a Custom AI Agent Without Coding</a></li><li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-api-cost-calculator.html">AI API Cost Calculator: Price Any Prompt Before You Send It</a></li>
+</ul>
+</main>
+<footer>
+  <p><a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a> · <a href="https://fishbone67.github.io/onepass-ai/privacy.html">Privacy</a> · <a href="https://fishbone67.github.io/onepass-ai/terms.html">Terms</a></p>
+  <p>© 2026 OnePass AI. Model counts and prices reflect the platform at time of writing.</p>
+</footer>
+<script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
+</body>
+</html>

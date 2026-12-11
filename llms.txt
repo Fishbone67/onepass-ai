@@ -13,6 +13,8 @@
 
 ## Key pages
 
+- [AI Email Writing Assistant: Draft Replies That Sound Like You](https://fishbone67.github.io/onepass-ai/blog/ai-email-writing-assistant.html): drafting from bullets, thread replies in your voice, tone shifts and follow-ups — with the prompt template, failure modes and per-email cost math.
+- [AI Proofreading Tool: What It Catches, What It Misses](https://fishbone67.github.io/onepass-ai/blog/ai-proofreading-tool.html): what AI catches reliably (grammar, punctuation, consistency), what it misses (fluent falsehoods, logic gaps), the flag-don't-rewrite workflow and the per-document cost math.
 - [Upscale AI Images to 4K Free: What Actually Works in 2026](https://fishbone67.github.io/onepass-ai/blog/upscale-ai-images-to-4k.html): a practical guide to upscaling AI-generated images to 4K without paying for a subscription: what free upscalers really deliver, where paid per-image APIs win, why the generator's own resolution matters first, and the honest cost math.
 - [AI Short Drama Production Tools: The Realistic 2026 Pipeline](https://fishbone67.github.io/onepass-ai/blog/ai-short-drama-production-tools.html): what an AI short drama pipeline actually looks like in 2026: script and storyboard with chat models, consistent characters with image models, image-to-video generation with re-roll math, voiceover and assembly — with honest per-episode cost estimates and the steps still worth doing by hand.
 - [AI video generator without watermark](https://fishbone67.github.io/onepass-ai/blog/ai-video-generator-without-watermark.html): watermark vs commercial rights separated — the three honest routes, re-roll math and the disclosure step most people forget

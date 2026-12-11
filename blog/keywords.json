@@ -603,6 +603,20 @@
       "intent": "commercial",
       "title": "Best AI Model for Data Analysis: Match the Model to the Task",
       "status": "published"
+    },
+    {
+      "kw": "AI email writing assistant",
+      "intent": "commercial",
+      "title": "AI Email Writing Assistant: Draft Replies That Sound Like You",
+      "status": "published",
+      "slug": "ai-email-writing-assistant"
+    },
+    {
+      "kw": "AI proofreading tool",
+      "intent": "informational",
+      "title": "AI Proofreading Tool: What It Catches, What It Misses",
+      "status": "published",
+      "slug": "ai-proofreading-tool"
     }
   ]
 }
