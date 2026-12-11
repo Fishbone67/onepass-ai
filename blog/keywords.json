@@ -617,6 +617,20 @@
       "title": "AI Proofreading Tool: What It Catches, What It Misses",
       "status": "published",
       "slug": "ai-proofreading-tool"
+    },
+    {
+      "kw": "AI thumbnail generator",
+      "intent": "commercial",
+      "title": "AI Thumbnail Generator: What Works for YouTube Thumbnails",
+      "status": "published",
+      "slug": "ai-thumbnail-generator"
+    },
+    {
+      "kw": "AI voiceover generator",
+      "intent": "commercial",
+      "title": "AI Voiceover Generator: Where It Works and Where It Doesn't",
+      "status": "published",
+      "slug": "ai-voiceover-generator"
     }
   ]
 }
