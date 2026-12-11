@@ -591,6 +591,18 @@
       "title": "AI API Cost Calculator: Price Any Prompt Before You Send It",
       "status": "published",
       "slug": "ai-api-cost-calculator"
+    },
+    {
+      "kw": "save and reuse AI prompts",
+      "intent": "informational",
+      "title": "AI Prompt Library: Save and Reuse the Prompts That Work",
+      "status": "published"
+    },
+    {
+      "kw": "best AI model for data analysis",
+      "intent": "commercial",
+      "title": "Best AI Model for Data Analysis: Match the Model to the Task",
+      "status": "published"
     }
   ]
 }

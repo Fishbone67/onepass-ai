@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Prompt Library: Save and Reuse the Prompts That Work | OnePass AI</title>
+<meta name="description" content="Stop retyping your best prompts — what is worth saving, the three layers of a reusable prompt (fixed instruction, marked variables, metadata), how to structure the library so it stays usable, and the iteration loop that makes quality compound.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/ai-prompt-library.html">
+<meta property="og:title" content="AI Prompt Library: Save and Reuse the Prompts That Work | OnePass AI">
+<meta property="og:description" content="Stop retyping your best prompts — what is worth saving, the three layers of a reusable prompt (fixed instruction, marked variables, metadata), how to structure the library so it stays usable, and the iteration loop that makes quality compound.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/ai-prompt-library.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+{"@type": "Question", "name": "What is an AI prompt library?", "acceptedAnswer": {"@type": "Answer", "text": "A prompt library is a curated, named collection of the prompts you reuse \u2014 system instructions, task templates with placeholder variables, and the model-and-settings notes that go with each one \u2014 kept somewhere you can copy from in one action instead of scrolling back through old chats."}},
+{"@type": "Question", "name": "Where should I keep my prompts?", "acceptedAnswer": {"@type": "Answer", "text": "Anywhere you will actually look: a notes app, a plain text file, or a workspace with built-in saved prompts and agents. The storage matters less than the discipline \u2014 every keeper gets a short name and a one-line note on what it is for, or the library decays back into a scroll history."}},
+{"@type": "Question", "name": "How do I make a prompt reusable?", "acceptedAnswer": {"@type": "Answer", "text": "Turn task-specific wording into a template: keep the fixed instructions, replace the changing parts with clearly marked placeholders like {text} or {tone}, and note which model tier it works best on. A template you can fill in thirty seconds is a template you will actually reuse."}},
+{"@type": "Question", "name": "Do saved prompts improve AI output quality?", "acceptedAnswer": {"@type": "Answer", "text": "Indirectly, yes. A library lets you keep the winners \u2014 the instructions that produced a good draft stay attached to the draft that proved them \u2014 and it makes deliberate iteration possible, because you edit a named prompt instead of retyping an approximation of one from memory."}}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "OnePass AI",
+  "description": "AI aggregator with 470+ models (GPT, Claude, Gemini and more) in one workspace. Free tier with your own OpenRouter key; $10 one-time unlock for premium models.",
+  "brand": {"@type": "Brand", "name": "OnePass AI"},
+  "offers": {"@type": "Offer", "price": "10.00", "priceCurrency": "USD",
+    "url": "https://fishbone67.github.io/onepass-ai/app/index.html",
+    "availability": "https://schema.org/InStock"}
+}
+</script>
+<style>
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+
+</style>
+</head>
+<body>
+<header><a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a><a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Open Free Workspace</a></header>
+<main>
+<h1>AI Prompt Library: Save and Reuse the Prompts That Work</h1>
+<p class="meta">Updated 2026-12-11 · OnePass AI · Free tier + $10 one-time unlock</p>
+
+
+<p>Most people's best prompts are one-time losses. You spend ten minutes tuning an instruction until the model finally produces the draft you wanted — and then the prompt evaporates into a scrollback of old chats, and next week you retype an approximation of it from memory. A prompt library fixes that: the keepers get named, stored and reused, and the quality you stumbled into becomes quality you can reproduce. This guide shows what is worth saving, how to structure it, and how to keep the library from rotting.</p>
+
+<h2>What is worth saving (and what is not)</h2>
+<p>Not every prompt deserves a slot. The ones that earn storage share three traits: <strong>you will run them again</strong> (weekly summaries, recurring email drafts, code review passes), <strong>they encode hard-won wording</strong> (the phrasing that finally killed the hallucinations or fixed the tone), and <strong>they are task-shaped, not conversation-shaped</strong> (they work for any input of a type, not just the one document you happened to paste). One-off curiosity questions do not make the cut. The test is simple: if you would be annoyed to retype it, save it.</p>
+
+<h2>The three layers of a reusable prompt</h2>
+<p>A keeper prompt is really three things stacked:</p>
+<ul>
+<li><strong>The fixed instruction:</strong> the role, constraints and output format that never change — "You are a technical editor. Return a numbered list of factual claims that lack support, with the exact quote for each. Do not rewrite the text."</li>
+<li><strong>The variables:</strong> the parts that change per run, marked explicitly — <code>{text}</code>, <code>{audience}</code>, <code>{tone}</code>. Marking them is what turns a pasted example into a template you can fill in seconds.</li>
+<li><strong>The metadata:</strong> which model tier it works best on, typical input size, and any caveat ("needs a big context window", "cheap model handles it fine"). Six words of metadata save a re-tuning session three weeks later.</li>
+</ul>
+
+<h2>How to structure the library</h2>
+<p>Resist the single flat list — it becomes unusable around twenty entries. Two axes do most of the work: <strong>group by task</strong> (writing, code, analysis, translation) rather than by date or project, and <strong>name by function</strong> ("Claim-checker — fact-list from draft", not "prompt final v3"). Each entry carries the template plus its one-line note. If your workspace supports saved prompts or custom agents, native storage beats a notes app because the prompt is one click from the chat box; if it does not, a plain text file with consistent headers is fully portable and survives any platform change. What does not work: keeping prompts only inside old conversations. Scrollback is an archive, not a library — you cannot grep it under pressure, and half the context that made the prompt make sense is invisible.</p>
+
+<h2>The iteration loop that makes it compound</h2>
+<p>The library pays off through deliberate iteration. When a run disappoints, you do not shrug — you edit the named prompt: add the constraint that was violated, delete the instruction the model kept ignoring, tighten the output spec. Each keeper gets better the same way code does, because you are changing one thing at a time against a known baseline. Compare that to the retyping loop, where every "iteration" quietly rebuilds the prompt from memory and you cannot tell whether the model changed or your wording did. Ten minutes of editing a stored prompt is worth more than an hour of ad-hoc re-prompting.</p>
+
+<h2>Three ways libraries rot</h2>
+<p>A prompt library decays in predictable ways, and each has a one-line fix. <strong>Version sprawl:</strong> five near-copies of the same prompt accumulate and nobody knows which one works — fix it by keeping one canonical entry and archiving the superseded attempts out of sight. <strong>Context loss:</strong> a prompt saved without its note stops making sense ("what did {tone} mean here?") — fix it by never saving a prompt without its one-line metadata. <strong>Model drift:</strong> a prompt tuned on last quarter's model underperforms on this quarter's, because models change how literally they take instructions — fix it by dating the metadata and re-testing your top five keepers whenever you switch model tiers. A quarterly fifteen-minute pass that deletes dead entries and re-tests the workhorses keeps the library an asset instead of a junk drawer.</p>
+
+<h2>Where OnePass AI fits</h2>
+<p>OnePass AI keeps the loop in one workspace: custom agents store a system prompt as a reusable persona you can run on any of the 470+ models, chains let you save multi-step workflows with each step's instruction attached, and chat history export means nothing you have refined is locked into the platform. The free tier runs on free models; the $10 one-time unlock opens the full catalog with no renewal — so iterating on a prompt never means paying a subscription for the privilege.</p>
+
+<h2>The short version</h2>
+<p>Save the prompts you would hate to retype: fixed instruction, marked variables, six words of metadata. Group by task, name by function, and iterate by editing the stored version instead of retyping from memory. A prompt library is the difference between having used AI well once and being able to use it well on demand.</p>
+
+
+<div class="cta-box">
+  <p><strong>470+ AI models. One workspace. Free tier — $0 with your own key.</strong></p>
+  <p>Keep your prompt library and your model picks in one place — metered at provider rates, no subscription ticking in the background.</p>
+  <a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Open OnePass AI — Free</a>
+</div>
+<h2>More reading</h2>
+<ul>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/export-ai-chat-history.html">Export Your AI Chat History to Markdown or JSON (and Why It Matters)</a></li><li><a href="https://fishbone67.github.io/onepass-ai/blog/organize-ai-chat-history.html">Organize Your AI Chat History: Sessions, Pinning and Stats</a></li><li><a href="https://fishbone67.github.io/onepass-ai/blog/custom-ai-agent-without-coding.html">Build a Custom AI Agent Without Coding</a></li><li><a href="https://fishbone67.github.io/onepass-ai/blog/chain-ai-models-into-a-workflow.html">How to Chain AI Models Into a Workflow (No Code)</a></li><li><a href="https://fishbone67.github.io/onepass-ai/blog/batch-ai-processing.html">How to Run the Same AI Prompt Over a List (Batch Processing, No Code)</a></li>
+</ul>
+</main>
+<footer>
+  <p><a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a> · <a href="https://fishbone67.github.io/onepass-ai/privacy.html">Privacy</a> · <a href="https://fishbone67.github.io/onepass-ai/terms.html">Terms</a></p>
+  <p>© 2026 OnePass AI. Model counts and prices reflect the platform at time of writing.</p>
+</footer>
+<script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
+</body>
+</html>
