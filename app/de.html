@@ -798,22 +798,22 @@ html.dark #hero .theme-pill,html.dark #hero .lang-sw summary{background:#1a1a24;
 /* 2) theme pill: one line; icon-only when narrow */
 .theme-pill{white-space:nowrap;flex-shrink:0}
 @media(max-width:560px){.theme-pill span{display:none}.theme-pill{padding:7px 11px}}
-/* 3) galaxy + marquee: monochrome black silhouette until further notice */
-.galaxy .ring{border-color:rgba(0,0,0,.16)}
-.galaxy .orb{background:#fff;border-color:rgba(0,0,0,.12);animation:opMonoPulse 3.8s ease-in-out infinite}
-.galaxy .orb img{filter:grayscale(1) brightness(0);opacity:.88}
-.galaxy .twk{background:rgba(0,0,0,.4);box-shadow:0 0 6px 1px rgba(0,0,0,.22)}
-.galaxy .met{background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,0));filter:none}
-@keyframes opMonoPulse{0%,100%{box-shadow:0 5px 16px rgba(0,0,0,.10)}50%{box-shadow:0 6px 22px rgba(0,0,0,.22)}}
-.mq-track img{filter:grayscale(1) brightness(0);opacity:.55}
-.marquee:hover .mq-track img{filter:grayscale(1) brightness(0);opacity:.85}
-html.dark .galaxy .ring{border-color:rgba(255,255,255,.18)}
-html.dark .galaxy .orb{background:#1a1a24;border-color:rgba(255,255,255,.14)}
-html.dark .galaxy .orb img{filter:grayscale(1) brightness(0) invert(1)}
-html.dark .galaxy .twk{background:rgba(255,255,255,.5);box-shadow:0 0 6px 1px rgba(255,255,255,.28)}
-html.dark .galaxy .met{background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,0))}
-html.dark .mq-track img{filter:grayscale(1) brightness(0) invert(1)}
-html.dark .marquee:hover .mq-track img{filter:grayscale(1) brightness(0) invert(1);opacity:.85}
+/* 3) galaxy + marquee: full color restored (boss directive 2026-12-12) */
+.galaxy .ring{border-color:rgba(120,130,255,.22)}
+.galaxy .orb{background:#fff;border-color:rgba(120,130,255,.18);animation:opColorPulse 3.8s ease-in-out infinite}
+.galaxy .orb img{filter:none;opacity:.95}
+.galaxy .twk{background:rgba(140,150,255,.55);box-shadow:0 0 8px 2px rgba(140,150,255,.35)}
+.galaxy .met{background:linear-gradient(90deg,rgba(120,130,255,.5),rgba(120,130,255,0));filter:none}
+@keyframes opColorPulse{0%,100%{box-shadow:0 5px 16px rgba(120,130,255,.14)}50%{box-shadow:0 6px 22px rgba(140,120,255,.30)}}
+.mq-track img{filter:none;opacity:.85}
+.marquee:hover .mq-track img{filter:none;opacity:1}
+html.dark .galaxy .ring{border-color:rgba(160,170,255,.25)}
+html.dark .galaxy .orb{background:#1a1a24;border-color:rgba(160,170,255,.20)}
+html.dark .galaxy .orb img{filter:none}
+html.dark .galaxy .twk{background:rgba(170,175,255,.6);box-shadow:0 0 8px 2px rgba(170,175,255,.35)}
+html.dark .galaxy .met{background:linear-gradient(90deg,rgba(160,170,255,.55),rgba(160,170,255,0))}
+html.dark .mq-track img{filter:none;opacity:.9}
+html.dark .marquee:hover .mq-track img{filter:none;opacity:1}
 /* 4) hero: spinning animation must never cover badge/title/subtitle.
    NOTE: "#hero,#hero *{margin:0}" (universal reset) kills class-level margins,
    so orb negative margins and hero spacing must be re-established ID-scoped. */
