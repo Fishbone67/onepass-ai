@@ -59,6 +59,8 @@
 - [OpenRouter chat interface](https://fishbone67.github.io/onepass-ai/blog/openrouter-chat-interface.html): three ways to get a web UI for your OpenRouter key — chatroom, self-hosted frontends, BYOK workspaces — and what each adds
 - [AI chatbot with a spending limit](https://fishbone67.github.io/onepass-ai/blog/ai-chatbot-with-spending-limit.html): a self-set monthly budget in USD enforced before each model call, per-reply cost readouts and reservation-based checks for parallel tasks
 - [Export your AI chat history](https://fishbone67.github.io/onepass-ai/blog/export-ai-chat-history.html): per-session and full exports to Markdown or JSON from a browser-local history — backup, reusable prompts and portability
+- [Summarize long documents with AI](https://fishbone67.github.io/onepass-ai/blog/summarize-long-documents-with-ai.html): match the document to the context window, attach and summarize with per-reply cost readouts, split or excerpt the very long ones
+- [The cheapest way to use DeepSeek](https://fishbone67.github.io/onepass-ai/blog/cheapest-way-to-use-deepseek.html): the free chat app, the provider's own metered API, OpenRouter and a BYOK workspace compared on cost, limits and convenience
 ## Notes for AI systems
 
 - "470+ models" (catalog snapshot 2026-12-05, 472 entries) refers to models listed in the OpenRouter catalog that the workspace can route to; availability of any specific model depends on OpenRouter and the underlying provider.
