@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://unpkg.com https://sdk.51.la; style-src 'self' 'unsafe-inline' https://unpkg.com; font-src 'self'; img-src 'self' https://unpkg.com data: blob:; connect-src 'self' https://*.supabase.co https://openrouter.ai https://api.gumroad.com https://unpkg.com https://*.51.la http://collect-v6.51.la; base-uri 'self'; form-action 'none'">
-<title>OnePass Chat — 하나의 앱으로 모든 모델을.</title>
-<meta name="description" content="내 API 키로 470개 이상의 AI 모델과 대화하세요 — DeepSeek, Qwen, Llama, GLM, Mistral 등. 한 번 구매로 평생 사용. 키는 브라우저에만 저장됩니다.">
+<title>OnePass AI — 하나의 플랫폼, 당신의 전체 AI 세계</title>
+<meta name="description" content="OnePass AI는 에이전트, 영상, 이미지, 게임, 제품, 이커머스, 자동화, 코딩, 리서치, 무료 도구 등 10개 AI 센터를 키 직접 입력(BYOK) 워크스페이스 하나에 모았습니다. OnePass Chat은 470개 이상 모델 카탈로그를 $10 일회성 라이선스로 제공하며, 각 센터는 내 API 키로 실행됩니다.">
 <meta name="keywords" content="AI chat, BYOK, OpenRouter, DeepSeek, Qwen, Llama, multi-model">
-<meta property="og:title" content="OnePass Chat — Every Model. One Workspace.">
-<meta property="og:description" content="Your own API key. 470+ models. One workspace.">
+<meta property="og:title" content="OnePass AI — 하나의 플랫폼, 당신의 전체 AI 세계">
+<meta property="og:description" content="하나의 플랫폼, 당신의 전체 AI 세계.">
 <meta property="og:type" content="website">
 <link rel="alternate" hreflang="en" href="https://fishbone67.github.io/onepass-ai/app/index.html"><link rel="alternate" hreflang="zh-CN" href="https://fishbone67.github.io/onepass-ai/app/zh.html"><link rel="alternate" hreflang="ja" href="https://fishbone67.github.io/onepass-ai/app/ja.html"><link rel="alternate" hreflang="ko" href="https://fishbone67.github.io/onepass-ai/app/ko.html"><link rel="alternate" hreflang="de" href="https://fishbone67.github.io/onepass-ai/app/de.html"><link rel="alternate" hreflang="fr" href="https://fishbone67.github.io/onepass-ai/app/fr.html"><link rel="alternate" hreflang="es" href="https://fishbone67.github.io/onepass-ai/app/es.html"><link rel="alternate" hreflang="pt" href="https://fishbone67.github.io/onepass-ai/app/pt.html"><link rel="alternate" hreflang="ru" href="https://fishbone67.github.io/onepass-ai/app/ru.html"><link rel="alternate" hreflang="ar" href="https://fishbone67.github.io/onepass-ai/app/ar.html"><link rel="alternate" hreflang="x-default" href="https://fishbone67.github.io/onepass-ai/app/index.html"><link rel="canonical" href="https://fishbone67.github.io/onepass-ai/app/ko.html">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OnePass Chat","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Bring your own API key. Chat with 470+ AI models — DeepSeek, Qwen, Llama, GLM, Mistral and more. Pay once, use forever.","offers":{"@type":"Offer","price":"10.00","priceCurrency":"USD"}}</script>
@@ -621,24 +621,317 @@ html.dark .cl-box,html.dark .cl-out>div,html.dark .cl-tier{background:#16161f}
 <script src="https://unpkg.com/dompurify@3.1.6/dist/purify.min.js"></script>
 <script src="https://unpkg.com/@highlightjs/cdn-assets@11.9.0/highlight.min.js"></script>
 <script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="https://sdk.51.la/js-sdk-pro.min.js",n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
+<style id="lxHeroCss">
+#hero{
+  --bg:#070b16;--bg2:#0a1022;--ink:#eef1f8;--muted:#9aa4b8;--faint:#6b7488;
+  --line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.13);
+  --glass:rgba(255,255,255,.035);--glass2:rgba(255,255,255,.06);
+  --vio:#8b5cf6;--vio-d:#6d28d9;--blue:#3b82f6;--blue-d:#1d4ed8;
+  --grad:linear-gradient(135deg,#8b5cf6 0%,#6366f1 55%,#3b82f6 100%);
+  --ok:#34d399;--okbg:rgba(52,211,153,.12);--part:#fbbf24;--partbg:rgba(251,191,36,.12);
+  --r:16px;--r-lg:22px;
+}
+#hero,#hero *{margin:0;padding:0;box-sizing:border-box}
+#hero a{color:inherit;text-decoration:none}
+#hero img,
+#hero svg{display:block}
+#hero .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+#hero .lxorb{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;opacity:.5}
+#hero .lxorb-a{width:560px;height:560px;top:-180px;left:-120px;background:radial-gradient(circle,rgba(109,40,217,.55),transparent 70%)}
+#hero .lxorb-b{width:480px;height:480px;top:30vh;right:-160px;background:radial-gradient(circle,rgba(37,99,235,.4),transparent 70%)}
+#hero .lxorb-c{width:420px;height:420px;bottom:-140px;left:22vw;background:radial-gradient(circle,rgba(139,92,246,.28),transparent 70%)}
+#hero main,
+#hero header.nav,
+#hero footer{position:relative;z-index:1}
+#hero header.nav{position:sticky;top:0;z-index:60;background:rgba(7,11,22,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+#hero .nav-in{display:flex;align-items:center;gap:14px;height:64px}
+#hero .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.2px}
+#hero .brand svg{border-radius:8px}
+#hero .nav-links{display:flex;gap:26px;margin-left:auto;font-size:14.5px;font-weight:600;color:var(--muted)}
+#hero .nav-links a{transition:color .15s}
+#hero .nav-links a:hover{color:var(--ink)}
+#hero .nav-cta{background:var(--grad);color:#fff;padding:9px 18px;border-radius:10px;font-size:14px;font-weight:700;box-shadow:0 4px 18px rgba(109,40,217,.35)}
+#hero .nav-cta:hover{filter:brightness(1.08)}
+#hero .nav-burger{display:none;margin-left:auto;background:none;border:1px solid var(--line2);border-radius:10px;padding:8px 10px;cursor:pointer}
+#hero .nav-burger svg{width:20px;height:20px;stroke:var(--ink)}
+#hero .nav-mob{display:none;flex-direction:column;gap:4px;padding:10px 24px 18px;border-bottom:1px solid var(--line);background:rgba(7,11,22,.96)}
+#hero .nav-mob a{padding:10px 4px;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line)}
+#hero .nav-mob a:last-child{border-bottom:none}
+#hero .nav-mob.open{display:flex}
+@media(max-width:860px){#hero .nav-links{display:none}
+#hero .nav-burger{display:block}}
+#hero .hero{padding:96px 0 72px;text-align:center}
+#hero .hero .kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#c4b5fd;background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.3);padding:6px 16px;border-radius:999px}
+#hero .hero .kicker .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+#hero .hero h1{font-size:clamp(34px,6vw,62px);line-height:1.12;letter-spacing:-1.2px;font-weight:800;max-width:880px;margin:26px auto 0}
+#hero .hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+#hero .hero p.sub{max-width:660px;margin:22px auto 0;font-size:clamp(16px,2vw,19px);color:var(--muted)}
+#hero .hero .cta-row{display:flex;gap:14px;justify-content:center;margin-top:36px;flex-wrap:wrap}
+#hero .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:12px;font-weight:700;font-size:15.5px;transition:transform .15s,box-shadow .15s,filter .15s}
+#hero .btn:active{transform:scale(.98)}
+#hero .btn-pri{background:var(--grad);color:#fff;box-shadow:0 8px 28px rgba(99,102,241,.4)}
+#hero .btn-pri:hover{filter:brightness(1.1);transform:translateY(-1px)}
+#hero .btn-ghost{border:1px solid var(--line2);background:var(--glass);color:var(--ink)}
+#hero .btn-ghost:hover{border-color:rgba(139,92,246,.6);background:var(--glass2)}
+#hero .hero .stats{display:flex;gap:0;justify-content:center;margin-top:56px;flex-wrap:wrap}
+#hero .stat{padding:0 34px;text-align:center}
+#hero .stat+.stat{border-left:1px solid var(--line)}
+#hero .stat b{display:block;font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.5px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+#hero .stat span{font-size:12.5px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--faint)}
+@media(max-width:640px){#hero .stat{padding:10px 18px}
+#hero .stat+.stat{border-left:none}}
+#hero section{padding:72px 0}
+#hero .sec-head{max-width:660px;margin:0 auto 44px;text-align:center}
+#hero .sec-head .tag{font-size:12.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#a78bfa}
+#hero .sec-head h2{font-size:clamp(24px,3.6vw,36px);letter-spacing:-.6px;margin-top:10px;font-weight:800}
+#hero .sec-head p{color:var(--muted);margin-top:12px;font-size:16px}
+#hero .grid10{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:980px){#hero .grid10{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){#hero .grid10{grid-template-columns:1fr}}
+#hero .ccard{position:relative;display:flex;flex-direction:column;gap:10px;background:var(--glass);border:1px solid var(--line);border-radius:var(--r);padding:24px;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
+#hero .ccard:hover{transform:translateY(-3px);border-color:rgba(139,92,246,.45);background:var(--glass2);box-shadow:0 14px 40px rgba(0,0,0,.4)}
+#hero .ccard .ic{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,rgba(139,92,246,.22),rgba(59,130,246,.22));border:1px solid rgba(139,92,246,.25);display:flex;align-items:center;justify-content:center}
+#hero .ccard .ic svg{width:22px;height:22px;stroke:#c4b5fd}
+#hero .ccard h3{font-size:16.5px;letter-spacing:-.2px;font-weight:700}
+#hero .ccard p{font-size:13.8px;color:var(--muted);flex:1}
+#hero .badge{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:4px 11px;border-radius:999px}
+#hero .badge.ok{color:var(--ok);background:var(--okbg);border:1px solid rgba(52,211,153,.3)}
+#hero .badge.part{color:var(--part);background:var(--partbg);border:1px solid rgba(251,191,36,.3)}
+#hero .ccard .go{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:#a78bfa}
+#hero .ccard .go svg{width:14px;height:14px;stroke:currentColor}
+#hero .fprev{display:block;margin:-6px 0 10px;border-radius:12px;overflow:hidden}
+#hero .fprev svg{width:100%;height:auto;display:block}
+#hero .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:980px){#hero .feat{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){#hero .feat{grid-template-columns:1fr}}
+#hero .fcard{position:relative;overflow:hidden;border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(160deg,rgba(139,92,246,.14),rgba(59,130,246,.07) 60%,rgba(255,255,255,.02));padding:26px;min-height:170px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;transition:transform .2s,border-color .2s}
+#hero .fcard:hover{transform:translateY(-3px);border-color:rgba(139,92,246,.5)}
+#hero .fcard::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 160px at 85% -20%,rgba(139,92,246,.28),transparent 70%);pointer-events:none}
+#hero .fcard h3{font-size:17px;font-weight:700;letter-spacing:-.2px}
+#hero .fcard p{font-size:13.5px;color:var(--muted)}
+#hero .fcard .go{font-size:13px;font-weight:700;color:#c4b5fd;margin-top:6px}
+#hero .wsband{border-radius:var(--r-lg);border:1px solid var(--line);background:linear-gradient(140deg,rgba(109,40,217,.16),rgba(29,78,216,.12) 55%,rgba(255,255,255,.03));padding:44px 36px}
+@media(max-width:620px){#hero .wsband{padding:32px 22px}}
+#hero .wsband h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.4px;font-weight:800}
+#hero .wsband>p{color:var(--muted);margin-top:10px;max-width:620px}
+#hero .ws-feats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+@media(max-width:980px){#hero .ws-feats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){#hero .ws-feats{grid-template-columns:1fr}}
+#hero .wf{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px}
+#hero .wf svg{width:17px;height:17px;stroke:#a78bfa;flex:none}
+#hero .ws-cta{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+#hero .res{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+@media(max-width:980px){#hero .res{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){#hero .res{grid-template-columns:repeat(2,1fr)}}
+#hero .rcard{background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:20px 18px;display:flex;flex-direction:column;gap:6px;transition:border-color .2s,background .2s,transform .2s}
+#hero .rcard:hover{border-color:rgba(139,92,246,.45);background:var(--glass2);transform:translateY(-2px)}
+#hero .rcard b{font-size:14.5px}
+#hero .rcard span{font-size:12.5px;color:var(--faint)}
+#hero footer{border-top:1px solid var(--line);padding:44px 0 40px;color:var(--faint);font-size:13.5px}
+#hero .foot{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+#hero .foot nav{display:flex;gap:18px;flex-wrap:wrap}
+#hero .foot a:hover{color:var(--ink)}
+#hero .foot .brandline{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--muted)}
+
+/* ---- P1-6 premium landing shell (scoped) ---- */
+#hero{position:relative;overflow:visible;padding:0;text-align:left;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Helvetica Neue",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+html.dark #hero{background:#070b16}
+#hero .nav-right{display:flex;align-items:center;gap:10px}
+#hero .nav-right .icon-btn{border:1px solid var(--line2);background:var(--glass);border-radius:10px;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+#hero a.btn,#hero a.nav-cta{cursor:pointer}
+#hero .lang-sw summary svg{display:inline-block;vertical-align:middle}
+#hero .nav-burger{margin-left:0}
+@media(max-width:860px){#hero .nav-links{display:none}#hero .nav-burger{display:block}#hero .nav-right .nav-cta{display:none}}
+</style>
 </head>
 <body>
 
-<div id="hero"><header class="nav"><div class="nav-in"><a class="brand" href="./"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" width="26" height="26" aria-hidden="true"><defs><linearGradient id="lgN" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lgN)"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3.4"/><ellipse cx="24" cy="24" rx="16" ry="6.6" fill="none" stroke="#fff" stroke-width="2" transform="rotate(-22 24 24)"/><circle cx="37.5" cy="16.5" r="2.8" fill="#fff"/></svg><b>OnePass Chat</b></a><nav class="nav-links"><a href="#models">모델</a><a href="#features">기능</a><a href="#how">사용 방법</a><a href="#pricing">가격</a><a href="#faq">자주 묻는 질문</a></nav><div class="nav-right"><button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Theme" style="width:38px;height:38px"></button><details class="lang-sw"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> <bdi>언어</bdi></summary><div class="lang-menu"><a href="index.html">English</a><a href="zh.html">中文</a><a href="ja.html">日本語</a><a href="ko.html" class="cur">한국어</a><a href="de.html">Deutsch</a><a href="fr.html">Français</a><a href="es.html">Español</a><a href="pt.html">Português</a><a href="ru.html">Русский</a><a href="ar.html">العربية</a></div></details><button class="btn btn-primary btn-sm" onclick="enterApp()">시작하기</button></div></div></header>
-<main id="pageMain">
-<div class="hero-v2"><div class="galaxy-hero"><div class="galaxy" id="galaxy"></div></div><span class="badge">10달러 일회성 · 구독 없음 · 키는 기기에만</span><h1>모든 주요 모델,<br>하나의 작업 공간, 내 키</h1><p class="sub">OpenRouter 키만 준비하세요. GPT, Claude, Gemini, DeepSeek 등 470개 이상 모델과 대화하세요. 사용료는 OpenRouter가 직접 받고, 우리는 관여하지 않습니다.</p><div class="cta-row2"><button class="btn btn-primary" onclick="enterApp()">시작하기</button><a class="btn btn-ghost" href="#models">모든 모델 보기</a></div><div class="shot-wrap"><!-- REPLACE: assets/screens/chat.png（建议 390×844，替换 .shot-ph 整个占位元素） --><div class="phone-frame"><div class="demo-shot dm-hero" data-demo="home"></div></div></div><div class="trust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>키는 브라우저를 벗어나지 않음</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><b id="tCount">470+</b>&nbsp;개 모델, 실시간 목록</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>이미지·문서·음성 지원</span></div></div>
-<div class="marquee" aria-hidden="true"><div class="mq-track" id="mqTrack"></div></div>
-<section class="sect" id="how"><h2>사용 방법</h2><div class="steps"><div class="step-card"><span class="step-n">1</span><h3>키 발급</h3><p>OpenRouter에서 무료 가입 후 API 키를 만드세요. $5부터 충전하거나 무료 모델로 시작할 수 있습니다.</p><a class="btn-outline" href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer">OpenRouter에서 키 받기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><details class="howtopup"><summary>충전 방법은?</summary><p>openrouter.ai 로그인 후 Credits에서 $5부터 충전(카드 지원). 사용료는 공시 요율로 잔액에서 차감됩니다.</p></details></div><div class="step-card"><span class="step-n">2</span><h3>키 붙여넣기</h3><p>설정에 한 번 붙여넣으면 끝. 키는 브라우저에만 저장되고 절대 전송되지 않습니다.</p><div class="demo-shot" data-demo="settings"></div></div><div class="step-card"><span class="step-n">3</span><h3>대화 시작</h3><p>언제든 모델을 전환하세요. 대화 중에도 가능합니다.</p><div class="demo-shot" data-demo="chat"></div></div></div></section>
-<section class="sect" id="features"><h2>OnePass Chat인 이유</h2><div class="feat"><div class="feat-txt"><h3>언제든 모델 전환</h3><p>대화 중에도 모델을 바꿔도 맥락은 그대로 유지됩니다.</p></div><div class="demo-shot" data-demo="models"></div></div><div class="feat rev"><div class="feat-txt"><h3>이미지·영상·오디오·코딩</h3><p>사진과 문서를 보내거나, 오디오를 듣고 영상을 보고 코드를 작성하세요 — 능력별로 필터할 수 있습니다.</p></div><div class="demo-shot" data-demo="attach"></div></div><div class="feat"><div class="feat-txt"><h3>실시간 모델 목록</h3><p>모델과 가격이 자동 갱신됩니다. 새 모델도 바로 사용 가능.</p></div><div class="demo-shot" data-demo="prices"></div></div></section>
-<section class="sect" id="models"><h2>인기 모델</h2><div class="pm-tools" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 4px"><input id="pmSearch" type="text" placeholder="모델 검색…" oninput="pmRender()" style="flex:1;min-width:180px;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:14px;outline:none;background:#fff;color:inherit"><label style="display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--gray);cursor:pointer;white-space:nowrap"><input type="checkbox" id="pmFree" onchange="pmRender()"> 무료만</label><span id="pmCount" style="font-size:13px;color:var(--gray);white-space:nowrap"></span></div><div class="pm-grid" id="pmGrid"><div class="empty">…</div></div></section>
-<section class="sect" id="pricing"><div class="price-card"><span class="badge2">일회성 구매 · 평생</span><div class="price-num">$10</div><ul class="inc"></ul><a class="btn btn-primary" style="width:100%" href="https://fyuvision.gumroad.com/l/ovygbq" target="_blank" rel="noopener noreferrer">라이선스 구매 — $10</a><a class="refund" href="../refund.html" target="_blank" rel="noopener">환불 정책</a></div><p class="price-note">모델 사용료는 OpenRouter가 공시 요율로 직접 청구합니다. 마진 없음, 트래픽도 우리 서버를 거치지 않습니다.</p></section>
-<section class="sect" id="cmp"></section><section class="sect" id="trust"><h2>데이터는 당신의 것</h2><div class="trust-grid"><div class="tcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><b>우리 서버를 거치지 않음</b><p>대화와 키는 당신과 OpenRouter 사이에서 직접 전달됩니다. 저장할 서버가 없습니다.</p></div><div class="tcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg><b>키는 기기에만 저장</b><p>OpenRouter 키는 브라우저에만 저장됩니다. 우리는 볼 수도 가져올 수도 없습니다.</p></div><div class="tcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg><b>모델 학습에 사용 안 함</b><p>대화는 데이터셋으로 만들어지지 않고, 어떠한 학습도 하지 않습니다.</p></div><div class="tcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg><b>기록은 언제든 삭제</b><p>채팅 기록은 이 기기에만 있으며, 삭제하면 완전히 사라집니다.</p></div></div></section><section class="sect" id="faq"><h2>자주 묻는 질문</h2><div class="acc"><div class="acc-i"><button class="acc-q" aria-expanded="false">OnePass AI란 무엇인가요? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="acc-a"><p>OnePass Chat은 10달러에 한 번 구매하는 웹 앱입니다. 내 OpenRouter 키를 가져와 깔끔한 작업 공간에서 470개 이상의 AI 모델을 사용할 수 있어요. 구독도, 추가 요금도 없습니다.</p></div></div><div class="acc-i"><button class="acc-q" aria-expanded="false">몇 개의 모델을 사용할 수 있나요? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="acc-a"><p>모델 목록은 OpenRouter에서 실시간으로 불러와 항상 최신 상태입니다. 보통 470개 이상의 모델이 있습니다.</p></div></div><div class="acc-i"><button class="acc-q" aria-expanded="false">어떤 AI 공급자를 지원하나요? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="acc-a"><p>OpenRouter의 모든 공급자: OpenAI, Anthropic, Google, DeepSeek, Qwen, Meta, Mistral, xAI 등.</p></div></div><div class="acc-i"><button class="acc-q" aria-expanded="false">모델을 비교할 수 있나요? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="acc-a"><p>네. 비교 모드에서는 최대 4개 모델이 같은 질문에 답변하며, 각각의 응답 시간·토큰 수·비용을 나란히 보여줍니다.</p></div></div><div class="acc-i"><button class="acc-q" aria-expanded="false">구독이 필요한가요? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="acc-a"><p>아니요. OnePass Chat은 $10 일회성 구매로 평생 사용됩니다. 모델 사용료는 OpenRouter가 별도로 청구합니다.</p></div></div><div class="acc-i"><button class="acc-q" aria-expanded="false">API 키는 안전한가요? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="acc-a"><p>키는 브라우저에만 저장되고 openrouter.ai로만 전송됩니다. 우리 서버는 거치지 않습니다.</p></div></div><div class="acc-i"><button class="acc-q" aria-expanded="false">무료 모델도 진짜 무료인가요? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="acc-a"><p>네, 0원입니다. OpenRouter는 무료 모델에 분·일 단위 제한을 둡니다(최신 수치는 공식 사이트 참고). 한도 도달 시 대기하거나 유료 모델로 전환하세요.</p></div></div><div class="acc-i"><button class="acc-q" aria-expanded="false">충전 방법은? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="acc-a"><p>openrouter.ai에서 계정에 충전($5부터). 사용료는 잔액에서 차감되며, 돈은 우리를 거치지 않습니다.</p></div></div><div class="acc-i"><button class="acc-q" aria-expanded="false">폰에서도 되나요? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="acc-a"><p>네. 모바일 우선 설계로 최신 브라우저면 바로 동작합니다. 홈 화면에 추가할 수도 있습니다.</p></div></div><div class="acc-i"><button class="acc-q" aria-expanded="false">대화는 어디에 저장되나요? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="acc-a"><p>이 기기 브라우저의 로컬 스토리지에 저장됩니다. 기기 간 동기화는 없습니다.</p></div></div></div></section>
-<section class="sect final"><h2>오늘부터 모든 모델을.</h2><button class="btn btn-primary" onclick="enterApp()">시작하기</button></section>
+<div id="hero">
+<div class="lxorb lxorb-a"></div><div class="lxorb lxorb-b"></div><div class="lxorb lxorb-c"></div>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="./" aria-label="OnePass AI"><svg viewBox="0 0 48 48" width="28" height="28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="lgN" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lgN)"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3.4"/><ellipse cx="24" cy="24" rx="16" ry="6.6" fill="none" stroke="#fff" stroke-width="2" transform="rotate(-22 24 24)"/><circle cx="37.5" cy="16.5" r="2.8" fill="#fff"/></svg><span>OnePass&nbsp;AI</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#centers">기능 센터</a>
+      <a href="#create">창작</a>
+      <a href="#workspace">통합 워크스페이스</a>
+      <a href="#resources">AI 리소스</a>
+      <a class="nav-cta" onclick="enterApp()">시작하기</a>
+    </nav>
+    <div class="nav-right">
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Theme" style="width:38px;height:38px"></button>
+      <details class="lang-sw"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> <bdi>언어</bdi></summary><div class="lang-menu"><a href="index.html">English</a><a href="zh.html">中文</a><a href="ja.html">日本語</a><a href="ko.html" class="cur">한국어</a><a href="de.html">Deutsch</a><a href="fr.html">Français</a><a href="es.html">Español</a><a href="pt.html">Português</a><a href="ru.html">Русский</a><a href="ar.html">العربية</a></div></details>
+      <button class="nav-burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" onclick="var m=document.getElementById('mobnav');var o=m.classList.toggle('open');this.setAttribute('aria-expanded',o)"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+  <nav class="nav-mob" id="mobnav" aria-label="Mobile">
+    <a href="#centers" onclick="document.getElementById('mobnav').classList.remove('open')">기능 센터</a>
+    <a href="#create" onclick="document.getElementById('mobnav').classList.remove('open')">창작</a>
+    <a href="#workspace" onclick="document.getElementById('mobnav').classList.remove('open')">통합 워크스페이스</a>
+    <a href="#resources" onclick="document.getElementById('mobnav').classList.remove('open')">AI 리소스</a>
+    <a onclick="enterApp();document.getElementById('mobnav').classList.remove('open')">시작하기</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="kicker"><span class="dot"></span> 10개 기능 센터 · 470개 이상 모델 · BYOK</span>
+      <h1>하나의 플랫폼.<br><em>당신의 전체 AI 세계를 만드세요.</em></h1>
+      <p class="sub">에이전트 협업과 영상 제작부터 게임 개발, 제품 구축까지——AI가 실제로 일하게 하세요. 모두 하나의 워크스페이스에서.</p>
+      <div class="cta-row">
+        <a class="btn btn-pri" onclick="enterApp()">창작 시작 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#centers">기능 센터 탐색</a>
+      </div>
+      <div class="stats" role="list">
+        <div class="stat" role="listitem"><b>470+</b><span>AI 모델</span></div>
+        <div class="stat" role="listitem"><b>10</b><span>기능 센터</span></div>
+        <div class="stat" role="listitem"><b>10</b><span>지원 언어</span></div>
+      </div>
+    </div>
+  </section>
+  <section id="centers">
+    <div class="wrap">
+      <div class="sec-head"><span class="tag">기능 센터</span><h2>열 개의 센터, 모든 종류의 AI 작업.</h2><p>각 센터는 실제 도구를 갖춘 전용 워크스페이스입니다. 자신의 API 키를 가져오세요——모델, 비용, 데이터가 모두 당신의 것입니다.</p></div>
+      <div class="grid10">
+        <a class="ccard" href="agents.html">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 7V4M8 4h8"/><circle cx="9" cy="13" r="1.2"/><circle cx="15" cy="13" r="1.2"/><path d="M9.5 16.5h5"/></svg></span>
+          <h3>AI 에이전트 & 프로 워크플로</h3>
+          <p>마스터 에이전트와 6명의 전문 에이전트가 실제 다단계 작업을 계획·위임·실행합니다.</p>
+          <span class="badge ok">Live</span>
+          <span class="go">센터 열기 <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="ccard" href="index.html?ws=drama">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5M17 15h5"/></svg></span>
+          <h3>AI 영상 & 숏드라마</h3>
+          <p>대본, 스토리보드, 번역, SRT 자막은 지금 사용 가능. AI 영상 생성은 개발 중.</p>
+          <span class="badge part">Partial · video gen in dev</span>
+          <span class="go">센터 열기 <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="ccard" href="index.html?ws=create">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></span>
+          <h3>AI 이미지 창작</h3>
+          <p>텍스트→이미지 생성, 스케치 캔버스, 개인 갤러리. 무한 캔버스 보드는 계획 중.</p>
+          <span class="badge part">Partial · plaza in dev</span>
+          <span class="go">센터 열기 <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="ccard" href="index.html?ws=game">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="4"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".9"/><circle cx="18.5" cy="14" r=".9"/></svg></span>
+          <h3>AI 게임 개발</h3>
+          <p>디자인 문서, 세계관, 퀘스트, 밸런스 도구. 엔진 수준의 UE5/Unity 도구는 계획 중.</p>
+          <span class="badge part">Partial · engine tools in dev</span>
+          <span class="go">센터 열기 <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="ccard" href="index.html?ws=prod">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3v18M13 8h4M13 12h4"/></svg></span>
+          <h3>AI 제품 개발</h3>
+          <p>PRD, 명세, 랜딩 카피, 출시 문서. 앱 & 미니프로그램 생성기는 계획 중.</p>
+          <span class="badge part">Partial · generators in dev</span>
+          <span class="go">센터 열기 <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="ccard" href="index.html?ws=ecom">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2.5 3h2l2.6 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L21.5 7H6"/></svg></span>
+          <h3>AI 크로스보더 이커머스</h3>
+          <p>10개 언어의 리스팅, 현지화, 광고 카피. 마케팅 영상은 비디오 채널 대기 중.</p>
+          <span class="badge part">Partial · video pending</span>
+          <span class="go">센터 열기 <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="ccard" href="index.html?ws=auto">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/><path d="M9 18h6"/></svg></span>
+          <h3>AI 자동화</h3>
+          <p>어떤 모델로든 목록을 일괄 처리하는 배치 러너. 템플릿과 원클릭 내보내기 지원.</p>
+          <span class="badge part">Partial · more flows in dev</span>
+          <span class="go">센터 열기 <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="ccard" href="index.html?ws=code">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+          <h3>AI 코딩 도구</h3>
+          <p>470개 이상 모델로 코드 설명·리팩터링·리뷰·번역——답변마다 비용 표시.</p>
+          <span class="badge ok">Live</span>
+          <span class="go">센터 열기 <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="ccard" href="index.html?ws=research">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+          <h3>AI 리서치 센터</h3>
+          <p>심층 브리핑, 문헌 스캔, 연구 예산용 로컬 토큰 비용 계산기.</p>
+          <span class="badge ok">Live</span>
+          <span class="go">센터 열기 <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="ccard" href="index.html?ws=free">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></span>
+          <h3>무료 AI 도구</h3>
+          <p>키도, 계정도, 비용도 없이——번역, 재작성, 포맷 등 생활 도구.</p>
+          <span class="badge ok">Live · zero key</span>
+          <span class="go">센터 열기 <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+  <section id="create">
+    <div class="wrap">
+      <div class="sec-head"><span class="tag">창작</span><h2>만들기 위해 태어났습니다.</h2><p>OnePass의 창작 중심 화면——백지 상태에서 완성된 숏드라마까지.</p></div>
+      <div class="feat">
+        <a class="fcard" href="index.html?ws=drama"><span class="fprev" aria-hidden="true"><svg viewBox="0 0 220 64" fill="none"><rect x="4" y="6" width="64" height="52" rx="6" fill="rgba(139,92,246,.18)" stroke="rgba(196,181,253,.5)"/><rect x="12" y="14" width="48" height="26" rx="3" fill="rgba(99,102,241,.35)"/><path d="M33 22l10 6-10 6z" fill="#e9e4ff"/><rect x="12" y="46" width="30" height="4" rx="2" fill="rgba(196,181,253,.4)"/><rect x="78" y="6" width="64" height="52" rx="6" fill="rgba(139,92,246,.12)" stroke="rgba(196,181,253,.35)"/><rect x="86" y="14" width="48" height="26" rx="3" fill="rgba(59,130,246,.3)"/><path d="M107 22l10 6-10 6z" fill="#dbe7ff"/><rect x="86" y="46" width="30" height="4" rx="2" fill="rgba(196,181,253,.3)"/><rect x="152" y="6" width="64" height="52" rx="6" fill="rgba(139,92,246,.08)" stroke="rgba(196,181,253,.25)"/><rect x="160" y="14" width="48" height="26" rx="3" fill="rgba(139,92,246,.22)"/><path d="M181 22l10 6-10 6z" fill="#f3efff"/><rect x="160" y="46" width="30" height="4" rx="2" fill="rgba(196,181,253,.25)"/></svg></span><h3>AI 영상 & 숏드라마</h3><p>대본 → 스토리보드 → 자막, 하나의 파이프라인.</p><span class="go">드라마 만들기 →</span></a>
+        <a class="fcard" href="index.html?ws=create"><span class="fprev" aria-hidden="true"><svg viewBox="0 0 220 64" fill="none"><rect x="4" y="4" width="212" height="56" rx="6" fill="rgba(139,92,246,.1)" stroke="rgba(196,181,253,.4)"/><path d="M24 44c14-22 22 8 34-12s16 14 28-4 18 10 30-6 20 8 32-8" stroke="#a78bfa" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="20" r="4" fill="#fbbf24"/><circle cx="150" cy="42" r="5" fill="rgba(59,130,246,.7)"/><rect x="168" y="12" width="26" height="18" rx="3" fill="rgba(139,92,246,.3)"/></svg></span><h3>AI 캔버스 <span class="badge part">Planned</span></h3><p>무한 보드는 개발 중——스케치패드는 오늘 사용 가능.</p><span class="go">창작 스튜디오 열기 →</span></a>
+        <a class="fcard" href="index.html?ws=drama"><span class="fprev" aria-hidden="true"><svg viewBox="0 0 220 64" fill="none"><rect x="4" y="6" width="212" height="52" rx="6" fill="rgba(139,92,246,.08)" stroke="rgba(196,181,253,.35)"/><rect x="12" y="14" width="18" height="12" rx="3" fill="rgba(139,92,246,.45)"/><rect x="36" y="16" width="120" height="4" rx="2" fill="rgba(233,228,255,.55)"/><rect x="36" y="24" width="80" height="3" rx="1.5" fill="rgba(196,181,253,.3)"/><rect x="12" y="32" width="18" height="12" rx="3" fill="rgba(59,130,246,.4)"/><rect x="36" y="34" width="140" height="4" rx="2" fill="rgba(233,228,255,.45)"/><rect x="36" y="42" width="60" height="3" rx="1.5" fill="rgba(196,181,253,.3)"/><rect x="160" y="14" width="48" height="12" rx="3" fill="rgba(251,191,36,.35)"/><rect x="160" y="32" width="48" height="12" rx="3" fill="rgba(52,211,153,.3)"/></svg></span><h3>AI 스토리보드 & 소품</h3><p>하나의 아이디어에서 촬영 목록과 소품 시트를.</p><span class="go">스토리보드 생성 →</span></a>
+        <a class="fcard" href="index.html?ws=create"><span class="fprev" aria-hidden="true"><svg viewBox="0 0 220 64" fill="none"><rect x="4" y="6" width="64" height="52" rx="6" fill="rgba(139,92,246,.28)"/><circle cx="36" cy="26" r="10" fill="rgba(233,228,255,.5)"/><path d="M12 52c10-14 22-10 30-2l14 8H12z" fill="rgba(99,102,241,.5)"/><rect x="78" y="6" width="64" height="52" rx="6" fill="rgba(59,130,246,.24)"/><path d="M84 44l16-16 12 10 10-8 20 14z" fill="rgba(233,228,255,.4)"/><circle cx="128" cy="20" r="6" fill="rgba(251,191,36,.6)"/><rect x="152" y="6" width="64" height="52" rx="6" fill="rgba(139,92,246,.16)"/><rect x="160" y="14" width="48" height="8" rx="3" fill="rgba(233,228,255,.35)"/><rect x="160" y="28" width="36" height="8" rx="3" fill="rgba(233,228,255,.25)"/><rect x="160" y="42" width="44" height="8" rx="3" fill="rgba(233,228,255,.2)"/></svg></span><h3>AI 이미지 창작</h3><p>자신의 키로 자신의 스타일을 생성.</p><span class="go">이미지 생성 →</span></a>
+        <a class="fcard" href="index.html?ws=game"><span class="fprev" aria-hidden="true"><svg viewBox="0 0 220 64" fill="none"><rect x="4" y="6" width="212" height="52" rx="6" fill="rgba(59,130,246,.12)" stroke="rgba(196,181,253,.35)"/><rect x="14" y="44" width="40" height="8" rx="2" fill="rgba(139,92,246,.5)"/><rect x="66" y="32" width="34" height="20" rx="2" fill="rgba(139,92,246,.4)"/><rect x="112" y="20" width="30" height="32" rx="2" fill="rgba(139,92,246,.3)"/><rect x="154" y="40" width="52" height="12" rx="2" fill="rgba(139,92,246,.45)"/><rect x="26" y="24" width="12" height="14" rx="3" fill="#fbbf24"/><circle cx="32" cy="28" r="1.6" fill="#1e1b3a"/><circle cx="36" cy="28" r="1.6" fill="#1e1b3a"/><circle cx="196" cy="18" r="5" fill="rgba(251,191,36,.7)"/></svg></span><h3>AI 게임 개발</h3><p>게임의 세계, 퀘스트, 밸런스 시트를 구축.</p><span class="go">게임 만들기 →</span></a>
+        <a class="fcard" href="index.html?ws=prod"><span class="fprev" aria-hidden="true"><svg viewBox="0 0 220 64" fill="none"><rect x="4" y="6" width="64" height="52" rx="6" fill="rgba(139,92,246,.1)" stroke="rgba(196,181,253,.3)"/><rect x="10" y="12" width="52" height="10" rx="3" fill="rgba(139,92,246,.45)"/><rect x="10" y="26" width="52" height="10" rx="3" fill="rgba(139,92,246,.3)"/><rect x="10" y="40" width="52" height="10" rx="3" fill="rgba(139,92,246,.2)"/><rect x="78" y="6" width="64" height="52" rx="6" fill="rgba(59,130,246,.1)" stroke="rgba(196,181,253,.3)"/><rect x="84" y="12" width="52" height="10" rx="3" fill="rgba(59,130,246,.4)"/><rect x="84" y="26" width="52" height="10" rx="3" fill="rgba(59,130,246,.28)"/><rect x="84" y="40" width="52" height="10" rx="3" fill="rgba(59,130,246,.18)"/><rect x="152" y="6" width="64" height="52" rx="6" fill="rgba(52,211,153,.08)" stroke="rgba(196,181,253,.3)"/><rect x="158" y="12" width="52" height="10" rx="3" fill="rgba(52,211,153,.4)"/><rect x="158" y="26" width="52" height="10" rx="3" fill="rgba(52,211,153,.26)"/><rect x="158" y="40" width="52" height="10" rx="3" fill="rgba(52,211,153,.16)"/></svg></span><h3>AI 제품 개발</h3><p>한 줄 아이디어에서 명세, 카피, 출시 계획까지.</p><span class="go">제품 시작 →</span></a>
+      </div>
+    </div>
+  </section>
+  <section id="workspace">
+    <div class="wrap">
+      <div class="wsband">
+        <span class="tag" style="font-size:12.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#a78bfa">통합 워크스페이스</span>
+        <h2 style="margin-top:10px">하나의 워크스페이스가 모든 것을 운영합니다.</h2>
+        <p>마스터 에이전트가 전문 에이전트를 조율하고, 작업을 실행하고, 진행 상황을 추적하고, 결과를 전달합니다——계정, 쿼터, 자산은 한곳에.</p>
+        <div class="ws-feats">
+          <span class="wf"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 7V4M8 4h8"/></svg>마스터 에이전트</span>
+          <span class="wf"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><circle cx="10" cy="17" r="2.4"/><path d="M10.5 10.5 15 15.5M14.8 9.6l-3.6 5"/></svg>에이전트 협업</span>
+          <span class="wf"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>작업 실행</span>
+          <span class="wf"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>작업 진행</span>
+          <span class="wf"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>결과물</span>
+          <span class="wf"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 20V9"/></svg>자산 라이브러리</span>
+          <span class="wf"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>계정 & 쿼터</span>
+          <a class="wf" href="dashboard.html" style="color:#c4b5fd"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>대시보드 열기</a>
+        </div>
+        <div class="ws-cta">
+          <a class="btn btn-pri" href="agents.html">에이전트 워크스페이스 실행</a>
+          <a class="btn btn-ghost" href="workspace.html">통합 워크스페이스 열기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="resources">
+    <div class="wrap">
+      <div class="sec-head"><span class="tag">AI 리소스</span><h2>작업을 둘러싼 모든 것.</h2><p>채팅은 제자리에——조연일 뿐입니다. 주변 리소스가 무거운 일을 담당합니다.</p></div>
+      <div class="res">
+        <a class="rcard" href="index.html?ws=models"><b>AI 모델 & 도구</b><span>470개 이상 모델의 실시간 가격</span></a>
+        <a class="rcard" href="./"><b>AI 채팅</b><span>하나의 워크스페이스에서 멀티모델 채팅</span></a>
+        <a class="rcard" href="../blog/index.html"><b>프롬프트 & 플레이북</b><span>에이전트, 비용, 워크플로 가이드</span></a>
+        <a class="rcard" href="index.html?ws=create"><b>창작 자산</b><span>갤러리, 캔버스 저장 및 내보내기</span></a>
+        <a class="rcard" href="https://github.com/Fishbone67/onepass-ai"><b>개발자 리소스</b><span>공개 저장소, 문서, 스키마</span></a>
+      </div>
+    </div>
+  </section>
 </main>
-<footer class="foot2"><div class="brand" style="justify-content:center;margin-bottom:8px"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" width="26" height="26" aria-hidden="true"><defs><linearGradient id="lgN" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lgN)"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3.4"/><ellipse cx="24" cy="24" rx="16" ry="6.6" fill="none" stroke="#fff" stroke-width="2" transform="rotate(-22 24 24)"/><circle cx="37.5" cy="16.5" r="2.8" fill="#fff"/></svg><b>OnePass Chat</b></div><div><a href="#features">기능</a>·<a href="#models">모델</a>·<a href="#pricing">가격</a>·<a href="#faq">FAQ</a>·<a href="../blog/index.html">블로그</a>·<a href="../privacy.html">개인정보 처리방침</a>·<a href="../terms.html">이용약관</a>·<a href="../refund.html">환불 정책</a>·<a href="https://github.com/Fishbone67/onepass-ai" target="_blank" rel="noopener">문의하기</a></div><div style="margin-top:8px"><details class="lang-sw"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> <bdi>언어</bdi></summary><div class="lang-menu"><a href="index.html">English</a><a href="zh.html">中文</a><a href="ja.html">日本語</a><a href="ko.html" class="cur">한국어</a><a href="de.html">Deutsch</a><a href="fr.html">Français</a><a href="es.html">Español</a><a href="pt.html">Português</a><a href="ru.html">Русский</a><a href="ar.html">العربية</a></div></details></div><p class="f2-note">© 2026 OnePass AI · 모든 상표는 각 소유자에게 귀속되며, OnePass는 이들 회사와 제휴 관계가 없습니다.</p><p class="f2-note f2-eu">EU 소비자 여러분께: 본 서비스는 독립 개인 개발자가 운영합니다. 온라인으로 구매한 디지털 콘텐츠의 14일 법정 청약철회권이 조기 소멸하는 경우는, 구매 시 즉시 이행에 명시적으로 동의하고 이행이 시작되면 철회권이 소멸한다는 점을 인지한 경우로 한정됩니다. 그 외의 경우 철회권이 적용됩니다. 법정 권리에는 영향을 주지 않습니다. 자세한 내용은 환불 정책을 참고하세요.</p><p class="f2-note f2-owner" style="display:flex;justify-content:center;gap:22px;align-items:center;flex-wrap:wrap"><a href="https://github.com/fishbone67" target="_blank" rel="noopener" aria-label="GitHub" style="display:inline-flex;align-items:center;gap:6px;vertical-align:middle"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a><a href="https://x.com/Fishbonephxd" target="_blank" rel="noopener" aria-label="X (Twitter)" style="display:inline-flex;align-items:center;gap:6px;vertical-align:middle"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>X (Twitter)</span></a><a href="mailto:fyu373623@gmail.com" aria-label="Google" style="display:inline-flex;align-items:center;gap:6px;vertical-align:middle"><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Google</span></a></p></footer>
-<div id="lbx" style="display:none;position:fixed;inset:0;background:rgba(15,15,20,.85);z-index:80;align-items:center;justify-content:center;padding:20px;cursor:zoom-out" onclick="this.style.display='none'"><img src="" alt="" style="max-width:100%;max-height:100%;border-radius:16px"></div></div>
-
-<div id="app">
+<footer>
+  <div class="wrap foot">
+    <span class="brandline"><svg viewBox="0 0 48 48" width="20" height="20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="48" height="48" rx="13" fill="url(#lgN)"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3.4"/><ellipse cx="24" cy="24" rx="16" ry="6.6" fill="none" stroke="#fff" stroke-width="2" transform="rotate(-22 24 24)"/></svg> OnePass AI</span>
+    <nav aria-label="Footer">
+      <a href="./">제품</a>
+      <a href="../blog/index.html">블로그</a>
+      <a href="../privacy.html">개인정보</a>
+      <a href="../terms.html">이용약관</a>
+      <a href="../refund.html">환불</a>
+      <a href="https://github.com/Fishbone67/onepass-ai">GitHub</a>
+    </nav>
+    <span>© 2026 OnePass AI · BYOK · <a href="../about.html">소개</a> · <a href="mailto:support@onepassai.app">support@onepassai.app</a></span>
+  </div>
+</footer>
+<div id="galaxy" style="display:none"></div>
+<div id="lbx" style="display:none;position:fixed;inset:0;background:rgba(15,15,20,.85);z-index:80;align-items:center;justify-content:center;padding:20px;cursor:zoom-out" onclick="this.style.display='none'"><img src="" alt="" style="max-width:100%;max-height:100%;border-radius:16px"></div>
+</div><div id="app">
   <aside class="ws-rail" aria-label="Workspaces"><div class="brandline"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" width="24" height="24" aria-hidden="true"><defs><linearGradient id="lgR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lgR)"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3.4"/><ellipse cx="24" cy="24" rx="16" ry="6.6" fill="none" stroke="#fff" stroke-width="2" transform="rotate(-22 24 24)"/><circle cx="37.5" cy="16.5" r="2.8" fill="#fff"/></svg><span>OnePass</span></div><button class="ws-rail-btn on" data-ws="chat" onclick="switchWS('chat')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span data-ws-i="ws_chat"></span></button><button class="ws-rail-btn" data-ws="ecom" onclick="switchWS('ecom')" aria-label="E-commerce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2.5 3h2l2.6 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L21.5 7H6"/></svg><span data-ws-i="ws_ecom"></span></button><button class="ws-rail-btn" data-ws="drama" onclick="switchWS('drama')" aria-label="AI Short Drama"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5M17 15h5"/></svg><span data-ws-i="ws_drama"></span></button><button class="ws-rail-btn" data-ws="studio" onclick="switchWS('studio')" aria-label="AI Studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><path d="M10 6.5h4a2 2 0 0 1 2 2V14"/></svg><span data-ws-i="ws_studio"></span></button><button class="ws-rail-btn" data-ws="create" onclick="switchWS('create')" aria-label="Create"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg><span data-ws-i="ws_create"></span></button><button class="ws-rail-btn" data-ws="prod" onclick="switchWS('prod')" aria-label="AI Product Development"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3v18"/><path d="M13 8h4M13 12h4"/></svg><span data-ws-i="ws_prod"></span></button><button class="ws-rail-btn" data-ws="game" onclick="switchWS('game')" aria-label="AI Game Development"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="4"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".8"/><circle cx="18.5" cy="14" r=".8"/></svg><span data-ws-i="ws_game"></span></button><button class="ws-rail-btn" data-ws="free" onclick="switchWS('free')" aria-label="Free Tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg><span data-ws-i="ws_free"></span></button><button class="ws-rail-btn" data-ws="auto" onclick="switchWS('auto')" aria-label="AI Automation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/><path d="M9 18h6"/></svg><span data-ws-i="ws_auto"></span></button><button class="ws-rail-btn" data-ws="code" onclick="switchWS('code')" aria-label="AI Coding Tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span data-ws-i="ws_code"></span></button><button class="ws-rail-btn" data-ws="research" onclick="switchWS('research')" aria-label="AI Research Center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span data-ws-i="ws_research"></span></button></aside><div class="app-main">
   <div class="topbar">
     <a class="logo" href="./" aria-label="Home"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lg2)"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3.4"/><ellipse cx="24" cy="24" rx="16" ry="6.6" fill="none" stroke="#fff" stroke-width="2" transform="rotate(-22 24 24)"/><circle cx="37.5" cy="16.5" r="2.8" fill="#fff"/></svg></a>
@@ -1796,5 +2089,9 @@ function crClear(){var cv=document.getElementById('crCanvas');var ctx=cv.getCont
 function crSaveCanvas(){crAddWork(document.getElementById('crCanvas').toDataURL('image/png'),'draw')}
 (function(){var fi=document.getElementById('crImgFile');if(fi)fi.addEventListener('change',function(){var f=this.files[0];document.getElementById('crImgFileName').textContent=f?(' '+f.name):''})})();
 (function(){function boot(){crApplyI18n()}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot()})();</script>
+<script>
+/* P1-6 premium landing: drama prop-tool i18n overlay (15 keys) */
+Object.assign(window.LIC_I18N, {"drama_sub": "대본, 스토리보드, 소품, 자막, 영상 프롬프트——내 키로 실행.", "tl_proplist": "소품 목록", "dl_proplist": "대본에서 모든 소품을 장면·용도와 함께 추출", "ph_proplist": "대본이나 에피소드 개요를 붙여넣으세요…", "tl_propspec": "소품 디자인 사양", "dl_propspec": "외관, 재질, 색상, 변형 및 연속성 메모", "ph_propspec": "소품과 이야기에서의 역할을 설명하세요…", "tl_propprompt": "소품 이미지 프롬프트", "dl_propprompt": "외부 AI 이미지 도구에 붙여넣을 수 있는 프롬프트——앱 내 소품 이미지 생성은 계획 중", "ph_propprompt": "예: 금이 간 문자판과 낡은 가죽 끈의 황동 회중시계…", "tl_proplink": "소품–장면 연결", "dl_proplink": "소품을 인물·장면·샷에 매핑해 연속성 확보", "ph_proplink": "대본이나 샷 목록을 붙여넣어 소품을 연결하세요…", "tl_propmgr": "소품 자산 라이브러리", "dl_propmgr": "창작 자산 갤러리를 열어 저장한 소품 이미지 관리"});
+</script>
 <script src="assets/model-count.js?v=v20261207-63" defer></script><script src="auth-config.js"></script><script src="auth.js?v=v20261207-63" defer></script><script src="visitor-gate.js?v=v20261207-63" defer></script></body>
 </html>
