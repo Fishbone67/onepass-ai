@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Cheapest AI Model for Translation: What Actually Drives the Cost | OnePass AI</title>
+<meta name="description" content="The cheapest AI translation is not one model — it is the right model per text type. How context length, output tokens and quality thresholds drive cost, and how metered BYOK access beats flat subscriptions for translation work.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/cheapest-ai-model-for-translation.html">
+<meta property="og:title" content="The Cheapest AI Model for Translation: What Actually Drives the Cost | OnePass AI">
+<meta property="og:description" content="Translation cost is driven by input and output tokens, not brand names. How to pick the cheapest model that still clears your quality bar, on metered BYOK access.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/cheapest-ai-model-for-translation.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the cheapest AI model for translation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no single cheapest model — the right pick depends on the text. Straightforward product copy and internal emails translate well on small, inexpensive models that cost fractions of a cent per passage, while legal, medical or literary text justifies a stronger model at several times the price. On metered BYOK access you can route each text type to the cheapest model that clears your quality bar."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does AI translation cost per word?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On metered API access, translating a 1,000-word document typically costs a few cents with a mid-priced model: input and output together land in the low thousands of tokens. Frontier models cost several times more per token. Either figure is far below a $20+ monthly subscription unless you translate hundreds of documents."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a dedicated AI translation tool worth paying for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For high-volume, format-critical work (subtitle files, localized docs at scale), dedicated tools add glossaries and QA workflows that justify their price. For everyday translation — emails, articles, product pages — a general chat model through a BYOK workspace costs cents, handles context and tone better than older dedicated engines, and lets you compare models side by side."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "OnePass AI",
+  "description": "AI aggregator with 470+ models (GPT, Claude, Gemini and more) in one workspace. Free tier with your own OpenRouter key; $10 one-time unlock for premium models.",
+  "brand": {"@type": "Brand", "name": "OnePass AI"},
+  "offers": {"@type": "Offer", "price": "10.00", "priceCurrency": "USD",
+    "url": "https://fishbone67.github.io/onepass-ai/app/index.html",
+    "availability": "https://schema.org/InStock"}
+}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>
+  <a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a>
+</header>
+<main>
+<h1>The Cheapest AI Model for Translation: What Actually Drives the Cost</h1>
+<p class="meta">Updated 2026-12-11 · OnePass AI · 470+ models · Free tier + $10 one-time unlock</p>
+<p>Ask "what's the cheapest AI for translation" and you will get brand-name answers that age badly — model lineups change monthly. The durable answer is structural: translation cost is driven by <strong>tokens in, tokens out</strong>, and quality requirements vary wildly by text type. The cheapest setup is not one model; it is routing each kind of text to the cheapest model that still clears your quality bar. Here is how to do that on metered access, with the cost math.</p>
+<h2>What translation actually costs per token</h2>
+<p>Translation is a prompt-equals-output job: a 1,000-word English document is roughly 1,300 tokens in, and the translation comes out at a similar magnitude (languages like German or Chinese expand or shrink somewhat). At mid-tier provider rates, that whole document translates for a few cents. A frontier model does the same job for several times more — still cents, but the multiplier adds up at volume.</p>
+<p>This is why per-token metering beats flat subscriptions for translation: a $20+ plan and a $0.04 batch of tokens can produce the same 1,000 words. The subscription wins only past hundreds of documents a month — and heavy translators are exactly the people who benefit most from routing cheap text to cheap models.</p>
+<h2>Match the model to the text, not the other way around</h2>
+<p>The quality bar differs enormously across text types, and so should your model spend:</p>
+<ul>
+<li><strong>Internal emails, chat messages, rough drafts.</strong> Small, inexpensive models handle these cleanly. Cost: fractions of a cent. If the reader can understand it and the tone is right, you overpaid the moment you used a frontier model.</li>
+<li><strong>Product copy, marketing pages, support replies.</strong> Mid-tier models are the workhorse here — good idiom, decent tone. Worth a spot-check on brand voice; cost stays in the cents range.</li>
+<li><strong>Legal clauses, medical text, financial disclosures.</strong> This is where a frontier model earns its multiplier. A mistranslated liability clause costs more than a year of model upgrades. Route this text to the strongest model you have and stop optimizing.</li>
+<li><strong>Literary and voice-driven text.</strong> The most expensive category per unit of quality: cheap models produce accurate-but-flat prose. Budget for a frontier model plus human editing, or accept flatness.</li>
+</ul>
+<p>In a workspace with a structured catalog you can <a href="https://fishbone67.github.io/onepass-ai/blog/find-the-right-ai-model-fast.html">filter models by price and capability</a>, then <a href="https://fishbone67.github.io/onepass-ai/blog/compare-ai-models-side-by-side.html">send the same passage to up to four models at once</a> and compare the translations with time, token and cost readouts attached. Ten minutes of side-by-side testing tells you exactly where your quality bar sits — and which cheap model clears it.</p>
+<h2>The workflow: cheap by default, expensive on purpose</h2>
+<ol>
+<li><strong>Set a cheap default.</strong> Pick a mid-tier model as your daily driver for translation in the workspace.</li>
+<li><strong>Batch the routine text.</strong> Paste lists of short strings through <a href="https://fishbone67.github.io/onepass-ai/blog/batch-ai-processing.html">batch processing</a> — one template, many items, sequential runs with per-item cost tracking.</li>
+<li><strong>Escalate deliberately.</strong> When a passage matters — a contract, a landing page, a sensitive email — switch models mid-conversation and re-run it on a stronger model with the same context. Compare, keep the better one, move on.</li>
+<li><strong>Watch the readouts.</strong> Every reply shows its token count and estimated cost, so a month of translation work never turns into a surprise bill. If you share the workspace or run automations, a <a href="https://fishbone67.github.io/onepass-ai/blog/ai-chatbot-with-spending-limit.html">self-set monthly spending limit</a> caps the total.</li>
+</ol>
+<h2>Where dedicated translation tools still win</h2>
+<p>Honesty requires the counterpoints. Dedicated translation platforms still earn their price for high-volume, format-critical work: subtitle files with timing constraints, continuous localization pipelines with glossaries and translation memory, and certified translation with audit trails. If that is your job, use those tools. But for the everyday translation most people do — emails, articles, product pages, chats — a general model through a BYOK workspace is both cheaper and, for context and tone, frequently better than the older dedicated engines.</p>
+<p>Also worth stating: rates change. The specific cheapest model this quarter may not be the cheapest next quarter. The durable advantage is not a model name — it is metered access plus the habit of re-testing your default against cheaper and stronger alternatives when prices or lineups shift.</p>
+<h2>Free routes, for completeness</h2>
+<p>DeepL's free tier, Google Translate and the first-party chatbots' free plans all translate at $0 within their caps, and for a few passages a day they are genuinely enough. The BYOK route earns its keep when translation is a workflow: volume beyond free caps, one shared history, model choice, and <a href="https://fishbone67.github.io/onepass-ai/blog/export-ai-chat-history.html">exportable output</a> you can hand to editors.</p>
+<div class="cta-box">
+  <p><strong>470+ AI models. One workspace. Free tier — $0 with your own key.</strong></p>
+  <p>Compare four models on the same passage, see the cost per reply, pay provider rates. No subscription.</p>
+  <a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Open OnePass AI — Free</a>
+</div>
+<h2>More reading</h2>
+<ul>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/cheapest-way-to-use-deepseek.html">The Cheapest Way to Use DeepSeek: App, API, OpenRouter and BYOK Compared</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/compare-ai-model-prices.html">How to Compare AI Model Prices (Without Getting Misled)</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/batch-ai-processing.html">How to Run the Same AI Prompt Over a List (Batch Processing, No Code)</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/pay-per-use-ai-models.html">Pay-Per-Use AI Models: Only Pay for What You Actually Use</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/cheap-ai-writing-assistant.html">Cheap AI Writing Assistant: What $0 and a Few Cents Actually Buy</a></li>
+</ul>
+</main>
+<footer>
+  <p><a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a> · <a href="https://fishbone67.github.io/onepass-ai/privacy.html">Privacy</a> · <a href="https://fishbone67.github.io/onepass-ai/terms.html">Terms</a></p>
+  <p>© 2026 OnePass AI. Model counts and prices reflect the platform at time of writing.</p>
+</footer>
+<script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
+</body>
+</html>

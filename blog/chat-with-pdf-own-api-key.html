@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat With PDF Documents Using Your Own API Key (No Subscription) | OnePass AI</title>
+<meta name="description" content="Chatting with PDFs does not require a $20+ monthly plan: free tiers, metered BYOK tokens and a browser workspace that checks model support before you send can do it for cents. The honest workflow, cost math and limits.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/chat-with-pdf-own-api-key.html">
+<meta property="og:title" content="Chat With PDF Documents Using Your Own API Key (No Subscription) | OnePass AI">
+<meta property="og:description" content="Chat with PDFs on metered BYOK access: attach the file, verify model support before sending, pay cents per reply instead of $20+ per month.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/chat-with-pdf-own-api-key.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I chat with a PDF using my own API key?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Models with file-input support accept PDFs through the API, and a BYOK workspace like OnePass AI lets you attach the PDF to a normal chat message, checks that your selected model actually supports the attachment before sending, and bills you per token at the provider's rate through your own OpenRouter key."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does it cost to chat with a PDF using an API key?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A typical PDF of 10-30 pages adds a few thousand tokens to the prompt. At mid-tier provider rates that is a few cents per reply; a frontier model might cost ten to twenty cents. Compare that with $20+ per month for a subscription that markets PDF chat as a premium feature."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do free AI plans let you chat with PDFs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The major first-party chatbots accept PDF uploads on their free tiers within daily usage caps. For a few documents a month that is enough. For regular PDF work — contracts, papers, reports — a BYOK workspace removes the caps and keeps every conversation in one exportable history."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "OnePass AI",
+  "description": "AI aggregator with 470+ models (GPT, Claude, Gemini and more) in one workspace. Free tier with your own OpenRouter key; $10 one-time unlock for premium models.",
+  "brand": {"@type": "Brand", "name": "OnePass AI"},
+  "offers": {"@type": "Offer", "price": "10.00", "priceCurrency": "USD",
+    "url": "https://fishbone67.github.io/onepass-ai/app/index.html",
+    "availability": "https://schema.org/InStock"}
+}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>
+  <a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a>
+</header>
+<main>
+<h1>Chat With PDF Documents Using Your Own API Key (No Subscription)</h1>
+<p class="meta">Updated 2026-12-11 · OnePass AI · 470+ models · Free tier + $10 one-time unlock</p>
+<p>"Chat with your PDF" is one of the most heavily marketed premium AI features of the last two years — and one of the cheapest to actually deliver. The model reads tokens; a PDF is just tokens once extracted. On metered access with your own API key, a full conversation about a 30-page contract costs cents. Here is the honest workflow, the cost math, and where the free routes are genuinely enough.</p>
+<h2>What "chatting with a PDF" actually is</h2>
+<p>Strip away the marketing and PDF chat is three steps: the text gets extracted from the file, the extracted text (and, for capable models, layout and images) is placed into the prompt, and the model answers questions about it. Every follow-up question re-sends or re-references that content, which is why the <strong>context window</strong> matters: a 10-page proposal fits in nearly any modern model, while a 300-page technical standard may not fit at all in a smaller-context one.</p>
+<p>So the first move is matching the document to the model, not picking a brand. In a workspace with a structured catalog you can <a href="https://fishbone67.github.io/onepass-ai/blog/find-the-right-ai-model-fast.html">filter models by long-context support</a> and see each one's per-token price inline before you commit anything.</p>
+<h2>Route 1: Free tiers (genuinely free, capped)</h2>
+<p>ChatGPT, Claude and Gemini all accept PDF uploads on their free plans and answer questions about them within daily usage caps. For a handful of documents a month — a lease, a tax letter, a paper or two — this is all you need. First-party, zero setup, $0.</p>
+<p>The limits show up with volume and habit: caps tighten at peak times, each vendor keeps the conversation in its own separate history, and you cannot easily carry a PDF conversation from one vendor's model to another's. If PDF questions are occasional, stop here. If they are part of your weekly work, read on.</p>
+<h2>Route 2: BYOK — your key, metered cents, one workspace</h2>
+<p>The bring-your-own-key route treats PDF chat as what it is: a per-token job on a model you choose. In <strong>OnePass AI</strong>, the flow looks like this:</p>
+<ol>
+<li><strong>Attach the PDF to a normal message.</strong> Ask your first question alongside the file. Before anything is sent, the workspace checks whether your selected model actually supports file input — pick an incompatible model and you get a clear warning instead of a silently ignored attachment.</li>
+<li><strong>See the cost on every reply.</strong> Each answer comes back with its token count and estimated cost. A routine PDF reply on a mid-priced model typically lands in the cents range; you see the exact figure on the reply itself, not on a month-end bill.</li>
+<li><strong>Switch models mid-conversation.</strong> If one model misreads a table or hallucinates a clause, the next message can run on a different model with the same document and history intact — no re-upload, no copy-paste.</li>
+<li><strong>Own the output.</strong> The conversation lives in your browser and can be <a href="https://fishbone67.github.io/onepass-ai/blog/export-ai-chat-history.html">exported to Markdown or JSON</a> — useful when the Q&amp;A over a contract is itself work product you need to keep.</li>
+</ol>
+<p>The workspace free tier is $0 with your own OpenRouter key; the optional <strong>$10 one-time unlock</strong> adds premium workspace features. Model usage is always billed by OpenRouter at the provider's rate — no markup, no PDF-specific subscription.</p>
+<h2>The cost math, honestly</h2>
+<p>A typical 10–30 page PDF extracts to a few thousand tokens. At mid-tier provider rates, each reply that carries the document costs a few cents; a premium frontier model on the same document might cost ten to twenty cents. Twenty PDF conversations a month on a mid-tier model: well under a dollar of tokens. The subscription that markets the same feature: $20+, every month, whether you upload one PDF or fifty.</p>
+<p>Where people accidentally overspend is not the first question but the twentieth: re-sending the whole document with every follow-up, or leaving a frontier model selected for the whole session. The fix is visibility — a <a href="https://fishbone67.github.io/onepass-ai/blog/ai-usage-cost-tracking.html">per-reply cost readout</a> makes drift obvious immediately, and a <a href="https://fishbone67.github.io/onepass-ai/blog/ai-chatbot-with-spending-limit.html">self-set monthly spending limit</a> enforces a hard ceiling before each model call.</p>
+<h2>Practical patterns that save money and improve answers</h2>
+<ul>
+<li><strong>Excerpt before you upload.</strong> For contracts and reports you usually know which sections matter. Sending the relevant 8 pages instead of 80 cuts the per-reply cost by an order of magnitude and often sharpens the answers.</li>
+<li><strong>Section pass, then synthesis.</strong> For very large documents, ask questions section by section, then feed the answers into a final summary — this fits any context window and frequently beats one giant prompt on quality.</li>
+<li><strong>Size it first.</strong> Before sending anything big, run it through a <a href="https://fishbone67.github.io/onepass-ai/blog/estimate-llm-token-count.html">free in-browser token estimator</a> — no account, nothing uploaded — so you know roughly what each reply will cost.</li>
+<li><strong>Scan quality matters.</strong> A clean digital PDF extracts cleanly; a low-quality scan may produce garbled text that degrades every answer. If the answers look confused about text you can see clearly, the extraction is usually the culprit, not the model.</li>
+</ul>
+<h2>Limits, stated plainly</h2>
+<p>OnePass AI is a browser-based workspace, so uploads happen within what a web page can attach — very large files are better split or excerpted. Answer quality depends entirely on the model you pick; a weak model gives a shallow read of a dense contract, and no pricing plan fixes that. And scanned-document accuracy varies with scan quality on every route, free or paid. What the BYOK route adds is choice, visible cost, and a history you own — not magic.</p>
+<div class="cta-box">
+  <p><strong>470+ AI models. One workspace. Free tier — $0 with your own key.</strong></p>
+  <p>Attach a PDF, see the per-reply cost, switch models any time. No subscription.</p>
+  <a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Open OnePass AI — Free</a>
+</div>
+<h2>More reading</h2>
+<ul>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/summarize-long-documents-with-ai.html">How to Summarize Long Documents With AI (Without a Premium Plan)</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-chat-image-file-uploads.html">AI Chat With Image and File Uploads: Multimodal on a Budget</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-for-literature-review.html">AI for Literature Review: A Four-Step Workflow That Stays Honest</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/pay-per-use-ai-models.html">Pay-Per-Use AI Models: Only Pay for What You Actually Use</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-models-without-subscription.html">How to Use Premium AI Models Without a Monthly Subscription</a></li>
+</ul>
+</main>
+<footer>
+  <p><a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a> · <a href="https://fishbone67.github.io/onepass-ai/privacy.html">Privacy</a> · <a href="https://fishbone67.github.io/onepass-ai/terms.html">Terms</a></p>
+  <p>© 2026 OnePass AI. Model counts and prices reflect the platform at time of writing.</p>
+</footer>
+<script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
+</body>
+</html>

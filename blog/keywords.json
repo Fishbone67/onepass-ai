@@ -479,6 +479,20 @@
       "title": "The Cheapest Way to Use DeepSeek: App, API, OpenRouter and BYOK Compared",
       "status": "published",
       "slug": "cheapest-way-to-use-deepseek"
+    },
+    {
+      "kw": "chat with PDF using your own API key",
+      "intent": "commercial",
+      "title": "Chat With PDF Documents Using Your Own API Key (No Subscription)",
+      "status": "published",
+      "slug": "chat-with-pdf-own-api-key"
+    },
+    {
+      "kw": "cheapest AI model for translation",
+      "intent": "commercial",
+      "title": "The Cheapest AI Model for Translation: What Actually Drives the Cost",
+      "status": "published",
+      "slug": "cheapest-ai-model-for-translation"
     }
   ]
 }
