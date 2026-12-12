@@ -954,7 +954,18 @@ $('blSkus').addEventListener('click', function (e) {
   var orderNo = 'op_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
   OPComm.createTopupOrder(orderNo, b.dataset.sku, +b.dataset.cents).then(function () {
     var msg = $('blTopMsg');
-    msg.textContent = L.created.replace('{no}', orderNo);
+    var GR = (window.OP_AUTH_CONFIG || {}).gumroad || {};
+    if (GR.topup_permalink) {
+      /* payment loop: open Gumroad checkout with order_no prefilled
+         (Gumroad prefills custom fields from matching query params) */
+      var grUrl = 'https://' + GR.topup_permalink.replace(/^https?:\/\//, '')
+        + (GR.topup_permalink.indexOf('?') >= 0 ? '&' : '?')
+        + 'wanted=true&' + encodeURIComponent('order_no') + '=' + encodeURIComponent(orderNo);
+      msg.textContent = L.created.replace('{no}', orderNo);
+      window.open(grUrl, '_blank', 'noopener');
+    } else {
+      msg.textContent = L.created.replace('{no}', orderNo) + ' (Checkout link not configured yet — this order stays pending.)';
+    }
     msg.style.display = '';
     renderBilling();
   }).catch(function () {
