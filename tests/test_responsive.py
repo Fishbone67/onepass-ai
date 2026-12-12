@@ -41,23 +41,24 @@ with sync_playwright() as p:
     tabs_visible = page.locator("#wsTabs").is_visible()
     rec("RSP-01 mobile shows tab bar", "PASS" if tabs_visible else "FAIL")
 
-    # RSP-02: all 4 views reachable via tabs
+    # RSP-02: all 4 views reachable (nav revamp: centers are entered via the
+    # landing cards' ?ws= param, which calls switchWS — same entry function)
     ok = True
     for w in VIEWS:
-        page.locator(f'.ws-tab[data-ws="{w}"]').click()
+        page.evaluate(f"switchWS('{w}')")
         page.wait_for_timeout(150)
         if not page.locator(f"#ws-{w}").is_visible():
             ok = False
-    rec("RSP-02 all views reachable via mobile tabs", "PASS" if ok else "FAIL")
+    rec("RSP-02 all views reachable via workspace switch", "PASS" if ok else "FAIL")
 
     # RSP-03: no horizontal overflow on create view
-    page.locator('.ws-tab[data-ws="create"]').click()
+    page.evaluate("switchWS('create')")
     page.wait_for_timeout(300)
     overflow = page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
     rec("RSP-03 no horizontal overflow (create)", "PASS" if overflow <= 2 else "FAIL", f"overflow={overflow}px")
 
     # RSP-04: no horizontal overflow on chat view
-    page.locator('.ws-tab[data-ws="chat"]').click()
+    page.evaluate("switchWS('chat')")
     page.wait_for_timeout(300)
     overflow = page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
     rec("RSP-04 no horizontal overflow (chat)", "PASS" if overflow <= 2 else "FAIL", f"overflow={overflow}px")

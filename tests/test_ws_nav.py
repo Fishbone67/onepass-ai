@@ -43,21 +43,22 @@ with sync_playwright() as p:
     }""")
     page.wait_for_timeout(300)
 
-    # T-NAV-01: rail has 8 buttons (chat + 7 centers)
+    # T-NAV-01: nav revamp — the rail keeps a single chat button; the 10
+    # centers are entered from the landing cards via the ?ws= param
     n = page.locator(".ws-rail-btn").count()
-    rec("T-NAV-01 rail has 11 buttons (chat + 10 centers)", "PASS" if n == 11 else "FAIL", f"count={n}")
+    rec("T-NAV-01 rail has chat entry button", "PASS" if n == 1 else "FAIL", f"count={n}")
 
-    # T-NAV-02: tabs row has 8 buttons
-    n = page.locator(".ws-tab").count()
-    rec("T-NAV-02 tabs row has 11 buttons", "PASS" if n == 11 else "FAIL", f"count={n}")
+    # T-NAV-02: all 10 center views exist in the DOM
+    n = sum(1 for w in VIEWS if page.locator(f"#ws-{w}").count() == 1)
+    rec("T-NAV-02 all 10 center views present in DOM", "PASS" if n == 10 else "FAIL", f"views={n}")
 
     # T-NAV-03: chat visible by default, wsPanel hidden
     ok = page.locator("#chat").is_visible() and page.locator("#wsPanel").is_hidden()
     rec("T-NAV-03 default view is chat", "PASS" if ok else "FAIL")
 
-    # T-NAV-04..07: click each rail button, assert view visibility
+    # T-NAV-04..07: switch to each center, assert view visibility
     for i, w in enumerate(VIEWS):
-        page.locator(f'.ws-rail-btn[data-ws="{w}"]').click()
+        page.evaluate(f"switchWS('{w}')")
         page.wait_for_timeout(250)
         vis = page.locator(f"#ws-{w}").is_visible()
         chat_hidden = page.locator("#chat").is_hidden()
@@ -66,13 +67,13 @@ with sync_playwright() as p:
         rec(f"T-NAV-{i+4:02d} switch to {w}", "PASS" if ok else "FAIL",
             f"viewVisible={vis} chatHidden={chat_hidden} othersVisible={others}")
 
-    # T-NAV-08: labels resolved via i18n (non-empty)
+    # T-NAV-08: chat label resolved via i18n (non-empty)
     labels = page.locator(".ws-rail-btn span").all_text_contents()
-    ok = len(labels) == 11 and all(t.strip() for t in labels)
-    rec("T-NAV-08 all rail labels resolved via i18n", "PASS" if ok else "FAIL", str(labels))
+    ok = len(labels) == 1 and all(t.strip() for t in labels)
+    rec("T-NAV-08 rail label resolved via i18n", "PASS" if ok else "FAIL", str(labels))
 
     # T-NAV-09: back to chat
-    page.locator('.ws-rail-btn[data-ws="chat"]').click()
+    page.evaluate("switchWS('chat')")
     page.wait_for_timeout(250)
     ok = page.locator("#chat").is_visible() and page.locator("#wsPanel").is_hidden()
     rec("T-NAV-09 switch back to chat", "PASS" if ok else "FAIL")
@@ -84,43 +85,44 @@ with sync_playwright() as p:
     rec("T-NAV-10 invalid view falls back to chat", "PASS" if ok else "FAIL")
 
     # T-NAV-11: studio renders tool cards
-    page.locator('.ws-rail-btn[data-ws="studio"]').click()
+    page.evaluate("switchWS('studio')")
     page.wait_for_timeout(300)
     n = page.locator("#grid-studio .tool-card").count()
     rec("T-NAV-11 studio renders tool cards", "PASS" if n > 0 else "FAIL", f"cards={n}")
 
     # T-NAV-12: ecom renders 4 tool cards
-    page.locator('.ws-rail-btn[data-ws="ecom"]').click()
+    page.evaluate("switchWS('ecom')")
     page.wait_for_timeout(300)
     n = page.locator("#grid-ecom .tool-card").count()
     rec("T-NAV-12 ecom renders tool cards", "PASS" if n == 4 else "FAIL", f"cards={n}")
 
-    # T-NAV-13: drama renders 5 tool cards
-    page.locator('.ws-rail-btn[data-ws="drama"]').click()
+    # T-NAV-13: drama renders its tool cards — 11 entries in WS_TOOLS, but
+    # 'propmgr' is an entry-type tool (entry:1) and renders no card → 10
+    page.evaluate("switchWS('drama')")
     page.wait_for_timeout(300)
     n = page.locator("#grid-drama .tool-card").count()
-    rec("T-NAV-13 drama renders tool cards", "PASS" if n == 5 else "FAIL", f"cards={n}")
+    rec("T-NAV-13 drama renders tool cards", "PASS" if n == 10 else "FAIL", f"cards={n}")
 
     # T-NAV-14: create view shows real image prompt & canvas
-    page.locator('.ws-rail-btn[data-ws="create"]').click()
+    page.evaluate("switchWS('create')")
     page.wait_for_timeout(300)
     ok = page.locator("#crImgPrompt").is_visible() and page.locator("#crCanvas").is_visible()
     rec("T-NAV-14 create view shows image prompt & canvas", "PASS" if ok else "FAIL")
 
     # T-NAV-15: prod renders 4 tool cards
-    page.locator('.ws-rail-btn[data-ws="prod"]').click()
+    page.evaluate("switchWS('prod')")
     page.wait_for_timeout(300)
     n = page.locator("#grid-prod .tool-card").count()
     rec("T-NAV-15 prod renders tool cards", "PASS" if n == 4 else "FAIL", f"cards={n}")
 
     # T-NAV-16: game renders 4 tool cards
-    page.locator('.ws-rail-btn[data-ws="game"]').click()
+    page.evaluate("switchWS('game')")
     page.wait_for_timeout(300)
     n = page.locator("#grid-game .tool-card").count()
     rec("T-NAV-16 game renders tool cards", "PASS" if n == 4 else "FAIL", f"cards={n}")
 
     # T-NAV-17: prod tool opens runner with i18n labels
-    page.locator('.ws-rail-btn[data-ws="prod"]').click()
+    page.evaluate("switchWS('prod')")
     page.wait_for_timeout(200)
     page.locator("#grid-prod .tool-card").first.click()
     page.wait_for_timeout(300)
@@ -128,19 +130,19 @@ with sync_playwright() as p:
     rec("T-NAV-17 prod tool opens runner with resolved title", "PASS" if ok else "FAIL")
 
     # T-NAV-18: free center renders 8 client-side tool cards
-    page.locator('.ws-rail-btn[data-ws="free"]').click()
+    page.evaluate("switchWS('free')")
     page.wait_for_timeout(300)
     n = page.locator("#grid-free .tool-card").count()
     rec("T-NAV-18 free renders 8 tool cards", "PASS" if n == 8 else "FAIL", f"cards={n}")
 
     # T-NAV-19: code center renders 6 BYOK tool cards
-    page.locator('.ws-rail-btn[data-ws="code"]').click()
+    page.evaluate("switchWS('code')")
     page.wait_for_timeout(300)
     n = page.locator("#grid-code .tool-card").count()
     rec("T-NAV-19 code renders 6 tool cards", "PASS" if n == 6 else "FAIL", f"cards={n}")
 
     # T-NAV-20: research center renders 4 BYOK cards + local cost calculator
-    page.locator('.ws-rail-btn[data-ws="research"]').click()
+    page.evaluate("switchWS('research')")
     page.wait_for_timeout(300)
     n = page.locator("#grid-research .tool-card").count()
     calc = page.locator("#rsInP").is_visible()

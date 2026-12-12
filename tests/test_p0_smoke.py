@@ -37,7 +37,10 @@ with sync_playwright() as p:
       document.getElementById('app').style.display = 'flex';
     }""")
     page.wait_for_timeout(200)
-    page.locator('.ws-rail-btn[data-ws="create"]').click()
+    # nav revamp: the ws-rail was reduced to a single chat button; the 10
+    # centers are entered via landing cards (?ws= param -> switchWS).
+    # switchWS is the same function the ?ws= entry calls.
+    page.evaluate("switchWS('create')")
     page.wait_for_timeout(300)
 
     # IMG-01: no key -> honest error, no request
