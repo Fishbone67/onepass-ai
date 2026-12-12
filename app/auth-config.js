@@ -18,16 +18,6 @@ window.OP_AUTH_CONFIG = {
     anonKey: 'sb_publishable_6tqfGXP0fPWs-tlLfTGzwQ_1_ARDWBy'  /* publishable key — safe to expose, RLS enforced */
   },
 
-  /* --- Gumroad checkout (payment loop) ---
-     topup_permalink: the Gumroad product permalink that sells wallet
-     top-ups (e.g. 'yourstore.gumroad.com/l/xyz'). The product MUST have
-     a custom field named exactly "order_no" — the billing page opens
-     the checkout with that field prefilled so the payment ping can
-     match the pending order. Leave '' until the product exists. */
-  gumroad: {
-    topup_permalink: ''      /* e.g. 'fyuvision.gumroad.com/l/xxxx' */
-  },
-
   /* --- OAuth providers (keys configured in the Supabase dashboard,
          listed here just to switch the buttons on) --- */
   oauth: {

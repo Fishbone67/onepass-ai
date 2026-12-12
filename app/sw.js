@@ -1,8 +1,7 @@
-/* OnePass Chat service worker: network-first HTML + network-first same-origin assets,
-   cache as offline fallback only. Cache name bumps with every release. */
-const CACHE = 'onepass-v20261212-theme1';
+/* OnePass Chat service worker: network-first HTML, cache-first assets */
+const CACHE = 'onepass-v20261207-61';
 const ASSETS = [
-  './', './index.html', './dashboard.html', './agents.html', './auth.js', './auth-config.js', './assets/model-info.js', './assets/model-desc-i18n.js',
+  './', './index.html', './dashboard.html', './auth.js', './auth-config.js', './assets/model-info.js', './assets/model-desc-i18n.js',
   './fonts/inter-400-latin.woff2', './fonts/inter-400-latin-ext.woff2',
   './fonts/inter-600-latin.woff2', './fonts/inter-600-latin-ext.woff2',
   './fonts/inter-700-latin.woff2', './fonts/inter-700-latin-ext.woff2'
@@ -19,14 +18,19 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  /* never touch third-party API traffic (OpenRouter, Supabase, etc.) */
   if (url.origin !== location.origin) return;
   const isHTML = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
-  /* network-first for everything same-origin: fresh HTML/CSS/JS whenever online,
-     cached copy only as offline fallback */
-  e.respondWith(fetch(req).then(res => {
-    const copy = res.clone();
-    caches.open(CACHE).then(c => c.put(req, copy));
-    return res;
-  }).catch(() => caches.match(req).then(hit => hit || (isHTML ? caches.match('./index.html') : Response.error()))));
+  if (isHTML) {
+    e.respondWith(fetch(req).then(res => {
+      const copy = res.clone();
+      caches.open(CACHE).then(c => c.put(req, copy));
+      return res;
+    }).catch(() => caches.match(req)));
+  } else {
+    e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {
+      const copy = res.clone();
+      caches.open(CACHE).then(c => c.put(req, copy));
+      return res;
+    })));
+  }
 });
