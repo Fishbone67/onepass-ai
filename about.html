@@ -102,7 +102,7 @@ html:not(.dark) .kicker{color:#1E2E40;background:rgba(62,124,166,.08);border-col
       <a href="./blog/index.html">Blog</a>
       <a class="nav-cta" href="./app/workspace.html">Open workspace</a>
     </nav>
-    <button class="icon-btn" id="btnTheme" onclick="toggleTheme()" aria-label="Theme" style="width:38px;height:38px"></button>
+    
   </div>
 </header>
 
@@ -199,6 +199,6 @@ html:not(.dark) .kicker{color:#1E2E40;background:rgba(62,124,166,.08);border-col
     <span>© 2026 OnePass AI · BYOK · <a href="./about.html">About</a> · <a href="mailto:support@onepassai.app">support@onepassai.app</a></span>
   </div>
 </footer>
-<script>try{if(localStorage.getItem('op_theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script><script>function toggleTheme(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('op_theme',d?'dark':'light')}catch(e){}var b=document.getElementById('btnTheme');if(b)b.innerHTML=d?'\u2605':'\u25d0';}(function(){var b=document.getElementById('btnTheme');if(b)b.textContent=document.documentElement.classList.contains('dark')?'\u2605':'\u25d0';})();</script>
+
 </body>
 </html>

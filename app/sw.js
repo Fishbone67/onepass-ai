@@ -1,6 +1,6 @@
 /* OnePass Chat service worker: network-first HTML + network-first same-origin assets,
    cache as offline fallback only. Cache name bumps with every release. */
-const CACHE = 'onepass-v20261212-brand1';
+const CACHE = 'onepass-v20261212-theme1';
 const ASSETS = [
   './', './index.html', './dashboard.html', './agents.html', './auth.js', './auth-config.js', './assets/model-info.js', './assets/model-desc-i18n.js',
   './fonts/inter-400-latin.woff2', './fonts/inter-400-latin-ext.woff2',

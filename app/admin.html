@@ -61,7 +61,6 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:20px}
   <div class="topbar">
     <b>OnePass Admin · Refund Review</b>
     <span class="sp"></span>
-    <button class="btn btn-sm" id="btnTheme">◐</button>
     <button class="btn btn-sm hidden" id="btnLock">Lock</button>
   </div>
 
@@ -253,8 +252,7 @@ $('btnGate').onclick = function () {
 };
 $('gateKey').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('btnGate').click(); });
 $('btnLock').onclick = function () { location.reload(); };
-$('btnTheme').onclick = function () { document.documentElement.classList.toggle('light'); };
-try { if (localStorage.getItem('op_theme') !== 'dark') document.documentElement.classList.add('light'); } catch (e) { document.documentElement.classList.add('light'); }
+/* theme locked to Pearl White (2026-12-12) */ document.documentElement.classList.add('light');
 })();
 </script>
 </body>

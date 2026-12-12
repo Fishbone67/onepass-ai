@@ -49,7 +49,6 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:20px}
     <b id="ttl">OnePass · 数据后台</b>
     <span class="sp"></span>
     <button class="btn btn-sm" id="btnRefresh">↻</button>
-    <button class="btn btn-sm" id="btnTheme">◐</button>
   </div>
 
   <!-- gate: not signed in -->
@@ -332,11 +331,7 @@ var _rc = renderChart;
 renderChart = function (d) { window.__opDaily = d || []; _rc(window.__opDaily); };
 
 $('btnRefresh').onclick = function () { if (sb) loadStats(); };
-$('btnTheme').onclick = function () {
-  var dark = document.documentElement.classList.toggle('dark');
-  try { localStorage.setItem('op_theme', dark ? 'dark' : 'light'); } catch (e) {}
-};
-try { localStorage.removeItem('op_theme'); } catch (e) {}
+/* theme locked to Pearl White (2026-12-12) */
 
 $('btnCopySql').onclick = function () {
   var sql = SETUP_SQL;
