@@ -343,6 +343,11 @@ function log(kind,text,who,t){
 }
 
 /* ---------- persistence ---------- */
+/* ux-fix: 云端调用加超时保护（10s）——网络挂起时按失败降级，绝不卡住任务执行 */
+function sbTimeout(p,ms){
+  ms=ms||10000;
+  return Promise.race([p,new Promise(function(res){setTimeout(function(){res({error:{message:'云端请求超时（'+(ms/1000)+'s），已降级处理'}})},ms)})]);
+}
 async function persistTask(t){
   var task=t||execTask||curTask;
   if(!task) return;
@@ -350,7 +355,7 @@ async function persistTask(t){
   saveLocal(copy); /* 本地始终留一份镜像，云端异常时不丢数据 */
   if(CLOUD){
     var row={id:task.id,user_id:session.user.id,title:task.title,goal:task.goal,requirements:task.requirements,expected_output:task.expected,status:task.status,tier:task.tier,budget_usd:task.budget,spent_usd:task.spent,plan:task.plan||{},final_output:task.final||null,error:task.error||null,started_at:task.startedAt,finished_at:task.finishedAt,updated_at:new Date().toISOString()};
-    var r=await SB.from('agent_tasks').upsert(row);
+    var r=await sbTimeout(SB.from('agent_tasks').upsert(row));
     if(r&&r.error){ CLOUD=false; showNotice('云端写入异常，已切换本地模式'); }
   }
   renderHistory();
@@ -374,7 +379,7 @@ async function persistSubtask(st,t){
     if(lt){ lt.subs=lt.subs||[]; var i=lt.subs.findIndex(function(s){return s.id===st.id}); if(i>=0)lt.subs[i]=copy; else lt.subs.push(copy); localStorage.setItem('op_agent_tasks',JSON.stringify(localTasks.slice(0,20))) }
   }catch(e){}
   if(CLOUD&&task){
-    var r=await SB.from('agent_subtasks').upsert({id:st.id,task_id:task.id,user_id:session.user.id,seq:st.seq,agent_key:st.agent,title:st.title,instruction:st.instruction,depends_on:st.depends||[],status:st.status,result:st.result,review_note:st.review,model:st.model,error:st.error,attempts:st.attempts,tokens_in:st.tin,tokens_out:st.tout,cost_usd:(st.cost===null||st.cost===undefined)?null:st.cost,duration_ms:st.ms,finished_at:st.finishedAt});
+    var r=await sbTimeout(SB.from('agent_subtasks').upsert({id:st.id,task_id:task.id,user_id:session.user.id,seq:st.seq,agent_key:st.agent,title:st.title,instruction:st.instruction,depends_on:st.depends||[],status:st.status,result:st.result,review_note:st.review,model:st.model,error:st.error,attempts:st.attempts,tokens_in:st.tin,tokens_out:st.tout,cost_usd:(st.cost===null||st.cost===undefined)?null:st.cost,duration_ms:st.ms,finished_at:st.finishedAt}));
     if(r&&r.error){CLOUD=false;showNotice('云端写入异常，已切换本地模式')}
   }
 }
@@ -455,7 +460,9 @@ async function startTask(){
   execTask=curTask;
   $('log').innerHTML=''; $('deliver').textContent=''; $('delivCard').style.display='none';
   $('execCard').style.display='block'; $('taskTitle').textContent=curTask.title;
-  setSt(); await persistTask();
+  setSt();
+  /* ux-fix: 持久化绝不阻塞执行——写入失败/超时只降级为本地模式，任务照常跑 */
+  try{ await persistTask() }catch(pe){ log('system','任务记录保存异常（不影响执行）：'+String(pe&&pe.message||pe),'system') }
   try{
     log('plan','Master Agent 正在分析任务…','Master Agent');
     setAgent('master','working','分析任务并制定计划');
@@ -481,7 +488,7 @@ async function makePlan(){
   setAgent('master','working','制定计划',model);
   var sys='你是 OnePass 的 Master Agent（总控智能体）。把用户目标拆解为 2-4 个可顺序执行的子任务，分配给专业智能体。可用智能体：research(研究，仅作辅助)、coding(编程)、writing(写作)、operations(运营)、data(数据)。最后一步固定由 review 之外的合适智能体汇总产出最终成果。只输出 JSON，格式：{"complexity":"simple|medium|complex","subtasks":[{"seq":1,"agent":"research","title":"子任务标题","instruction":"给该智能体的详细指令，包含上下文与期望输出","depends_on":[]}]}。不要输出 JSON 以外的文字。';
   var user='目标：'+task.goal+(task.requirements?'\n要求：'+task.requirements:'')+(task.expected?'\n期望成果：'+task.expected:'');
-  var j=await callModel({role:'master',model:model,messages:[{role:'system',content:sys},{role:'user',content:user}]});
+  var j=await callModel({role:'master',model:model,messages:[{role:'system',content:sys},{role:'user',content:user}],onDelta:function(acc){ setAgent('master','working','制定计划…已生成 '+acc.length+' 字') }});
   await recordRun('master',null,model,'done',null,j.pin,j.pout,j.cost,j.ms);
   var plan=parseJSON(j.text);
   if(!plan||!plan.subtasks||!plan.subtasks.length) throw new Error('Master Agent 未返回有效的任务计划（原始输出前 200 字：'+j.text.slice(0,200)+'）');
@@ -562,7 +569,7 @@ async function finalize(){
   var fin=await callModel({role:'master',model:finalModel,messages:[
     {role:'system',content:'你是 Master Agent。基于以下各智能体的成果，整合成给用户的最终交付物。直接输出成果内容（不要元话语），结构清晰、可直接使用。'},
     {role:'user',content:'用户目标：'+task.goal+'\n\n各智能体成果：\n'+draft+(rev&&rev.notes?'\n\n审核意见（已处理）：'+rev.notes:'')}
-  ]});
+  ],onDelta:function(acc){ if(task===curTask){ $('delivCard').style.display='block'; $('delivTitle').textContent='最终成果（生成中…）'; $('deliver').textContent=acc; } }});
   await recordRun('master',null,finalModel,'done',null,fin.pin,fin.pout,fin.cost,fin.ms,task);
   task.final=fin.text;
   /* 只有审核通过才标「已完成」；未通过或服务异常标「待复核」，成果仍展示但明确警示 */
@@ -591,8 +598,10 @@ async function runSubtask(st,isRetry,skipReview,tk){
   var sys='你是 OnePass 的 '+AGENTS[st.agent].name+'。'+AGENTS[st.agent].desc+'。直接输出任务成果本身，不要寒暄。如果引用事实，注明来源或标注「未验证」。';
   var user='总目标：'+task.goal+'\n\n你的任务：'+st.title+'\n指令：'+st.instruction+(depCtx?'\n\n前置成果：\n'+depCtx:'');
   var t0=Date.now();
+  st._live=''; var lastLive=0;
   try{
-    var r=await callModel({role:st.agent,model:model,messages:[{role:'system',content:sys},{role:'user',content:user}]});
+    var r=await callModel({role:st.agent,model:model,messages:[{role:'system',content:sys},{role:'user',content:user}],onDelta:function(acc){ st._live=acc; var n=Date.now(); if(n-lastLive>500){ lastLive=n; if(task===curTask) renderSubs() } }});
+    delete st._live;
     st.result=r.text; st.status='done'; st.tin=r.pin; st.tout=r.pout; st.cost=r.cost; st.ms=Date.now()-t0; st.finishedAt=new Date().toISOString();
     setAgent(st.agent,'done',''); if(task===curTask) updateCost();
     log('result',AGENTS[st.agent].name+' 完成：'+st.title+'（'+r.pin+'+'+r.pout+' tokens，'+fmtCost(r.cost)+'）',AGENTS[st.agent].name);
@@ -614,6 +623,7 @@ async function runSubtask(st,isRetry,skipReview,tk){
     }
     return true;
   }catch(e){
+    delete st._live;
     if(cancelled||e.name==='AbortError'){ st.status='cancelled'; st.error='用户取消了任务'; }
     else { st.status='failed'; st.error=String(e.message||e); }
     st.ms=Date.now()-t0;
@@ -760,7 +770,9 @@ async function callModel(o){
   }else{
     sig=abortCtl?abortCtl.signal:undefined; /* 极旧浏览器无 AbortController：仅保留用户取消 */
   }
-  var fetchOpts={method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({model:o.model,messages:o.messages})};
+  /* ux-fix: 流式输出——传入 onDelta 时走 SSE 流式，内容边生成边显示到页面，不再黑箱等待 */
+  var wantStream=typeof o.onDelta==='function';
+  var fetchOpts={method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify(wantStream?{model:o.model,messages:o.messages,stream:true,stream_options:{include_usage:true}}:{model:o.model,messages:o.messages})};
   if(sig) fetchOpts.signal=sig;
   var r;
   try{
@@ -773,8 +785,8 @@ async function callModel(o){
     throw e;
   }
   if(toTimer) clearTimeout(toTimer);
-  var j=await r.json().catch(function(){return{}});
   if(!r.ok){
+    var j=await r.json().catch(function(){return{}});
     releaseRes(); releaseCloud(); /* HTTP 失败：释放本次预留（本地+云端），不计费 */
     var msg=(j.error&&j.error.message)||('HTTP '+r.status);
     if(r.status===401) msg='密钥无效或已过期（401）——请在聊天页设置里检查 OpenRouter 密钥';
@@ -782,8 +794,41 @@ async function callModel(o){
     if(r.status===429) msg='请求过多或达到模型次数上限（429）——请稍后重试';
     throw new Error(msg);
   }
-  var text=(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||'';
-  var u=j.usage||{}, pin=u.prompt_tokens||0, pout=u.completion_tokens||0;
+  var text='', u={};
+  if(wantStream&&r.body&&r.body.getReader){
+    /* SSE 流式解析：逐段累积输出；usage 取自最后一个含 usage 的分块（OpenRouter 流式末块携带） */
+    var reader=r.body.getReader(), dec=new TextDecoder(), buf='', acc='', lastTick=0;
+    try{
+      while(true){
+        var rd=await reader.read();
+        if(rd.done) break;
+        buf+=dec.decode(rd.value,{stream:true});
+        var nl;
+        while((nl=buf.indexOf('\n'))>=0){
+          var line=buf.slice(0,nl).trim(); buf=buf.slice(nl+1);
+          if(line.indexOf('data:')!==0) continue;
+          var payload=line.slice(5).trim();
+          if(payload==='[DONE]') continue;
+          var chunk; try{ chunk=JSON.parse(payload) }catch(e){ continue }
+          if(chunk.error) throw new Error((chunk.error&&chunk.error.message)||'流式返回错误');
+          var dl=chunk.choices&&chunk.choices[0]&&(chunk.choices[0].delta||chunk.choices[0].message);
+          var piece=(dl&&dl.content)||'';
+          if(piece){ acc+=piece; var now2=Date.now(); if(now2-lastTick>400){ lastTick=now2; try{o.onDelta(acc)}catch(e){} } }
+          if(chunk.usage) u=chunk.usage;
+        }
+      }
+    }catch(se){
+      if(cancelled||(se&&se.name==='AbortError')) throw se;
+      throw new Error('流式输出中断：'+String((se&&se.message)||se));
+    }
+    text=acc;
+    if(!text) throw new Error('模型未返回内容（流式响应为空）');
+  }else{
+    var j2=await r.json().catch(function(){return{}});
+    text=(j2.choices&&j2.choices[0]&&j2.choices[0].message&&j2.choices[0].message.content)||'';
+    u=j2.usage||{};
+  }
+  var pin=u.prompt_tokens||0, pout=u.completion_tokens||0;
   var cost=estCost(o.model,pin,pout); /* null=价格未知 */
   if(task){
     releaseRes(); /* 成功：释放本次本地预留，再按真实成本或保守估算入账 */
@@ -816,7 +861,9 @@ function renderSubs(){
   $('subtasks').innerHTML=curTask.subs.map(function(s){
     var stCls={pending:'',running:'running',done:'done',failed:'failed',cancelled:'cancelled'}[s.status]||'';
     var stTxt={pending:'待执行',running:'执行中',done:'已完成',failed:'失败',cancelled:'已取消'}[s.status]||s.status;
-    return '<div class="subtask"><div class="sh"><b>#'+s.seq+' '+esc(s.title)+'</b><span class="sa">'+esc(AGENTS[s.agent]?AGENTS[s.agent].name:s.agent)+'</span><span class="st '+stCls+'">'+stTxt+'</span></div><div class="si">'+esc(s.instruction.slice(0,300))+'</div>'+(s.result?'<div class="sr">'+esc(s.result.slice(0,2000))+(s.result.length>2000?'\n…（结果过长已截断显示，完整内容见最终成果）':'')+'</div>':'')+(s.error?'<div class="serr">失败原因：'+esc(s.error)+'</div>':'')+(s.review&&s.review!=='pass'?'<div class="serr" style="color:#60a5fa">审核意见：'+esc(s.review)+'</div>':'')+'<div class="sact">'+((s.status==='failed'||s.status==='cancelled')?'<button class="btn small" onclick="retrySub(\''+s.id+'\')">重试</button>':'')+'<span class="costline">'+(s.model?esc(s.model)+' · ':'')+(s.tin||0)+'+'+(s.tout||0)+' tokens · '+fmtCost(s.cost)+(s.ms?' · '+Math.round(s.ms/1000)+'s':'')+'</span></div></div>';
+    var showTxt=s.result||s._live||'';
+    var liveTag=(!s.result&&s._live)?'<span style="color:var(--purple2);font-size:12px">⏳ 生成中…（内容实时输出）</span>':'';
+    return '<div class="subtask"><div class="sh"><b>#'+s.seq+' '+esc(s.title)+'</b><span class="sa">'+esc(AGENTS[s.agent]?AGENTS[s.agent].name:s.agent)+'</span><span class="st '+stCls+'">'+stTxt+'</span></div><div class="si">'+esc(s.instruction.slice(0,300))+'</div>'+(showTxt?'<div class="sr">'+esc(showTxt.slice(0,2000))+(showTxt.length>2000?'\n…（结果过长已截断显示，完整内容见最终成果）':'')+liveTag+'</div>':'')+(s.error?'<div class="serr">失败原因：'+esc(s.error)+'</div>':'')+(s.review&&s.review!=='pass'?'<div class="serr" style="color:#60a5fa">审核意见：'+esc(s.review)+'</div>':'')+'<div class="sact">'+((s.status==='failed'||s.status==='cancelled')?'<button class="btn small" onclick="retrySub(\''+s.id+'\')">重试</button>':'')+'<span class="costline">'+(s.model?esc(s.model)+' · ':'')+(s.tin||0)+'+'+(s.tout||0)+' tokens · '+fmtCost(s.cost)+(s.ms?' · '+Math.round(s.ms/1000)+'s':'')+'</span></div></div>';
   }).join('');
 }
 window.retrySub=async function(id){
