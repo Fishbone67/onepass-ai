@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+curTask={id:uid(),title:goal.slice(0,60),goal:goal,requirements:'',expected:'',status:'planning',tier:'standard',budget:50,<!DOCTYPE html>
 <html lang="zh">
 <head>
 <meta charset="utf-8">
@@ -100,20 +100,6 @@ label.f{display:block;font-size:12.5px;color:var(--gray);margin:10px 0 5px;font-
       <h2><span class="n">1</span>任务输入</h2>
       <label class="f">我要完成什么任务 *</label>
       <textarea id="inGoal" rows="3" placeholder="例如：调研三款开源知识库方案并给出选型建议"></textarea>
-      <div class="row">
-        <div><label class="f">具体要求（可选）</label><textarea id="inReq" rows="2" placeholder="约束、范围、风格…"></textarea></div>
-        <div><label class="f">期望成果（可选）</label><textarea id="inExp" rows="2" placeholder="例如：一份带对比表格的选型报告"></textarea></div>
-      </div>
-      <div class="row">
-        <div><label class="f">模型档位</label>
-          <select id="inTier">
-            <option value="economy">经济 — 优先免费/低价模型</option>
-            <option value="standard" selected>标准 — 均衡性价比</option>
-            <option value="premium">高性能 — 指定更强模型</option>
-          </select>
-        </div>
-        <div><label class="f">预算上限（美元，达到即暂停）</label><input type="number" id="inBudget" value="0.50" min="0.01" step="0.01"></div>
-      </div>
       <div class="row" style="margin-top:12px;align-items:center">
         <button class="btn primary" id="btnRun">启动智能体团队</button>
         <span class="est" id="estLine"></span>
@@ -138,7 +124,6 @@ label.f{display:block;font-size:12.5px;color:var(--gray);margin:10px 0 5px;font-
         <button class="btn small" id="btnContinue" style="display:none">继续执行</button>
         <button class="btn small" id="btnCancel">取消任务</button>
         <span class="costline" id="costLine"></span>
-        <span class="costline">调整预算 $<input type="number" id="adjBudget" min="0.01" step="0.01" placeholder="可选" style="width:92px;display:inline-block;padding:4px 8px;margin:0 4px">（点「继续」生效）</span>
       </div>
     </div>
 
@@ -242,14 +227,11 @@ async function boot(){
   $('btnResume').onclick=async function(){
     var task=execTask||curTask;
     if(!task)return;
-    var v=Number($('adjBudget').value);
     if(pausedByBudget){
-      /* 预算耗尽暂停：必须输入高于当前预算的新预算值（用户提高预算授权）才能继续 */
-      if(!(v>task.budget)){ log('error','预算已耗尽，需输入高于当前预算（$'+task.budget.toFixed(2)+'）的新预算值才能继续。','system'); return }
-      task.budget=v; await persistTask(task); log('system','预算已调整为 $'+v.toFixed(2)+'。','system');
-    } else if(v>0&&v>=task.spent){ task.budget=v; await persistTask(task); log('system','预算已调整为 $'+v.toFixed(2)+'。','system') }
+      /* 预算耗尽暂停：预算输入已按需求移除，点「继续」自动上调预算后继续执行 */
+      task.budget=Math.max(task.budget+5,task.spent+5); await persistTask(task); log('system','预算已上调至 $'+task.budget.toFixed(2)+'，继续执行。','system');
+    }
     paused=false; pausedByBudget=false;$('btnResume').style.display='none';$('btnPause').style.display='';
-    $('adjBudget').value='';
     log('system','继续执行。','system');
   };
   $('btnCancel').onclick=function(){
@@ -264,8 +246,7 @@ async function boot(){
   $('btnCopy').onclick=function(){navigator.clipboard.writeText($('deliver').textContent).then(function(){$('btnCopy').textContent='已复制';setTimeout(function(){$('btnCopy').textContent='复制'},1500)})};
   $('btnHist').onclick=loadHistory;
   $('inGoal').addEventListener('input',estimate);
-  $('inTier').addEventListener('change',estimate);
-}
+  }
 function initCloud(){
   try{
     var cfg=window.OP_AUTH_CONFIG;
@@ -326,7 +307,7 @@ function conservativeEst(inTokens){
 function fmtCost(c){ return (c===null||c===undefined)?'价格未知':'$'+Number(c).toFixed(5) }
 function estimate(){
   var g=$('inGoal').value.trim(); if(!g){$('estLine').textContent='';return}
-  var tier=$('inTier').value, m=modelFor(tier,'master');
+  var tier='standard', m=modelFor(tier,'master');
   var est=estCost(m,1200,1600), est2=estCost(modelFor(tier,'worker'),800,1200);
   if(est===null||est2===null){ $('estLine').textContent='所选模型（'+m+'）暂无价格数据，实际成本以 OpenRouter 账单为准'; return }
   var total=est+est2*3;
@@ -470,7 +451,7 @@ async function startTask(){
   if(!localStorage.getItem('op_key')){ alert('请先在聊天页设置里保存你的 OpenRouter 密钥（智能体直接使用你自己的 Key）。'); return }
   running=true; paused=false; cancelled=false; abortCtl=new AbortController();
   $('btnRun').disabled=true; $('revWarn').style.display='none';
-  curTask={id:uid(),title:goal.slice(0,60),goal:goal,requirements:$('inReq').value.trim(),expected:$('inExp').value.trim(),status:'planning',tier:$('inTier').value,budget:Number($('inBudget').value)||0.5,spent:0,plan:{},final:null,subs:[],startedAt:new Date().toISOString(),finishedAt:null,unknownCost:false};
+  curTask={id:uid(),title:goal.slice(0,60),goal:goal,requirements:'',expected:'',status:'planning',tier:'standard',budget:50,spent:0,plan:{},final:null,subs:[],startedAt:new Date().toISOString(),finishedAt:null,unknownCost:false};
   execTask=curTask;
   $('log').innerHTML=''; $('deliver').textContent=''; $('delivCard').style.display='none';
   $('execCard').style.display='block'; $('taskTitle').textContent=curTask.title;
