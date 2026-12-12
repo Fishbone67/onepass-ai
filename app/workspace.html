@@ -229,6 +229,6 @@ a.ccard{-webkit-tap-highlight-color:transparent}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
-<script>(function(){try{if(localStorage.getItem('op_theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}})();(function(){var b=document.getElementById('btnTheme');if(b)b.onclick=function(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('op_theme',d?'dark':'light')}catch(e){}};})();</script>
+<script>(function(){try{localStorage.removeItem('op_theme')}catch(e){}})();(function(){var b=document.getElementById('btnTheme');if(b)b.onclick=function(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('op_theme',d?'dark':'light')}catch(e){}};})();</script>
 </body>
 </html>

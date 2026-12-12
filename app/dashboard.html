@@ -1349,7 +1349,7 @@ $('btnTheme').onclick = function () {
   document.documentElement.classList.toggle('light');
   try { localStorage.setItem('op_theme', document.documentElement.classList.contains('light') ? 'light' : 'dark'); } catch (e) {}
 };
-try { if (localStorage.getItem('op_theme') !== 'dark') document.documentElement.classList.add('light'); } catch (e) { document.documentElement.classList.add('light'); }
+try { localStorage.removeItem('op_theme'); } catch (e) {} document.documentElement.classList.add('light');
 function doSignOut() {
   A.signOut().then(function () {
     sess = null; D = null;
