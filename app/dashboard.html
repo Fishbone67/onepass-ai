@@ -738,15 +738,16 @@ function sbClient() {
 }
 function sbLoad(sess) {
   return sbClient().then(function (c) {
+    /* per-table resilience: a missing/failed table (e.g. migration not yet applied)
+       degrades to empty data instead of failing the whole dashboard load */
+    function q(p) { return p.then(function (r) { return r.error ? { data: [] } : r; }).catch(function () { return { data: [] }; }); }
     return Promise.all([
-      c.from('usage_records').select('*').eq('user_id', sess.id).order('created_at', { ascending: false }).limit(300),
-      c.from('assets').select('*').eq('user_id', sess.id).order('created_at', { ascending: false }).limit(100),
-      c.from('generation_jobs').select('*').eq('user_id', sess.id).order('created_at', { ascending: false }).limit(100),
-      c.from('api_keys').select('id,label,provider,key_hint,status,last_checked_at,created_at').eq('user_id', sess.id).order('created_at', { ascending: false }),
-      c.from('center_tasks').select('*').eq('user_id', sess.id).order('created_at', { ascending: false }).limit(100)
+      q(c.from('usage_records').select('*').eq('user_id', sess.id).order('created_at', { ascending: false }).limit(300)),
+      q(c.from('assets').select('*').eq('user_id', sess.id).order('created_at', { ascending: false }).limit(100)),
+      q(c.from('generation_jobs').select('*').eq('user_id', sess.id).order('created_at', { ascending: false }).limit(100)),
+      q(c.from('api_keys').select('id,label,provider,key_hint,status,last_checked_at,created_at').eq('user_id', sess.id).order('created_at', { ascending: false })),
+      q(c.from('center_tasks').select('*').eq('user_id', sess.id).order('created_at', { ascending: false }).limit(100))
     ]).then(function (r) {
-      var e = r.find(function (x) { return x.error; });
-      if (e && e.error) throw e.error;
       return {
         usage: (r[0].data || []).map(function (x) { return { id: x.id, feature: x.feature, model: x.model, i: x.input_tokens, o: x.output_tokens, cost: x.cost_usd, src: x.billing_source, status: x.status, t: Date.parse(x.created_at) }; }),
         assets: (r[1].data || []).map(function (x) { return { id: x.id, type: x.type, title: x.title || 'Untitled', t: Date.parse(x.created_at), grad: 'linear-gradient(135deg,#7c3aed,#0ea5e9)', url: x.storage_path || '' }; }),
