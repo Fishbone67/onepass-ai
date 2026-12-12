@@ -5,48 +5,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OnePass 沙盒测试环境</title>
 <style>
-  :root{--bg:#0f1220;--card:#181c2e;--ink:#eef1ff;--mut:#9aa3c7;--acc:#7c5cff;--ok:#2c8a5b;--warn:#c07f2f;--bad:#c04a4a;}
+  :root{--bg:#F6F8FA;--card:#FFFFFF;--ink:#26364A;--mut:#7B8794;--acc:#3E7CA6;--ok:#059669;--warn:#B45309;--bad:#DC2626;}
   *{box-sizing:border-box;}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei',Roboto,sans-serif;line-height:1.65;}
   .wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px;}
-  .banner{background:repeating-linear-gradient(45deg,#3a2e10,#3a2e10 12px,#46380f 12px,#46380f 24px);border:1px solid #6b5a1e;border-radius:12px;padding:10px 14px;font-size:13.5px;margin-bottom:16px;}
-  .banner b{color:#ffd76b;}
+  .banner{background:repeating-linear-gradient(45deg,#FBF3E0,#FBF3E0 12px,#F3E5C0 12px,#F3E5C0 24px);border:1px solid #D9C48E;border-radius:12px;padding:10px 14px;font-size:13.5px;margin-bottom:16px;}
+  .banner b{color:#8A6A1F;}
   h1{font-size:22px;margin:6px 0 4px;}
   .sub{color:var(--mut);font-size:14px;margin:0 0 18px;}
   .card{background:var(--card);border-radius:14px;padding:16px;margin:14px 0;}
   h2{font-size:17px;margin:0 0 10px;}
   h3{font-size:15px;margin:12px 0 6px;}
   .bal-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
-  .bal-num{font-size:30px;font-weight:800;color:#8ef0b6;}
+  .bal-num{font-size:30px;font-weight:800;color:#059669;}
   .btn{display:inline-block;background:var(--acc);color:#fff;border:none;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:700;cursor:pointer;min-height:44px;}
   .btn:disabled{opacity:.5;cursor:not-allowed;}
-  .btn.ghost{background:transparent;border:1px solid #3a4166;color:var(--ink);}
+  .btn.ghost{background:transparent;border:1px solid #D9E2EA;color:var(--ink);}
   .btn.small{padding:6px 12px;min-height:36px;font-size:13px;}
   .chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;}
-  .chip{background:#232848;border:1px solid #3a4166;border-radius:999px;padding:8px 14px;font-size:13.5px;cursor:pointer;}
+  .chip{background:#FFFFFF;border:1px solid #D9E2EA;border-radius:999px;padding:8px 14px;font-size:13.5px;cursor:pointer;}
   .chip:hover{border-color:var(--acc);}
   table{width:100%;border-collapse:collapse;font-size:13px;}
-  th,td{border-bottom:1px solid #2a3054;padding:7px 8px;text-align:left;vertical-align:top;}
+  th,td{border-bottom:1px solid #E7ECF1;padding:7px 8px;text-align:left;vertical-align:top;}
   th{color:var(--mut);font-weight:600;}
   .tag{display:inline-block;border-radius:5px;padding:1px 8px;font-size:12px;font-weight:700;margin-right:4px;white-space:nowrap;}
-  .tag-real{background:rgba(44,138,91,.2);color:#7fe0a8;}
-  .tag-mock{background:rgba(192,127,47,.2);color:#f0b96b;}
-  .tag-part{background:rgba(124,92,255,.2);color:#b9a8ff;}
-  .center-row{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid #2a3054;flex-wrap:wrap;}
+  .tag-real{background:rgba(5,150,105,.12);color:#059669;}
+  .tag-mock{background:rgba(180,83,9,.12);color:#B45309;}
+  .tag-part{background:rgba(62,124,166,.12);color:#3E7CA6;}
+  .center-row{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid #E7ECF1;flex-wrap:wrap;}
   .center-row:last-child{border-bottom:none;}
   .center-info{flex:1;min-width:220px;}
   .center-name{font-weight:700;font-size:14.5px;}
   .center-note{font-size:12.5px;color:var(--mut);}
   .gate{max-width:420px;margin:60px auto;text-align:center;}
-  .gate input{width:100%;background:#232848;border:1px solid #3a4166;border-radius:10px;color:var(--ink);padding:12px;font-size:16px;margin:10px 0;}
-  .modal{position:fixed;inset:0;background:rgba(6,8,18,.72);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50;}
+  .gate input{width:100%;background:#FFFFFF;border:1px solid #D9E2EA;border-radius:10px;color:var(--ink);padding:12px;font-size:16px;margin:10px 0;}
+  .modal{position:fixed;inset:0;background:rgba(15,23,36,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50;}
   .modal .box{background:var(--card);border-radius:16px;max-width:420px;width:100%;padding:20px;}
-  .cost-line{font-size:20px;font-weight:800;color:#8ef0b6;margin:8px 0;}
+  .cost-line{font-size:20px;font-weight:800;color:#059669;margin:8px 0;}
   .ledger{max-height:260px;overflow-y:auto;}
-  .out{background:#10142a;border:1px solid #2a3054;border-radius:10px;padding:10px;margin-top:10px;font-size:13.5px;white-space:pre-wrap;word-break:break-word;max-height:300px;overflow-y:auto;}
+  .out{background:#F6F8FA;border:1px solid #E7ECF1;border-radius:10px;padding:10px;margin-top:10px;font-size:13.5px;white-space:pre-wrap;word-break:break-word;max-height:300px;overflow-y:auto;}
   .note{font-size:12.5px;color:var(--mut);}
   .warnbox{background:rgba(192,127,47,.12);border:1px solid rgba(192,127,47,.4);border-radius:10px;padding:8px 12px;font-size:13px;margin-top:10px;}
-  a{color:#9db4ff;}
+  a{color:#3E7CA6;}
   video,img.out-media{max-width:100%;border-radius:10px;margin-top:10px;display:block;}
 </style>
 </head>
@@ -116,7 +116,7 @@
     <p class="note">沙盒仅限测试使用。首次打开请设置一个测试口令（只存在这台设备的浏览器里，不进服务器、不进代码库），之后每次打开输入同一口令进入。</p>
     <input type="password" id="gatePwd" placeholder="测试口令" onkeydown="if(event.key==='Enter')gateSubmit()">
     <button class="btn" style="width:100%" onclick="gateSubmit()">进入沙盒</button>
-    <p class="note" id="gateErr" style="color:#f0b96b"></p>
+    <p class="note" id="gateErr" style="color:#B45309"></p>
   </div>
 </div>
 
@@ -167,7 +167,7 @@ var CHIPS=[5,10,50,100,200];
 function topup(v){localStorage.setItem('sb_balance',(bal()+v).toFixed(2));ledgerAdd('沙盒充值（虚拟 $'+v+'）','+','$'+v.toFixed(2),bal().toFixed(2));renderBal();renderLedger()}
 function charge(name,amt){if(bal()<amt)return false;localStorage.setItem('sb_balance',(bal()-amt).toFixed(2));ledgerAdd(name,'−','$'+amt.toFixed(2),bal().toFixed(2));renderBal();renderLedger();return true}
 function ledgerAdd(name,sign,amt,after){var L=JSON.parse(localStorage.getItem('sb_ledger')||'[]');L.unshift({t:new Date().toLocaleString('zh-CN',{hour12:false}),n:name,s:sign,a:amt,b:after});localStorage.setItem('sb_ledger',JSON.stringify(L.slice(0,100)))}
-function renderLedger(){var L=JSON.parse(localStorage.getItem('sb_ledger')||'[]');document.getElementById('ledgerBody').innerHTML=L.map(function(e){return '<tr><td>'+e.t+'</td><td>'+e.n+'</td><td>'+(e.s==='+'?'<span style="color:#7fe0a8">':'<span style="color:#f0b96b">')+e.s+e.a+'</span></td><td>$'+e.b+'</td></tr>'}).join('')||'<tr><td colspan="4" class="note">暂无记录</td></tr>'}
+function renderLedger(){var L=JSON.parse(localStorage.getItem('sb_ledger')||'[]');document.getElementById('ledgerBody').innerHTML=L.map(function(e){return '<tr><td>'+e.t+'</td><td>'+e.n+'</td><td>'+(e.s==='+'?'<span style="color:#059669">':'<span style="color:#B45309">')+e.s+e.a+'</span></td><td>$'+e.b+'</td></tr>'}).join('')||'<tr><td colspan="4" class="note">暂无记录</td></tr>'}
 /* ---------- confirm modal ---------- */
 function confirmPay(title,amt,ok){
   var m=document.createElement('div');m.className='modal';

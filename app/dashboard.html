@@ -11,10 +11,10 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#7c3aed">
+<meta name="theme-color" content="#FFFFFF">
 <style>
-:root{--purple:#7c3aed;--purple-dark:#6d28d9;--ink:#f0f0f5;--gray:#9ca3af;--line:#2a2a35;--bg:#0f0f14;--soft:#1a1a24;--ok:#34d399;--bad:#f87171;--warn:#fbbf24}
-html.light{--ink:#0f0f14;--gray:#6b7280;--line:#e8e8ee;--bg:#fff;--soft:#f6f5fb}
+:root{--purple:#26364A;--purple-dark:#1E2E40;--ink:#26364A;--gray:#7B8794;--line:#E7ECF1;--bg:#FFFFFF;--soft:#F6F8FA;--ok:#059669;--bad:#DC2626;--warn:#B45309}
+html.light{--ink:#26364A;--gray:#7B8794;--line:#E7ECF1;--bg:#FFFFFF;--soft:#F6F8FA}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC",sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
 a{color:var(--purple)}
@@ -22,7 +22,7 @@ button{font-family:inherit;cursor:pointer}
 input,select,textarea{font-family:inherit}
 .wrap{max-width:980px;margin:0 auto;padding:0 16px}
 /* banner */
-.demo-banner{background:linear-gradient(90deg,#3b2a6b,#4c1d95);color:#e9e4ff;font-size:13px;line-height:1.55;padding:9px 16px;text-align:center}
+.demo-banner{background:linear-gradient(90deg,#2A3644,#1E2E40);color:#E1F0F8;font-size:13px;line-height:1.55;padding:9px 16px;text-align:center}
 .demo-banner b{color:#fff}
 /* topbar */
 .topbar{display:flex;align-items:center;gap:12px;padding:14px 0;position:sticky;top:0;background:var(--bg);z-index:20;border-bottom:1px solid var(--line)}
@@ -30,7 +30,7 @@ input,select,textarea{font-family:inherit}
 .brand b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .topbar .sp{flex:1}
 .userchip{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gray);min-width:0}
-.userchip .avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:0 0 auto}
+.userchip .avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#3E5A75,#1E2E40);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:0 0 auto}
 .userchip .uname{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .usermenu{position:relative}
 .usermenu summary{list-style:none;cursor:pointer}
@@ -60,7 +60,7 @@ input,select,textarea{font-family:inherit}
 .muted{color:var(--gray);font-size:13px;line-height:1.6}
 .note{font-size:12.5px;color:var(--gray);line-height:1.6;margin-top:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:12px;padding:11px 20px;font-size:14.5px;font-weight:700;border:none;text-decoration:none;color:var(--ink)}
-.btn-primary{background:var(--purple);color:#fff;box-shadow:0 8px 20px rgba(124,58,237,.3)}
+.btn-primary{background:var(--purple);color:#fff;box-shadow:0 8px 20px rgba(38,54,74,.3)}
 .btn-ghost{background:var(--soft);border:1px solid var(--line);color:var(--ink)}
 .btn-sm{padding:7px 13px;font-size:13px;border-radius:10px}
 .btn:disabled{opacity:.5;cursor:default}
@@ -148,7 +148,7 @@ footer{padding:26px 0 40px;text-align:center;font-size:12px;color:var(--gray)}
 <div id="authView" class="auth-wrap hidden">
   <div style="text-align:center;margin:18px 0 16px">
     <a class="brand" href="index.html" style="justify-content:center">
-      <svg viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lgA)"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3.4"/><ellipse cx="24" cy="24" rx="16" ry="6.6" fill="none" stroke="#fff" stroke-width="2" transform="rotate(-22 24 24)"/><circle cx="37.5" cy="16.5" r="2.8" fill="#fff"/></svg>
+      <svg viewBox="0 0 48 48" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="opHalo10" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B9CFE0"/><stop offset="1" stop-color="#9FD2EA"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="#FFFFFF" stroke="#D9E4EC" stroke-width="1.6"/><circle cx="24" cy="24" r="9.2" fill="none" stroke="url(#opHalo10)" stroke-width="3.2"/><ellipse cx="24" cy="24" rx="16.5" ry="6.8" fill="none" stroke="#26364A" stroke-width="2.2" transform="rotate(-22 24 24)"/><circle cx="37.6" cy="16.4" r="2.7" fill="#4E93BD"/></svg>
       <b>OnePass</b>
     </a>
   </div>
@@ -196,7 +196,7 @@ footer{padding:26px 0 40px;text-align:center;font-size:12px;color:var(--gray)}
   <div class="wrap">
     <div class="topbar">
       <a class="brand" id="brandHome" href="index.html">
-        <svg viewBox="0 0 48 48" width="26" height="26" aria-hidden="true"><defs><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lgB)"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3.4"/><ellipse cx="24" cy="24" rx="16" ry="6.6" fill="none" stroke="#fff" stroke-width="2" transform="rotate(-22 24 24)"/><circle cx="37.5" cy="16.5" r="2.8" fill="#fff"/></svg>
+        <svg viewBox="0 0 48 48" width="26" height="26" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="opHalo11" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B9CFE0"/><stop offset="1" stop-color="#9FD2EA"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="#FFFFFF" stroke="#D9E4EC" stroke-width="1.6"/><circle cx="24" cy="24" r="9.2" fill="none" stroke="url(#opHalo11)" stroke-width="3.2"/><ellipse cx="24" cy="24" rx="16.5" ry="6.8" fill="none" stroke="#26364A" stroke-width="2.2" transform="rotate(-22 24 24)"/><circle cx="37.6" cy="16.4" r="2.7" fill="#4E93BD"/></svg>
         <b>OnePass</b>
       </a>
       <button class="homebtn" id="btnHome">← Home</button>
@@ -709,8 +709,8 @@ function seedData() {
       { id: 'u5', feature: 'video', model: 'bytedance/seedance-1-pro', i: 0, o: 0, cost: 0.45, src: 'platform', status: 'done', t: now - 30 * H }
     ],
     assets: [
-      { id: 'a1', type: 'image', title: 'Neon rain cat', t: now - 6 * H, grad: 'linear-gradient(135deg,#7c3aed,#ec4899)' },
-      { id: 'a2', type: 'drama', title: 'Short drama — Ep.1 storyboard', t: now - 20 * H, grad: 'linear-gradient(135deg,#0ea5e9,#7c3aed)' },
+      { id: 'a1', type: 'image', title: 'Neon rain cat', t: now - 6 * H, grad: 'linear-gradient(135deg,#26364A,#ec4899)' },
+      { id: 'a2', type: 'drama', title: 'Short drama — Ep.1 storyboard', t: now - 20 * H, grad: 'linear-gradient(135deg,#0ea5e9,#26364A)' },
       { id: 'a3', type: 'image', title: 'Product hero shot', t: now - 44 * H, grad: 'linear-gradient(135deg,#f59e0b,#ef4444)' }
     ],
     jobs: [
@@ -765,7 +765,7 @@ function sbLoad(sess) {
     ]).then(function (r) {
       return {
         usage: (r[0].data || []).map(function (x) { return { id: x.id, feature: x.feature, model: x.model, i: x.input_tokens, o: x.output_tokens, cost: x.cost_usd, src: x.billing_source, status: x.status, t: Date.parse(x.created_at) }; }),
-        assets: (r[1].data || []).map(function (x) { return { id: x.id, type: x.type, title: x.title || 'Untitled', t: Date.parse(x.created_at), grad: 'linear-gradient(135deg,#7c3aed,#0ea5e9)', url: x.storage_path || '' }; }),
+        assets: (r[1].data || []).map(function (x) { return { id: x.id, type: x.type, title: x.title || 'Untitled', t: Date.parse(x.created_at), grad: 'linear-gradient(135deg,#26364A,#0ea5e9)', url: x.storage_path || '' }; }),
         jobs: (r[2].data || []).map(function (x) { return { id: x.id, feature: x.feature, model: x.model, prompt: x.prompt || '', status: x.status, cost: x.cost_usd, t: Date.parse(x.created_at) }; }),
         keys: (r[3].data || []).map(function (x) { return { id: x.id, label: x.label, provider: x.provider, hint: x.key_hint, status: x.status, checked: x.last_checked_at }; }),
         tasks: (r[4].data || []).map(function (x) { return { id: x.id, center: x.center, tool: x.tool, title: x.title, status: x.status, spent: x.spent_usd, reserved: x.reserved_usd, released: x.released_usd, error: x.error, client_ref: x.client_ref || null, t: Date.parse(x.created_at), updated: Date.parse(x.updated_at) || 0, finished: x.finished_at ? Date.parse(x.finished_at) : null }; }),

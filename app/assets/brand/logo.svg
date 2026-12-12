@@ -1,0 +1,12 @@
+<svg viewBox="0 0 48 48" width="48" height="48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="OnePass AI">
+  <defs>
+    <linearGradient id="opHalo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#B9CFE0"/>
+      <stop offset="1" stop-color="#9FD2EA"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="13" fill="#FFFFFF" stroke="#D9E4EC" stroke-width="1.6"/>
+  <circle cx="24" cy="24" r="9.2" fill="none" stroke="url(#opHalo)" stroke-width="3.2"/>
+  <ellipse cx="24" cy="24" rx="16.5" ry="6.8" fill="none" stroke="#26364A" stroke-width="2.2" transform="rotate(-22 24 24)"/>
+  <circle cx="37.6" cy="16.4" r="2.7" fill="#4E93BD"/>
+</svg>
