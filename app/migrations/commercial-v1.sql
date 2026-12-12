@@ -181,7 +181,17 @@ create table if not exists public.topup_orders (
                 check (status in ('pending','paid','failed','refunded')),
   paid_at       timestamptz,
   meta          jsonb not null default '{}'::jsonb,
-  created_at    timestamptz not null default now()
+  created_at    timestamptz not null default now(),
+  -- SKU/amount consistency: a client-declared order can never claim a
+  -- different amount than the SKU price, so a forged order row can never
+  -- wait for a smaller real payment to over-credit it.
+  constraint topup_sku_amount check (
+    (sku = 'topup_5'   and amount_cents = 500) or
+    (sku = 'topup_10'  and amount_cents = 1000) or
+    (sku = 'topup_50'  and amount_cents = 5000) or
+    (sku = 'topup_100' and amount_cents = 10000) or
+    (sku = 'topup_200' and amount_cents = 20000)
+  )
 );
 create index if not exists idx_topup_user on public.topup_orders(user_id, created_at desc);
 alter table public.topup_orders enable row level security;
@@ -245,8 +255,10 @@ create index if not exists idx_sub_user on public.subscriptions(user_id, status)
 alter table public.subscriptions enable row level security;
 drop policy if exists "own subscription read" on public.subscriptions;
 create policy "own subscription read"   on public.subscriptions for select using (auth.uid() = user_id);
+-- SECURITY: no user insert policy — subscription activation is service-role
+-- only (payment webhook). A user self-insert with period_end=2099 would grant
+-- a lifetime entitlement for free.
 drop policy if exists "own subscription insert" on public.subscriptions;
- create policy "own subscription insert" on public.subscriptions for insert with check (auth.uid() = user_id);
 drop policy if exists "own subscription cancel" on public.subscriptions;
  create policy "own subscription cancel" on public.subscriptions for update
   using (auth.uid() = user_id)
@@ -287,9 +299,11 @@ create table if not exists public.licenses (
 alter table public.licenses enable row level security;
 drop policy if exists "own license read" on public.licenses;
 create policy "own license read"   on public.licenses for select using (auth.uid() = user_id);
+-- SECURITY: no user insert policy — license registration goes through the
+-- license-verify Edge Function (service role) which verifies the key against
+-- Gumroad's API first. A user self-insert of an arbitrary 64-hex digest would
+-- self-grant a lifetime license.
 drop policy if exists "own license insert" on public.licenses;
- create policy "own license insert" on public.licenses for insert
-  with check (auth.uid() = user_id and length(license_key_hash) = 64);
 -- no update/delete for users: revocation is admin/service-role only
 
 -- ---------- 7. entitlement (统一权益查询) ----------

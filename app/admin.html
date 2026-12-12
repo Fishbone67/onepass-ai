@@ -56,21 +56,26 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:20px}
 <script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
 </head>
 <body>
-<!-- INTERNAL admin console. Never linked from public pages; no public refund promises. -->
+<!-- INTERNAL admin console. Never linked from public pages; no public refund promises.
+     Access = Supabase email/password sign-in + server-side is_admin() allowlist
+     (public.admin_users). Decisions are written through the admin_decide_refund
+     RPC — the browser never holds a service-role key or a shared admin password. -->
 <div class="wrap">
   <div class="topbar">
     <b>OnePass Admin · Refund Review</b>
     <span class="sp"></span>
-    <button class="btn btn-sm hidden" id="btnLock">Lock</button>
+    <span class="note hidden" id="whoAmI"></span>
+    <button class="btn btn-sm hidden" id="btnLock">Sign out</button>
   </div>
 
-  <!-- gate -->
+  <!-- gate: real Supabase auth + server-side admin check -->
   <div id="gate" class="card">
     <h3>Admin access</h3>
-    <p class="note" id="gateNote">Enter the admin key from <code>auth-config.js</code> (<code>admin.key</code>). Demo default: <code>onepass-admin</code>.</p>
+    <p class="note">Sign in with your Supabase account. Access is granted only to accounts on the server-side admin allowlist (<code>public.admin_users</code>).</p>
     <div style="display:flex;gap:8px;margin-top:10px">
-      <input id="gateKey" type="password" placeholder="Admin key" style="flex:1" autocomplete="off">
-      <button class="btn btn-primary" id="btnGate">Unlock</button>
+      <input id="gateEmail" type="email" placeholder="Admin email" style="flex:1" autocomplete="username">
+      <input id="gatePass" type="password" placeholder="Password" style="flex:1" autocomplete="current-password">
+      <button class="btn btn-primary" id="btnGate">Sign in</button>
     </div>
     <p class="note" id="gateErr" style="color:var(--bad);margin-top:8px"></p>
   </div>
@@ -90,34 +95,37 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:20px}
       <div class="filters">
         <select id="fStatus"><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="all">All</option></select>
         <select id="fVerdict"><option value="all">All auto verdicts</option><option value="approve">Auto: approve</option><option value="reject">Auto: reject</option><option value="review">Auto: manual review</option></select>
+        <button class="btn btn-sm" id="btnRefresh">Refresh</button>
       </div>
-      <div id="queue"></div>
+      <div id="queue"><div class="empty">Loading…</div></div>
     </div>
 
     <div class="card">
       <h3>Refund standard (internal — never shown to users as a promise)</h3>
       <p class="note"><b>Refundable:</b> ① duplicate charge / mis-renewal within 7 days with little usage · ② verified total system failure · ③ minor / accidental first-time payment with evidence.<br>
       <b>Not refundable:</b> ④ heavy tool usage already consumed · ⑤ content rejected by a third-party platform (platform-side review passed; user content issue) · ⑥ user's own terms violation.<br>
-      Every request gets an automatic pre-verdict, then human review. Target response: 24–48 hours. Every action is logged.</p>
+      Every request gets an automatic pre-verdict, then human review. Target response: 24–48 hours. Every action is logged server-side.</p>
     </div>
     <footer>Internal tool · not linked from the public site · decisions are final once recorded</footer>
   </div>
 </div>
 
 <script src="auth-config.js"></script>
+<script src="auth.js"></script>
 <script>
 (function () {
 'use strict';
 var CFG = window.OP_AUTH_CONFIG = window.OP_AUTH_CONFIG || {};
-CFG.admin = CFG.admin || {};
-var ADMIN_KEY = CFG.admin.key || 'onepass-admin';           /* demo default */
 var SB_OK = !!(CFG.supabase && CFG.supabase.url && CFG.supabase.anonKey);
 var $ = function (id) { return document.getElementById(id); };
 function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function money(c) { return '$' + (c / 100).toFixed(2); }
-function ago(ts) { var h = Math.floor((Date.now() - ts) / 3600e3); return h >= 48 ? h + 'h ago' : h + 'h ago'; }
+function ago(ts) { var h = Math.floor((Date.now() - ts) / 3600e3); return h + 'h ago'; }
 
-/* ---------- auto pre-judgment (the standard, encoded) ---------- */
+var sb = null;   /* supabase client, set after successful admin sign-in */
+var Q = [];
+
+/* ---------- advisory auto pre-judgment (display only; the record of truth is the server) ---------- */
 var REASONS = {
   duplicate_charge: 'Duplicate charge / mis-renewal',
   system_failure: 'System failure — could not use the product at all',
@@ -129,53 +137,26 @@ var REASONS = {
 };
 function autoVerdict(r) {
   switch (r.reason_code) {
-    case 'duplicate_charge':
-      return (r.days_since_payment <= 7 && r.usage_calls <= 20)
-        ? { v: 'approve', why: 'Within 7 days and barely used (' + r.usage_calls + ' calls) — refundable per rule ①.' }
-        : { v: 'review', why: 'Outside the 7-day window or already used heavily (' + r.usage_calls + ' calls) — decide manually.' };
-    case 'system_failure':
-      return { v: 'approve', why: 'System failure — verify the incident logs, then approve per rule ②.' };
-    case 'minor_mistake':
-      return (r.first_time && r.evidence)
-        ? { v: 'approve', why: 'First-time payment with evidence provided — refundable per rule ③.' }
-        : { v: 'review', why: r.evidence ? 'Not a first purchase — decide manually.' : 'Evidence missing — request proof, then decide.' };
-    case 'heavy_use':
-      return { v: 'reject', why: 'Tool features already heavily used (' + r.usage_calls + ' calls) — rule ④.' };
-    case 'third_party_reject':
-      return { v: 'reject', why: 'Platform-side review passed; rejection is a third-party content decision — rule ⑤.' };
-    case 'violation':
-      return { v: 'reject', why: 'User violated the terms — rule ⑥.' };
-    default:
-      return { v: 'review', why: 'No automatic rule matched — manual review required.' };
+    case 'duplicate_charge': return { v: 'review', why: 'Verify the duplicate payment in the provider dashboard, then decide per rule ①.' };
+    case 'system_failure':   return { v: 'approve', why: 'System failure — verify the incident logs, then approve per rule ②.' };
+    case 'minor_mistake':    return { v: 'review', why: r.evidence_url ? 'Evidence attached — verify and decide per rule ③.' : 'Evidence missing — request proof, then decide.' };
+    case 'heavy_use':        return { v: 'reject', why: 'Tool features already heavily used — rule ④.' };
+    case 'third_party_reject': return { v: 'reject', why: 'Platform-side review passed; rejection is a third-party content decision — rule ⑤.' };
+    case 'violation':        return { v: 'reject', why: 'User violated the terms — rule ⑥.' };
+    default:                 return { v: 'review', why: 'No automatic rule matched — manual review required.' };
   }
 }
 
-/* ---------- data (demo local; Supabase when configured) ---------- */
-var DEMO_SEED = [
-  { id: 'r1', user: 'maya@example.com', payment_ref: 'PAY-88121', amount_cents: 1000, reason_code: 'duplicate_charge', days_since_payment: 3, usage_calls: 5, first_time: false, evidence: false, user_note: 'Charged twice on the same day.', t: Date.now() - 10 * 3600e3, status: 'pending', history: [] },
-  { id: 'r2', user: 'leo@example.com', payment_ref: 'PAY-88097', amount_cents: 1000, reason_code: 'duplicate_charge', days_since_payment: 12, usage_calls: 214, first_time: false, evidence: false, user_note: 'Want my money back.', t: Date.now() - 30 * 3600e3, status: 'pending', history: [] },
-  { id: 'r3', user: 'ana@example.com', payment_ref: 'PAY-88055', amount_cents: 1000, reason_code: 'system_failure', days_since_payment: 1, usage_calls: 0, first_time: true, evidence: true, user_note: 'Chat threw 500 errors for two days, nothing worked.', t: Date.now() - 20 * 3600e3, status: 'pending', history: [] },
-  { id: 'r4', user: 'sam@example.com', payment_ref: 'PAY-88011', amount_cents: 1000, reason_code: 'minor_mistake', days_since_payment: 2, usage_calls: 2, first_time: true, evidence: true, user_note: 'My kid bought it by accident. Screenshot of the receipt attached.', t: Date.now() - 26 * 3600e3, status: 'pending', history: [] },
-  { id: 'r5', user: 'kim@example.com', payment_ref: 'PAY-87998', amount_cents: 1000, reason_code: 'minor_mistake', days_since_payment: 5, usage_calls: 9, first_time: false, evidence: false, user_note: 'Misclick.', t: Date.now() - 50 * 3600e3, status: 'pending', history: [] },
-  { id: 'r6', user: 'raj@example.com', payment_ref: 'PAY-87950', amount_cents: 1000, reason_code: 'heavy_use', days_since_payment: 20, usage_calls: 1806, first_time: false, evidence: false, user_note: 'Changed my mind.', t: Date.now() - 60 * 3600e3, status: 'pending', history: [] },
-  { id: 'r7', user: 'yuki@example.com', payment_ref: 'PAY-87933', amount_cents: 1000, reason_code: 'third_party_reject', days_since_payment: 8, usage_calls: 14, first_time: false, evidence: false, user_note: 'TikTok removed my video.', t: Date.now() - 70 * 3600e3, status: 'pending', history: [] },
-  { id: 'r8', user: 'bot@example.com', payment_ref: 'PAY-87900', amount_cents: 1000, reason_code: 'violation', days_since_payment: 4, usage_calls: 77, first_time: false, evidence: false, user_note: '', t: Date.now() - 80 * 3600e3, status: 'pending', history: [] }
-];
-var LS = 'opd_refund_queue';
+/* ---------- data: server-side only, RLS-enforced ---------- */
 function load() {
-  if (SB_OK) return Promise.resolve([]); /* Supabase read below */
-  var q = null;
-  try { q = JSON.parse(localStorage.getItem(LS) || 'null'); } catch (e) {}
-  if (!q) { q = DEMO_SEED; save(q); }
-  return Promise.resolve(q);
+  return sb.from('refund_requests').select('*').order('created_at', { ascending: false })
+    .then(function (r) { if (r.error) throw r.error; Q = r.data || []; render(); });
 }
-function save(q) { try { localStorage.setItem(LS, JSON.stringify(q)); } catch (e) {} }
-var Q = [];
 
 /* ---------- render ---------- */
 function slaInfo(r) {
   if (r.status !== 'pending') return '';
-  var h = (Date.now() - r.t) / 3600e3;
+  var h = (Date.now() - new Date(r.created_at).getTime()) / 3600e3;
   if (h >= 48) return '<span class="sla" style="color:var(--bad)">overdue · ' + Math.floor(h) + 'h</span>';
   if (h >= 24) return '<span class="sla" style="color:var(--warn)">due soon · ' + Math.floor(h) + 'h</span>';
   return '<span class="sla" style="color:var(--muted)">' + Math.floor(h) + 'h</span>';
@@ -189,69 +170,93 @@ function render() {
   var fs = $('fStatus').value, fv = $('fVerdict').value;
   var rows = Q.filter(function (r) {
     if (fs !== 'all' && r.status !== fs) return false;
-    if (fv !== 'all' && r.auto_verdict !== fv) return false;
+    if (fv !== 'all' && autoVerdict(r).v !== fv) return false;
     return true;
   });
   $('queue').innerHTML = rows.length ? rows.map(function (r) {
     var av = autoVerdict(r);
     var cls = av.v === 'approve' ? 'ap' : av.v === 'reject' ? 'rj' : '';
     return '<div class="ritem">'
-      + '<div class="rhead"><b>' + esc(r.user) + '</b>'
+      + '<div class="rhead"><b>' + esc(r.user_id.slice(0, 8)) + '…</b>'
       + '<span class="pill">' + esc(REASONS[r.reason_code] || r.reason_code) + '</span>'
-      + '<span class="pill">' + money(r.amount_cents) + ' · ' + esc(r.payment_ref) + '</span>'
+      + '<span class="pill">' + money(r.amount_cents) + ' · ' + esc(r.payment_ref || '—') + '</span>'
       + verdictPill(av.v) + slaInfo(r)
       + '<span class="sp" style="flex:1"></span>'
       + (r.status === 'pending'
-        ? '<span class="ractions" style="margin:0"><input id="note-' + r.id + '" placeholder="Note (kept in the record)"><button class="btn btn-sm btn-ok" onclick="OPA.decide(\'' + r.id + '\',\'approved\')">Approve</button><button class="btn btn-sm btn-bad" onclick="OPA.decide(\'' + r.id + '\',\'rejected\')">Reject</button></span>'
+        ? '<span class="ractions" style="margin:0"><input id="note-' + r.id + '" placeholder="Note (kept in the record)"><button class="btn btn-sm btn-ok" onclick="OPA.decide(\'' + r.id + '\',\'approve\')">Approve</button><button class="btn btn-sm btn-bad" onclick="OPA.decide(\'' + r.id + '\',\'reject\')">Reject</button></span>'
         : '<span class="pill ' + (r.status === 'approved' ? 'ok' : 'bad') + '">' + r.status + '</span>')
       + '</div>'
-      + '<div class="rmeta"><span>' + ago(r.t) + '</span><span>paid ' + r.days_since_payment + 'd ago</span><span>' + r.usage_calls + ' calls</span>' + (r.first_time ? '<span>first purchase</span>' : '') + (r.evidence ? '<span>evidence ✓</span>' : '') + '</div>'
+      + '<div class="rmeta"><span>' + esc(new Date(r.created_at).toISOString().slice(0, 16).replace('T', ' ')) + ' UTC</span>' + (r.evidence_url ? '<span><a href="' + esc(r.evidence_url) + '" target="_blank" rel="noopener">evidence ↗</a></span>' : '') + '</div>'
       + (r.user_note ? '<div class="rwhy">' + esc(r.user_note) + '</div>' : '')
       + '<div class="rwhy ' + cls + '"><b>Auto pre-judgment:</b> ' + esc(av.why) + '</div>'
-      + (r.history && r.history.length ? '<div class="hist">' + r.history.map(function (h) { return '<div>' + esc(h.at) + ' — ' + esc(h.action) + (h.note ? ' · ' + esc(h.note) : '') + '</div>'; }).join('') + '</div>' : '')
+      + (r.history && r.history.length ? '<div class="hist">' + r.history.map(function (h) { return '<div>' + esc(String(h.at).slice(0, 16).replace('T', ' ')) + ' — ' + esc(h.action) + (h.note ? ' · ' + esc(h.note) : '') + '</div>'; }).join('') + '</div>' : '')
       + '</div>';
   }).join('') : '<div class="empty">Nothing in this view.</div>';
   var p = Q.filter(function (r) { return r.status === 'pending'; });
   $('stPending').textContent = p.length;
-  $('stDue').textContent = p.filter(function (r) { return (Date.now() - r.t) >= 24 * 3600e3 && (Date.now() - r.t) < 48 * 3600e3; }).length;
-  $('stOver').textContent = p.filter(function (r) { return (Date.now() - r.t) >= 48 * 3600e3; }).length;
+  $('stDue').textContent = p.filter(function (r) { var h = (Date.now() - new Date(r.created_at).getTime()) / 3600e3; return h >= 24 && h < 48; }).length;
+  $('stOver').textContent = p.filter(function (r) { return (Date.now() - new Date(r.created_at).getTime()) >= 48 * 3600e3; }).length;
   $('stOk').textContent = Q.filter(function (r) { return r.status === 'approved'; }).length;
   $('stRj').textContent = Q.filter(function (r) { return r.status === 'rejected'; }).length;
 }
-function stamp() { return new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC'; }
+
+/* ---------- decisions: server-side RPC only ---------- */
 window.OPA = {
-  decide: function (id, status) {
+  decide: function (id, decision) {
     var r = Q.filter(function (x) { return x.id === id; })[0];
     if (!r || r.status !== 'pending') return;
     var noteEl = document.getElementById('note-' + id);
     var note = noteEl ? noteEl.value.trim() : '';
-    r.status = status;
-    r.admin_note = note;
-    r.processed_by = 'admin';
-    r.processed_at = new Date().toISOString();
-    r.history.push({ at: stamp(), action: (status === 'approved' ? 'Approved' : 'Rejected') + ' after human review', note: note || '—' });
-    save(Q); render();
+    sb.rpc('admin_decide_refund', { p_request_id: id, p_decision: decision, p_admin_note: note || null })
+      .then(function (res) {
+        if (res.error) throw res.error;
+        return load();
+      })
+      .catch(function (e) {
+        $('modeBanner').innerHTML = '<b>Decision failed:</b> ' + esc(e.message || e);
+      });
   }
 };
 $('fStatus').onchange = render;
 $('fVerdict').onchange = render;
+$('btnRefresh').onclick = function () { load().catch(function (e) { $('modeBanner').innerHTML = '<b>Load failed:</b> ' + esc(e.message || e); }); };
 
 /* ---------- gate & boot ---------- */
-$('btnGate').onclick = function () {
-  if ($('gateKey').value === ADMIN_KEY) {
+function fail(msg) { $('gateErr').textContent = msg; }
+
+function bootAdmin(user) {
+  return sb.rpc('is_admin').then(function (r) {
+    if (r.error) throw r.error;
+    if (!r.data) { fail('This account is not on the admin allowlist.'); return; }
     $('gate').classList.add('hidden');
     $('console').classList.remove('hidden');
     $('btnLock').classList.remove('hidden');
-    $('modeBanner').innerHTML = SB_OK
-      ? 'Supabase mode — reading <code>refund_requests</code>. Decisions require the service-role key server-side; until wired, record decisions here and apply them in Supabase.'
-      : '<b>Demo data</b> — the queue below is sample data stored in this browser. Connect Supabase in <code>auth-config.js</code> to review real requests.';
-    load().then(function (q) { Q = q; render(); });
-  } else {
-    $('gateErr').textContent = 'Wrong key.';
-  }
+    $('whoAmI').classList.remove('hidden');
+    $('whoAmI').textContent = user.email || user.id;
+    $('modeBanner').innerHTML = 'Signed in as admin — reading <code>refund_requests</code> and deciding via the <code>admin_decide_refund</code> RPC. All actions are logged server-side.';
+    load().catch(function (e) { $('modeBanner').innerHTML = '<b>Load failed:</b> ' + esc(e.message || e); });
+  }).catch(function (e) { fail('Admin check failed: ' + (e.message || e)); });
+}
+
+$('btnGate').onclick = function () {
+  $('gateErr').textContent = '';
+  if (!SB_OK) { fail('Supabase is not configured in auth-config.js.'); return; }
+  var email = $('gateEmail').value.trim().toLowerCase();
+  var pass = $('gatePass').value;
+  if (!email || !pass) { fail('Enter email and password.'); return; }
+  window.OPAuth.getClient().then(function (c) {
+    sb = c;
+    return c.auth.signInWithPassword({ email: email, password: pass });
+  }).then(function (r) {
+    if (r.error) throw r.error;
+    return bootAdmin(r.data.user);
+  }).catch(function (e) { fail('Sign-in failed: ' + (e.message || e)); });
 };
-$('gateKey').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('btnGate').click(); });
-$('btnLock').onclick = function () { location.reload(); };
+$('gatePass').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('btnGate').click(); });
+$('btnLock').onclick = function () {
+  if (sb) sb.auth.signOut().then(function () { location.reload(); });
+  else location.reload();
+};
 /* theme locked to Pearl White (2026-12-12) */ document.documentElement.classList.add('light');
 })();
 </script>

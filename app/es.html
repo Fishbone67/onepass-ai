@@ -1304,7 +1304,7 @@ function onSendClick(){if(STREAM){if(AB)AB.abort();return}send()}
 function botErr(msg){var c=document.getElementById('chat');var d=document.createElement('div');d.className='msg bot err';d.innerHTML='<div class="msg-md" style="display:flex;align-items:center;gap:8px">'+svgI('alert',16)+'<span>'+escH(msg)+'</span></div>';c.appendChild(d);scrollBtm(true)}
 async function runCompletion(){
   var key=localStorage.getItem('op_key');if(!key){openSettings();return}
-  if(!localStorage.getItem('opc_lic')){var mm=models.find(function(x){return x.id===model});if(!mm||!isFree(mm)){openGate();return}}
+  if(!(window.OPComm&&OPComm.paid())){var mm=models.find(function(x){return x.id===model});if(!mm||!isFree(mm)){openGate();return}}
   var t0=Date.now();
   var chat=document.getElementById('chat');
   var bot=document.createElement('div');bot.className='msg bot';
@@ -1357,7 +1357,7 @@ async function send(){
   var t=inp.value.trim();if(!t)return;
   var key=localStorage.getItem('op_key');
   if(!key){openSettings();return}
-  if(!localStorage.getItem('opc_lic')){var mm=models.find(function(x){return x.id===model});if(!mm||!isFree(mm)){openGate();return}}
+  if(!(window.OPComm&&OPComm.paid())){var mm=models.find(function(x){return x.id===model});if(!mm||!isFree(mm)){openGate();return}}
   if(pending.some(function(a){return a.kind==='img'})){var cm=models.find(function(x){return x.id===model});var imods=(cm&&cm.architecture&&cm.architecture.input_modalities)||[];if(cm&&imods.indexOf('image')<0){botErr(window.LIC_I18N.imgno);return}}
   inp.value='';autoGrow();updSend();
   var um=addMsg('user',t);
@@ -1652,7 +1652,7 @@ async function wsRun(){
   if(WS_TOOL&&WS_TOOL.free){wsFreeRun();return}
   var key=localStorage.getItem('op_key');
   if(!key){wsSetStatus('err',T.tool_needkey);openSettings();return}
-  if(!localStorage.getItem('opc_lic')){var mm=models.find(function(x){return x.id===model});if(!isFree(mm)){openGate();return}}
+  if(!(window.OPComm&&OPComm.paid())){var mm=models.find(function(x){return x.id===model});if(!isFree(mm)){openGate();return}}
   if(window.OP_QT&&!OP_QT.gate('ws_'+((WS_TOOL&&WS_TOOL.id)||'x')))return;
   var p=document.getElementById('trInput').value.trim();
   if(!p){document.getElementById('trInput').focus();return}
@@ -1778,7 +1778,7 @@ async function atRun(){
   var T=wsT();
   var key=localStorage.getItem('op_key');
   if(!key){atSetStatus('err',T.tool_needkey);openSettings();return}
-  if(!localStorage.getItem('opc_lic')){var mm=models.find(function(x){return x.id===model});if(!isFree(mm)){openGate();return}}
+  if(!(window.OPComm&&OPComm.paid())){var mm=models.find(function(x){return x.id===model});if(!isFree(mm)){openGate();return}}
   if(window.OP_QT&&!OP_QT.gate('auto_batch'))return;
   var items=document.getElementById('atItems').value.split(/\r?\n/).map(function(s){return s.trim()}).filter(function(s){return s});
   var tpl=document.getElementById('atTpl').value;
@@ -1842,11 +1842,13 @@ function closeGate(){document.getElementById('licGate').style.display='none'}
     if(!k){e.textContent=window.LIC_I18N.err_invalid;return}
     b.disabled=true;e.textContent='';
     try{
-      var r=await fetch('https://api.gumroad.com/v2/licenses/verify',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({product_id:PID,license_key:k,increment_uses_count:'false'})});
-      var d=await r.json().catch(function(){return{}});
-      if(r.ok&&d.success&&d.purchase&&!d.purchase.refunded&&!d.purchase.chargebacked){localStorage.setItem('opc_lic',k);closeGate();return}
-      e.textContent=window.LIC_I18N.err_invalid+(d&&d.message?" ("+d.message+")":"");
-    }catch(x){e.textContent=window.LIC_I18N.err_net}
+      if(!(window.OPComm&&OPComm.activateLicense))throw new Error('client-not-ready');
+      await OPComm.activateLicense(k);closeGate();return
+    }catch(x){
+      if(x&&x.message==='not-signed-in'){e.textContent=window.LIC_I18N.err_signin||'Please sign in first, then activate your license.'}
+      else if(x&&x.message==='client-not-ready'){e.textContent=window.LIC_I18N.err_net}
+      else{e.textContent=window.LIC_I18N.err_invalid+((x&&x.message)?" ("+x.message+")":"")}
+    }
     b.disabled=false;
   });
 })();
@@ -2196,7 +2198,7 @@ Object.assign(window.LIC_I18N, {"drama_sub": "Guiones, storyboards, atrezzo, sub
 <script src="assets/model-count.js?v=v20261207-63" defer></script><script src="assets/op-comm-i18n.js?v=cv1"></script><script src="assets/op-commercial.js?v=cv1" defer></script><script src="auth-config.js"></script><script src="auth.js?v=v20261207-63" defer></script><script src="visitor-gate.js?v=v20261207-63" defer></script><script id="polish1212Quota">
 (function(){
   var LIMIT=3;
-  function paid(){try{return !!localStorage.getItem('opc_lic')}catch(e){return false}}
+  function paid(){try{return !!(window.OPComm&&OPComm.paid())}catch(e){return false}}
   function used(id){try{return parseInt(localStorage.getItem('op_q_'+id)||'0',10)||0}catch(e){return 0}}
   function left(id){return paid()?Infinity:Math.max(0,LIMIT-used(id))}
   function consume(id){if(paid())return;try{localStorage.setItem('op_q_'+id,String(used(id)+1))}catch(e){}}

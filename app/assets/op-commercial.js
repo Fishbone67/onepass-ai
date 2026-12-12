@@ -2,11 +2,11 @@
    OnePass Commercial v1 — entitlement + wallet client
    ------------------------------------------------------------
    Server-first entitlement: paid() reads get_entitlement() from
-   Supabase (license registry / active subscription / wallet), with
-   a short-TTL localStorage cache for paint speed. The old
-   localStorage-only 'opc_lic' check is demoted to a fallback hint —
-   the server is authoritative (task-book part 8: never trust the
-   browser).
+   Supabase (license registry / active subscription / wallet).
+   FAIL-CLOSED: until this session's get_entitlement() result is in,
+   paid() returns false — localStorage is never trusted (the old
+   'opc_lic' key and the entitlement cache were both forgeable from
+   the console; task-book part 8: never trust the browser).
 
    Wallet: reserve/settle/release call the SECURITY DEFINER RPCs.
    A paid task can only start after wallet_reserve() succeeds —
@@ -20,7 +20,6 @@
    ============================================================ */
 (function () {
   'use strict';
-  var CACHE_KEY = 'op_ent_cache', TTL = 5 * 60 * 1000;
   var _ent = null, _loading = null;
 
   function sbReady() {
@@ -32,16 +31,6 @@
     var C = window.OP_AUTH_CONFIG.supabase;
     return Promise.resolve(window.supabase.createClient(C.url, C.anonKey));
   }
-  function cacheGet() {
-    try {
-      var c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-      if (c && Date.now() - c.t < TTL) return c.v;
-    } catch (e) {}
-    return null;
-  }
-  function cacheSet(v) {
-    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), v: v })); } catch (e) {}
-  }
 
   function refresh() {
     if (_loading) return _loading;
@@ -49,10 +38,11 @@
       return c.rpc('get_entitlement');
     }).then(function (r) {
       if (r.error) throw r.error;
-      _ent = r.data; cacheSet(r.data);
+      _ent = r.data;
       return _ent;
     }).catch(function () {
-      _ent = cacheGet() || { license: false, subscription: null, balance: null };
+      /* fail-closed: an unreachable server never grants entitlement */
+      _ent = { license: false, subscription: null, balance: null };
       return _ent;
     }).finally(function () { _loading = null; });
     return _loading;
@@ -60,18 +50,14 @@
 
   window.OPComm = {
     refresh: refresh,
-    /* server-authoritative paid check; falls back to cached entitlement,
-       then to the legacy Gumroad localStorage key (hint only) */
+    /* server-authoritative paid check — fail-closed. Returns false
+       until this session's get_entitlement() result is available. */
     paid: function () {
-      if (_ent) return !!(_ent.license || (_ent.subscription && _ent.subscription.plan));
-      var c = cacheGet();
-      if (c) return !!(c.license || (c.subscription && c.subscription.plan));
-      try { return !!localStorage.getItem('opc_lic'); } catch (e) { return false; }
+      if (!_ent) { refresh(); return false; }
+      return !!(_ent.license || (_ent.subscription && _ent.subscription.plan));
     },
     balance: function () {
-      if (_ent && _ent.balance) return _ent.balance;
-      var c = cacheGet();
-      return (c && c.balance) || null;
+      return (_ent && _ent.balance) || null;
     },
     /* ---- wallet RPCs (server enforces the zero-advance rule) ---- */
     reserve: function (clientRef, amountCents) {
@@ -89,10 +75,28 @@
         return c.from('topup_orders').insert({ order_no: orderNo, sku: sku, amount_cents: amountCents, status: 'pending' });
       });
     },
-    /* register a Gumroad-verified license hash (server stores digest only) */
-    registerLicense: function (keySha256Hex) {
+    /* activate a Gumroad license through the license-verify Edge
+       Function (server verifies the key; RLS blocks direct inserts) */
+    activateLicense: function (licenseKey) {
       return sbClient().then(function (c) {
-        return c.from('licenses').insert({ license_key_hash: keySha256Hex, status: 'verified' });
+        return c.auth.getSession().then(function (s) {
+          if (!s || !s.session) throw new Error('not-signed-in');
+          return fetch('./functions/v1/license-verify', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': 'Bearer ' + s.session.access_token
+            },
+            body: JSON.stringify({ license_key: licenseKey })
+          }).then(function (r) {
+            return r.json().then(function (d) {
+              if (!r.ok || !d.ok) throw new Error(d.reason || 'ACTIVATION_FAILED');
+              return d;
+            });
+          });
+        });
+      }).then(function (d) {
+        _ent = null; refresh(); return d;
       });
     }
   };

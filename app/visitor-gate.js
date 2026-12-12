@@ -58,7 +58,9 @@
     if (later) later.onclick = closeModal;
   }
 
-  function hasLicense() { try { return !!localStorage.getItem('opc_lic'); } catch (e) { return false; } }
+  /* fail-closed: entitlement comes only from the server (OPComm);
+     the old localStorage 'opc_lic' key was forgeable and is gone */
+  function hasLicense() { try { return !!(window.OPComm && OPComm.paid()); } catch (e) { return false; } }
   function hasKey() { try { return !!localStorage.getItem('op_key'); } catch (e) { return false; } }
 
   function getSession() {

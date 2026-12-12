@@ -154,8 +154,14 @@ begin
 end $$;
 
 -- ---------- T11: entitlement reflects license + balance ----------
+-- license registration is service-role only (license-verify Edge Function);
+-- a user self-insert is blocked by RLS (see test_admin_rls.sql A2)
+set role service_role;
+select set_config('app.user_id','', false);
 insert into public.licenses(user_id, license_key_hash)
 values ('11111111-1111-1111-1111-111111111111', repeat('a',64));
+set role authenticated;
+select set_config('app.user_id','11111111-1111-1111-1111-111111111111', false);
 do $$
 declare e json;
 begin
