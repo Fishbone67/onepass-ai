@@ -95,9 +95,9 @@ img{display:block}
 .set-body input{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:14px;outline:none}
 .set-body .hint{font-size:12.5px;color:var(--gray);margin-top:8px;line-height:1.65}
 .set-body .btn-primary{width:100%;margin-top:20px}
-.icon-btn{width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:#fff;font-size:16px;cursor:pointer;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center}
+.icon-btn{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:16px;cursor:pointer;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center}
 .lang-sw{position:relative;display:inline-block;z-index:6}
-.lang-sw summary{list-style:none;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:13px;font-weight:700;color:var(--ink);display:inline-block}
+.lang-sw summary{list-style:none;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:99px;padding:10px 16px;font-size:14px;min-height:44px;font-weight:700;color:var(--ink);display:inline-block}
 .lang-sw summary::-webkit-details-marker{display:none}
 .lang-menu{position:absolute;right:0;top:42px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(20,10,50,.14);padding:6px;min-width:140px}
 .lang-menu a{display:block;padding:9px 12px;border-radius:9px;font-size:13.5px;font-weight:600;color:var(--ink);text-decoration:none}
@@ -217,7 +217,7 @@ html.dark .nav{background:rgba(15,15,20,.82)}
 @media(min-width:900px){.nav-links{display:flex}}
 .nav-links a{color:var(--tx2,var(--gray));text-decoration:none;font-size:14px;font-weight:500}
 .nav-links a:hover{color:var(--purple)}
-.nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:12px}
 .nav .lang-sw{position:static}
 .btn-sm{padding:9px 16px;font-size:13.5px;border-radius:12px}
 .hero-v2{max-width:760px;margin:0 auto;padding:52px 20px 40px;text-align:center}
@@ -305,14 +305,14 @@ html.dark .mcta{background:rgba(15,15,20,.92)}
 .mcta.show{transform:none}
 .mcta .btn{width:100%}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-.brand b,.lang-sw summary,.nav .btn-sm{white-space:nowrap}@media(max-width:420px){.nav-in{gap:9px;padding:0 12px}.nav-right{gap:7px}}
+.brand b,.lang-sw summary,.nav .btn-sm{white-space:nowrap}@media(max-width:420px){.nav-in{gap:9px;padding:0 12px}.nav-right{gap:8px}.theme-pill,.lang-sw summary{padding:9px 12px;min-height:42px}}
 /* ---- chat P0 ---- */
 #app{position:relative;height:var(--vvh,100dvh)}
 .logo{display:flex;align-items:center}
 .topbar{height:56px;padding:0 12px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(255,255,255,.85)}
 html.dark .topbar{background:rgba(15,15,20,.82)}
-.tb-actions{margin-left:auto;display:flex;gap:6px}
-.tb-actions .icon-btn{width:38px;height:38px;display:flex;align-items:center;justify-content:center}
+.tb-actions{margin-left:auto;display:flex;gap:9px}
+.tb-actions .icon-btn{width:46px;height:46px;display:flex;align-items:center;justify-content:center}
 .model-btn{gap:7px;padding:9px 12px}
 .model-btn .chev{flex-shrink:0;color:var(--gray)}
 .msg.bot{white-space:normal}
@@ -649,7 +649,7 @@ html.dark .cl-box,html.dark .cl-out>div,html.dark .cl-tier{background:#16161f}
 #hero .nav-links a:hover{color:var(--ink)}
 #hero .nav-cta{background:var(--grad);color:#fff;padding:9px 18px;border-radius:10px;font-size:14px;font-weight:700;box-shadow:0 4px 18px rgba(109,40,217,.35)}
 #hero .nav-cta:hover{filter:brightness(1.08)}
-#hero .nav-burger{display:none;margin-left:auto;background:none;border:1px solid var(--line2);border-radius:10px;padding:8px 10px;cursor:pointer}
+#hero .nav-burger{display:none;margin-left:auto;background:none;border:1px solid var(--line2);border-radius:10px;padding:11px 13px;cursor:pointer;min-height:44px;min-width:44px;align-items:center;justify-content:center}
 #hero .nav-burger svg{width:20px;height:20px;stroke:var(--ink)}
 #hero .nav-mob{display:none;flex-direction:column;gap:4px;padding:10px 24px 18px;border-bottom:1px solid var(--line);background:rgba(7,11,22,.96)}
 #hero .nav-mob a{padding:10px 4px;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line)}
@@ -763,7 +763,7 @@ html.dark #hero{background:#070b16}
 <link rel="alternate" hreflang="x-default" href="https://fishbone67.github.io/onepass-ai/app/index.html">
 <style id="polish1212Css">
 /* ---- polish 1212 ---- */
-.theme-pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;line-height:1}
+.theme-pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:10px 16px;font-size:14px;min-height:44px;font-weight:700;color:var(--ink);cursor:pointer;line-height:1}
 .theme-pill svg{width:15px;height:15px;flex-shrink:0}
 html.dark .theme-pill{background:#1a1a24;border-color:#2a2a38;color:#e5e5ee}
 .cc-hub{cursor:pointer;border:1.5px solid rgba(139,92,246,.55);background:linear-gradient(160deg,rgba(139,92,246,.10),rgba(59,130,246,.08));animation:hubGlow 2.6s ease-in-out infinite;font:inherit;color:inherit;text-align:start;width:100%}
@@ -794,7 +794,7 @@ html.dark #hero .theme-pill,html.dark #hero .lang-sw summary{background:#1a1a24;
 @media(max-width:360px){.lang-sw summary bdi{display:none}.lang-sw summary{padding:7px 11px}}
 /* 2) theme pill: one line; icon-only when narrow */
 .theme-pill{white-space:nowrap;flex-shrink:0}
-@media(max-width:560px){.theme-pill span{display:none}.theme-pill{padding:7px 11px}}
+@media(max-width:560px){.theme-pill span{display:none}.theme-pill{padding:9px 12px;min-height:42px}}
 /* 3) galaxy + marquee: full color restored (boss directive 2026-12-12) */
 .galaxy .ring{border-color:rgba(120,130,255,.22)}
 .galaxy .orb{background:#fff;border-color:rgba(120,130,255,.18);animation:opColorPulse 3.8s ease-in-out infinite}
