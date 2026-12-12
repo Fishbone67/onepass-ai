@@ -93,7 +93,7 @@ label.f{display:block;font-size:12.5px;color:var(--gray);margin:10px 0 5px;font-
 
   <div id="app" style="display:none">
     <h1>AI 智能体工作平台</h1>
-    <p class="sub">告诉总控智能体（Master Agent）一个目标，它会拆解任务、分配给专业智能体协作完成，全程真实调用模型，成本透明可控。Research Agent 仅作辅助研究；短剧视频、跨境电商、游戏、图片生成等生产工作流为预留扩展位，后续版本开通。</p>
+    <p class="sub">告诉总控智能体一个目标，它会拆解任务、分配给专业智能体协作完成，全程真实调用模型，成本透明可控。研究智能体仅作辅助研究；短剧视频、跨境电商、游戏、图片生成等生产工作流为预留扩展位，后续版本开通。</p>
     <div class="notice" id="cloudNotice" style="display:none"></div>
 
     <div class="card">
@@ -134,7 +134,7 @@ label.f{display:block;font-size:12.5px;color:var(--gray);margin:10px 0 5px;font-
 
     <div class="card" id="delivCard" style="display:none">
       <h2><span class="n">5</span><span id="delivTitle">最终成果</span> <button class="btn small" id="btnCopy" style="margin-left:auto">复制</button></h2>
-      <div class="notice" id="revWarn" style="display:none">⚠️ 审核未完成：Review Agent 审核服务异常，以下成果<strong>未经审核</strong>，请自行核对事实与逻辑。</div>
+      <div class="notice" id="revWarn" style="display:none">⚠️ 审核未完成：审校智能体审核服务异常，以下成果<strong>未经审核</strong>，请自行核对事实与逻辑。</div>
       <div class="deliver" id="deliver"></div>
       <p class="costline">文件下载、代码项目打包、图片与视频成果接口已预留，后续版本开放。</p>
     </div>
@@ -152,13 +152,13 @@ label.f{display:block;font-size:12.5px;color:var(--gray);margin:10px 0 5px;font-
 /* ================= OnePass Agent Workspace v1 ================= */
 'use strict';
 var AGENTS = {
-  master:    {name:'Master Agent',     desc:'总控：理解目标、规划拆解、分配协调、汇总交付'},
-  research:  {name:'Research Agent',   desc:'研究：搜集资料、比较方案、输出报告（暂未接入联网检索，结果基于模型自身知识，引用需自行核实）'},
-  coding:    {name:'Coding Agent',     desc:'编程：写代码、查错修复、生成项目文件与测试'},
-  writing:   {name:'Writing Agent',    desc:'写作：文案、文章、方案、剧本、多语言内容'},
-  review:    {name:'Review Agent',     desc:'审核：检查逻辑与质量、标记未验证结论、要求修改'},
-  operations:{name:'Operations Agent', desc:'运营：增长方案、需求分析、市场研究、内容计划'},
-  data:      {name:'Data Agent',       desc:'数据：整理分析、表格处理、成本与进度分析'}
+  master:    {name:'总控智能体', desc:'总控：理解目标、规划拆解、分配协调、汇总交付'},
+  research:  {name:'研究智能体', desc:'研究：搜集资料、比较方案、输出报告（暂未接入联网检索，结果基于模型自身知识，引用需自行核实）'},
+  coding:    {name:'编程智能体', desc:'编程：写代码、查错修复、生成项目文件与测试'},
+  writing:   {name:'写作智能体', desc:'写作：文案、文章、方案、剧本、多语言内容'},
+  review:    {name:'审校智能体', desc:'审核：检查逻辑与质量、标记未验证结论、要求修改'},
+  operations:{name:'运营智能体', desc:'运营：增长方案、需求分析、市场研究、内容计划'},
+  data:      {name:'数据智能体', desc:'数据：整理分析、表格处理、成本与进度分析'}
 };
 var TIERS = {
   economy:  {master:'openrouter/free', worker:'openrouter/free'},
@@ -464,12 +464,12 @@ async function startTask(){
   /* ux-fix: 持久化绝不阻塞执行——写入失败/超时只降级为本地模式，任务照常跑 */
   try{ await persistTask() }catch(pe){ log('system','任务记录保存异常（不影响执行）：'+String(pe&&pe.message||pe),'system') }
   try{
-    log('plan','Master Agent 正在分析任务…','Master Agent');
+    log('plan','总控智能体正在分析任务…','总控智能体');
     setAgent('master','working','分析任务并制定计划');
     var plan=await makePlan();
     execTask.plan=plan; execTask.subs=plan.subtasks.map(function(s,i){return{id:uid(),seq:i+1,agent:s.agent,title:s.title,instruction:s.instruction,depends:s.depends_on||[],status:'pending',attempts:0,tin:0,tout:0,cost:0,ms:0}});
     execTask.status='running'; setSt(); await persistTask();
-    log('plan','计划已生成：'+execTask.subs.length+' 个子任务 → '+execTask.subs.map(function(s){return AGENTS[s.agent]?AGENTS[s.agent].name:s.agent}).join(' → '),'Master Agent');
+    log('plan','计划已生成：'+execTask.subs.length+' 个子任务 → '+execTask.subs.map(function(s){return AGENTS[s.agent]?AGENTS[s.agent].name:s.agent}).join(' → '),'总控智能体');
     renderSubs();
     await runQueue();
   }catch(e){
@@ -486,12 +486,12 @@ async function makePlan(){
   var task=execTask||curTask;
   var model=modelFor(task.tier,'master');
   setAgent('master','working','制定计划',model);
-  var sys='你是 OnePass 的 Master Agent（总控智能体）。把用户目标拆解为 2-4 个可顺序执行的子任务，分配给专业智能体。可用智能体：research(研究，仅作辅助)、coding(编程)、writing(写作)、operations(运营)、data(数据)。最后一步固定由 review 之外的合适智能体汇总产出最终成果。只输出 JSON，格式：{"complexity":"simple|medium|complex","subtasks":[{"seq":1,"agent":"research","title":"子任务标题","instruction":"给该智能体的详细指令，包含上下文与期望输出","depends_on":[]}]}。不要输出 JSON 以外的文字。';
+  var sys='你是 OnePass 的总控智能体。把用户目标拆解为 2-4 个可顺序执行的子任务，分配给专业智能体。可用智能体：research(研究，仅作辅助)、coding(编程)、writing(写作)、operations(运营)、data(数据)。最后一步固定由 review 之外的合适智能体汇总产出最终成果。只输出 JSON，格式：{"complexity":"simple|medium|complex","subtasks":[{"seq":1,"agent":"research","title":"子任务标题","instruction":"给该智能体的详细指令，包含上下文与期望输出","depends_on":[]}]}。不要输出 JSON 以外的文字。';
   var user='目标：'+task.goal+(task.requirements?'\n要求：'+task.requirements:'')+(task.expected?'\n期望成果：'+task.expected:'');
   var j=await callModel({role:'master',model:model,messages:[{role:'system',content:sys},{role:'user',content:user}],onDelta:function(acc){ setAgent('master','working','制定计划…已生成 '+acc.length+' 字') }});
   await recordRun('master',null,model,'done',null,j.pin,j.pout,j.cost,j.ms);
   var plan=parseJSON(j.text);
-  if(!plan||!plan.subtasks||!plan.subtasks.length) throw new Error('Master Agent 未返回有效的任务计划（原始输出前 200 字：'+j.text.slice(0,200)+'）');
+  if(!plan||!plan.subtasks||!plan.subtasks.length) throw new Error('总控智能体未返回有效的任务计划（原始输出前 200 字：'+j.text.slice(0,200)+'）');
   plan.subtasks.forEach(function(s,i){ s.seq=i+1; if(!AGENTS[s.agent]||s.agent==='master'||s.agent==='review') s.agent=['research','coding','writing','operations','data'][i%5]; if(!Array.isArray(s.depends_on)) s.depends_on=[]; });
   return plan;
 }
@@ -546,7 +546,7 @@ async function finalize(){
   var rev=await reviewWork(draft), revRounds=0;
   while(rev&&rev.verdict==='revise'&&revRounds<2&&!cancelled){
     revRounds++;
-    log('review','Review Agent 要求修改（第 '+revRounds+' 轮）：'+(rev.notes||'').slice(0,200),'Review Agent');
+    log('review','审校智能体要求修改（第 '+revRounds+' 轮）：'+(rev.notes||'').slice(0,200),'审校智能体');
     var target=subs[subs.length-1];
     if(target&&target.result){ target.instruction+='\n\n[审核意见，请据此修改你的输出] '+rev.notes; target.status='pending'; await persistSubtask(target,task); var ok=await runSubtask(target,true,true,task); if(!ok) break }
     /* 重新执行后用最新子任务结果重建 draft，并对新成果重新审核，不允许跳过复审 */
@@ -557,7 +557,7 @@ async function finalize(){
   if(rev&&rev.verdict==='revise'){ /* 达到修改轮次上限仍未通过：标记未通过审核，不标成功 */
     task.reviewFailed=true;
     log('error','已达修改轮次上限，最终成果未通过审核（已标记，请自行核对）。','system');
-  } else if(rev&&rev.verdict==='pass'){ log('review','Review Agent 审核通过：'+(rev.notes||'').slice(0,160),'Review Agent') }
+  } else if(rev&&rev.verdict==='pass'){ log('review','审校智能体审核通过：'+(rev.notes||'').slice(0,160),'审校智能体') }
   else { /* rev 为 null 或 verdict==='failed'：审核服务异常，明确标记未经审核 */
     task.reviewFailed=true;
     log('error','审核服务异常，最终成果未经审核（已标记，请自行核对）。','system');
@@ -567,7 +567,7 @@ async function finalize(){
   setAgent('master','working','汇总最终成果');
   var finalModel=modelFor(task.tier,'master');
   var fin=await callModel({role:'master',model:finalModel,messages:[
-    {role:'system',content:'你是 Master Agent。基于以下各智能体的成果，整合成给用户的最终交付物。直接输出成果内容（不要元话语），结构清晰、可直接使用。'},
+    {role:'system',content:'你是总控智能体。基于以下各智能体的成果，整合成给用户的最终交付物。直接输出成果内容（不要元话语），结构清晰、可直接使用。'},
     {role:'user',content:'用户目标：'+task.goal+'\n\n各智能体成果：\n'+draft+(rev&&rev.notes?'\n\n审核意见（已处理）：'+rev.notes:'')}
   ],onDelta:function(acc){ if(task===curTask){ $('delivCard').style.display='block'; $('delivTitle').textContent='最终成果（生成中…）'; $('deliver').textContent=acc; } }});
   await recordRun('master',null,finalModel,'done',null,fin.pin,fin.pout,fin.cost,fin.ms,task);
@@ -577,7 +577,7 @@ async function finalize(){
   task.finishedAt=new Date().toISOString(); if(task===curTask) setSt();
   /* 未通过审核的成果不是正式交付物：标题明确标注待人工复核 */
   if(task===curTask) $('delivTitle').textContent=task.reviewFailed?'最终成果（未通过审核，待人工复核，非正式交付）':'最终成果';
-  log(task.reviewFailed?'error':'final',task.reviewFailed?'Master Agent 已交付成果，但未经审核通过，请人工复核。':'Master Agent 已交付最终成果。','Master Agent');
+  log(task.reviewFailed?'error':'final',task.reviewFailed?'总控智能体已交付成果，但未经审核通过，请人工复核。':'总控智能体已交付最终成果。','总控智能体');
   setAgent('master','done','');
   if(CLOUD&&task){ var ar=await SB.from('agent_artifacts').insert({task_id:task.id,user_id:session.user.id,kind:'text',title:task.title,content:task.final}); if(ar&&ar.error){CLOUD=false;showNotice('云端写入异常，已切换本地模式')} }
   await persistTask(task); if(task===curTask) renderSubs();
@@ -593,7 +593,7 @@ async function runSubtask(st,isRetry,skipReview,tk){
   setAgent(st.agent,'working',st.title); if(task===curTask) renderSubs();
   var model=modelFor(task.tier,st.agent);
   st.model=model; await persistSubtask(st,task);
-  log('handoff','Master Agent → '+AGENTS[st.agent].name+'：'+st.title,'Master Agent');
+  log('handoff','总控智能体 → '+AGENTS[st.agent].name+'：'+st.title,'总控智能体');
   var depCtx=(st.depends||[]).map(function(d){var dep=task.subs[d-1];return dep&&dep.result?'[子任务'+d+' '+AGENTS[dep.agent].name+'的结果]\n'+dep.result:''}).filter(Boolean).join('\n\n');
   var sys='你是 OnePass 的 '+AGENTS[st.agent].name+'。'+AGENTS[st.agent].desc+'。直接输出任务成果本身，不要寒暄。如果引用事实，注明来源或标注「未验证」。';
   var user='总目标：'+task.goal+'\n\n你的任务：'+st.title+'\n指令：'+st.instruction+(depCtx?'\n\n前置成果：\n'+depCtx:'');
@@ -610,11 +610,11 @@ async function runSubtask(st,isRetry,skipReview,tk){
       setAgent('review','working','审核子任务 #'+st.seq);
       var rv=await reviewWork(st.result);
       if(rv&&rv.verdict==='revise'){
-        log('review','Review Agent 对子任务 #'+st.seq+' 提出修改：'+(rv.notes||'').slice(0,180),'Review Agent');
+        log('review','审校智能体对子任务 #'+st.seq+' 提出修改：'+(rv.notes||'').slice(0,180),'审校智能体');
         st.review=rv.notes; st.instruction+='\n\n[审核意见，请据此修改] '+rv.notes; st.status='pending'; await persistSubtask(st,task);
         if(st.attempts<2){ return await runSubtask(st,true,true,task) }
         else log('error','子任务 #'+st.seq+' 已达重试上限，保留当前结果并标记审核意见。','system');
-      } else if(rv&&rv.verdict==='pass'){ log('review','子任务 #'+st.seq+' 审核通过。','Review Agent'); st.review='pass'; await persistSubtask(st,task) }
+      } else if(rv&&rv.verdict==='pass'){ log('review','子任务 #'+st.seq+' 审核通过。','审校智能体'); st.review='pass'; await persistSubtask(st,task) }
       else { /* 审核服务异常：明确标记未经审核，不假装通过 */
         st.review='审核失败（服务异常），本结果未经审核'; await persistSubtask(st,task);
         log('error','子任务 #'+st.seq+' 审核服务异常，结果未经审核。','system');
@@ -638,7 +638,7 @@ async function reviewWork(content){
   var model=modelFor(task.tier,'review');
   try{
     var r=await callModel({role:'review',model:model,messages:[
-      {role:'system',content:'你是 Review Agent（审核智能体）。检查给定成果的逻辑错误、事实可靠性、完成度。只输出 JSON：{"verdict":"pass|revise","notes":"简要审核意见，中文"}。'},
+      {role:'system',content:'你是审校智能体。检查给定成果的逻辑错误、事实可靠性、完成度。只输出 JSON：{"verdict":"pass|revise","notes":"简要审核意见，中文"}。'},
       {role:'user',content:content.slice(0,6000)}
     ]});
     await recordRun('review',null,model,'done',null,r.pin,r.pout,r.cost,r.ms);
@@ -648,7 +648,7 @@ async function reviewWork(content){
   }catch(e){
     if(cancelled) throw e;
     await recordRun('review',null,model,'failed',String(e.message||e),0,0,0,0);
-    log('error','审核调用失败：'+String(e.message||e)+'（成果将标记为未经审核）','Review Agent');
+    log('error','审核调用失败：'+String(e.message||e)+'（成果将标记为未经审核）','审校智能体');
     return {verdict:'failed',notes:String(e.message||e)};
   }
 }
