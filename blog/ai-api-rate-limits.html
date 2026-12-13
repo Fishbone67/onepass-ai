@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI API Rate Limits Explained: Why You Hit Them and How to Work Around Them | OnePass AI</title>
+<meta name="description" content="What AI API rate limits are (RPM, TPM, daily caps), where they bite hardest — free tiers, provider tiers, peak hours — and the workarounds that actually work: queuing, smaller models, fallback routing and aggregation, plus the multi-key trick that gets accounts banned.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/ai-api-rate-limits.html">
+<meta property="og:title" content="AI API Rate Limits Explained: Why You Hit Them and How to Work Around Them | OnePass AI">
+<meta property="og:description" content="RPM, TPM and daily caps explained without jargon — where rate limits bite, the workarounds that work, the one that gets accounts banned, and how aggregation changes the math.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/ai-api-rate-limits.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an AI API rate limit?", "acceptedAnswer": {"@type": "Answer", "text": "A cap on how much you can ask a model in a given window: requests per minute (RPM), tokens per minute (TPM), or requests per day. Free tiers and low account tiers have the tightest caps; paid tiers raise them. When you exceed a limit, the API returns a rate-limit error until the window resets."}}, {"@type": "Question", "name": "How do I avoid hitting rate limits?", "acceptedAnswer": {"@type": "Answer", "text": "Legitimate workarounds: space out requests with retry-and-backoff, batch work into fewer larger requests, route routine tasks to smaller or free-tagged models, and spread load across providers through an aggregator key. Creating multiple accounts to dodge limits violates terms of service and gets accounts banned."}}, {"@type": "Question", "name": "Do aggregators remove rate limits?", "acceptedAnswer": {"@type": "Answer", "text": "They change the math rather than remove limits: one aggregator key reaches many providers, so a limit on one model is a reason to switch models, not a wall. Free-tagged models on aggregators carry their own fair-use caps, and provider limits still apply per underlying model — but you're rarely stuck."}}]}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0;background:#fff}
+th,td{border:1px solid #e5e2dc;padding:10px 12px;text-align:left;font-size:15px}
+th{background:#f1efe9}
+code{background:#fff;border:1px solid #e5e2dc;border-radius:4px;padding:1px 5px;font-size:14px}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>
+  <a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a>
+</header>
+<main>
+<h1>AI API Rate Limits Explained: Why You Hit Them and How to Work Around Them</h1>
+<p class="meta">Updated 2026-12-13 · OnePass AI · 470+ models · Free tier + $10 one-time unlock</p>
+<p><strong>Short answer:</strong> a rate limit is a cap on how much you can ask a model in a window — requests per minute, tokens per minute, or requests per day. You hit them mostly on free tiers and low account tiers, mostly at peak hours, and mostly when one task fans out into many calls. The legitimate fixes are spacing, batching, routing to cheaper models and spreading load across providers. The one fix to avoid — multiple accounts — gets accounts banned. Here's the full picture.</p>
+
+<h2>The three limit types, without jargon</h2>
+<h3>Requests per minute (RPM)</h3>
+<p>How many separate calls you can make in a minute. This is the limit that bites interactive users who fan out — running the same prompt against several models, or a workflow that makes a call per item. A typical free tier allows a handful of requests per minute; paid tiers raise it by orders of magnitude.</p>
+<h3>Tokens per minute (TPM)</h3>
+<p>How much text — prompt plus completion — can flow through per minute. This is the limit that bites long-context users: a single request with a 50-page document can consume more tokens than dozens of short chats. The <a href="https://fishbone67.github.io/onepass-ai/blog/ai-context-window-explained.html">context window guide</a> explains why big inputs are also the expensive inputs.</p>
+<h3>Requests per day (RPD) and monthly caps</h3>
+<p>Free tiers often add a daily ceiling — a number of messages or tokens per day regardless of pacing. This is the "free tier ran out" experience, and it's why the <a href="https://fishbone67.github.io/onepass-ai/blog/use-multiple-ai-models-free.html">free-tier strategy guide</a> recommends spreading usage across providers rather than maxing out one.</p>
+<p>When you exceed any of these, the API returns a rate-limit error — HTTP 429 in the raw protocol — and the fix is to wait, slow down, or change what you're asking. That's the whole mechanism. The strategy is in the workarounds.</p>
+
+<h2>Where limits bite hardest</h2>
+<ul>
+<li><strong>Free tiers.</strong> Tight RPM and daily caps by design — enough to evaluate, not enough to run a workflow. The <a href="https://fishbone67.github.io/onepass-ai/blog/ai-chat-without-subscription.html">no-subscription guide</a> treats free tiers as what they are: a test drive, not a plan.</li>
+<li><strong>Low paid tiers.</strong> Provider tier systems raise limits as you spend and age your account. The first paid tier is often barely above free — the jump that matters comes with usage history.</li>
+<li><strong>Peak hours.</strong> Some providers enforce dynamic limits that tighten under load. If your 429s cluster in the same hours daily, that's why.</li>
+<li><strong>Agent and batch workloads.</strong> Loops that make a call per item multiply RPM fast. The <a href="https://fishbone67.github.io/onepass-ai/blog/batch-ai-processing.html">batch processing guide</a> covers pacing a list run so it finishes without tripping limits.</li>
+</ul>
+
+<h2>Workarounds that actually work</h2>
+<h3>1. Retry with backoff (the polite default)</h3>
+<p>On a 429, wait and retry — doubling the wait each time (1s, 2s, 4s…). Every serious client and workflow tool does this automatically. It converts a hard wall into a short delay, which is usually all you needed.</p>
+<h3>2. Batch into fewer, larger requests</h3>
+<p>Ten small calls can often be one call with ten items in the prompt. Fewer requests means more headroom under RPM, and often lower cost too — the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-api-cost-calculator.html">cost calculator</a> shows how prompt overhead adds up across small calls.</p>
+<h3>3. Route routine work to smaller or free-tagged models</h3>
+<p>Rate limits are per model. Your frontier-model budget shouldn't be spent on rewrites and summaries; route those to small or free-tagged models and save the constrained capacity for hard tasks. The <a href="https://fishbone67.github.io/onepass-ai/blog/cheapest-way-to-access-ai-models.html">routing guide</a> shows the tier-matching logic.</p>
+<h3>4. Spread load across providers (the aggregation fix)</h3>
+<p>This is where aggregation changes the game. With one vendor, a limit is a wall — you wait or you upgrade. With one aggregator key reaching many providers, a limit on one model is a reason to switch models, not a wall. In a BYOK workspace like <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>, the 470+ model catalog means the fallback is one click away, and switching mid-session keeps your history intact — the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-workspace-multiple-providers.html">multi-provider guide</a> covers the mechanics. This is also the core outage strategy in the <a href="https://fishbone67.github.io/onepass-ai/blog/chatgpt-down-alternatives.html">backup options guide</a>: limits and outages are the same problem with different names.</p>
+<h3>5. Budget your own limits</h3>
+<p>Rate limits aren't the only caps worth setting — self-imposed spending caps prevent the opposite failure mode. The <a href="https://fishbone67.github.io/onepass-ai/blog/ai-chatbot-with-spending-limit.html">spending limit guide</a> shows how to enforce a monthly budget before each call, and the <a href="https://fishbone67.github.io/onepass-ai/blog/how-to-keep-ai-api-keys-safe.html">key safety rules</a> explain why a capped key is the first line of defense.</p>
+
+<h2>The workaround that gets you banned</h2>
+<p>Creating multiple accounts or multiple keys across accounts to multiply limits violates every provider's terms of service. Detection is straightforward — shared payment instruments, fingerprints, usage patterns — and the penalty is account termination, often with no refund of remaining credit. The legitimate version of the same idea is one account, one key, many <em>providers</em> through aggregation: you get the spread without the ban risk. The <a href="https://fishbone67.github.io/onepass-ai/blog/how-to-keep-ai-api-keys-safe.html">key hygiene rules</a> cover the compliant setup.</p>
+
+<h2>A triage checklist for your next 429</h2>
+<p>When the error appears, run this in order — it resolves most cases in under a minute:</p>
+<ol>
+<li><strong>Read the error body.</strong> Rate-limit responses usually name the limit type (requests, tokens) and when the window resets. The fix differs: RPM means slow down, TPM means shrink the request, RPD means wait or switch models.</li>
+<li><strong>Check what you just sent.</strong> A newly attached long document is the usual TPM suspect — the <a href="https://fishbone67.github.io/onepass-ai/blog/estimate-llm-token-count.html">token estimator</a> confirms in seconds.</li>
+<li><strong>Retry once with a pause.</strong> If it clears, you were pacing, not capped — carry on with more spacing.</li>
+<li><strong>Switch models, not plans.</strong> Before upgrading anything, try the same task on a different model through your aggregator key. Different providers, different limits — the <a href="https://fishbone67.github.io/onepass-ai/blog/switch-between-ai-models-easily.html">model switching guide</a> covers mid-session moves.</li>
+<li><strong>Only then consider a tier upgrade.</strong> If you hit limits weekly on the same provider, the math may favor it — but check the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-usage-cost-tracking.html">usage dashboard</a> first so the decision is based on real volume.</li>
+</ol>
+
+<h2>What rate limits don't do</h2>
+<p>Two clarifications that save confusion. First, limits are not billing: hitting a rate limit costs nothing, unlike exceeding a budget. Second, limits are not quality control — a 429 tells you nothing about the answer's quality, only that you asked too fast. The <a href="https://fishbone67.github.io/onepass-ai/blog/ai-usage-cost-tracking.html">usage tracking guide</a> keeps the two separate: caps on speed (provider-set) and caps on spend (you-set) are different dials.</p>
+
+<div class="cta-box">
+<p><strong>One key, many providers, fewer walls</strong></p>
+<p>470+ models behind one aggregator key — when one model limits you, the next is a click away.</p>
+<a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Open OnePass AI — Free</a>
+</div>
+
+<h2>Frequently asked questions</h2>
+<p><strong>Do rate limits cost money?</strong><br>
+No. A rejected request isn't billed. You're only charged for requests the API accepts — the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-usage-cost-tracking.html">usage dashboard</a> shows accepted requests and their cost per reply.</p>
+<p><strong>Why did I hit a limit when I only sent a few messages?</strong><br>
+Long contexts consume tokens fast: one document-heavy request can eat a free tier's entire per-minute token budget. The <a href="https://fishbone67.github.io/onepass-ai/blog/estimate-llm-token-count.html">token estimator</a> shows how big your prompts really are before you send.</p>
+<p><strong>Do aggregator free models have their own limits?</strong><br>
+Yes — free-tagged models carry fair-use caps set by the aggregator and the provider. They're generous for interactive use, tight for automation. The <a href="https://fishbone67.github.io/onepass-ai/blog/openrouter-pricing-explained.html">pricing explainer</a> covers how free-tagged billing works.</p>
+<p><strong>Is paying for a higher tier the only real fix?</strong><br>
+It's one fix. Aggregation is often the cheaper one: spreading across providers on one key raises your effective ceiling without a tier upgrade — and metered billing means you only pay for what you use, per the <a href="https://fishbone67.github.io/onepass-ai/blog/onepass-ai-pricing.html">OnePass pricing breakdown</a>.</p>
+</main>
+<footer>
+  <p><a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a> · <a href="https://fishbone67.github.io/onepass-ai/blog/index.html">All articles</a> · <a href="https://fishbone67.github.io/onepass-ai/privacy.html">Privacy</a> · <a href="https://fishbone67.github.io/onepass-ai/terms.html">Terms</a></p>
+  <p>© 2026 OnePass AI. Model counts and prices reflect the platform at time of writing.</p>
+</footer>
+<script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
+</body>
+</html>
