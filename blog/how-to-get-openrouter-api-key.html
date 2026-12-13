@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Get an OpenRouter API Key (and Start Chatting in 10 Minutes) | OnePass AI</title>
+<meta name="description" content="A beginner's walkthrough of getting an OpenRouter API key: creating the account, naming and capping your key, adding credit or staying free, pasting it into a BYOK chat workspace, and the five hygiene rules that keep it safe.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/how-to-get-openrouter-api-key.html">
+<meta property="og:title" content="How to Get an OpenRouter API Key (and Start Chatting in 10 Minutes) | OnePass AI">
+<meta property="og:description" content="A beginner's walkthrough of getting an OpenRouter API key: account setup, key naming and caps, credit or free tier, and pasting it into a BYOK chat workspace.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/how-to-get-openrouter-api-key.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is an OpenRouter API key free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Creating an OpenRouter account and generating an API key costs nothing. Models tagged free cost $0 per token within rate limits; premium models require adding credit, and usage is billed per token at published rates."}}, {"@type": "Question", "name": "Can I use one OpenRouter key in multiple apps?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, a key works in any compatible tool. The safer pattern is one key per tool, each with its own spend cap, so a leak or misconfiguration in one app cannot drain your whole credit balance."}}, {"@type": "Question", "name": "What happens if I lose my OpenRouter API key?", "acceptedAnswer": {"@type": "Answer", "text": "Nothing is lost. OpenRouter shows the key once at creation; if you lose it, generate a new key in the dashboard, paste the new one into your tools, and delete the old key. Rotation takes under a minute."}}]}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0;background:#fff}
+th,td{border:1px solid #e5e2dc;padding:10px 12px;text-align:left;font-size:15px}
+th{background:#f1efe9}
+code{background:#fff;border:1px solid #e5e2dc;border-radius:4px;padding:1px 5px;font-size:14px}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>
+  <a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a>
+</header>
+<main>
+<h1>How to Get an OpenRouter API Key (and Start Chatting in 10 Minutes)</h1>
+<p class="meta">Updated 2026-12-13 · OnePass AI · 470+ models · Free tier + $10 one-time unlock</p>
+<p><strong>Short answer:</strong> create a free account at openrouter.ai, generate a key in the dashboard, set a spend limit before anything else, and paste the key into any BYOK chat workspace. The whole process takes about ten minutes, costs nothing, and unlocks GPT, Claude, Gemini, DeepSeek and 470+ other models through one credential. This walkthrough covers each step, the two settings beginners skip (and regret), and the hygiene rules that keep the key safe.</p>
+
+<h2>What an OpenRouter key actually gives you</h2>
+<p>OpenRouter is an API aggregator: one account, one key, one credit balance, reaching models from OpenAI, Anthropic, Google, Meta, DeepSeek, Mistral, Qwen and dozens of other providers. Instead of creating a billing account with each vendor and managing a separate key for each, you manage one.</p>
+<p>Three properties matter for everyday users:</p>
+<ul>
+<li><strong>One catalog.</strong> The model list loads live and usually shows 470+ models, from free open-weight ones to frontier flagships. The <a href="https://fishbone67.github.io/onepass-ai/blog/find-the-right-ai-model-fast.html">model catalog guide</a> explains how to navigate it without drowning.</li>
+<li><strong>One bill.</strong> Usage across all models accumulates on one balance, itemized per model. No more checking three vendor dashboards.</li>
+<li><strong>Free models included.</strong> A rotating set of models is tagged free and costs $0 per token within rate limits — enough to test a whole workflow before spending anything. The <a href="https://fishbone67.github.io/onepass-ai/blog/use-multiple-ai-models-free.html">free multi-model guide</a> covers what to expect from them.</li>
+</ul>
+<p>What the key does <em>not</em> include is a chat interface. OpenRouter is an API first — you bring the frontend. That is the gap a BYOK workspace fills, and step 5 below covers it.</p>
+
+<h2>Step 1: Create the account (2 minutes)</h2>
+<p>Go to openrouter.ai and sign up. You can register with an email or a Google/GitHub-linked account — the same social-login pattern most AI tools now use, and the reason <a href="https://fishbone67.github.io/onepass-ai/blog/ai-chat-without-new-account.html">one login across tools beats another password</a>. No credit card is required at this step. Verify your email if asked, and you are in.</p>
+
+<h2>Step 2: Generate and name your key (1 minute)</h2>
+<p>In the dashboard, find the API Keys page and click to create a new key. OpenRouter shows the full key <strong>exactly once</strong> — copy it immediately into your password manager. If you lose it, you generate a new one; the old key keeps working until you delete it, which is why the next settings matter.</p>
+<p><strong>Name the key after its purpose</strong>, not "key 1". If you plan to paste it into a chat workspace, call it something like <code>onepass-workspace</code>. Naming matters the day you have three keys and one starts misbehaving: the usage log is per key, so a named key tells you which tool is burning tokens. The <a href="https://fishbone67.github.io/onepass-ai/blog/ai-api-key-management-platform.html">key management guide</a> goes deeper on this pattern.</p>
+
+<h2>Step 3: Set a spend limit before anything else (1 minute, saves regrets)</h2>
+<p>This is the step beginners skip. OpenRouter lets you set a per-key credit limit — the maximum that key can spend. Set it low for your first key: $5 is a sensible ceiling while you learn what your usage costs. Two reasons this is non-negotiable:</p>
+<ul>
+<li><strong>A leaked key is a spending key.</strong> If the key ever leaks — a shared screenshot, a misconfigured tool — the cap is the blast radius. The <a href="https://fishbone67.github.io/onepass-ai/blog/how-to-keep-ai-api-keys-safe.html">API key safety rules</a> treat caps as rule number one for a reason.</li>
+<li><strong>Limits teach you your real costs.</strong> When you hit a $5 cap in a month, you have learned something precise: your usage pattern costs about $5/month metered. Compare that to $20/month subscription pricing and the <a href="https://fishbone67.github.io/onepass-ai/blog/pay-per-use-ai-models.html">pay-per-use math</a> becomes concrete instead of theoretical.</li>
+</ul>
+
+<h2>Step 4: Add credit — or don't, yet (2 minutes)</h2>
+<p>To use premium models (GPT flagship tiers, Claude frontier models, Gemini Pro tiers), add credit — a few dollars is plenty to start, and there is a small top-up minimum. To stay at $0, skip this: free-tagged models work immediately, and they are genuinely useful for drafting, summarizing and everyday questions. The honest framing: free models are a tier below the frontier ones, so use them to learn the workflow, then add $5 of credit the day you want the strongest answers. The <a href="https://fishbone67.github.io/onepass-ai/blog/openrouter-pricing-explained.html">OpenRouter pricing explainer</a> covers how per-token rates and top-up fees work.</p>
+
+<h2>Step 5: Paste the key into a chat workspace (2 minutes)</h2>
+<p>A raw API key has no chat UI. Three frontend options:</p>
+<table>
+<tr><th>Option</th><th>Setup</th><th>Best for</th></tr>
+<tr><td>BYOK web workspace (OnePass AI)</td><td>Paste key, sign in, chat</td><td>Zero-install start; comparison and switching built in</td></tr>
+<tr><td>Self-hosted frontend</td><td>Clone, configure, run</td><td>Full control, local hosting</td></tr>
+<tr><td>API scripts</td><td>Write code</td><td>Automation and batch jobs</td></tr>
+</table>
+<p>For most people the first row wins. In a BYOK workspace like <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>, you paste the key into settings, and it is stored in your browser's local storage — sent only to the provider's endpoint when you chat, never uploaded to the workspace's servers. You get 470+ models in one chat interface, mid-conversation model switching, side-by-side comparison, and per-reply cost readouts. The workspace itself runs on a free tier (free-tagged models at $0 within OpenRouter's limits), with a <strong>$10 one-time unlock</strong> for the premium tier — no subscription, nothing to cancel. Sign-in is by email, GitHub or Google, and the interface ships in ten languages. The <a href="https://fishbone67.github.io/onepass-ai/blog/openrouter-chat-interface.html">OpenRouter chat interface guide</a> compares the frontend options in depth.</p>
+
+<h2>Key hygiene: five rules once you're running</h2>
+<ol>
+<li><strong>One key per tool.</strong> A second workspace gets its own key. A leak in one tool then cannot touch the others.</li>
+<li><strong>Cap every key.</strong> Revisit caps quarterly and raise them only when your usage data justifies it.</li>
+<li><strong>Store keys in a password manager,</strong> never in notes apps, screenshots or chat threads.</li>
+<li><strong>Rotate on suspicion.</strong> New key, re-paste, delete the old — under a minute, and cheaper than wondering.</li>
+<li><strong>Read the usage log monthly.</strong> It shows which models actually cost you money, which is the input to every cost decision that follows. The <a href="https://fishbone67.github.io/onepass-ai/blog/ai-usage-cost-tracking.html">usage tracking guide</a> builds the habit.</li>
+</ol>
+
+<h2>Common first-time errors</h2>
+<ul>
+<li><strong>"No credit" errors on premium models</strong> — you skipped step 4. Free-tagged models still work; add credit for frontier tiers.</li>
+<li><strong>Rate-limit errors on free models</strong> — free tiers have per-model request limits. Wait, switch models, or add credit.</li>
+<li><strong>"Invalid key" after clearing browser data</strong> — in a BYOK workspace, the key lived in your browser. Paste it again from your password manager; this is also why you saved it there in step 2.</li>
+<li><strong>Surprise spend on re-rolls</strong> — regenerating answers multiplies token usage. Watch the per-reply readouts; the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-api-cost-calculator.html">cost calculator guide</a> shows how prompts accumulate.</li>
+</ul>
+
+<h2>What this setup costs, total</h2>
+<p>Account: $0. Key: $0. Free models: $0. First credit top-up: $5 if and when you want premium models — which, at typical per-reply prices of a fraction of a cent to a few cents, is usually a month or more of regular use. The workspace unlock is $10 once. Compare the all-in first month — often under $15, frequently $0 — with a single $20/month subscription, and the reason this route keeps winning for light and medium users writes itself. For the fuller comparison, see <a href="https://fishbone67.github.io/onepass-ai/blog/cheapest-way-to-access-ai-models.html">the cheapest way to access AI models</a> and the <a href="https://fishbone67.github.io/onepass-ai/blog/what-is-ai-model-aggregator.html">beginner's guide to AI model aggregators</a>.</p>
+
+<div class="cta-box">
+<p><strong>Have a key? Be chatting in two minutes</strong></p>
+<p>Paste your OpenRouter key into OnePass AI and reach 470+ models in one workspace. Free tier to start, $10 one-time unlock — no subscription.</p>
+<a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Open OnePass AI — Free</a>
+</div>
+
+<h2>Frequently asked questions</h2>
+<p><strong>Is an OpenRouter API key free?</strong><br>
+Yes. Creating an account and generating a key costs nothing. Models tagged free cost $0 per token within rate limits; premium models require credit, billed per token at published rates.</p>
+<p><strong>Can I use one key in multiple apps?</strong><br>
+Yes, but the safer pattern is one key per tool, each with its own spend cap, so a problem in one app stays contained.</p>
+<p><strong>What if I lose the key?</strong><br>
+Generate a new one in the dashboard, paste it into your tools, delete the old key. Under a minute.</p>
+<p><strong>Do I need OpenRouter at all, or can I use provider keys directly?</strong><br>
+Direct provider keys work too, but then it is one account and one key per vendor. OpenRouter's value is one credential across the whole catalog — the trade-offs are compared in <a href="https://fishbone67.github.io/onepass-ai/blog/openrouter-vs-direct-api.html">OpenRouter vs direct API</a>.</p>
+</main>
+<footer>
+  <p><a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a> · <a href="https://fishbone67.github.io/onepass-ai/blog/index.html">All articles</a> · <a href="https://fishbone67.github.io/onepass-ai/privacy.html">Privacy</a> · <a href="https://fishbone67.github.io/onepass-ai/terms.html">Terms</a></p>
+  <p>© 2026 OnePass AI. Model counts and prices reflect the platform at time of writing.</p>
+</footer>
+<script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
+</body>
+</html>
