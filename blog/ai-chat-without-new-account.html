@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Chat Without Another Password: Email, GitHub and Google Login Explained | OnePass AI</title>
+<meta name="description" content="Every AI tool wants a new account. Here is why password sprawl is a real security cost, how social login (email, GitHub, Google) fixes it, and what to check before linking accounts to an AI workspace.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/ai-chat-without-new-account.html">
+<meta property="og:title" content="AI Chat Without Another Password: Email, GitHub and Google Login Explained | OnePass AI">
+<meta property="og:description" content="Every AI tool wants a new account. Here is why password sprawl is a real security cost, how social login (email, GitHub, Google) fixes it, and what to check before linking accounts to an AI workspace.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/ai-chat-without-new-account.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I use an AI workspace without creating a new password?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. OnePass AI supports sign-in with email, GitHub or Google, so you can use an identity you already have instead of creating and managing yet another password."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is social login safe for an AI tool?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Generally yes, with a caveat: with social login the provider never sees your password — authentication is delegated to Google, GitHub or your email provider. Check what data is requested and that the tool stores no API keys on its servers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do AI tools want so many new accounts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because each vendor sells its own subscription, each needs its own billing relationship and login. Aggregators reduce the count: one account covers 470+ models instead of one account per provider."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does social login give the AI tool access to my Google or GitHub data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only the scopes you approve — typically your name and email address. It does not grant access to your Google Drive, GitHub repositories or other account data unless those scopes are separately requested and granted."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "OnePass AI",
+  "description": "AI aggregator with 470+ models (GPT, Claude, Gemini and more) in one workspace. Free tier with your own OpenRouter key; $10 one-time unlock for premium models. Sign in with email, GitHub or Google.",
+  "brand": {"@type": "Brand", "name": "OnePass AI"},
+  "offers": {"@type": "Offer", "price": "10.00", "priceCurrency": "USD",
+    "url": "https://fishbone67.github.io/onepass-ai/app/index.html",
+    "availability": "https://schema.org/InStock"}
+}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>
+  <a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a>
+</header>
+<main>
+<h1>AI Chat Without Another Password: Email, GitHub and Google Login Explained</h1>
+<p class="meta">Updated 2026-12-13 · OnePass AI · 470+ models (catalog synced 2026-12-05) · Free tier + $10 one-time unlock</p>
+<p><strong>Short answer:</strong> you do not need a new password for every AI tool. OnePass AI supports sign-in with <strong>email, GitHub or Google</strong> — one identity you already have, covering a workspace with 470+ models. This article explains why account sprawl is a real cost, how social login works under the hood, and the three checks to run before linking any account to an AI tool.</p>
+<p>Count the AI accounts you have created in the last two years. A chatbot here, an image tool there, a writing assistant you tried for a week and abandoned. Each one wanted a unique password, each one is a row in your password manager, and each one is a credential that can leak. Multiply by every new AI tool launched this year and the sprawl stops being an annoyance and becomes a security posture problem.</p>
+<h2>The hidden cost of password sprawl</h2>
+<p>Password reuse is how most account takeovers happen. When a small AI tool is breached — and small tools are breached more often than giants, because they have less security budget — the leaked password gets replayed against your email, your cloud storage, your GitHub. The realistic defenses are all friction:</p>
+<ul>
+<li><strong>Unique passwords everywhere</strong> — correct, but only works if a password manager is actually used, and it still means a new entry per tool.</li>
+<li><strong>Two-factor authentication per service</strong> — another setup ritual per tool, another recovery path to remember.</li>
+<li><strong>Just not creating the account</strong> — the most secure option, and the reason many people simply stop trying new tools.</li>
+</ul>
+<p>Social login collapses all three into one decision: authenticate through an identity provider you already trust, and the new tool never learns a password at all.</p>
+<h2>How social login actually works</h2>
+<p>When you click "Sign in with Google" (or GitHub, or enter your email for a magic link), the tool never sees your password. The flow is:</p>
+<ol>
+<li>The tool redirects you to the provider — Google, GitHub or your email service.</li>
+<li>You authenticate <em>there</em>, on the provider's domain, with whatever protection you already have (2FA, passkeys, device unlock).</li>
+<li>The provider sends the tool a signed token saying "this is person X" — typically with nothing more than your name and email address.</li>
+<li>The tool creates your session from that token. Your password never crossed the internet to the tool.</li>
+</ol>
+<p>The security boundary is the provider's login, which for most people is the strongest credential they own — far stronger than a fresh password on a brand-new site.</p>
+<h2>What social login does <em>not</em> do</h2>
+<p>Clear up the common fear: signing in with Google does not give the AI tool access to your Gmail, your Drive files or your photos. Signing in with GitHub does not hand over your repositories. The tool receives only the scopes you approve on the consent screen — normally profile name and email. If a tool asks for broader scopes (reading your files, accessing your repos), that should stop you cold for a chat product; a chat workspace has no business reading your Drive.</p>
+<h2>Why aggregators make the account problem smaller</h2>
+<p>The account math is worth stating plainly. One account per vendor means:</p>
+<ul>
+<li>ChatGPT account, Claude account, Gemini account, DeepSeek account — four logins for four model families.</li>
+<li>Four billing relationships if you pay for any of them.</li>
+<li>Four histories, four interfaces, four places your conversations live.</li>
+</ul>
+<p>An aggregator replaces the account count, not just the model count. OnePass AI gives you <strong>470+ models behind one login</strong> — email, GitHub or Google — with one chat history and one place where your sessions live. The only other credential involved is your own OpenRouter API key for the free tier, which stays in your browser's local storage and is sent only to the provider's endpoint, never to OnePass servers.</p>
+<h2>Three checks before linking any account to an AI tool</h2>
+<p>Social login shifts trust, it does not eliminate it. Before clicking "Sign in with Google" on any AI product — including OnePass AI — run these checks:</p>
+<ol>
+<li><strong>Read the consent screen.</strong> It should request the minimum: your email and display name. Anything beyond that (contacts, files, repo access) is a red flag for a chat tool.</li>
+<li><strong>Check where your API key lives.</strong> A BYOK workspace should store your key in browser local storage and send it only to the provider's endpoint. If a tool asks you to paste a key and then uploads it to its own servers "for convenience," your key is now the tool's to lose.</li>
+<li><strong>Know the exit path.</strong> Can you export your chat history? Is the paid tier one-time or a recurring charge? A tool that is easy to leave is a tool that is safe to try.</li>
+</ol>
+<h2>Choosing between email, GitHub and Google sign-in</h2>
+<p>All three get you into the same workspace; the differences are about which identity you want as your anchor:</p>
+<ul>
+<li><strong>Email sign-in</strong> is the most neutral choice — no dependency on a tech platform, works from any device, and magic-link flows mean no password to create.</li>
+<li><strong>GitHub sign-in</strong> is natural if you already live in a developer's workflow; your GitHub account likely has stronger 2FA than most of your logins.</li>
+<li><strong>Google sign-in</strong> is the fastest on consumer devices, especially mobile, where the browser session is already Google's.</li>
+</ul>
+<p>Whichever you pick, the workspace itself is the same: 470+ models, a free tier on your own OpenRouter key, and a $10 one-time unlock (via Gumroad) for premium models — no monthly fee, nothing to cancel.</p>
+<h2>Getting started without a new password</h2>
+<p>Open <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>, choose email, GitHub or Google on the login screen, and you are in. Paste your OpenRouter key once (or create one in a few minutes if you do not have one), and the free models are available immediately. The whole setup — account to first message — runs about ten minutes, and you created exactly zero new passwords.</p>
+<div class="cta-box">
+  <p><strong>470+ AI models. One workspace. $10 once — not per month.</strong></p>
+  <p>Sign in with email, GitHub or Google. Free tier works with your own OpenRouter key. No subscription.</p>
+  <a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Open OnePass AI — Free</a>
+</div>
+<h2>Frequently asked questions</h2>
+<p><strong>Can I switch login methods later?</strong><br>
+If you signed up with email, the same address works across devices. If you started with Google or GitHub, keep using that method — the account is anchored to the provider identity you chose at sign-up.</p>
+<p><strong>Is my OpenRouter key safer because I used social login?</strong><br>
+These are separate layers. Social login protects your workspace account; BYOK storage protects your key. In OnePass AI the key lives in your browser's local storage and is sent only to the provider's endpoint — it never touches OnePass servers, so a workspace account compromise does not expose your key.</p>
+<p><strong>What if Google or GitHub has an outage?</strong><br>
+You would not be able to sign in through that provider until it recovers — the same dependency any social login has. Email sign-in is the fallback if provider outages worry you.</p>
+<p><strong>Does social login cost anything?</strong><br>
+No. The workspace's free tier is $0, sign-in is free, and the only payment in the product is the optional $10 one-time unlock for premium models.</p>
+<h2>More reading</h2>
+<ul>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/how-to-keep-ai-api-keys-safe.html">How to Keep Your AI API Keys Safe: 8 Rules That Actually Matter</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-api-key-management-platform.html">AI API Key Management: How a BYOK Workspace Handles Your Key</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/is-onepass-ai-legit.html">Is OnePass AI Legit? Pricing, API Keys and Limits, Checked Honestly</a></li>
+</ul>
+</main>
+<footer>
+  <p><a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a> · <a href="https://fishbone67.github.io/onepass-ai/privacy.html">Privacy</a> · <a href="https://fishbone67.github.io/onepass-ai/terms.html">Terms</a></p>
+  <p>© 2026 OnePass AI. Model counts and prices reflect the platform at time of writing.</p>
+</footer>
+<script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
+<script src="../app/assets/model-count.js" defer></script>
+</body>
+</html>

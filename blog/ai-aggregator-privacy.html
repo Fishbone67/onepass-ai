@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Chat Privacy With an Aggregator: What's Stored, What's Not | OnePass AI</title>
+<meta name="description" content="What does an AI aggregator see, store and never touch? A plain-English privacy walkthrough of BYOK architecture: key storage, prompt flow, chat history and the questions to ask any aggregator.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/ai-aggregator-privacy.html">
+<meta property="og:title" content="AI Chat Privacy With an Aggregator: What's Stored, What's Not | OnePass AI">
+<meta property="og:description" content="What does an AI aggregator see, store and never touch? A plain-English privacy walkthrough of BYOK architecture: key storage, prompt flow, chat history and the questions to ask any aggregator.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/ai-aggregator-privacy.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does an AI aggregator see my API key?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In a BYOK workspace like OnePass AI, your key is stored in your browser's local storage and sent only to the provider's endpoint. It never touches the aggregator's servers, so the aggregator cannot read, use or lose it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is my chat history stored?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In OnePass AI, chat history lives in your browser — sessions, pinned chats and exports are local to your device. You can export to Markdown or JSON at any time, and clearing your browser data clears your history."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who sees my prompts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The model provider you send them to. A BYOK aggregator routes your prompt from your browser to the provider's endpoint; it does not insert itself as a reader of your conversations. The provider's own data policy then applies."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a BYOK aggregator more private than a vendor's own app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On key and account data, often yes — your key stays on your device and no new billing profile is created. On prompt content, it is similar: either way, the model provider processes your prompts under its policy. Neither setup makes prompts invisible to the provider."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "OnePass AI",
+  "description": "AI aggregator with 470+ models (GPT, Claude, Gemini and more) in one workspace. Free tier with your own OpenRouter key; $10 one-time unlock for premium models.",
+  "brand": {"@type": "Brand", "name": "OnePass AI"},
+  "offers": {"@type": "Offer", "price": "10.00", "priceCurrency": "USD",
+    "url": "https://fishbone67.github.io/onepass-ai/app/index.html",
+    "availability": "https://schema.org/InStock"}
+}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>
+  <a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a>
+</header>
+<main>
+<h1>AI Chat Privacy With an Aggregator: What's Stored, What's Not</h1>
+<p class="meta">Updated 2026-12-13 · OnePass AI · 470+ models (catalog synced 2026-12-05) · Free tier + $10 one-time unlock</p>
+<p><strong>Short answer:</strong> in a BYOK aggregator like OnePass AI, your API key lives in your browser and is sent only to the provider's endpoint; your chat history lives in your browser too and can be exported anytime; your prompts go from your browser to the model provider you chose. The aggregator never holds your key and does not sit between you and the provider as a reader of your conversations.</p>
+<p>Handing your prompts to a middleman service deserves scrutiny. This walkthrough explains exactly what flows where in a BYOK workspace, what the honest limits are, and the five questions to ask any aggregator before you paste a single key.</p>
+<h2>The three kinds of data in an AI chat session</h2>
+<p>Privacy discussions get muddled because "my data" means three different things. Separate them and the picture becomes clear:</p>
+<ol>
+<li><strong>Your credentials</strong> — the API key that pays for model access. This is the most dangerous item if leaked: it spends your money.</li>
+<li><strong>Your conversations</strong> — prompts, replies, uploaded files. This is your work product and often contains personal or business context.</li>
+<li><strong>Your account</strong> — the login identity and billing relationship with the service.</li>
+</ol>
+<p>Each has a different home in a BYOK architecture.</p>
+<h2>Where your API key lives</h2>
+<p>In OnePass AI, the key you paste is stored in your <strong>browser's local storage</strong> — on your device. When you send a message, your browser calls the provider's endpoint (OpenRouter, which routes to the model provider) with your key attached. The key is not uploaded to OnePass servers, is not visible to OnePass operators, and cannot be exfiltrated from a OnePass database because it is not in one.</p>
+<p>Practical consequences:</p>
+<ul>
+<li><strong>A OnePass breach cannot leak your key</strong> — OnePass does not have it.</li>
+<li><strong>Clearing your browser data removes the key</strong> — keep a copy in your password manager.</li>
+<li><strong>Rotation stays simple</strong> — generate a new key at OpenRouter, paste it in settings, done. No "contact support to change my key" dance.</li>
+</ul>
+<h2>Where your chat history lives</h2>
+<p>Sessions, pinned conversations and message history are stored <strong>in your browser</strong>. That means:</p>
+<ul>
+<li><strong>Your history is local.</strong> It is not synced to a OnePass server that could be subpoenaed, breached or analyzed.</li>
+<li><strong>It is exportable.</strong> Per-session and full exports to Markdown or JSON mean your conversations are portable work product, not hostages.</li>
+<li><strong>It is also your responsibility.</strong> Browser storage is per-device and per-browser. Switch devices and you start fresh; clear site data and history is gone. Export before major cleanups.</li>
+</ul>
+<h2>Who sees your prompts</h2>
+<p>Your prompt travels: your browser → the provider's endpoint (OpenRouter) → the model. The parties who process it are the ones in that chain. OnePass does not insert itself as a reader — there is no OnePass copy of your conversation on a server.</p>
+<p>Be precise about what this does <em>not</em> mean. It does not mean your prompts are private from the model provider. OpenRouter and the underlying model providers process your prompts under their own policies, exactly as they would if you used their interfaces directly. BYOK changes who holds your <em>key</em> and your <em>history</em>; it does not create an encrypted tunnel to the model. No consumer AI chat tool does.</p>
+<h2>What this means for sensitive work</h2>
+<p>A BYOK workspace is a good default for everyday work — drafts, code help, research, translation. For genuinely sensitive material, the rules are the same everywhere:</p>
+<ul>
+<li><strong>Check the provider's data-use policy</strong> for the models you use — some providers offer no-training or enterprise tiers for API traffic.</li>
+<li><strong>Do not paste secrets</strong> — passwords, client PII, unreleased financials — into any AI chat, aggregator or not.</li>
+<li><strong>Use per-tool keys.</strong> A dedicated OpenRouter key for your workspace caps the blast radius if anything goes wrong, and makes rotation trivial.</li>
+</ul>
+<h2>Five questions to ask any aggregator</h2>
+<p>Use this checklist on OnePass AI or any competitor:</p>
+<ol>
+<li><strong>Where is my API key stored, and what endpoints receive it?</strong> The right answer: browser local storage; the provider's endpoint only.</li>
+<li><strong>Where is my chat history stored?</strong> The right answer: locally, with export. A server-side history is not automatically wrong, but you should be told plainly.</li>
+<li><strong>Do you resell my tokens?</strong> In BYOK, usage bills to your own account at provider rates. If a service marks up tokens invisibly, that is a billing problem wearing a privacy costume.</li>
+<li><strong>What happens when I leave?</strong> Export tools and no lock-in. If your history cannot leave, the service owns your work product.</li>
+<li><strong>What do you admit not doing?</strong> A product that documents its limits — web-only, no team features, video on the roadmap — is a product that takes the questions seriously.</li>
+</ol>
+<h2>The honest summary</h2>
+<p>BYOK architecture removes the two scariest middleman risks — key custody and history custody — by not being a middleman for either. What remains is the same reality as using any AI service: the model provider processes your prompts. If you understand that boundary, you can use an aggregator with clear eyes: one login across 470+ models, your key on your device, your history on your device, and a $10 one-time unlock if you ever want the premium tier — no subscription quietly holding your data relationship together.</p>
+<div class="cta-box">
+  <p><strong>470+ AI models. One workspace. $10 once — not per month.</strong></p>
+  <p>Your key stays in your browser. Free tier works with your own OpenRouter key. No subscription.</p>
+  <a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Open OnePass AI — Free</a>
+</div>
+<h2>Frequently asked questions</h2>
+<p><strong>Does OnePass AI train models on my data?</strong><br>
+OnePass AI is a workspace, not a model trainer — it has no training pipeline and no server-side copy of your conversations. Model providers' own policies govern what they do with prompts sent to their models.</p>
+<p><strong>What if I lose the device with my history?</strong><br>
+Browser-local history is per-device, so export important sessions to Markdown or JSON as you go. Your OpenRouter key can be regenerated anytime; the workspace itself is reachable from any device after you sign in again.</p>
+<p><strong>Is social login (Google/GitHub) a privacy concern here?</strong><br>
+It shares only your profile name and email with the workspace — the standard minimal scope. It does not grant access to your Drive, repos or other account data.</p>
+<p><strong>Can I use the workspace without giving my real email?</strong><br>
+Sign-in options include GitHub and Google, which many people already keep pseudonymous. Check the privacy policy for the specifics of what is collected at account creation.</p>
+<h2>More reading</h2>
+<ul>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/how-to-keep-ai-api-keys-safe.html">How to Keep Your AI API Keys Safe: 8 Rules That Actually Matter</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/export-ai-chat-history.html">Export Your AI Chat History to Markdown or JSON (and Why It Matters)</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-api-key-management-platform.html">AI API Key Management: How a BYOK Workspace Handles Your Key</a></li>
+</ul>
+</main>
+<footer>
+  <p><a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a> · <a href="https://fishbone67.github.io/onepass-ai/privacy.html">Privacy</a> · <a href="https://fishbone67.github.io/onepass-ai/terms.html">Terms</a></p>
+  <p>© 2026 OnePass AI. Model counts and prices reflect the platform at time of writing.</p>
+</footer>
+<script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
+<script src="../app/assets/model-count.js" defer></script>
+</body>
+</html>
