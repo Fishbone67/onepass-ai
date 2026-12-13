@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Write Prompts That Work Across GPT, Claude and Gemini (Portability Guide) | OnePass AI</title>
+<meta name="description" content="Why a prompt that shines in one model flops in another, the five properties of portable prompts, model-specific adjustments that matter, and how to test one prompt across models without paying for several subscriptions.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/cross-model-prompting.html">
+<meta property="og:title" content="Write Prompts That Work Across GPT, Claude and Gemini (Portability Guide) | OnePass AI">
+<meta property="og:description" content="The five properties of portable prompts, model-specific adjustments that matter, and how to test one prompt across GPT, Claude and Gemini without several subscriptions.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/cross-model-prompting.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does the same prompt give different results in different AI models?", "acceptedAnswer": {"@type": "Answer", "text": "Models differ in training data, instruction-following style, default tone and how they weight context. A prompt tuned to one model's quirks — its preferred structure, its tolerance for ambiguity — carries those assumptions to the next model, where they may not apply. Portable prompts state the task explicitly instead of relying on model-specific habits."}}, {"@type": "Question", "name": "How do I test a prompt across GPT, Claude and Gemini?", "acceptedAnswer": {"@type": "Answer", "text": "Run the identical prompt on each model and compare outputs side by side. A BYOK workspace with a comparison feature does this in one place — the same prompt goes to up to four models at once, with time, token and cost readouts — without needing a separate subscription for each vendor."}}, {"@type": "Question", "name": "Should I keep separate prompts for each model?", "acceptedAnswer": {"@type": "Answer", "text": "Keep one portable base prompt per task, plus a short model-specific note only where behavior genuinely differs — for example, output format strictness or context handling. Maintaining fully separate prompt sets per model triples the maintenance for marginal gains."}}]}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0;background:#fff}
+th,td{border:1px solid #e5e2dc;padding:10px 12px;text-align:left;font-size:15px}
+th{background:#f1efe9}
+code{background:#fff;border:1px solid #e5e2dc;border-radius:4px;padding:1px 5px;font-size:14px}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>
+  <a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a>
+</header>
+<main>
+<h1>Write Prompts That Work Across GPT, Claude and Gemini (Portability Guide)</h1>
+<p class="meta">Updated 2026-12-13 · OnePass AI · 470+ models · Free tier + $10 one-time unlock</p>
+<p><strong>Short answer:</strong> a prompt tuned to one model's quirks is a fragile asset — it breaks the day you switch models, and with 470+ models behind one aggregator key, switching is now the normal behavior, not the exception. Portable prompts share five properties: explicit task, stated format, defined audience, marked variables, and no reliance on model-specific habits. This guide shows how to write them, which adjustments genuinely matter per model family, and how to test one prompt across models without paying for several subscriptions.</p>
+
+<h2>Why the same prompt performs differently across models</h2>
+<p>Three real sources of variance — none of them mysterious:</p>
+<ol>
+<li><strong>Instruction-following style.</strong> Models weight instructions differently: one follows your structure literally, another improves on it unasked. A prompt that says "give me three options" may get exactly three, or five with commentary, depending on the model.</li>
+<li><strong>Default tone and length.</strong> The same "explain this" prompt produces a crisp paragraph in one model and a friendly essay in another. Neither is wrong; they are different defaults.</li>
+<li><strong>Context handling.</strong> With long inputs, models differ in what they attend to — one may fixate on your last example, another on your opening instruction. The <a href="https://fishbone67.github.io/onepass-ai/blog/ai-context-window-explained.html">context window guide</a> covers the mechanics.</li>
+</ol>
+<p>Prompts fail across models when they <em>rely</em> on a particular model's habits — implied structure, tolerated vagueness, a tone it happens to share with you.</p>
+
+<h2>The five properties of a portable prompt</h2>
+<ol>
+<li><strong>Explicit task.</strong> Not "improve this" but "rewrite this email to be 30% shorter, keep the apology, remove the jargon." Every model can follow specifics; they diverge on interpretations of vagueness.</li>
+<li><strong>Stated output format.</strong> "Return a markdown table with columns X, Y, Z" or "plain prose, under 150 words, no headers." Format is where cross-model variance is largest — and where stating it eliminates most of it.</li>
+<li><strong>Defined audience and register.</strong> "For a non-technical manager, plain English, no hype" travels perfectly. "Make it good" does not.</li>
+<li><strong>Marked variables.</strong> Separate the fixed instruction from the changing inputs: "Rewrite the text between &lt;tags&gt;…" This is the core of the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-prompt-library.html">reusable prompt pattern</a> — and it is what lets one saved prompt run across any model.</li>
+<li><strong>Failure instructions.</strong> "If information is missing, ask; do not invent." Models differ most in what they do when uncertain — stating the desired behavior removes the variance.</li>
+</ol>
+
+<h2>Model-specific adjustments that actually matter</h2>
+<p>Once your base prompt is portable, a few per-family notes cover most of the remaining gap:</p>
+<table>
+<tr><th>Family</th><th>What to adjust</th></tr>
+<tr><td>GPT models</td><td>Strong instruction-following; specify length or they elaborate. Great with structured output requests.</td></tr>
+<tr><td>Claude models</td><td>Excellent prose and nuance; state the format firmly or it may add thoughtful extras. Long documents are a strength.</td></tr>
+<tr><td>Gemini models</td><td>Wide knowledge and big context; be explicit about recency assumptions since training data varies.</td></tr>
+<tr><td>DeepSeek / Qwen</td><td>Outstanding value and strong Chinese; same portability rules apply, plus naming the output language explicitly.</td></tr>
+</table>
+<p>These are starting points, not laws — the honest method is testing on your own tasks, which is the next section.</p>
+
+<h2>Testing one prompt across models — cheaply</h2>
+<p>The old way meant three subscriptions and three browser tabs. The current way:</p>
+<ol>
+<li><strong>Get one aggregator key</strong> — free, two minutes, and the <a href="https://fishbone67.github.io/onepass-ai/blog/how-to-get-openrouter-api-key.html">setup guide</a> walks it.</li>
+<li><strong>Paste it into a BYOK workspace</strong> like <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>, which runs the same prompt on up to four models simultaneously, with time, token and cost readouts per answer — the <a href="https://fishbone67.github.io/onepass-ai/blog/compare-ai-models-side-by-side.html">side-by-side comparison guide</a> shows the workflow.</li>
+<li><strong>Score on your criteria</strong>, promote the winner to default for that task type, and save the portable prompt in your library. The <a href="https://fishbone67.github.io/onepass-ai/blog/switch-between-ai-models-easily.html">one-click switching guide</a> covers mid-conversation changes.</li>
+</ol>
+<p>Cost: free-tagged models are $0 within OpenRouter's limits; a frontier-model comparison session costs a few cents. The workspace unlock is a <strong>$10 one-time payment</strong> — no subscription, nothing to cancel. Sign-in is email, GitHub or Google, and the interface ships in ten languages. The <a href="https://fishbone67.github.io/onepass-ai/blog/onepass-ai-pricing.html">pricing explainer</a> details every layer.</p>
+
+<h2>A worked example</h2>
+<p>Take a weak, model-bound prompt: <em>"Make my email better."</em> Portable version:</p>
+<blockquote><p>"Rewrite the email between &lt;email&gt; tags. Keep the core request unchanged. Make it 30% shorter, plain English, for a busy non-technical manager. Keep the existing apology about the delay. Return only the rewritten email, no commentary. If any required detail is missing, list what's missing instead of inventing it. &lt;email&gt;…&lt;/email&gt;"</p></blockquote>
+<p>Run that on GPT, Claude and Gemini and you will get three competent, comparable drafts — because the prompt, not the model, is doing the specifying. That is the whole game: <strong>move the specification from the model into the prompt.</strong></p>
+
+<h2>Bottom line</h2>
+<p>Prompt portability used to be a nice-to-have; with aggregator access to hundreds of models it is the default skill. Write the five properties into your base prompts, keep a short per-family note, and test side by side before trusting any prompt with real work. For the model-choice side, see the <a href="https://fishbone67.github.io/onepass-ai/blog/gpt-vs-claude-vs-gemini.html">GPT vs Claude vs Gemini comparison</a>; for the cost side, <a href="https://fishbone67.github.io/onepass-ai/blog/cheapest-way-to-access-ai-models.html">the cheapest way to access AI models</a>.</p>
+
+<div class="cta-box">
+<p><strong>Test your prompts across models — free</strong></p>
+<p>One key, 470+ models, same prompt to four models at once. Free tier to start, $10 one-time unlock, no subscription.</p>
+<a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Open OnePass AI — Free</a>
+</div>
+
+<h2>Frequently asked questions</h2>
+<p><strong>Why does the same prompt give different results in different models?</strong><br>
+Different training, instruction-following styles and defaults. Portable prompts — explicit task, stated format, defined audience — remove most of the variance.</p>
+<p><strong>Should I keep separate prompts per model?</strong><br>
+One portable base prompt per task, plus a short model-specific note where behavior genuinely differs. Fully separate sets triple the maintenance for marginal gains.</p>
+<p><strong>Does testing across models cost money?</strong><br>
+A few cents with metered tokens, or $0 on free-tagged models within limits — see <a href="https://fishbone67.github.io/onepass-ai/blog/use-multiple-ai-models-free.html">the free multi-model guide</a>.</p>
+<p><strong>Where should I store portable prompts?</strong><br>
+In a structured library with fixed instructions and marked variables — the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-prompt-library.html">prompt library guide</a> shows the pattern, and browser-local history keeps them on your device.</p>
+</main>
+<footer>
+  <p><a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a> · <a href="https://fishbone67.github.io/onepass-ai/blog/index.html">All articles</a> · <a href="https://fishbone67.github.io/onepass-ai/privacy.html">Privacy</a> · <a href="https://fishbone67.github.io/onepass-ai/terms.html">Terms</a></p>
+  <p>© 2026 OnePass AI. Model counts and prices reflect the platform at time of writing.</p>
+</footer>
+<script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
+</body>
+</html>

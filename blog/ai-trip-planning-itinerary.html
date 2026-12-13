@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Trip Planning: Build a Travel Itinerary With Multiple AI Models (Free) | OnePass AI</title>
+<meta name="description" content="How to plan a trip with AI in 2026: the itinerary workflow that works, why different models catch different mistakes, what AI travel planning gets wrong, and how to do it all on free tiers instead of a $20 subscription.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/ai-trip-planning-itinerary.html">
+<meta property="og:title" content="AI Trip Planning: Build a Travel Itinerary With Multiple AI Models (Free) | OnePass AI">
+<meta property="og:description" content="The AI trip-planning workflow that works: itinerary drafting, multi-model reality checks, what AI gets wrong, and free-tier cost math instead of a subscription.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/ai-trip-planning-itinerary.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can AI plan a good travel itinerary?", "acceptedAnswer": {"@type": "Answer", "text": "AI is strong at structure — realistic day pacing, neighborhood grouping, backup options — and weak at facts that change: opening hours, prices, closures. The workflow that works: AI drafts the skeleton, you verify every time-sensitive detail, and running the plan past a second model catches gaps the first one missed."}}, {"@type": "Question", "name": "Do I need a subscription to use AI for trip planning?", "acceptedAnswer": {"@type": "Answer", "text": "No. Trip planning is a burst use case — a few intensive sessions before departure. Free tiers and free-tagged aggregator models cover it entirely; even heavy iteration with frontier models costs well under a dollar in metered tokens."}}, {"@type": "Question", "name": "Which AI model is best for travel planning?", "acceptedAnswer": {"@type": "Answer", "text": "There is no single best one. Frontier models from GPT, Claude and Gemini all draft strong itineraries; Gemini's long context helps with large documents, and regional models like DeepSeek and Qwen are strong on China-focused trips. Testing the same prompt on two or three models is the reliable way to pick."}}]}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0;background:#fff}
+th,td{border:1px solid #e5e2dc;padding:10px 12px;text-align:left;font-size:15px}
+th{background:#f1efe9}
+code{background:#fff;border:1px solid #e5e2dc;border-radius:4px;padding:1px 5px;font-size:14px}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>
+  <a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a>
+</header>
+<main>
+<h1>AI Trip Planning: Build a Travel Itinerary With Multiple AI Models (Free)</h1>
+<p class="meta">Updated 2026-12-13 · OnePass AI · 470+ models · Free tier + $10 one-time unlock</p>
+<p><strong>Short answer:</strong> AI is the best itinerary <em>drafter</em> available and a unreliable <em>fact source</em>. Used right — AI builds the structure, you verify the time-sensitive details, and a second model audits the first one's plan — it replaces hours of tab-juggling across travel blogs. Used wrong, it will confidently send you to a museum that closed in 2024. Here is the workflow, the failure modes, and why this whole exercise belongs on free tiers rather than a $20 subscription.</p>
+
+<h2>What AI is genuinely good at in trip planning</h2>
+<ul>
+<li><strong>Pacing and geography.</strong> "Group these ten sights into three days by neighborhood, with realistic transit time" — the single highest-value prompt. AI catches the classic amateur error of zigzagging across a city twice a day.</li>
+<li><strong>Structured alternatives.</strong> Rain plan, rest-day variant, kid-friendly version, accessible route — a good model generates four versions of a day in the time a blog covers one.</li>
+<li><strong>Constraint handling.</strong> "Two museums max per day, nothing before 10am, vegetarian lunch options near each stop" — models hold constraints better than most human planners.</li>
+<li><strong>Local logic.</strong> Which neighborhood to sleep in, what to book ahead, what to skip — frontier models have absorbed a decade of travel-forum consensus.</li>
+</ul>
+
+<h2>What AI gets wrong (verify these every time)</h2>
+<ul>
+<li><strong>Opening hours, prices and closures.</strong> The number-one failure. Models train on past data; attractions change hours, raise prices, close for renovation. Verify every time-sensitive item on official sites.</li>
+<li><strong>Transit specifics.</strong> "Take the metro line 2" can be a line that renumbered. Route-level details need a maps app, not a model.</li>
+<li><strong>Existence.</strong> Occasionally, confidently, a restaurant or viewpoint that does not exist. The smaller the model, the higher the risk — another reason free-tier drafts deserve extra verification.</li>
+<li><strong>Seasonality.</strong> Weather patterns, festivals, high season — models often get the general picture right and the specific dates wrong.</li>
+</ul>
+<p>The rule that fixes most of this: <strong>AI plans, you verify, maps navigate.</strong> Treat the itinerary as a well-organized hypothesis, not a booking document.</p>
+
+<h2>The multi-model workflow (this is where an aggregator shines)</h2>
+<p>Trip planning is the rare use case where using several models is genuinely better than one:</p>
+<ol>
+<li><strong>Draft with a frontier model.</strong> Give it: destination, dates, party composition, pace preference, budget style, and the three things you care about most. Ask for a day-by-day skeleton with neighborhoods grouped.</li>
+<li><strong>Audit with a second model.</strong> Paste the itinerary and prompt: "Critique this plan: what is unrealistic, what is missing, what would a local skip?" Different model families catch different gaps — the <a href="https://fishbone67.github.io/onepass-ai/blog/gpt-vs-claude-vs-gemini.html">GPT vs Claude vs Gemini comparison</a> explains why strengths differ.</li>
+<li><strong>Stress-test the logistics.</strong> Ask a third pass: "Estimate realistic transit time between each consecutive stop, and flag any day with more than four stops."</li>
+<li><strong>Verify the survivors.</strong> Every named attraction, hour and price gets a two-minute check on its official site. This step is non-negotiable and takes twenty minutes total.</li>
+<li><strong>Export and carry.</strong> Save the final plan as Markdown — readable offline, editable on the road. The <a href="https://fishbone67.github.io/onepass-ai/blog/export-ai-chat-history.html">history export guide</a> covers how.</li>
+</ol>
+<p>In a BYOK workspace like <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>, steps one through three happen in one place: run the same prompt on up to four models side by side — the <a href="https://fishbone67.github.io/onepass-ai/blog/compare-ai-models-side-by-side.html">comparison feature</a> — and switch models mid-conversation as the plan evolves. For China-focused trips, DeepSeek and Qwen are notably strong; the <a href="https://fishbone67.github.io/onepass-ai/blog/cheapest-way-to-use-deepseek.html">DeepSeek access guide</a> covers how cheap they run.</p>
+
+<h2>A prompt template that works</h2>
+<blockquote><p>"Plan a [N]-day itinerary for [destination], [dates]. Travelers: [who]. Pace: [relaxed/moderate/packed]. Priorities: [list 3]. Avoid: [list]. For each day: one neighborhood, morning/afternoon/evening blocks, lunch and dinner areas, one backup option per day. Flag anything that likely requires advance booking. Do not invent opening hours — mark them [VERIFY]."</p></blockquote>
+<p>The <code>[VERIFY]</code> instruction is the important one: it converts the model from confident narrator into honest checklist-maker.</p>
+
+<h2>Why this belongs on the free tier, not a subscription</h2>
+<p>Trip planning is bursty: one intensive evening, a few follow-ups, silence until the next trip. The cost math:</p>
+<table>
+<tr><th>Approach</th><th>Cost</th></tr>
+<tr><td>Free tiers of native apps</td><td>$0 — caps may bite during the planning session</td></tr>
+<tr><td>Free-tagged aggregator models</td><td>$0 within limits — fine for drafts and audits</td></tr>
+<tr><td>Metered frontier tokens</td><td>Typically $0.10–$0.50 for an entire multi-model planning session</td></tr>
+<tr><td>Flat subscription</td><td>$20/month, billed in the months you don't travel</td></tr>
+</table>
+<p>Even the premium path — frontier models for the draft, a second frontier audit — costs well under a dollar. In a BYOK workspace, free-tagged models cost $0 within OpenRouter's limits, premium models bill per token at provider rates through your own key, and the workspace itself is a <strong>$10 one-time unlock</strong> — no subscription, nothing to cancel between trips. Sign-in is email, GitHub or Google; the interface runs in ten languages. The full pricing is laid out in <a href="https://fishbone67.github.io/onepass-ai/blog/onepass-ai-pricing.html">OnePass AI pricing explained</a>, and the no-subscription routes in <a href="https://fishbone67.github.io/onepass-ai/blog/ai-chat-without-subscription.html">AI chat without a subscription</a>.</p>
+
+<div class="cta-box">
+<p><strong>Plan your next trip at $0</strong></p>
+<p>Draft with one model, audit with another — 470+ models in one workspace, your own key, free tier to start. $10 one-time unlock, no subscription.</p>
+<a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Open OnePass AI — Free</a>
+</div>
+
+<h2>Frequently asked questions</h2>
+<p><strong>Can AI plan a good itinerary?</strong><br>
+The structure, yes — pacing, grouping, alternatives. The facts, no: verify every hour, price and booking requirement on official sites.</p>
+<p><strong>Which model is best for travel planning?</strong><br>
+Test two or three on the same prompt — the <a href="https://fishbone67.github.io/onepass-ai/blog/compare-ai-models-side-by-side.html">side-by-side workflow</a> takes minutes. Gemini's long context helps with big documents; DeepSeek and Qwen are strong on China trips.</p>
+<p><strong>Do I need a subscription for this?</strong><br>
+No — the whole multi-model session typically costs under a dollar metered, or $0 on free tiers. See <a href="https://fishbone67.github.io/onepass-ai/blog/ai-chat-without-subscription.html">the no-subscription guide</a>.</p>
+<p><strong>Is it safe to tell AI my travel dates and destination?</strong><br>
+General trip details are low-sensitivity. Skip full home addresses and never paste passport or booking reference numbers — the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-aggregator-privacy.html">privacy guide</a> covers what belongs in a chat and what doesn't.</p>
+</main>
+<footer>
+  <p><a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a> · <a href="https://fishbone67.github.io/onepass-ai/blog/index.html">All articles</a> · <a href="https://fishbone67.github.io/onepass-ai/privacy.html">Privacy</a> · <a href="https://fishbone67.github.io/onepass-ai/terms.html">Terms</a></p>
+  <p>© 2026 OnePass AI. Model counts and prices reflect the platform at time of writing.</p>
+</footer>
+<script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
+</body>
+</html>

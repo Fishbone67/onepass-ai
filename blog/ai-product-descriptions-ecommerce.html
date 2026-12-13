@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Product Descriptions for E-commerce Sellers: Pay Per Use, Not Per Month | OnePass AI</title>
+<meta name="description" content="How e-commerce sellers use AI for product descriptions in 2026: the batch workflow, keeping listings on-brand, marketplace rules to know, and the per-description cost math that beats monthly AI subscriptions at small-catalog scale.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/ai-product-descriptions-ecommerce.html">
+<meta property="og:title" content="AI Product Descriptions for E-commerce Sellers: Pay Per Use, Not Per Month | OnePass AI">
+<meta property="og:description" content="The AI product-description workflow for e-commerce: batch generation, brand voice consistency, marketplace rules, and per-description cost math versus subscriptions.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/ai-product-descriptions-ecommerce.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can AI write product descriptions for my online store?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — product descriptions are one of AI's best-fit writing tasks: structured inputs (features, specs, audience), a repeatable format, and volume. The workflow that works is a reusable template prompt run over your catalog in batches, with brand-voice examples included and every claim verified against the actual product."}}, {"@type": "Question", "name": "How much does it cost to write product descriptions with AI?", "acceptedAnswer": {"@type": "Answer", "text": "A product description is typically 100–200 words of output; at frontier-model metered rates that is a fraction of a cent to a cent per description. A 200-product catalog costs well under $5 in tokens — which is why a $20/month subscription is a poor fit unless you also need it daily for other work."}}, {"@type": "Question", "name": "Is it allowed to use AI-generated product descriptions on marketplaces?", "acceptedAnswer": {"@type": "Answer", "text": "Major marketplaces generally allow AI-assisted content as long as listings are accurate and comply with their content policies. The seller remains responsible for accuracy — never let AI invent certifications, materials, dimensions or performance claims."}}]}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0;background:#fff}
+th,td{border:1px solid #e5e2dc;padding:10px 12px;text-align:left;font-size:15px}
+th{background:#f1efe9}
+code{background:#fff;border:1px solid #e5e2dc;border-radius:4px;padding:1px 5px;font-size:14px}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>
+  <a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a>
+</header>
+<main>
+<h1>AI Product Descriptions for E-commerce Sellers: Pay Per Use, Not Per Month</h1>
+<p class="meta">Updated 2026-12-13 · OnePass AI · 470+ models · Free tier + $10 one-time unlock</p>
+<p><strong>Short answer:</strong> product descriptions are the single best-fit writing task for AI — structured inputs, a repeatable format, and volume that makes manual writing miserable. A reusable template prompt run over your catalog in batches produces consistent, on-brand listings at a fraction of a cent each. A 200-product catalog costs well under $5 in metered tokens, which is exactly why the $20/month AI subscription is the wrong shape for this job. Here is the workflow, the brand-voice trick, the marketplace rules, and the math.</p>
+
+<h2>Why product descriptions are AI's best-fit writing task</h2>
+<p>Compare it to the tasks AI struggles with. Creative work needs taste; persuasive long-form needs a point of view. Product descriptions need:</p>
+<ul>
+<li><strong>Structured inputs.</strong> Features, materials, dimensions, use cases — you already have this data per product.</li>
+<li><strong>A repeatable format.</strong> Hook, benefits, specs, care instructions — the same skeleton for every SKU.</li>
+<li><strong>Volume with variation.</strong> Two hundred listings that don't read as copy-paste — precisely what a good template with varied openings solves.</li>
+<li><strong>Low subjectivity.</strong> "Accurate, clear, on-brand" is easier to brief than "make it moving."</li>
+</ul>
+<p>The failure mode is not quality — it is <em>uniformity</em> and <em>invention</em>: two hundred descriptions that all sound identical, and confident claims about materials or performance the AI made up. Both are solvable, next sections.</p>
+
+<h2>The batch workflow (no code required)</h2>
+<ol>
+<li><strong>Build the template prompt once.</strong> Fixed instruction, marked variables: "Write a product description for a {product}. Audience: {audience}. Tone: {tone}. Structure: one-line hook, three benefit bullets, two-sentence spec paragraph. Use only the facts listed; if a detail is missing, write [ADD: detail] instead of inventing it. Facts: {features}." The <a href="https://fishbone67.github.io/onepass-ai/blog/ai-prompt-library.html">prompt library guide</a> covers structuring reusable prompts.</li>
+<li><strong>Feed brand-voice examples.</strong> Paste one or two descriptions you love — yours or aspirational — into the template: "Match the voice of these examples." This single addition is what separates on-brand output from generic AI catalog-speak.</li>
+<li><strong>Run the catalog in batches.</strong> In a BYOK workspace like <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>, the batch tool runs one template over a pasted list of items — one per line — through any of 470+ models, with per-item budget reservations and a stop button. The <a href="https://fishbone67.github.io/onepass-ai/blog/batch-ai-processing.html">batch processing guide</a> shows the mechanics.</li>
+<li><strong>Review the [ADD] flags.</strong> The template's no-invention instruction turns gaps into checklists instead of fabrications. Fill them from your product data.</li>
+<li><strong>Vary the openings.</strong> Ask for three hook options per product and pick different ones across the catalog — the cheapest defense against the copy-paste smell. The <a href="https://fishbone67.github.io/onepass-ai/blog/cross-model-prompting.html">portable prompting guide</a> covers the template pattern.</li>
+</ol>
+
+<h2>Marketplace rules and honesty</h2>
+<ul>
+<li><strong>Accuracy is the seller's responsibility.</strong> Major marketplaces generally accept AI-assisted content provided listings are accurate and follow content policies — but invented certifications, materials, dimensions or performance claims are policy violations and refund magnets regardless of how they got there.</li>
+<li><strong>Keyword stuffing backfires.</strong> AI happily over-optimizes. State the target keywords once and cap them: "use {keyword} in the first sentence and once naturally after."</li>
+<li><strong>Keep claims verifiable.</strong> "Durable" is fine; "lasts 10 years" needs a source. The template's no-invention rule does most of this work.</li>
+<li><strong>Disclosure norms vary.</strong> AI-assisted copy is widespread and generally not flagged; deceptive content is. Accuracy, not authorship, is the line.</li>
+</ul>
+
+<h2>The cost math that changes the tool choice</h2>
+<table>
+<tr><th>Task</th><th>Typical metered cost</th></tr>
+<tr><td>One description (150–200 words out)</td><td>$0.005–$0.02 on frontier models; less on small models</td></tr>
+<tr><td>50-product catalog, one pass + hooks</td><td>~$0.50–$1.50</td></tr>
+<tr><td>200-product catalog, full pass</td><td><strong>Under $5</strong></td></tr>
+<tr><td>Monthly subscription alternative</td><td>$20/month, every month, catalog or not</td></tr>
+</table>
+<p>Unless you also use AI daily for other work, the subscription spends most of its bill on months your catalog sits unchanged. The metered route matches the actual work shape: free-tagged models cost $0 within OpenRouter's limits and handle many draft-quality descriptions; frontier models bill per token at provider rates through your own key when you want the strongest copy. The workspace itself is a <strong>$10 one-time unlock</strong> — no subscription, nothing to cancel. Sign-in is email, GitHub or Google; the interface runs in ten languages, which matters if you sell across markets — the <a href="https://fishbone67.github.io/onepass-ai/blog/cheapest-ai-model-for-translation.html">translation cost guide</a> covers localizing listings. Full pricing: <a href="https://fishbone67.github.io/onepass-ai/blog/onepass-ai-pricing.html">OnePass AI pricing explained</a>.</p>
+
+<h2>Model choice for catalog work</h2>
+<p>Small fast models handle straightforward spec-driven descriptions at a fraction of the cost — ideal for the first pass over a large catalog. Frontier models earn their rate on hero products and brand-critical pages. The efficient pattern: small model for the bulk, frontier for the flagship pages, both through the same aggregator key. The <a href="https://fishbone67.github.io/onepass-ai/blog/best-ai-value-for-money.html">value-per-task guide</a> formalizes the matching, and the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-chatbot-for-small-business.html">small-business AI guide</a> covers the wider stack.</p>
+
+<div class="cta-box">
+<p><strong>Write your catalog at AI speed — from $0</strong></p>
+<p>Batch-run product descriptions across 470+ models with your own key. Free tier to start, $10 one-time unlock, no subscription.</p>
+<a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Open OnePass AI — Free</a>
+</div>
+
+<h2>Frequently asked questions</h2>
+<p><strong>Can AI write product descriptions for my store?</strong><br>
+Yes — it is the best-fit writing task for AI. Use a template prompt with marked variables, feed brand-voice examples, and enforce a no-invention rule so gaps become checklists instead of fabrications.</p>
+<p><strong>Is AI content allowed on marketplaces?</strong><br>
+Generally yes, as long as listings are accurate and follow content policies. The seller owns accuracy — verify every claim. See <a href="https://fishbone67.github.io/onepass-ai/blog/ai-aggregator-privacy.html">the privacy guide</a> for what belongs in a chat tool and what doesn't.</p>
+<p><strong>Do I need a subscription for catalog writing?</strong><br>
+No — a 200-product catalog costs under $5 metered. The bursty work shape fits pay-per-use; see <a href="https://fishbone67.github.io/onepass-ai/blog/ai-chat-without-subscription.html">AI chat without a subscription</a>.</p>
+<p><strong>Which model should I use?</strong><br>
+Small fast models for the bulk pass, frontier models for hero products — both through one key. The <a href="https://fishbone67.github.io/onepass-ai/blog/compare-ai-models-side-by-side.html">side-by-side comparison</a> settles it on your own products in minutes.</p>
+</main>
+<footer>
+  <p><a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a> · <a href="https://fishbone67.github.io/onepass-ai/blog/index.html">All articles</a> · <a href="https://fishbone67.github.io/onepass-ai/privacy.html">Privacy</a> · <a href="https://fishbone67.github.io/onepass-ai/terms.html">Terms</a></p>
+  <p>© 2026 OnePass AI. Model counts and prices reflect the platform at time of writing.</p>
+</footer>
+<script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
+</body>
+</html>
