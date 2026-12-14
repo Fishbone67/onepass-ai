@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Is BYOK? Bring Your Own Key Explained (and When It Actually Saves Money) | OnePass AI</title>
+<meta name="description" content="BYOK — bring your own key — means pasting your own AI provider API key into an app instead of paying that app a subscription. How the model works, who bills you, what it changes about privacy, and the honest math on when it saves money.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/what-is-byok-explained.html">
+<meta property="og:title" content="What Is BYOK? Bring Your Own Key Explained (and When It Actually Saves Money) | OnePass AI">
+<meta property="og:description" content="BYOK — bring your own key — means pasting your own AI provider API key into an app instead of paying that app a subscription. How the model works, who bills you, what it changes about privacy, and the honest math on when it saves money.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/what-is-byok-explained.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does BYOK mean in AI apps?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "BYOK stands for \"bring your own key.\" Instead of the app billing you a subscription and paying the AI provider behind the scenes, you paste your own API key from the provider (or an aggregator like OpenRouter), and usage is billed directly to that key at the provider's published rates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a BYOK app see or store my API key?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A well-built BYOK app stores your key encrypted, shows it only masked after entry, and sends requests straight to the provider without routing your prompts through its own servers. You should check any app's key-handling policy before pasting a key \u2014 key storage design varies between products."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is BYOK cheaper than a subscription?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on usage shape. Light, bursty or multi-model usage is usually much cheaper on BYOK because you pay only for tokens you actually use. Heavy daily users who run one model all day can end up paying more in metered tokens than a flat subscription costs \u2014 the break-even depends on your token volume."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a credit card to start with BYOK?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You need an account with the key provider, and many providers have free tiers or free-tagged models that require no card at all. OpenRouter, for example, offers free models you can use with a $0 balance, so you can start in a BYOK workspace without adding payment details."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "OnePass AI",
+  "description": "AI aggregator with 470+ models (GPT, Claude, Gemini and more) in one workspace. Free tier with your own OpenRouter key; $10 one-time unlock for premium models.",
+  "brand": {"@type": "Brand", "name": "OnePass AI"},
+  "offers": {"@type": "Offer", "price": "10.00", "priceCurrency": "USD",
+    "url": "https://fishbone67.github.io/onepass-ai/app/index.html",
+    "availability": "https://schema.org/InStock"}
+}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>
+  <a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a>
+</header>
+<main>
+<h1>What Is BYOK? Bring Your Own Key Explained (and When It Actually Saves Money)</h1>
+<p class="meta">Updated 2026-12-14 · OnePass AI · 470+ models · Free tier + $10 one-time unlock</p>
+
+<p>If you have compared AI tools lately, you have run into the letters BYOK — bring your own key. It sounds like insider jargon, but the idea underneath it is simple, and it changes three things at once: who bills you, who can see your prompts, and how easy it is to leave. This guide explains what BYOK actually means, how a BYOK request flows from your keyboard to the model, and — with honest math — when it saves you money and when a flat subscription is still the better deal.</p>
+
+<h2>The two ways an AI app can pay for models</h2>
+
+<p>Every AI app that gives you access to GPT, Claude or Gemini has to pay the model provider for the tokens you use. There are two ways to arrange this:</p>
+
+<ol>
+<li><strong>The app is the customer.</strong> You pay the app a subscription — $20 a month is the common price point — and the app pays the provider from its cut. Your usage and the provider's invoice never meet. This is how ChatGPT Plus, Claude Pro and most single-vendor apps work.</li>
+<li><strong>You are the customer.</strong> You create an account with the provider (or with an aggregator like <a href="https://fishbone67.github.io/onepass-ai/blog/how-to-get-openrouter-api-key.html">OpenRouter</a>), generate an API key, and paste that key into the app. Tokens you use are billed directly to your key at the provider's published rates. The app provides the interface; the billing relationship is between you and the provider.</li>
+</ol>
+
+<p>The second arrangement is BYOK. The "key" is an API key — a long random string that identifies your account to the provider and attributes usage to it. Nothing more mystical than that: the app borrows your account instead of using its own.</p>
+
+<h2>How a BYOK request actually flows</h2>
+
+<p>Understanding the flow explains most of BYOK's pros and cons at once:</p>
+
+<ul>
+<li><strong>You type a prompt</strong> in the app's chat interface.</li>
+<li><strong>The app builds an API request</strong> — your prompt, the conversation history, any attached files — addressed to the provider's endpoint, authenticated with your key.</li>
+<li><strong>The request goes to the provider.</strong> In a well-designed BYOK app, it goes directly from your browser to the provider. The app's servers are not in the path; they never see the prompt.</li>
+<li><strong>The provider bills your key</strong> for the input and output tokens at its published per-token rate.</li>
+<li><strong>The response streams back to you</strong>, and the app displays it — often alongside the token count and the computed cost of that reply.</li>
+</ul>
+
+
+<p>Step three is the load-bearing one. Because the request carries your key and goes straight to the provider, the app never needs to proxy your traffic, and it cannot silently mark up your usage. What you pay per token is a public number on the provider's pricing page, not whatever the app decides to charge.</p>
+
+<h2>What BYOK changes about billing</h2>
+
+<p>On a subscription, your cost is fixed and your usage is capped or throttled. On BYOK, your cost is exactly proportional to your usage, and there is no cap unless you set one. Both directions matter:</p>
+
+<ul>
+<li><strong>You never pay for idle weeks.</strong> A subscription charges the same on the week you use AI twice and the week you use it two hundred times. BYOK bills the first week in cents.</li>
+<li><strong>You can see the price of every reply.</strong> Good BYOK workspaces show per-message token and cost readouts, which turns an abstract subscription into a visible, itemized bill — and makes it easy to spot an expensive habit, like re-sending a huge document every turn (see the guide on <a href="https://fishbone67.github.io/onepass-ai/blog/ai-usage-cost-tracking.html">usage tracking</a>).</li>
+<li><strong>You can mix providers under one roof.</strong> One key on an aggregator covers hundreds of models, so trying a new model is a dropdown selection, not a new subscription. That is the whole premise of an <a href="https://fishbone67.github.io/onepass-ai/blog/what-is-ai-model-aggregator.html">AI model aggregator</a>.</li>
+<li><strong>Heavy usage can cost more than a flat plan.</strong> If you genuinely run a frontier model eight hours a day, metered tokens can out-cost a $20 plan. BYOK is honest about volume; subscriptions implicitly subsidize heavy users with light ones. The <a href="https://fishbone67.github.io/onepass-ai/blog/best-ai-value-for-money.html">cost-per-task comparison</a> walks through where the line sits.</li>
+</ul>
+
+
+<h2>What BYOK changes about privacy and control</h2>
+
+<p>Because your requests go directly to the provider, a BYOK app that never proxies traffic is in a structurally different position from a subscription app:</p>
+
+<ul>
+<li><strong>Your prompts are not intermediated.</strong> The app vendor cannot log, train on or monetize the content of your chats, because the content never passes through its servers.</li>
+<li><strong>Your key is the sensitive item.</strong> The app must store your key — a reputable one encrypts it, displays it masked, and documents the design. Before pasting a key anywhere, read the app's key-handling policy; the <a href="https://fishbone67.github.io/onepass-ai/blog/how-to-keep-ai-api-keys-safe.html">API key safety rules</a> cover what to look for.</li>
+<li><strong>Your history is yours to move.</strong> In browser-based BYOK workspaces, chat history typically lives in your own storage, and export to Markdown or JSON is a right, not a favor — see <a href="https://fishbone67.github.io/onepass-ai/blog/export-ai-chat-history.html">why chat export matters</a>.</li>
+<li><strong>Leaving is easy.</strong> Cancel your account with the app and your key, your billing relationship and your provider history are untouched. There is no hostage situation, which is the exit-path argument in the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-vendor-lock-in-exit-path.html">vendor lock-in guide</a>.</li>
+</ul>
+
+
+<h2>The honest math: when BYOK saves money</h2>
+
+<p>Run your own numbers against these three profiles:</p>
+
+<ul>
+<li><strong>Light or occasional use.</strong> Ten prompts a day on mid-tier models rarely exceeds a few dollars a month in metered tokens. Against a $20 subscription, BYOK wins by an order of magnitude. This is the profile the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-platforms-no-monthly-fee.html">no-monthly-fee comparison</a> is written for.</li>
+<li><strong>Bursty, project-shaped use.</strong> A job hunt, a thesis, a product launch — weeks of intense use, then quiet. Subscriptions are priced for the flat middle; BYOK tracks the spikes and the silences. The <a href="https://fishbone67.github.io/onepass-ai/blog/ai-for-resume-and-cover-letter.html">job-application workflow</a> and the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-for-literature-review.html">literature review workflow</a> both show the math.</li>
+<li><strong>Multi-model use.</strong> If your answer to "which model is best" is "depends on the task," a subscription locks you into one vendor's answer. BYOK lets you route coding to one family, long documents to another and cheap drafts to a third — the <a href="https://fishbone67.github.io/onepass-ai/blog/find-the-right-ai-model-fast.html">model-for-task matching</a> approach — without paying three subscriptions.</li>
+</ul>
+
+
+<p>The counter-case is real and worth stating plainly: if you use one premium model heavily every single day, a flat subscription may cost less than your token bill. BYOK is not universally cheaper; it is cheaper for most realistic usage shapes and more expensive for the heavy-flat one.</p>
+
+<h2>How to start with BYOK safely</h2>
+
+<p>The setup takes minutes and costs nothing up front on most providers:</p>
+
+<ol>
+<li><strong>Create a provider account</strong> — a direct provider, or an aggregator like OpenRouter if you want many models on one key. Free-tagged models let you start at $0.</li>
+<li><strong>Generate a key and name it</strong> for the app you are pasting it into, so you can revoke it independently later.</li>
+<li><strong>Set a spending limit</strong> on the key or account where the provider supports it, so a runaway loop cannot surprise you — the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-chatbot-with-spending-limit.html">spending-limit guide</a> covers the mechanics.</li>
+<li><strong>Paste the key into a BYOK workspace</strong> — <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a> keeps the key encrypted, shows it masked, and bills nothing beyond its one-time unlock; tokens are billed by the provider at provider rates.</li>
+<li><strong>Check the cost readout on your first replies</strong> to calibrate what your habits actually cost, then decide — with data — whether a subscription would ever pay off for you.</li>
+</ol>
+
+<p>That last step is the real promise of BYOK: not that it is always cheaper, but that the price is visible, itemized and yours to optimize — instead of a flat fee and a black box.</p>
+
+<div class="cta-box"><p><strong>Try BYOK without a subscription.</strong></p><p>OnePass AI gives you 470+ models behind one login. Free tier with your own OpenRouter key, or a $10 one-time unlock for premium models — no monthly fee.</p><a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a></div>
+
+<h3>More reading</h3>
+<ul>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/byok-ai-chat.html">BYOK AI Chat: Why Your Own API Key Is the Cheapest Way to Use AI</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/switch-from-chatgpt-to-byok.html">Switching From ChatGPT to a BYOK Workspace: A 30-Day Migration Plan</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-pricing-models-explained.html">AI Pricing Models Explained: Per-Token, Per-Message and Per-Month Compared</a></li>
+
+</ul>
+
+</main>
+<footer>
+  <p><a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a> · <a href="https://fishbone67.github.io/onepass-ai/privacy.html">Privacy</a> · <a href="https://fishbone67.github.io/onepass-ai/terms.html">Terms</a></p>
+  <p>© 2026 OnePass AI. Model counts and prices reflect the platform at time of writing.</p>
+</footer>
+<script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
+</body>
+</html>

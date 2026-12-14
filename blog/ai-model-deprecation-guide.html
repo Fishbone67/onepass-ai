@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Model Deprecation: What Happens When Your Favorite Model Gets Retired | OnePass AI</title>
+<meta name="description" content="AI models do not live forever — providers deprecate and retire them, sometimes with weeks of notice. What actually happens to your workflows when a model is retired, how subscription and BYOK users are affected differently, and how to build a setup that survives model churn.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/ai-model-deprecation-guide.html">
+<meta property="og:title" content="AI Model Deprecation: What Happens When Your Favorite Model Gets Retired | OnePass AI">
+<meta property="og:description" content="AI models do not live forever — providers deprecate and retire them, sometimes with weeks of notice. What actually happens to your workflows when a model is retired, how subscription and BYOK users are affected differently, and how to build a setup that survives model churn.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/ai-model-deprecation-guide.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does it mean when an AI model is deprecated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Deprecation means the provider has announced the model will stop being available. During the deprecation window you can usually keep using it, but new customers and new features are steered to the replacement. When the window ends, the model is retired \u2014 API requests to it stop working."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will my subscription lose access when a model is retired?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Subscription services typically swap in the provider's newer model, so you keep a working assistant but may notice behavior changes. You generally cannot pin the old model, because the subscription controls which underlying model serves your plan."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I lose anything when a BYOK model is retired?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your key, your account and your chat history are unaffected \u2014 only that one model stops responding. In a BYOK workspace you switch to another model from the catalog and continue; nothing about your setup or billing relationship changes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find out before a model I rely on is retired?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Check the provider's deprecation page or changelog, where retirement dates are published in advance. In an aggregator or BYOK workspace, watch the model catalog \u2014 models approaching retirement are usually flagged or removed from recommendations before they disappear."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "OnePass AI",
+  "description": "AI aggregator with 470+ models (GPT, Claude, Gemini and more) in one workspace. Free tier with your own OpenRouter key; $10 one-time unlock for premium models.",
+  "brand": {"@type": "Brand", "name": "OnePass AI"},
+  "offers": {"@type": "Offer", "price": "10.00", "priceCurrency": "USD",
+    "url": "https://fishbone67.github.io/onepass-ai/app/index.html",
+    "availability": "https://schema.org/InStock"}
+}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>
+  <a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a>
+</header>
+<main>
+<h1>AI Model Deprecation: What Happens When Your Favorite Model Gets Retired</h1>
+<p class="meta">Updated 2026-12-14 · OnePass AI · 470+ models · Free tier + $10 one-time unlock</p>
+
+<p>Somewhere in your workflow there is probably an AI model you have quietly settled on — the one that summarizes well, or writes the cleanest code, or just feels right. It is worth knowing that this model has an expiration date. AI providers retire models regularly: capabilities move on, costs come down, and last year's flagship becomes this year's legacy burden. Deprecation is routine, predictable and — if your setup is built right — mostly harmless. Here is what actually happens when a model gets retired, who feels it and who does not, and how to make sure a retirement notice never breaks your work.</p>
+
+<h2>Why providers retire models at all</h2>
+
+<p>Running a model costs money forever: inference hardware, safety maintenance, API surface, documentation. Providers keep a model alive while demand justifies the cost and retire it when a newer model dominates it on quality <em>and</em> price. The pattern is consistent across the industry:</p>
+
+<ul>
+<li><strong>A successor ships.</strong> The new model matches or beats the old one on the benchmarks that matter and usually undercuts it on per-token price.</li>
+<li><strong>A deprecation window opens.</strong> The provider publishes a retirement date — often weeks to months away — during which existing API users can keep calling the old model while migrating.</li>
+<li><strong>The model is retired.</strong> Requests to it return an error. The model page becomes a pointer to its successor.</li>
+</ul>
+
+
+<p>For the provider this is disciplined housekeeping. For you, the impact depends entirely on how tightly your workflow is coupled to one model — which is where subscription and BYOK users part ways.</p>
+
+<h2>What a retirement actually hits</h2>
+
+<p>It helps to separate what breaks from what does not. When a model is retired:</p>
+
+<ul>
+<li><strong>API calls to that model fail.</strong> This is the only hard break. Everything else is adaptation.</li>
+<li><strong>Your prompts do not break.</strong> A prompt written for one chat model ports to its successor and, with minor tuning, to other families entirely — the <a href="https://fishbone67.github.io/onepass-ai/blog/cross-model-prompting.html">prompt portability guide</a> covers the small adjustments that matter.</li>
+<li><strong>Your conversation history does not break.</strong> History lives in your app, not in the model. A chat can continue on a different model the next message.</li>
+<li><strong>Your billing relationship does not break.</strong> Your provider account, your API key and your remaining balance are model-independent. This is the structural advantage of BYOK: the key opens a catalog, not a single model.</li>
+</ul>
+
+
+<p>The people who get hurt by deprecations are the ones who hard-wired one model name into scripts, saved prompts or habits — not because retirement is catastrophic, but because they have to rediscover and re-test a replacement under time pressure.</p>
+
+<h2>Subscription vs BYOK: who feels the churn</h2>
+
+<p>The same retirement lands very differently depending on how you access models:</p>
+
+<ul>
+<li><strong>On a subscription</strong>, the service decides what happens. Most swap the retired model for its successor, and your assistant keeps working — but you cannot pin the old model if the successor regresses on your task, and you cannot A/B the change. You notice the difference when your output quietly changes character.</li>
+<li><strong>In a BYOK workspace</strong>, the catalog decides. A retired model simply stops appearing or errors out, and you pick its successor — or a competitor's model — from the same dropdown, on the same key, at published rates. The <a href="https://fishbone67.github.io/onepass-ai/blog/ai-workspace-multiple-providers.html">multi-provider workspace guide</a> describes this in detail: one login, one history, mid-conversation model switching.</li>
+</ul>
+
+
+<p>The deeper point: BYOK does not prevent deprecation — nothing does — but it converts a breakage event into a selection event. You re-run your <a href="https://fishbone67.github.io/onepass-ai/blog/compare-ai-models-side-by-side.html">side-by-side comparison</a> on your own prompts, promote a new default, and move on in minutes.</p>
+
+<h2>Building a deprecation-resistant workflow</h2>
+
+<p>Four habits make model retirement a non-event:</p>
+
+<ol>
+<li><strong>Keep prompts model-agnostic.</strong> Write instructions in plain, portable language rather than tuning them to one model's quirks. If a prompt only works on one model, treat that as fragility to fix, not a feature.</li>
+<li><strong>Re-test candidates before you need them.</strong> When a deprecation notice lands, run your three most important prompts against two or three successors the same day — the <a href="https://fishbone67.github.io/onepass-ai/blog/find-the-right-ai-model-fast.html">model-selection workflow</a> turns this into a five-minute filter-and-compare exercise.</li>
+<li><strong>Watch the catalog, not the news.</strong> Aggregators surface new and departing models in one place; the guide to <a href="https://fishbone67.github.io/onepass-ai/blog/new-ai-model-releases.html">keeping up with new model releases</a> explains how to track the churn without changing tools.</li>
+<li><strong>Keep the exit cheap.</strong> Store your prompt library and chat history where you can export them. The combination of <a href="https://fishbone67.github.io/onepass-ai/blog/export-ai-chat-history.html">portable history</a> and a BYOK key means no single retirement — and no single vendor decision — can strand your work.</li>
+</ol>
+
+<h2>A five-step migration checklist for the day the notice lands</h2>
+
+<p>When a retirement notice names a model you actually use, work the list in order — it takes under an hour for most personal workflows:</p>
+
+<ol>
+<li><strong>Record the date and the successor.</strong> Notices name a replacement model; the successor is the default candidate, not automatically the best one for your tasks.</li>
+<li><strong>Inventory where the model is referenced.</strong> Saved prompts, agent personas, chained workflows, batch templates — anywhere a model name is pinned. In a workspace with saved agents and pipelines, this is a two-minute scan rather than an archaeology project.</li>
+<li><strong>Re-run your key prompts on two or three candidates.</strong> Use the same side-by-side comparison you would run for any model switch; judge on your own outputs, not on launch-day hype.</li>
+<li><strong>Promote a new default and update the pinned references.</strong> One pass through the inventory from step two.</li>
+<li><strong>Note the cost delta.</strong> If the successor is cheaper per token — it usually is — your recurring tasks just got less expensive. If it is pricier, check whether a smaller model from the <a href="https://fishbone67.github.io/onepass-ai/blog/find-the-right-ai-model-fast.html">task-matching workflow</a> covers the routine runs.</li>
+</ol>
+
+<p>The checklist is deliberately boring, because that is the goal: deprecations handled by routine instead of by firefighting. Teams and solo users alike find that the first retirement they process this way takes an afternoon; the second takes minutes, because the inventory and the comparison habit already exist.</p>
+
+<p>One special case deserves its own warning: if you have built something on a model's <em>quirks</em> — prompts that depend on a specific formatting habit, parsing logic tuned to one model's JSON style — treat the retirement as a forced audit of that coupling. Quirk-dependent setups break on every model change, announced or not, and the fix is the same portability discipline described above.</p>
+
+<h2>The upside hiding in the churn</h2>
+
+<p>Deprecation is annoying, but it is also the mechanism behind the most reliable trend in AI: the same task costs less and performs better every year. The model that replaces your retired favorite is almost always faster, cheaper per token, or both — the economics described in the <a href="https://fishbone67.github.io/onepass-ai/blog/best-ai-value-for-money.html">cost-per-task guide</a>. A workflow that treats models as interchangeable parts, tested and swappable, captures that improvement automatically. A workflow welded to one model name captures it never.</p>
+
+<p>So read the next retirement notice the way the provider does: not as the loss of a tool, but as a scheduled prompt to re-run your comparisons and re-promote your default. If that re-run takes minutes instead of days, deprecation is just the market doing its job.</p>
+
+<div class="cta-box"><p><strong>Make model churn a dropdown choice.</strong></p><p>OnePass AI puts 470+ models — including every major GPT, Claude and Gemini release — behind one login and one key. Free tier with your own OpenRouter key; $10 one-time unlock for premium models.</p><a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a></div>
+
+<h3>More reading</h3>
+<ul>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/new-ai-model-releases.html">New AI Models Every Week: How to Keep Up Without Changing Tools</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-model-names-explained.html">AI Model Names Explained: What Version Numbers, Dates and Tiers Actually Mean</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-vendor-lock-in-exit-path.html">AI Tool Lock-In: How to Keep an Exit Path From Day One</a></li>
+
+</ul>
+
+</main>
+<footer>
+  <p><a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a> · <a href="https://fishbone67.github.io/onepass-ai/privacy.html">Privacy</a> · <a href="https://fishbone67.github.io/onepass-ai/terms.html">Terms</a></p>
+  <p>© 2026 OnePass AI. Model counts and prices reflect the platform at time of writing.</p>
+</footer>
+<script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
+</body>
+</html>
