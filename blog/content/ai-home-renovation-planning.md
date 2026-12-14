@@ -37,7 +37,7 @@ Renovations rarely fail on the visible work — they fail on the invisible layer
 
 ## The renovation glossary: talk like the trades
 
-Half the intimidation of hiring contractors is vocabulary. Before the first quote call, ask the model for the terms for your project type — "explain the difference between a quote and an estimate, what 'making good' means, what a snagging list is, and the five terms I'll hear about flooring." Ten minutes of this changes the dynamic of every conversation that follows: you hear what's *not* being said, and contractors calibrate their answers to clients who understand the answers. The model can also decode each quote afterward, line by line, translating trade shorthand into plain consequences — "this line means they assume you're buying the tiles" is the kind of sentence that saves a week of confusion.
+Half the intimidation of hiring contractors is vocabulary, and it costs real money: clients who don't know the terms can't tell what a quote leaves out. Before the first quote call, ask the model for the terms for your project type — "explain the difference between a quote and an estimate, what 'making good' means, what a snagging list is, and the five terms I'll hear about flooring." Ten minutes of this changes the dynamic of every conversation that follows: you hear what's *not* being said, and contractors calibrate their answers to clients who understand the answers. The model can also decode each quote afterward, line by line, translating trade shorthand into plain consequences — "this line means they assume you're buying the tiles" is the kind of sentence that saves a week of confusion.
 
 ## What to use, and what it costs
 
