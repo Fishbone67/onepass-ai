@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI API Error Codes Explained: What 401, 403, 429 and 500 Mean (and How to Fix Each) | OnePass AI</title>
+<meta name="description" content="A plain-English field guide to AI API error codes: what 401, 403, 404, 429 and 5xx errors actually mean, whether the problem is your key, your request or the provider, and the exact fix for each — written for BYOK users.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/ai-api-error-codes-explained.html">
+<meta property="og:title" content="AI API Error Codes Explained: What 401, 403, 429 and 500 Mean (and How to Fix Each) | OnePass AI">
+<meta property="og:description" content="A plain-English field guide to AI API error codes: what 401, 403, 404, 429 and 5xx errors actually mean, whether the problem is your key, your request or the provider, and the exact fix for each — written for BYOK users.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/ai-api-error-codes-explained.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does a 401 error from an AI API mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "401 Unauthorized means the API did not accept your credentials. With a bring-your-own-key setup, the usual causes are a mistyped or truncated key, a key that was deleted or rotated, a missing 'Bearer' prefix if you are calling the API directly, or sending the key to the wrong provider's endpoint. Re-paste the key from its source and confirm it targets the provider that issued it."
+      }
+    }
+    {
+      "@type": "Question",
+      "name": "Why do I get 429 errors when I still have credits?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "429 is about speed, not balance. Providers cap requests per minute and tokens per minute separately from your prepaid credit, so a full wallet does not prevent rate limiting. Wait for the window indicated in the error's retry-after information, slow your request pace, or use a smaller model with higher limits."
+      }
+    }
+    {
+      "@type": "Question",
+      "name": "Are 500-class errors my fault?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Almost never. 500, 502 and 503 indicate a problem on the provider's side — an internal failure, a gateway issue or capacity overload. The right response is a short wait and a retry, not changes to your request. If errors persist, switch to a different model rather than debugging something that is not broken."
+      }
+    }
+    {
+      "@type": "Question",
+      "name": "What should I do when one model keeps failing but others work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Stop retrying and switch. In a multi-model workspace, move the conversation to a comparable model from another provider and continue working; retry the original model later. Persistent single-model failures are a provider-side problem, and your time is worth more than the retry loop."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "OnePass AI",
+  "description": "AI aggregator with 470+ models (GPT, Claude, Gemini and more) in one workspace. Free tier with your own OpenRouter key; $10 one-time unlock for premium models.",
+  "brand": {"@type": "Brand", "name": "OnePass AI"},
+  "offers": {"@type": "Offer", "price": "10.00", "priceCurrency": "USD",
+    "url": "https://fishbone67.github.io/onepass-ai/app/index.html",
+    "availability": "https://schema.org/InStock"}
+}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+pre{background:#1a1a1a;color:#f5f5f5;border-radius:10px;padding:16px;overflow-x:auto;margin:16px 0;font-size:14px;line-height:1.6}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+p code,li code{background:#eee9df;border-radius:5px;padding:1px 6px;font-size:14px}
+table{border-collapse:collapse;width:100%;margin:16px 0;background:#fff}
+th,td{border:1px solid #d8d4cc;padding:8px 10px;text-align:left;font-size:15px}
+th{background:#efece6}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>
+  <a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a>
+</header>
+<main>
+<h1>AI API Error Codes Explained: What 401, 403, 429 and 500 Mean (and How to Fix Each)</h1>
+<p class="meta">Updated 2026-12-14 · OnePass AI · 470+ models · Free tier + $10 one-time unlock</p>
+
+<p>Bring your own key, and you inherit something subscriptions hide: raw API errors. One minute the model answers; the next you are staring at <code>401 Unauthorized</code> or <code>429 Too Many Requests</code> with no idea whether your key is broken, your request is wrong, or the provider is having a bad day. The good news is that these codes form a small, learnable vocabulary — and each one tells you precisely who needs to fix what. This is a field guide to the codes you will actually meet, in the order you will meet them.</p>
+
+<h2>The 60-second mental model</h2>
+
+<p>HTTP error codes come in families, and the family tells you whose problem it is:</p>
+
+<ul>
+<li><strong>4xx — your side.</strong> The request reached the API and was rejected. Something about the key, the request body or the pace needs to change before the same request will succeed.</li>
+<li><strong>5xx — their side.</strong> The provider's infrastructure failed. Your request may be perfectly formed; retrying after a short wait is usually the whole fix.</li>
+</ul>
+
+<p>That single split resolves most error panic: 4xx means <em>read and repair</em>, 5xx means <em>wait and retry</em>. Now the specific codes.</p>
+
+<h2>401 Unauthorized: the key was not accepted</h2>
+
+<p>The API looked at your credentials and did not recognize them. In a BYOK workflow this is almost always one of five things:</p>
+
+<ol>
+<li><strong>The key was pasted incomplete or with stray whitespace.</strong> Keys are long; partial copies and trailing newlines are the number-one cause. Re-copy the whole key from its source and re-save it.</li>
+<li><strong>The key was deleted or rotated.</strong> If you regenerated the key on the provider's dashboard, the old one died the moment the new one was issued. Keys do not expire quietly — they die loudly, at rotation.</li>
+<li><strong>The key went to the wrong endpoint.</strong> An OpenRouter key sent to OpenAI's API (or vice versa) fails with 401 even though the key itself is fine. Check that the model and the endpoint belong to the same provider.</li>
+<li><strong>Wrong header format</strong> if you are calling the API directly: providers expect <code>Authorization: Bearer YOUR_KEY</code>. A missing <code>Bearer</code> prefix reads as no credentials at all.</li>
+<li><strong>The account, not the key, is the problem</strong> — a banned or disabled account also rejects valid-looking keys. The provider's dashboard will say so.</li>
+</ol>
+
+<p>Fix order: re-paste first, check the endpoint second, regenerate the key last. Key hygiene matters here — the <a href="https://fishbone67.github.io/onepass-ai/blog/how-to-keep-ai-api-keys-safe.html">API key safety rules</a> cover storage and rotation so that a 401 is an inconvenience, not a security event.</p>
+
+<h2>403 Forbidden: recognized, but not allowed</h2>
+
+<p>A 403 means the API knows who you are and still said no. The common versions:</p>
+
+<ul>
+<li><strong>Region restrictions.</strong> Some models are not served in some countries. The same key works for other models and fails for one — that pattern is a geo restriction, not a broken key.</li>
+<li><strong>Missing entitlement.</strong> Certain models require verified accounts, paid tiers or organization approval before the key can call them.</li>
+<li><strong>Model-specific policies.</strong> Moderation or usage policies can block specific requests; the error body usually says which.</li>
+</ul>
+
+<p>Unlike a 401, no amount of re-pasting fixes a 403. Read the message, and if the model is gated in your region or tier, pick a comparable model — in a 470-model catalog there is almost always a near-equivalent that is available to you. The <a href="https://fishbone67.github.io/onepass-ai/blog/find-the-right-ai-model-fast.html">model filtering guide</a> is the fast way to find one.</p>
+
+<h2>404 Not Found: the model name is wrong</h2>
+
+<p>A 404 on a chat completion is rarely about a missing webpage — it means the model identifier does not exist on that endpoint. Causes: a typo, an outdated model slug from an old tutorial, or a model that was deprecated and removed. Model names change more often than any other part of the stack; when a working setup suddenly 404s, check whether the model was renamed or retired before debugging anything else. The <a href="https://fishbone67.github.io/onepass-ai/blog/ai-model-names-explained.html">model naming guide</a> decodes how these identifiers are constructed, and the <a href="https://fishbone67.github.io/onepass-ai/blog/new-ai-model-releases.html">new model releases guide</a> explains why your old slug may quietly stop existing.</p>
+
+<h2>400 and 422: the request itself is malformed</h2>
+
+<p>These say the request never had a chance: invalid JSON, a parameter the model does not support, an image format the endpoint rejects, or a context that exceeds the model's window. The error body is unusually honest here — it names the offending field. Common instances in chat tools: a system prompt left empty where one is required, a temperature outside the accepted range, or a document far larger than the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-context-window-explained.html">context window</a> allows. The fix is in the message; trim the request to match.</p>
+
+<h2>429 Too Many Requests: pace, not balance</h2>
+
+<p>The most misunderstood code in the API world. A 429 does not mean you are out of credit — it means you are moving too fast. Providers cap <strong>requests per minute</strong> and <strong>tokens per minute</strong> independently of your prepaid balance, so a full wallet and a 429 can coexist happily. What works:</p>
+
+<ul>
+<li><strong>Wait for the window.</strong> Rate limits are rolling; the error often includes how long to back off. Thirty to sixty seconds clears most.</li>
+<li><strong>Slow the cadence.</strong> Batch jobs that fire requests back-to-back are the classic trigger — add a pause between items. The <a href="https://fishbone67.github.io/onepass-ai/blog/ai-api-rate-limits.html">rate limits guide</a> covers the full mechanics and the workarounds that do not get accounts flagged.</li>
+<li><strong>Switch to a lighter model.</strong> Smaller models usually carry higher rate ceilings; for routine steps of a pipeline, they are often the better trade anyway.</li>
+</ul>
+
+<p>One warning from that guide worth repeating here: automated retry loops that hammer the API during a 429 can escalate to a temporary ban. Retry politely, with delays.</p>
+
+<h2>5xx: the provider's problem</h2>
+
+<p>The 500 family means the failure happened after your request was accepted for processing:</p>
+
+<ul>
+<li><strong>500 Internal Server Error</strong> — something broke on the provider's side. Retry once after a short wait; if it recurs for the same request, the request may be tripping a provider bug (extremely long contexts sometimes do this).</li>
+<li><strong>502 / 504 Bad Gateway / Timeout</strong> — infrastructure between you and the model failed, or the model took too long to answer. Retries usually succeed; very long generation tasks are prone to timeouts.</li>
+<li><strong>503 Service Unavailable</strong> — capacity overload, the digital equivalent of a full bus. Peak hours produce these on popular models. The fix is patience or a different model.</li>
+</ul>
+
+<p>None of these are caused by your key, your prompt or your balance. The only mistake people make with 5xx is treating them as personal: tweaking a perfectly good request for twenty minutes while the provider finishes a deploy. Wait, retry, and if a specific model keeps failing, leave.</p>
+
+<h2>Reading the error body: the code is the headline, the message is the story</h2>
+
+<p>The status code tells you the family; the JSON body tells you the specifics. A typical error looks like this:</p>
+
+<pre><code lang="json">{
+  "error": {
+    "message": "You exceeded your current quota, please check your plan and billing details.",
+    "type": "insufficient_quota",
+    "code": "insufficient_quota"
+  }
+}</code></pre>
+
+<p>Three reading habits that pay off:</p>
+
+<ul>
+<li><strong>Read <code>message</code> first.</strong> Providers are mostly candid: "invalid API key", "rate limit exceeded", "model not found". The fix is usually in the sentence.</li>
+<li><strong>Watch for the provider behind the error.</strong> In an aggregated setup, an error may originate from the upstream model provider and pass through the aggregator. The body usually reveals whose quota, whose limit, whose outage — which decides whether you fix your key or switch models.</li>
+<li><strong>Distinguish quota from rate.</strong> "Insufficient quota" or "billing" language means money — top up or downgrade the model. "Rate limit" language means pace — wait or slow down. Same code family, opposite remedies.</li>
+</ul>
+
+<h2>The five-step triage checklist</h2>
+
+<p>When an error appears, run this in order:</p>
+
+<ol>
+<li><strong>Read the code's family.</strong> 4xx is yours, 5xx is theirs. This alone prevents most wasted effort.</li>
+<li><strong>Read the message.</strong> Key, quota, rate, model name, or malformed request — the body names the culprit more often than not.</li>
+<li><strong>Fix accordingly, once.</strong> Re-paste the key for 401; wait for 429; retry for 5xx; correct the request for 400/422; correct the model name for 404.</li>
+<li><strong>Switch models if it persists.</strong> A persistent failure on one model with others working is a provider problem wearing a you-problem costume. Move on and retry later.</li>
+<li><strong>Check the dashboard if money is mentioned.</strong> Quota and billing errors resolve at the provider's billing page, not in the chat tool.</li>
+</ol>
+
+<h2>How a multi-model workspace changes error handling</h2>
+
+<p>Single-provider setups turn every error into a blocked task: the one model you pay for is down, so you are down. A BYOK workspace with 470+ models changes the failure math. A 503 on one model becomes a one-click switch to a comparable model — mid-conversation, keeping the thread — while the original recovers. The <a href="https://fishbone67.github.io/onepass-ai/blog/chatgpt-down-alternatives.html">outage backup guide</a> frames this as insurance you set up before you need it, and the <a href="https://fishbone67.github.io/onepass-ai/blog/switch-between-ai-models-easily.html">one-click switching guide</a> shows the mechanics. Errors do not disappear; they stop being emergencies.</p>
+
+<h2>The short version</h2>
+
+<ol>
+<li>4xx means your side (fix the key, request or pace); 5xx means theirs (wait and retry).</li>
+<li>401: re-paste the key and check the endpoint. 403: you are not entitled — pick another model. 404: the model name changed or died.</li>
+<li>429 is about speed, not balance — wait, slow down, or drop to a lighter model. Never retry-hammer.</li>
+<li>5xx is never your prompt's fault; retry once, then switch models.</li>
+<li>Read the error body's message before changing anything — and treat persistent single-model failure as a reason to move, not to debug.</li>
+</ol>
+
+<p>Learn the vocabulary once, and API errors stop being cryptic failures and become what they were designed to be: precise instructions for what to do next.</p>
+
+<div class="cta-box">
+  <p><strong>470+ AI models. One workspace. $10 once — not per month.</strong></p>
+  <p>Free tier works with your own OpenRouter key — model usage is billed by OpenRouter. No subscription.</p>
+  <a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Open OnePass AI — Free</a>
+</div>
+<h2>More reading</h2>
+<ul>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-api-rate-limits.html">AI API Rate Limits Explained</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/how-to-keep-ai-api-keys-safe.html">How to Keep Your AI API Keys Safe</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/chatgpt-down-alternatives.html">ChatGPT Is Down: 5 Backup AI Options</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/how-to-get-openrouter-api-key.html">How to Get an OpenRouter API Key</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-json-mode-structured-output.html">AI Structured Output and JSON Mode Explained</a></li>
+</ul>
+
+</main>
+<footer>
+  <p><a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a> · <a href="https://fishbone67.github.io/onepass-ai/privacy.html">Privacy</a> · <a href="https://fishbone67.github.io/onepass-ai/terms.html">Terms</a></p>
+  <p>© 2026 OnePass AI. Model counts and prices reflect the platform at time of writing.</p>
+</footer>
+<script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
+</body>
+</html>
