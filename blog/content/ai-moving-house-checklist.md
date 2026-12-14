@@ -36,7 +36,7 @@ The move doesn't end at the door — it ends when everything points at the new a
 
 - **The two-tier list.** Tier one is everything with money attached: bank, employer, insurance, subscriptions with delivery addresses, the utilities themselves. Tier two is everything with convenience attached: government IDs, voter registration, the dentist, the streaming billing address. The model generates both for your country and situation — and flags which ones need lead time.
 - **The mail forwarding backstop.** Set official forwarding as the safety net for whatever the sweep misses. The model lists what forwarding does *not* cover in your country — usually the government and banking mail you most need.
-- **The utilities script.** Final readings, deposit refunds, the start dates at the new place. The model drafts the exact calls and emails — the same [drafting leverage](https://fishbone67.github.io/onepass-ai/blog/ai-email-writing-assistant.html) applied to the most tedious hour of the move.
+- **The utilities script.** Final meter readings, deposit refunds, and the start dates at the new place. The model drafts the exact calls and emails — the same [drafting leverage](https://fishbone67.github.io/onepass-ai/blog/ai-email-writing-assistant.html) applied to the most tedious hour of the move.
 
 ## The kids, pets and people layer
 
@@ -58,7 +58,7 @@ Moves stress humans and animals more than furniture, and the model plans for tha
 - **Workspace.** A BYOK setup with [multiple providers](https://fishbone67.github.io/onepass-ai/blog/ai-workspace-multiple-providers.html) keeps the checklist, box log and address sweep in one history — the move's coordinator that survives the six weeks between signing and unboxing, the same way a [prompt library](https://fishbone67.github.io/onepass-ai/blog/ai-prompt-library.html) compounds across projects.
 - **The math.** An entire move's planning is a few thousand tokens: free-tier territory, or cents on metered billing. Against a move costing hundreds or thousands — and against the deposit you'll never see if you forget the final-meter reading — the [value-per-cost](https://fishbone67.github.io/onepass-ai/blog/best-ai-value-for-money.html) case needs no arguing.
 
-The honest framing: the model can't make leaving easier, lift anything, or know which drawer holds the important papers. What it does is delete the coordination tax — the lists, the sequencing, the forgetting — so the move is a project you run instead of a fog you survive. People don't remember moves as hard because of the boxes; they remember them as hard because of the things that fell through the cracks. The cracks are exactly what the model closes, weeks before they can swallow anything.
+The honest framing: the model can't make leaving easier, lift anything, or know which drawer holds the important papers. What it does is delete the coordination tax — the lists, the sequencing, the forgetting — so the move is a project you run instead of a fog you survive. People don't remember moves as hard because of the boxes; they remember them as hard because of the things that fell through the cracks. The cracks are exactly what the model closes, weeks before they can ever swallow anything.
 
 <div class="cta-box"><p><strong>Run the move; don't survive it.</strong></p><p>OnePass AI gives you 470+ models behind one login — free tier with your own OpenRouter key, $10 one-time unlock for premium models. Bring the date; get the plan.</p><a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a></div>
 
