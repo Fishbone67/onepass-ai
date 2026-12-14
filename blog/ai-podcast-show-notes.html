@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI for Podcasters: Show Notes, Titles and Episode Summaries on a Free Model | OnePass AI</title>
+<meta name="description" content="Episode notes are the least creative part of podcasting — which makes them the perfect AI job. The workflow that turns a transcript into show notes, timestamps, titles and social clips in minutes, the prompts that keep your voice in the output, and the free-tier math.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/ai-podcast-show-notes.html">
+<meta property="og:title" content="AI for Podcasters: Show Notes, Titles and Episode Summaries on a Free Model | OnePass AI">
+<meta property="og:description" content="Episode notes are the least creative part of podcasting — which makes them the perfect AI job. The workflow that turns a transcript into show notes, timestamps, titles and social clips in minutes, the prompts that keep your voice in the output, and the free-tier math.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/ai-podcast-show-notes.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can AI write my podcast show notes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes \u2014 given the episode transcript, a model produces summaries, chapter timestamps, pull quotes, titles and episode descriptions in minutes. It handles the mechanical transformation; you edit for voice and accuracy. Most podcasters cut 30\u201360 minutes of post-production per episode this way."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I get a transcript for my podcast episode?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use a transcription tool \u2014 many recording platforms and free web services generate transcripts automatically, and most major AI assistants accept uploaded audio or transcripts directly. Clean transcripts (speaker labels, punctuation) produce noticeably better show notes than raw ones; a quick pass to fix names before prompting pays for itself."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which AI model should I use for show notes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mid-tier models from every major family handle summarization and title generation well, and free-tagged versions cover a weekly episode at $0. Long episodes need a large context window or a chunked workflow \u2014 split the transcript into halves, summarize each, then summarize the summaries."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will AI show notes sound generic?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They will if you accept the first draft. The fix is providing your voice: paste one or two past episode descriptions you like, tell the model to match their tone and length, and edit the output. AI drafts in minutes; your two-minute edit is what keeps the show's voice yours."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "OnePass AI",
+  "description": "AI aggregator with 470+ models (GPT, Claude, Gemini and more) in one workspace. Free tier with your own OpenRouter key; $10 one-time unlock for premium models.",
+  "brand": {"@type": "Brand", "name": "OnePass AI"},
+  "offers": {"@type": "Offer", "price": "10.00", "priceCurrency": "USD",
+    "url": "https://fishbone67.github.io/onepass-ai/app/index.html",
+    "availability": "https://schema.org/InStock"}
+}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>
+  <a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a>
+</header>
+<main>
+<h1>AI for Podcasters: Show Notes, Titles and Episode Summaries on a Free Model</h1>
+<p class="meta">Updated 2026-12-14 · OnePass AI · 470+ models · Free tier + $10 one-time unlock</p>
+
+<p>Ask any podcaster what they'd cut from the job, and almost nobody says the recording. It's the after: the show notes, the timestamps, the episode title attempt number nine, the social posts nobody had energy for. This post-production tail is mechanical, repetitive and deadline-shaped — which makes it the single best AI use case in podcasting. A free model turns a transcript into complete, publishable episode materials in minutes, and the quality gap between "AI did it" and "a professional did it" closes entirely once you learn the two-minute edit. Here is the workflow, the prompts, and the honest limits.</p>
+
+<h2>What AI does well with an episode transcript</h2>
+
+<p>Feed the model a transcript and ask for the full package at once:</p>
+
+<ul>
+<li><strong>The summary.</strong> A 2–3 sentence episode description for podcast apps, plus a longer version for your website. Models are excellent at compression — this is the core <a href="https://fishbone67.github.io/onepass-ai/blog/summarize-long-documents-with-ai.html">summarization strength</a> applied to your own content.</li>
+<li><strong>Chapters and timestamps.</strong> Ask for a chapter list with the approximate timestamp for each topic shift. Transcripts usually carry timing data; even without it, the model can mark "approximately minute 14" well enough for listeners to navigate.</li>
+<li><strong>Pull quotes and clips.</strong> The three most quotable exchanges, formatted for social. This is the step most podcasters skip and listeners most notice — the model finds them in seconds.</li>
+<li><strong>Titles.</strong> Five title options in different registers: straightforward, curiosity-gap, question-form. Title generation is where models genuinely outperform tired brains at midnight.</li>
+<li><strong>The follow-up kit.</strong> A newsletter blurb, three social posts, and show-note links to mention. One prompt, whole distribution week drafted.</li>
+</ul>
+
+
+<h2>The setup that keeps your voice in the output</h2>
+
+<p>The difference between generic AI notes and notes that sound like your show is a short style brief pasted with every transcript:</p>
+
+<ul>
+<li><strong>Two past descriptions you like.</strong> "Match the tone, length and structure of these." Models imitate examples far better than adjectives — showing beats telling, the same <a href="https://fishbone67.github.io/onepass-ai/blog/ai-system-prompts-explained.html">system prompt principle</a> that powers any good custom agent.</li>
+<li><strong>Your formatting rules.</strong> "Summary max 3 sentences. Chapters as 'MM:SS — Topic'. No exclamation marks. Never call the episode 'fascinating.'"</li>
+<li><strong>The banned list.</strong> Every podcaster has words AI leans on that they hate. List them — "delve," "game-changer," "in this episode we" — and the drafts come back clean.</li>
+<li><strong>The audience.</strong> One line: who listens and why. It shapes which moments the model picks as highlights.</li>
+</ul>
+
+
+<p>Save the whole brief as a reusable template — the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-prompt-library.html">prompt library habit</a> at its most valuable, because this is a prompt you'll run fifty times a year.</p>
+
+<h2>The weekly workflow: transcript to published in fifteen minutes</h2>
+
+<ol>
+<li><strong>Get the transcript.</strong> Export from your recording platform or run the audio through a transcription service. Fix proper nouns once — guest names, company names — before prompting; every downstream output inherits the fix.</li>
+<li><strong>Run the package prompt.</strong> Paste the transcript plus your style brief: "Produce: summary (short and long), chapters with timestamps, 3 pull quotes, 5 titles, newsletter blurb, 3 social posts." One prompt, full kit.</li>
+<li><strong>Edit, don't rewrite.</strong> Read the draft once and fix the two things AI reliably gets wrong: emphasis (it highlights competent moments over great ones) and accuracy (it can paraphrase a guest's point into something they didn't quite say). Your two minutes of judgment is the quality layer — check quotes against the audio before publishing them as verbatim.</li>
+<li><strong>Schedule and store.</strong> Publish the kit, then save the final versions back into your style brief's folder. Over a season, this archive becomes a tuning set: "Here are my ten favorite descriptions — match these" keeps improving the drafts for free.</li>
+</ol>
+
+<p>For long episodes (90+ minutes), use the chunked pattern: summarize each half separately, then summarize the summaries into the final kit. This stays inside any model's window and often improves the chapter structure, since each chunk's summary is already topic-shaped.</p>
+
+<h2>The interview-episode variant</h2>
+
+<p>Interview shows — the majority of podcasts — get one extra deliverable worth adding to the standard kit:</p>
+
+<ul>
+<li><strong>The guest package.</strong> Ask the model to draft a thank-you note to the guest, a "guest appearance" blurb they can repost, and a short bio updated to mention the episode. Guests who get shareable materials share them more, and every share is free distribution.</li>
+<li><strong>The cross-episode memory.</strong> Paste summaries of the last three episodes and ask: "What themes keep coming up? Which previous episodes should this one link to?" This is how a show develops a spine — and it's the kind of pattern-recognition across hours of content that no human does weekly, but a model does in seconds.</li>
+<li><strong>The clip finder with judgment.</strong> For video podcasts, ask for the ten moments most likely to work as standalone clips, ranked, with the reason for each. You still choose and cut — but choosing from a ranked ten is minutes, and choosing from ninety is why clipping never happens.</li>
+</ul>
+
+
+<h2>What to use, and what it costs</h2>
+
+<ul>
+<li><strong>Models.</strong> Mid-tier models from every major family handle the full kit comfortably; free-tagged versions cover a weekly episode at $0 — see the <a href="https://fishbone67.github.io/onepass-ai/blog/try-ai-models-without-credit-card.html">no-credit-card options</a>. For very long transcripts or heavily technical episodes, a <a href="https://fishbone67.github.io/onepass-ai/blog/ai-context-window-explained.html">large-context model</a> handles the whole episode in one pass.</li>
+<li><strong>Workspace.</strong> A BYOK setup with <a href="https://fishbone67.github.io/onepass-ai/blog/ai-workspace-multiple-providers.html">multiple providers</a> keeps transcripts, style briefs and past kits in one history — your show's AI producer, without a monthly platform fee.</li>
+<li><strong>The math.</strong> A weekly kit is a few thousand tokens: free-tier territory, or cents on metered billing. Against the 30–60 minutes of post-production it replaces, the <a href="https://fishbone67.github.io/onepass-ai/blog/best-ai-value-for-money.html">value-per-cost</a> case is as one-sided as AI workflows get.</li>
+</ul>
+
+
+<p>The honest framing: AI won't book better guests or make the conversation good — that's still the microphone and you. What it does is delete the post-production tail that causes most shows to quietly stop, and consistency is the entire game in podcasting. The show that ships every week with decent notes beats the one that ships monthly with perfect ones.</p>
+
+<h2>The archive project: your back catalog, revived</h2>
+
+<p>The weekly kit is the habit; the back catalog is the once-a-year project with outsized returns:</p>
+
+<ul>
+<li><strong>Batch-process old episodes.</strong> Paste transcripts from your earliest episodes — the ones with two-line notes — and regenerate the full kit in your current voice. Old episodes with proper titles, summaries and chapters get found by search and recommended by podcast apps far more often; a weekend of batch processing can double the discoverable surface of your show.</li>
+<li><strong>The best-of package.</strong> Ask the model to read all your episode summaries and propose: "The ten episodes that form a coherent starter path for a new listener, in order, with a one-line pitch for each." Publish it as a "start here" page — the single highest-leverage page most show websites lack.</li>
+<li><strong>The topic map.</strong> With every episode summarized, ask: "What topics have I covered heavily? What adjacent topics have I never touched?" The gaps are next season's content plan, drafted from evidence instead of a blank page.</li>
+</ul>
+
+
+<p>None of this requires a paid tool or a producer — a season of transcripts and a free model covers it.</p>
+
+<div class="cta-box"><p><strong>Your episode kit, drafted in minutes.</strong></p><p>OnePass AI gives you 470+ models behind one login — free tier with your own OpenRouter key, $10 one-time unlock for premium models. Record the show; let the model do the paperwork.</p><a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a></div>
+
+<h3>More reading</h3>
+<ul>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/summarize-long-documents-ai.html">Summarize Long Documents With AI: The Complete Guide</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-system-prompts-explained.html">AI System Prompts Explained: How to Give Any Model Standing Instructions</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/cheap-ai-tools-for-freelancers.html">Cheap AI Tools for Freelancers: Run More, Pay Less</a></li>
+
+</ul>
+
+</main>
+<footer>
+  <p><a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a> · <a href="https://fishbone67.github.io/onepass-ai/privacy.html">Privacy</a> · <a href="https://fishbone67.github.io/onepass-ai/terms.html">Terms</a></p>
+  <p>© 2026 OnePass AI. Model counts and prices reflect the platform at time of writing.</p>
+</footer>
+<script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
+</body>
+</html>
