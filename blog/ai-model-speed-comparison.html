@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Model Speed Compared: When Fast Responses Matter (and When They Don&#x27;t) | OnePass AI</title>
+<meta name="description" content="AI model speed is tokens per second, but perceived speed also depends on time-to-first-token and thinking time. Where latency genuinely matters — chat, iteration, batch runs — where slower reasoning models earn the wait, and how to measure speed on your own prompts.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/ai-model-speed-comparison.html">
+<meta property="og:title" content="AI Model Speed Compared: When Fast Responses Matter (and When They Don&#x27;t) | OnePass AI">
+<meta property="og:description" content="AI model speed is tokens per second, but perceived speed also depends on time-to-first-token and thinking time. Where latency genuinely matters — chat, iteration, batch runs — where slower reasoning models earn the wait, and how to measure speed on your own prompts.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/ai-model-speed-comparison.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does tokens per second mean for AI responses?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Models generate answers one token at a time, and tokens per second is the streaming rate \u2014 roughly 50\u2013150 tokens/second for most current models on typical hardware. A 500-token answer at 100 tokens/second takes about five seconds to stream once generation starts."
+      }
+    }
+    {
+      "@type": "Question",
+      "name": "Why do some AI answers take longer to start than others?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Two overheads sit before the first token appears: the provider queues and processes your request, and reasoning models generate internal \"thinking\" tokens that you may not see but wait for. A fast streaming rate can still feel slow if the model spends thirty seconds thinking before it starts."
+      }
+    }
+    {
+      "@type": "Question",
+      "name": "Is a faster AI model always better?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Speed and depth trade off. Fast small models excel at chat, rewriting and simple extraction; slower reasoning models measurably outperform them on math, code debugging and multi-step analysis. Paying attention-latency for depth you do not need wastes time in the other direction \u2014 the right question is what the task tolerates."
+      }
+    }
+    {
+      "@type": "Question",
+      "name": "How can I compare AI model speed myself?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Send the same prompt to several models side by side and read the time-to-answer each one reports. Benchmarks on other people's prompts mix task types; your own comparison on your real prompt, with time and token readouts, settles the question for your workload in minutes."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "OnePass AI",
+  "description": "AI aggregator with 470+ models (GPT, Claude, Gemini and more) in one workspace. Free tier with your own OpenRouter key; $10 one-time unlock for premium models.",
+  "brand": {"@type": "Brand", "name": "OnePass AI"},
+  "offers": {"@type": "Offer", "price": "10.00", "priceCurrency": "USD",
+    "url": "https://fishbone67.github.io/onepass-ai/app/index.html",
+    "availability": "https://schema.org/InStock"}
+}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>
+  <a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a>
+</header>
+<main>
+<h1>AI Model Speed Compared: When Fast Responses Matter (and When They Don&#x27;t)</h1>
+<p class="meta">Updated 2026-12-14 · OnePass AI · 470+ models · Free tier + $10 one-time unlock</p>
+
+<p>Speed is the most quoted and least understood number in AI model comparisons. Everyone knows which model "feels" fast, few can say what they measured, and almost nobody separates the three different kinds of waiting that get lumped into one impression. That matters because the right speed choice is task-dependent in a way quality choices are not: a model that is too slow for chat may be exactly right for contract analysis, and a model that feels instant may be silently costing you quality where it counts. Here is what model speed actually consists of, where it genuinely matters, where it does not, and how to measure it on your own prompts instead of someone else's benchmark.</p>
+
+<h2>What "speed" actually is</h2>
+
+<p>An AI answer has three clocks, and conflating them is where most speed complaints come from:</p>
+
+<ul>
+<li><strong>Time-to-first-token (TTFT).</strong> The delay between hitting send and the first word appearing. It includes provider queueing, request processing, and — for reasoning models — the internal thinking pass that generates tokens you never see. TTFT is where "this model feels laggy" impressions form, even when the streaming afterward is fast.</li>
+<li><strong>Streaming rate (tokens per second).</strong> Once generation starts, models emit tokens at a roughly constant rate — commonly 50–150 tokens/second for current models. This determines how long the <em>body</em> of the answer takes to arrive. A 500-token answer at 100 tokens/second streams in about five seconds.</li>
+<li><strong>Total time-to-answer.</strong> What you actually experience: TTFT plus output length divided by streaming rate. A fast model producing a 2,000-token answer can take longer to finish than a slow model producing 200 tokens — which is why "which model is faster" is unanswerable without knowing the answer length.</li>
+</ul>
+
+
+<p>One more wrinkle: reasoning models generate hidden thinking tokens that count toward time and often toward cost, but not toward what you read. A reasoning model with a 30-second thinking pass and a 120 tokens/second stream can still lose to a plain model on perceived speed for simple questions — and win decisively on a hard one.</p>
+
+<h2>Where speed genuinely matters</h2>
+
+<p>Four workloads punish slow models, and if yours is on this list, latency belongs in your selection criteria:</p>
+
+<ul>
+<li><strong>Interactive chat and brainstorming.</strong> Conversation has a rhythm. Past roughly ten seconds of total wait, people stop treating the AI as a collaborator and start treating it as a batch job — they switch tabs, lose their thread, and the iteration loop that makes AI useful breaks. For back-and-forth work, a mid-tier model at high streaming rate beats a frontier reasoning model on actual usefulness, because the bottleneck is your train of thought, not the model's IQ.</li>
+<li><strong>Iteration loops.</strong> Draft, tweak, re-roll, tweak again. Ten cycles at 5 seconds each is a minute of waiting; ten cycles at 45 seconds each is eight minutes, and the quality difference between the models often does not justify it. Speed compounds across re-rolls the same way cost does.</li>
+<li><strong>Batch runs over lists.</strong> The <a href="https://fishbone67.github.io/onepass-ai/blog/batch-ai-processing.html">batch processing guide</a> describes running one prompt over a hundred items sequentially. At 8 seconds per item that is 13 minutes; at 60 seconds per item it is 100 minutes. For classification, extraction, and short-form generation over lists, speed multiplies linearly into your afternoon.</li>
+<li><strong>Agents and chains.</strong> Multi-step workflows pay the latency bill once per step. A five-step chain on a slow model inherits five TTFTs and five full generations; the <a href="https://fishbone67.github.io/onepass-ai/blog/chain-ai-models-into-a-workflow.html">chaining guide</a> shows why fast models for early steps and one deliberate model for the final step is the standard pattern.</li>
+</ul>
+
+
+<h2>Where speed does not matter</h2>
+
+<p>The inverse list matters just as much, because the default advice "faster is better" actively misleads here:</p>
+
+<ul>
+<li><strong>One-shot deep analysis.</strong> The contract review, the data interpretation, the hard debugging session. If the answer took you an hour to reach yourself, a model that takes 60 seconds instead of 8 is irrelevant; a model that gets it <em>right</em> when the fast one gets it plausibly-wrong is worth any wait. This is where reasoning models earn their thinking time, and the <a href="https://fishbone67.github.io/onepass-ai/blog/best-ai-model-for-data-analysis.html">data analysis guide</a> shows how much reasoning depth varies by task.</li>
+<li><strong>Overnight and background jobs.</strong> Anything running unattended has zero latency cost. A batch translation of a book chapter at 3 a.m. can use the slowest, cheapest, highest-quality route available.</li>
+<li><strong>Long-form drafting.</strong> You will spend ten minutes reading and editing a 1,500-word draft. Whether it streamed in 30 seconds or 90 seconds changes nothing about your total time. Optimize the draft's quality, not its arrival.</li>
+<li><strong>Careful evaluation runs.</strong> When you are comparing models to pick a default — the <a href="https://fishbone67.github.io/onepass-ai/blog/compare-ai-models-side-by-side.html">side-by-side workflow</a> — speed is one column of the verdict, not the verdict. Decide on quality first, then check whether the winner is fast enough for its role.</li>
+</ul>
+
+
+<h2>The speed–quality tradeoff, stated plainly</h2>
+
+<p>Model tiers trade depth for latency in a predictable pattern: small fast models excel at high-volume, low-depth tasks (rewriting, classification, simple Q&A, chat); mid-tier models handle most professional work at comfortable speeds; frontier reasoning models add seconds-to-minutes of thinking time and buy correctness on hard problems. Neither end is "better." The failure modes are symmetric: using a reasoning model for routine chat wastes your time in 30-second increments, and using a small model for contract analysis wastes your time on re-rolls and error-hunting.</p>
+
+<p>The practical rule: <strong>match the slowest model the task tolerates.</strong> Chat tolerates almost none — go fast. Analysis tolerates almost any — go deep. Most people's mistake is running one model everywhere instead of routing by task, which the <a href="https://fishbone67.github.io/onepass-ai/blog/find-the-right-ai-model-fast.html">model routing guide</a> turns into a five-minute setup.</p>
+
+<p>There is also a cost interaction worth knowing. Reasoning models' hidden thinking tokens are frequently billed as output tokens, so the slow answer can also be the expensive one — the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-pricing-models-explained.html">pricing models guide</a> covers how thinking tokens accumulate. Speed, quality and cost form a triangle; optimizing one edge blindly distorts the other two.</p>
+
+<h2>How to measure speed on your own prompts</h2>
+
+<p>Published tokens-per-second figures come from other people's infrastructure and other people's prompts. Your numbers can differ by routing, load, and answer length. Measure directly:</p>
+
+<ol>
+<li><strong>Pick your three real prompts</strong> — one chat-style, one medium task, one hard analysis question you actually faced this week.</li>
+<li><strong>Run each on two or three candidate models side by side</strong>, same prompt, same settings. Comparison tooling that reports time per answer turns this into one screen; the <a href="https://fishbone67.github.io/onepass-ai/blog/compare-ai-models-side-by-side.html">side-by-side guide</a> shows the workflow with time, token and cost readouts per model.</li>
+<li><strong>Read total time-to-answer, not vibes.</strong> Note where the wait sits: a model with long TTFT but fast streaming feels worse in chat but costs nothing in batch. A reasoning model that "thinks" 40 seconds on your analysis prompt may be buying you a correct answer.</li>
+<li><strong>Judge speed only for the workload's role.</strong> Chat prompt → optimize TTFT and streaming. Batch prompt → optimize total throughput. Analysis prompt → ignore speed unless it exceeds your patience for one-shot work.</li>
+</ol>
+
+<p>Ten minutes of this beats every leaderboard, because it measures the only latency that affects you: yours, on your tasks.</p>
+
+<h2>What speed comparisons cannot tell you</h2>
+
+<p>Honest limits. Streaming rates vary with provider load and time of day, so a measurement from this afternoon may not hold at peak hours. Speed also says nothing about rate limits — a fast model you can only call a few times a minute changes the batch math entirely, which the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-api-rate-limits.html">rate limits guide</a> covers. And perceived speed depends on your interface: a UI that streams token-by-token makes a moderate model feel fast, while one that shows nothing until completion makes the same model feel broken. Finally, none of this substitutes for the quality check — a fast wrong answer is the most expensive kind, because you act on it.</p>
+
+<h2>The short version</h2>
+
+<ol>
+<li>Speed is three numbers — time-to-first-token, streaming rate, and total time — and different tasks care about different ones.</li>
+<li>Fast models for chat, iteration, batch and agent steps; deep models for one-shot analysis and hard problems.</li>
+<li>Reasoning models' thinking time is real waiting and often real money; spend it where correctness pays.</li>
+<li>Measure on your own prompts with side-by-side time readouts, not on leaderboards.</li>
+<li>Route by task instead of standardizing on one model — the slowest model the task tolerates is the right one.</li>
+</ol>
+
+<p>Do that and speed stops being a feeling you have about a model and becomes a fit you have chosen per task — which is also, not coincidentally, how you end up both waiting less and paying less.</p>
+
+<div class="cta-box">
+  <p><strong>470+ AI models. One workspace. $10 once — not per month.</strong></p>
+  <p>Free tier works with your own OpenRouter key — model usage is billed by OpenRouter. No subscription.</p>
+  <a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Open OnePass AI — Free</a>
+</div>
+<h2>More reading</h2>
+<ul>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/compare-ai-models-side-by-side.html">How to Compare AI Models Side by Side (Before You Commit)</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/find-the-right-ai-model-fast.html">Find the Right AI Model Fast: Filter by Coding, Vision, Long Context and Price</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/batch-ai-processing.html">How to Run the Same AI Prompt Over a List (Batch Processing, No Code)</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-api-rate-limits.html">AI API Rate Limits Explained</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-model-benchmarks-explained.html">AI Model Benchmarks Explained: What Leaderboards Do (and Don't) Tell You</a></li>
+
+</ul>
+
+</main>
+<footer>
+  <p><a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a> · <a href="https://fishbone67.github.io/onepass-ai/privacy.html">Privacy</a> · <a href="https://fishbone67.github.io/onepass-ai/terms.html">Terms</a></p>
+  <p>© 2026 OnePass AI. Model counts and prices reflect the platform at time of writing.</p>
+</footer>
+<script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
+</body>
+</html>
