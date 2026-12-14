@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Model Names Explained: What Version Numbers, Dates and Tiers Actually Mean | OnePass AI</title>
+<meta name="description" content="GPT-4o, Claude 3.5 Sonnet, Gemini 2.0 Flash — model names look like random strings but follow a system. A plain-English decoder for version numbers, tier names, date stamps and preview suffixes.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/ai-model-names-explained.html">
+<meta property="og:title" content="AI Model Names Explained: What Version Numbers, Dates and Tiers Actually Mean | OnePass AI">
+<meta property="og:description" content="GPT-4o, Claude 3.5 Sonnet, Gemini 2.0 Flash — model names look like random strings but follow a system. A plain-English decoder for version numbers, tier names, date stamps and preview suffixes.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/ai-model-names-explained.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does \"Sonnet\" or \"Haiku\" mean in a Claude model name?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Anthropic uses literary forms as size tiers. Opus is the largest and most capable tier, Sonnet is the balanced mid-tier, and Haiku is the small, fast and cheap tier. The same version number with a different tier name means the same model family at a different size and price point."
+      }
+    }
+    {
+      "@type": "Question",
+      "name": "Why do some model names have dates in them, like gpt-4o-2024-08-06?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Date-stamped names are pinned snapshots. Providers continuously update the alias version (plain gpt-4o) with improvements and behavior changes, while the dated name always points to exactly the same weights. Use pinned snapshots when you need reproducible outputs; use the alias when you always want the latest improvements."
+      }
+    }
+    {
+      "@type": "Question",
+      "name": "What does \"preview\", \"exp\" or \"latest\" mean in a model name?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Preview and exp mark experimental or pre-release models that may change or disappear without notice. The -latest suffix is a moving alias that always routes to the most recent snapshot of a family. Neither is a stable choice for production work \u2014 pin a dated snapshot instead."
+      }
+    }
+    {
+      "@type": "Question",
+      "name": "How do I compare models when the names are so inconsistent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ignore the names and test behavior. Run the same prompt on several models side by side with cost and speed readouts, and pick by results rather than by decoding marketing labels. A catalog with filters plus a side-by-side comparison makes this a ten-minute exercise."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "OnePass AI",
+  "description": "AI aggregator with 470+ models (GPT, Claude, Gemini and more) in one workspace. Free tier with your own OpenRouter key; $10 one-time unlock for premium models.",
+  "brand": {"@type": "Brand", "name": "OnePass AI"},
+  "offers": {"@type": "Offer", "price": "10.00", "priceCurrency": "USD",
+    "url": "https://fishbone67.github.io/onepass-ai/app/index.html",
+    "availability": "https://schema.org/InStock"}
+}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>
+  <a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a>
+</header>
+<main>
+<h1>AI Model Names Explained: What Version Numbers, Dates and Tiers Actually Mean</h1>
+<p class="meta">Updated 2026-12-14 · OnePass AI · 470+ models · Free tier + $10 one-time unlock</p>
+
+<p>GPT-4o, GPT-4.1, o3, Claude Opus 4, Claude 3.5 Sonnet v2, Gemini 2.0 Flash, Gemini 2.5 Pro. If you have ever stared at a model picker wondering whether "Flash" is worse than "Pro", whether "4.1" is newer than "4o", or why one model has a date glued to the end of its name — you are not alone. Model naming across the major labs is inconsistent by history: each vendor invented its own conventions at a different time, and none of them has ever published a decoder ring. The names do follow a system, though, and once you can read it you can roughly predict what a model costs, how fast it is, and what it is for — before reading a single benchmark. Here is the decoder.</p>
+
+<h2>The anatomy of a model name</h2>
+
+<p>Almost every model name is built from the same four blocks, in roughly the same order:</p>
+
+<ul>
+<li><strong>Vendor and family:</strong> GPT (OpenAI), Claude (Anthropic), Gemini (Google), Llama (Meta), DeepSeek, Qwen, Mistral. The family tells you the "brand" of weights and usually the training lineage.</li>
+<li><strong>Generation or version:</strong> the number — 4, 3.5, 2.0. This is the biggest quality jump you can buy: a new generation is a new model trained from scratch or on substantially more data.</li>
+<li><strong>Tier or variant:</strong> Opus / Sonnet / Haiku, Pro / Flash, mini / nano. This is the size dial within one generation — same family, different amounts of compute behind the answer, and dramatically different prices.</li>
+<li><strong>Snapshot or status suffix:</strong> a date like 2024-08-06, or a word like preview, latest, instruct, or thinking. This tells you how pinned and how finished the model is.</li>
+</ul>
+
+
+<p>Read any name this way and the fog lifts fast. "Claude 3.5 Sonnet" parses as family Claude, generation 3.5, mid-size tier. "Gemini 2.0 Flash" is family Gemini, generation 2.0, small-fast tier. "gpt-4o-2024-08-06" is family GPT-4o, pinned to the snapshot from August 6, 2024.</p>
+
+<h2>Version numbers: what the increments actually mean</h2>
+
+<p>Version numbers are the most misleading part, because each vendor counts differently.</p>
+
+<p><strong>OpenAI</strong> has the messiest history. GPT-4, then GPT-4 Turbo, then GPT-4o — where the "o" stands for "omni", meaning natively multimodal, not "one" or an upgrade to eleven. Then GPT-4.1 arrived <em>after</em> 4o, which looks like a downgrade if you sort alphabetically and is actually a newer, better generation. Meanwhile the "o" prefix on o1, o3 and o4-mini marks a separate reasoning-model line that is unrelated to GPT-4o's "o" — the same letter, two unrelated meanings, in the same vendor's catalog. The safe rule: never sort OpenAI models by string comparison. Check a release timeline instead, like the one in the <a href="https://fishbone67.github.io/onepass-ai/blog/new-ai-model-releases.html">new model releases tracker</a>.</p>
+
+<p><strong>Anthropic</strong> counts more conventionally: Claude 3, then 3.5, then 4 — where 3.5 means "a substantial mid-cycle improvement over 3" rather than a full new generation. Within each number, the tier word (Opus, Sonnet, Haiku) carries the size. A "3.5 Sonnet v2" is the second refresh of the 3.5 Sonnet snapshot — same tier, improved weights.</p>
+
+<p><strong>Google</strong> uses plain decimals: Gemini 1.0, 1.5, 2.0, 2.5. Each half-step is a real generation bump. The tier words — Pro for the flagship, Flash for the fast-and-cheap tier — behave like Anthropic's, and the tiny experimental ones pick up names like Nano.</p>
+
+<p>The practical takeaway: the version number answers "which generation of the family is this," and the answer to "is it newer than X" is always a date, never a sort. When two families are interleaved in a picker, a direct <a href="https://fishbone67.github.io/onepass-ai/blog/gpt-vs-claude-vs-gemini.html">GPT vs Claude vs Gemini comparison</a> settles it faster than trying to infer seniority from the labels.</p>
+
+<h2>Tier names: the size dial hiding in plain sight</h2>
+
+<p>Tier names are the most consistent part of the system and the most valuable to read, because tier predicts price and speed better than anything else in the name:</p>
+
+<ul>
+<li><strong>Anthropic:</strong> Opus (largest, most expensive, best at hard reasoning), Sonnet (balanced default), Haiku (small, fast, cheapest).</li>
+<li><strong>Google:</strong> Pro (flagship), Flash (fast and cheap), Flash-Lite and Nano (smallest).</li>
+<li><strong>OpenAI:</strong> no tier words in the main line, but "mini" and "small" suffixes (o4-mini, GPT-4o mini) mark the budget tier of a family.</li>
+</ul>
+
+
+<p>The pattern to internalize: tiers within one generation mostly differ by <em>size</em>, and size drives latency, price per token, and depth of reasoning in the same direction. A Haiku-class model will not match an Opus-class model on a hard multi-step reasoning task at any temperature, but it will beat it on cost-per-task for classification, extraction, and simple rewriting — often by a factor of 20 or more. Choosing the tier first and the generation second is usually the right order: pick the cheapest tier that survives your actual task, then take the newest generation within that tier. The <a href="https://fishbone67.github.io/onepass-ai/blog/ai-pricing-models-explained.html">AI pricing guide</a> shows how steep the per-token gap between tiers is, and the <a href="https://fishbone67.github.io/onepass-ai/blog/cheapest-ai-model-for-translation.html">translation cost breakdown</a> is a worked example of a task where the smallest tier already wins.</p>
+
+<h2>Date stamps: pinned snapshots and moving aliases</h2>
+
+<p>The suffix that confuses people most — a date like gpt-4o-2024-08-06 — exists for reproducibility. Providers update the <em>alias</em> (plain gpt-4o) in place: the model you get today is not bit-for-bit the model you got in March. That is usually good (improvements, safety fixes) and occasionally bad (your carefully tuned prompt behaves differently on Monday). The dated name is the antidote: it always routes to the same weights, so your outputs stay reproducible.</p>
+
+<p>Use the two accordingly:</p>
+
+<ul>
+<li><strong>Alias (no date):</strong> for chat and everyday work, where "slightly better over time" is what you want.</li>
+<li><strong>Pinned snapshot (with date):</strong> for anything you will rerun and compare — evaluations, regression tests, content pipelines where a behavior change breaks downstream tooling.</li>
+</ul>
+
+
+<p>The same logic applies to the "-latest" suffix: it is a moving pointer, not a model. Fine for experimentation; wrong for anything you need to reproduce next month.</p>
+
+<h2>Status suffixes: preview, exp, instruct, thinking</h2>
+
+<p>The remaining suffixes are status flags, and they deserve respect:</p>
+
+<ul>
+<li><strong>preview / exp:</strong> pre-release or experimental. Capabilities may be impressive, but the model can change or be withdrawn without notice, and rate limits are often tight. Never build anything load-bearing on a preview model.</li>
+<li><strong>instruct / chat:</strong> legacy markers from the era when base models and instruction-tuned models shipped separately. Modern names omit them; if you see one, it just means "the one that follows instructions," which is what you wanted anyway.</li>
+<li><strong>thinking / reasoning / R1-style labels:</strong> marks a reasoning-mode variant that spends extra tokens on internal chain-of-thought before answering. Slower and pricier per exchange, stronger on math, code and planning. The <a href="https://fishbone67.github.io/onepass-ai/blog/ai-model-speed-comparison.html">speed comparison guide</a> shows how much latency the reasoning modes add.</li>
+<li><strong>vision / audio / realtime:</strong> capability markers, usually meaning the model accepts that input modality or streams responses live.</li>
+</ul>
+
+
+<h2>Why the same model can have three different names</h2>
+
+<p>The final confusion is that the same weights can appear under different names in different places: a marketing name ("Claude 3.5 Sonnet"), an API identifier ("claude-3-5-sonnet-20241022"), and a provider-specific alias on aggregator platforms. Aggregators add one more layer — the same model surfaced under multiple providers with different uptime and throughput. None of this changes the underlying model; it changes your route to it. What matters practically is the <em>pair</em> of model and provider, because the same model can behave differently (in speed and reliability, not quality) depending on who serves it. The <a href="https://fishbone67.github.io/onepass-ai/blog/ai-api-key-management-platform.html">API key management guide</a> covers how one key on an aggregator maps to many of these names at once.</p>
+
+<h2>How to pick without memorizing any of this</h2>
+
+<p>The honest secret is that you do not need to decode names to choose well. The names are marketing; the behavior is measurable:</p>
+
+<ol>
+<li><strong>Filter by what you need,</strong> not by name. Context length, price per million tokens, and modality are attributes you can filter in a catalog — the <a href="https://fishbone67.github.io/onepass-ai/blog/find-the-right-ai-model-fast.html">model filtering workflow</a> narrows 470+ models to a shortlist in minutes without you knowing what "4.1 vs 4o" means.</li>
+<li><strong>Test the shortlist on your own prompt.</strong> Run the same question through several candidates side by side with cost and latency readouts — the <a href="https://fishbone67.github.io/onepass-ai/blog/compare-ai-models-side-by-side.html">side-by-side comparison</a> workflow does exactly this, and it beats any naming convention as a decision tool.</li>
+<li><strong>Pin what works.</strong> Once a model earns a place in your workflow, note the exact identifier including the date stamp, so a silent alias update never breaks it.</li>
+</ol>
+
+<p>The <a href="https://fishbone67.github.io/onepass-ai/blog/ai-model-benchmarks-explained.html">benchmarks explainer</a> covers why published leaderboards are a weak substitute for this test, and the <a href="https://fishbone67.github.io/onepass-ai/blog/switch-between-ai-models-easily.html">model switching guide</a> shows how to keep several candidates on hand so swapping is a click, not a migration.</p>
+
+<h2>The short version</h2>
+
+<ol>
+<li>Every name is family + generation + tier + status. Read the blocks, ignore the noise.</li>
+<li>Never sort versions alphabetically — 4.1 is newer than 4o, and the two "o"s in OpenAI's catalog mean unrelated things.</li>
+<li>Tier words (Opus/Sonnet/Haiku, Pro/Flash, mini) are the size dial: they predict price and speed more reliably than any other part of the name.</li>
+<li>Date-stamped snapshots are for reproducibility; aliases and -latest are for always-latest. Preview and exp mean "do not build on this."</li>
+<li>When names disagree with reality, test behavior: filter a catalog, run a side-by-side on your own prompt, and pin the winner.</li>
+</ol>
+
+<p>Do that, and the model picker stops being a vocabulary exam. You will still see names like "gpt-4o-2024-08-06" — you just will not need to care, because you chose by measurement, not by decoding.</p>
+
+<div class="cta-box">
+  <p><strong>470+ AI models. One workspace. $10 once — not per month.</strong></p>
+  <p>Free tier works with your own OpenRouter key — model usage is billed by OpenRouter. No subscription.</p>
+  <a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Open OnePass AI — Free</a>
+</div>
+<h2>More reading</h2>
+<ul>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/gpt-vs-claude-vs-gemini.html">GPT vs Claude vs Gemini: An Honest Comparison</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/new-ai-model-releases.html">New AI Model Releases: How to Track Them Without the Hype</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-model-benchmarks-explained.html">AI Model Benchmarks Explained</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/find-the-right-ai-model-fast.html">How to Find the Right AI Model Fast</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/compare-ai-models-side-by-side.html">Compare AI Models Side by Side on One Prompt</a></li>
+
+</ul>
+
+</main>
+<footer>
+  <p><a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a> · <a href="https://fishbone67.github.io/onepass-ai/privacy.html">Privacy</a> · <a href="https://fishbone67.github.io/onepass-ai/terms.html">Terms</a></p>
+  <p>© 2026 OnePass AI. Model counts and prices reflect the platform at time of writing.</p>
+</footer>
+<script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
+</body>
+</html>
