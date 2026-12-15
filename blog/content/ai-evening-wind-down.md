@@ -1,0 +1,59 @@
+---
+title: AI for the Evening Wind-Down: The Shutdown That Works on a Free Model
+description: The evening fails because it has no ending — the day just bleeds into the scroll until midnight. An AI model builds the shutdown a good operations manager would: the hard stop that closes the workday, the reset that hands the house to tomorrow, the sequence that lowers the stimulation instead of fighting it, and the wind-down that survives a bad day. The last two hours of the day you already have, with the honest limits of a helper that can't make you put the phone down.
+faq:
+  - q: How do I wind down in the evening?
+    a: With a sequence, not a mood. A model builds the shutdown in stages — the work hard stop, the ten-minute house reset, the stimulation step-down — timed to the evening you actually have. The [shutdown-logic](https://fishbone67.github.io/onepass-ai/blog/ai-sleep-routine.html) applied to the whole evening: the wind-down that starts ninety minutes before bed is the one that works, and the one that starts at bedtime is the one that doesn't.
+  - q: What's the difference between a wind-down and a bedtime routine?
+    a: The bedtime routine starts when you're already in the bedroom; the wind-down starts when work ends. A model designs the earlier window — the hard stop, the transition ritual, the evening's plan for the hours you usually lose — because the [routine-design method](https://fishbone67.github.io/onepass-ai/blog/ai-morning-routine-build.html) applied to the other end of the day: the evening is won by the transition out of work, not by the last ten minutes before lights out.
+  - q: How do I stop scrolling at night?
+    a: Not with willpower at 11 p.m. A model designs the environment earlier — the phone dock outside the bedroom, the replacement activity already set up, the last-charge rule — because the [digital-detox method](https://fishbone67.github.io/onepass-ai/blog/ai-digital-detox-plan.html) applied to evenings: the scroll you lose to at midnight is the one you set up for at 7 p.m., and the model designs the evening so the good option is the easy one.
+  - q: What should I do the night before to make tomorrow easier?
+    a: Three things, ten minutes: tomorrow's top three written, the bag and clothes set, the kitchen closed. A model turns this into a standing checklist — because the [night-before logic](https://fishbone67.github.io/onepass-ai/blog/ai-morning-routine-build.html) applied to evenings: the decisions you remove at 9 p.m. are the ones that stall the morning, and the wind-down that serves tomorrow is the one that actually restores you.
+---
+
+The evening fails because it has no ending. Work bleeds into dinner, dinner into the feed, the feed into midnight — and then you wonder why you wake up tired in a house that's messier than yesterday. The evening doesn't need more discipline; it needs a shutdown, the way a good operations manager closes a shop: the hard stop, the reset, the lights lowered in order. An AI model builds that shutdown around the evening you actually have — the hard stop that closes the workday, the ten-minute reset that hands the house to tomorrow, the step-down that lowers stimulation instead of fighting it at midnight, and the wind-down that survives a bad day. It can't make you put the phone down, and the system is built around that. Here's the last two hours of the day you already have.
+
+## The hard stop: closing the workday
+
+- **The transition ritual.** The model builds the five minutes that end the workday — the last messages sent, tomorrow's top three written, the laptop closed with intention — because the [shutdown-discipline logic](https://fishbone67.github.io/onepass-ai/blog/ai-weekly-planning-time-blocking.html) applied to the evening: work that never announces it's done keeps running in your head, and the ritual is the announcement.
+- **The open-loop dump.** The model ends the day with the two-minute brain dump — every unfinished thing onto one list — because the [planning method](https://fishbone67.github.io/onepass-ai/blog/ai-weekly-planning-time-blocking.html) applied to rest: the tabs open in your head are what keep you checking the phone at 10 p.m., and a list on paper closes them cheaper than any meditation app.
+- **The commute-shaped gap.** The model protects a transition slot even when the commute is twelve steps from the desk — the walk around the block, the shower, the music — because the [habit-stacking logic](https://fishbone67.github.io/onepass-ai/blog/ai-habit-building-30-day.html) applied to remote work: the brain needs a corridor between work and home even when the floor plan doesn't have one, and the model builds the corridor out of whatever minutes you have.
+- **The bad-day version.** The model designs the fallback first: on the day that ran you over, the shutdown is one minute — laptop shut, one breath, tomorrow's single must-do written — because the [minimum-viable logic](https://fishbone67.github.io/onepass-ai/blog/ai-procrastination-start.html) applied to evenings: the shutdown that exists for the worst day keeps the ritual alive, and the all-or-nothing version dies the first hard week.
+
+## The reset: handing the house to tomorrow
+
+- **The ten-minute close.** The model turns the evening reset into a loop you can finish — dishes to zero, surfaces clear, tomorrow's clothes out — because the [evening-reset logic](https://fishbone67.github.io/onepass-ai/blog/ai-deep-cleaning-schedule.html) applied to nightly life: the kitchen you wake up to sets the tone for the house, and ten minutes at 9 p.m. buys back the whole next morning.
+- **The night-before three.** The model ends the reset with tomorrow set up — bag packed, the [top three written](https://fishbone67.github.io/onepass-ai/blog/ai-weekly-planning-time-blocking.html), the first decision of the day already made — because the [packing-list logic](https://fishbone67.github.io/onepass-ai/blog/ai-morning-routine-build.html) applied to the evening: every decision moved to tonight is a step tomorrow's routine keeps, and the morning that starts with a written direction doesn't start with a scroll.
+- **The one-surface rule.** The model keeps the reset honest on bad days: one surface — the counter, the desk, the coffee table — because the [decluttering method](https://fishbone67.github.io/onepass-ai/blog/ai-decluttering-plan.html) applied to energy: the reset you can finish in ten minutes is the one you'll actually do, and the whole-house version is the one you skip by Wednesday.
+- **The weekend drift guard.** The model adjusts the shutdown for the weekend — later hard stop, the same reset, the same phone rule — because the [streak logic](https://fishbone67.github.io/onepass-ai/blog/ai-new-year-resolutions.html) applied to weekly rhythm: the wind-down that survives Saturday survives the year, and the Monday collapse is almost always a weekend decision.
+
+## The step-down: lowering the volume before bed
+
+- **The stimulation ladder.** The model sequences the last ninety minutes from bright and loud to dim and quiet — screens smaller, lights warmer, the activity calmer — because the [step-down logic](https://fishbone67.github.io/onepass-ai/blog/ai-sleep-routine.html) applied to the evening: you can't jump from the feed to sleep, and the ladder gives the nervous system the ramp the day never offered.
+- **The phone dock.** The model writes the boundary into the house, not the willpower — charger outside the bedroom, alarm on the dumb device, the last-charge rule at a set hour — because the [digital-detox method](https://fishbone67.github.io/onepass-ai/blog/ai-digital-detox-plan.html) applied to midnight: the scroll you lose to at 11:40 was set up at 7 p.m., and the dock removes the setup instead of fighting the craving.
+- **The replacement on the nightstand.** The model puts something where the phone was — the paper book, the journal, the puzzle — because the [habit-replacement logic](https://fishbone67.github.io/onepass-ai/blog/ai-habit-building-30-day.html) applied to evenings: a rule that removes the phone without installing the alternative is a rule that lasts four nights, and the empty nightstand always wins back its app.
+- **The wind-down audit.** The model runs the weekly check — which night collapsed, what pulled you in, what time you actually put the phone down — because the [review pattern](https://fishbone67.github.io/onepass-ai/blog/ai-weekly-planning-time-blocking.html) applied to the evening: the shutdown reviewed on a date is the one that gets fixed, and the one never reviewed is the one you quietly stop doing by February.
+
+## The honest limits
+
+- **It can't make you put the phone down.** The model designs the dock, the ladder and the replacement; the last hand that lifts the phone is yours. The system's job is to make the good option the easy one — and to make the night you fail a data point for the audit, not a verdict on the whole ritual.
+- **It doesn't know your evening.** The shutdown is built from what you report about how the hours actually go — the real hard stop, the real collapse nights — and the report is always a little optimistic. The weekly audit exists to correct the design with what actually happened.
+- **It's not a sleep doctor.** The wind-down organizes the evening; it doesn't treat the insomnia that no routine fixes. What it removes is the drift — the day with no ending, the midnight scroll, the house handed to tomorrow messy — which is where most bad mornings actually start.
+
+## What to use, and what it costs
+
+- **Models.** Any mid-tier model builds the shutdown, the reset loop and the weekly audit from your real schedule; free-tagged versions cover the whole workflow at $0 — see the [no-subscription options](https://fishbone67.github.io/onepass-ai/blog/ai-models-without-subscription.html).
+- **Workspace.** A BYOK setup with [one login across providers](https://fishbone67.github.io/onepass-ai/blog/byok-ai-chat.html) keeps the shutdown checklist, the reset loop and the audit in one file — the evening file that follows you through every schedule change, which is what a folder of saved night-routine videos never becomes at 9 p.m.
+- **The math.** Building the system is a few thousand tokens: free-tier territory, or cents on metered billing. Against the evening that bleeds to midnight and the morning that pays for it — the [value-per-cost](https://fishbone67.github.io/onepass-ai/blog/compare-ai-model-prices.html) case is measured in the most expensive hours of the day: the ones you lose without noticing.
+
+The honest framing: the model can't make you put the phone down, and it won't turn a chaotic household into a spa. What it does is install the ending most evenings never have — the hard stop that closes the workday, the ten-minute reset that hands the house to tomorrow, the step-down that lowers the volume before bed, and the audit that fixes the design instead of blaming the user. The day didn't need more discipline. It needed an ending — and the ending is the part the model can build.
+
+<div class="cta-box"><p><strong>Build the shutdown tonight.</strong></p><p>OnePass AI gives you 470+ models behind one login — free tier with your own OpenRouter key, $10 one-time unlock for premium models. Bring your real evening; get the shutdown.</p><a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a></div>
+
+<h3>More reading</h3>
+<ul>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-sleep-routine.html">AI for Your Sleep Routine: The Wind-Down System on a Free Model</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-morning-routine-build.html">AI for a Morning Routine: The Wake-Up You'll Actually Keep on a Free Model</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-digital-detox-plan.html">AI for a Digital Detox: The Plan That Lasts on a Free Model</a></li>
+</ul>
