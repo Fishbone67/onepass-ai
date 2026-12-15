@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI for Choosing a Health Insurance Plan: The Open Enrollment Worksheet on a Free Model | OnePass AI</title>
+<meta name="description" content="Most people pick a health insurance plan by premium — and that&#x27;s the number designed to mislead. A $40 plan with a $6,000 deductible can cost more than a $120 plan with a $1,500 one, and the difference is decided by your actual year: the prescriptions you refill, the doctor you already see, the baby you&#x27;re planning. An AI model builds the worksheet a good broker would: the premium-versus-total-cost math run on your real numbers, the network check before you fall in love with a plan, the fine print that decides the worst day, and the deadline that ends the conversation. The workflow for open enrollment, and the limits of a helper that can&#x27;t read your plan&#x27;s actual contract.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/ai-health-insurance-plan-choice.html">
+<meta property="og:title" content="AI for Choosing a Health Insurance Plan: The Open Enrollment Worksheet on a Free Model | OnePass AI">
+<meta property="og:description" content="Most people pick a health insurance plan by premium — and that&#x27;s the number designed to mislead. A $40 plan with a $6,000 deductible can cost more than a $120 plan with a $1,500 one, and the difference is decided by your actual year: the prescriptions you refill, the doctor you already see, the baby you&#x27;re planning. An AI model builds the worksheet a good broker would: the premium-versus-total-cost math run on your real numbers, the network check before you fall in love with a plan, the fine print that decides the worst day, and the deadline that ends the conversation. The workflow for open enrollment, and the limits of a helper that can&#x27;t read your plan&#x27;s actual contract.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/ai-health-insurance-plan-choice.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I compare health insurance plans?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "By total cost, not premium. A model runs the math on your real numbers: premium plus deductible plus copays, weighted by your expected use \u2014 the prescriptions you refill monthly, the visits you already schedule, the procedures you know are coming. A low-premium plan with a high deductible loses for anyone who actually uses care; the model shows the crossover point for your numbers instead of a rule of thumb."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a deductible versus an out-of-pocket maximum?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The deductible is what you pay before insurance starts sharing costs; the out-of-pocket maximum is the most you can pay in a year no matter what. A model explains the ladder \u2014 premium, deductible, copays, out-of-pocket max \u2014 and runs the worst-day scenario: what a surgery or an ER visit would actually cost you under each plan. The out-of-pocket max is the number that decides a bad year; the premium is just the entry fee."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I check if my doctor is in network?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On the plan's own provider directory, every year \u2014 networks change at enrollment even when the plan name doesn't. A model builds the verification checklist: the doctor, the hospital, the specialists, the labs, each checked against the specific plan's directory, with the questions to confirm by phone. Falling in love with a plan before the network check is the most expensive way to choose."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can AI help me pick an insurance plan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It can run the math, explain the terms and build the worksheet; it can't read your contract or know next year's health. A model works from the plan documents you paste in and the usage you report, and it won't pretend a prompt is a licensed broker \u2014 the plan's official documents and the insurer's own confirmation are the source of truth, and big life changes belong in a conversation with a professional."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "OnePass AI",
+  "description": "AI aggregator with 470+ models (GPT, Claude, Gemini and more) in one workspace. Free tier with your own OpenRouter key; $10 one-time unlock for premium models.",
+  "brand": {"@type": "Brand", "name": "OnePass AI"},
+  "offers": {"@type": "Offer", "price": "10.00", "priceCurrency": "USD",
+    "url": "https://fishbone67.github.io/onepass-ai/app/index.html",
+    "availability": "https://schema.org/InStock"}
+}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>
+  <a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a>
+</header>
+<main>
+<h1>AI for Choosing a Health Insurance Plan: The Open Enrollment Worksheet on a Free Model</h1>
+<p class="meta">Updated 2026-12-14 · OnePass AI · 470+ models · Free tier + $10 one-time unlock</p>
+
+<p>Most people pick a health insurance plan by premium — and that's the number designed to mislead. A $40 plan with a $6,000 deductible can cost more than a $120 plan with a $1,500 one, and which one wins is decided by your actual year: the prescriptions you refill, the doctor you already see, the baby you're planning. Open enrollment gives you a few weeks to get this right, and the plan you pick runs for twelve months. An AI model works on the decision: it builds the worksheet a good broker would — the premium-versus-total-cost math run on your real numbers, the network check before you fall in love with a plan, the fine print that decides the worst day, and the deadline that ends the conversation. It can't read your contract — the plan is built around that. Here's the workflow.</p>
+
+<h2>The math: total cost, not premium</h2>
+
+<ul>
+<li><strong>The usage inventory.</strong> The model starts with your actual year: the prescriptions you refill monthly, the doctors you already see, the therapy or specialists already scheduled, the known procedure or the pregnancy you're planning. The <a href="https://fishbone67.github.io/onepass-ai/blog/ai-trip-planning-itinerary.html">plan-from-real-details discipline</a> applied to the form that decides your worst day — because "healthy, probably nothing" is the assumption that makes high-deductible plans look free.</li>
+<li><strong>The total-cost run.</strong> The model computes each plan the honest way: premium times twelve, plus deductible, plus expected copays and coinsurance, weighted by the usage inventory — for a low-use year and a high-use year, side by side. The <a href="https://fishbone67.github.io/onepass-ai/blog/ai-personal-finance-budgeting.html">expense-math discipline</a> applied to the biggest insurance decision of the year, because the crossover point between two plans is arithmetic, not intuition.</li>
+<li><strong>The worst-day scenario.</strong> The model runs the bad year too: what a surgery, an ER visit or a hospital stay would actually cost you under each plan — which is where the out-of-pocket maximum, not the premium, does the talking. The <a href="https://fishbone67.github.io/onepass-ai/blog/ai-emergency-fund-plan.html">emergency-fund logic</a> applied to the form: the plan is priced by its worst day, not its average one.</li>
+<li><strong>The subsidy check.</strong> If you're on a marketplace, the model reminds you the premium tax credit changes the whole comparison — the plan ranking can flip once the subsidy is applied — and builds the <a href="https://fishbone67.github.io/onepass-ai/blog/best-ai-value-for-money.html">value-per-cost review</a> around the number you'd actually pay, not the sticker.</li>
+</ul>
+
+
+<h2>The network: check before you fall in love</h2>
+
+<ul>
+<li><strong>The doctor check.</strong> The model builds the verification list: your primary doctor, the specialists you see, the hospital you'd actually be taken to — each checked against the specific plan's provider directory, every year, because networks change at enrollment even when the plan name doesn't. The <a href="https://fishbone67.github.io/onepass-ai/blog/compare-ai-models-side-by-side.html">verify-before-acting habit</a> applied to the most expensive assumption on the form.</li>
+<li><strong>The prescription check.</strong> The model adds the formulary step: is your monthly medication on this plan's drug list, at which tier, with what prior-authorization requirements — because a plan that's cheap until your prescription is tier three is not cheap. The <a href="https://fishbone67.github.io/onepass-ai/blog/ai-meal-planning-grocery.html">grocery-list logic</a> applied to refills: price the basket you actually buy.</li>
+<li><strong>The fine-print pass.</strong> The model reads the summary of benefits with you: the urgent-care copay, the deductible that applies before or after copays, the referral requirements, the telehealth line — the terms that decide a normal year's experience. The <a href="https://fishbone67.github.io/onepass-ai/blog/summarize-long-documents-with-ai.html">document-reading workflow</a> applied to the PDF nobody reads and everybody signs.</li>
+<li><strong>The question script.</strong> For what the documents don't say, the model drafts the call: the confirmation questions for the insurer's line, the specifics for HR if it's employer enrollment — the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-interview-practice.html">interview-prep method</a> applied to the person whose answers are binding.</li>
+</ul>
+
+
+<h2>The decision: deadline, record, next year</h2>
+
+<ul>
+<li><strong>The deadline discipline.</strong> The model puts the enrollment window on the calendar with a decision date inside it — not the last day — because the plan chosen in a deadline panic is the one chosen by premium. The <a href="https://fishbone67.github.io/onepass-ai/blog/ai-weekly-planning-time-blocking.html">time-blocking structure</a> applied to the window that closes for twelve months.</li>
+<li><strong>The decision record.</strong> The model writes down what you chose and why: the usage assumptions, the math that decided it, the network checks that passed. The <a href="https://fishbone67.github.io/onepass-ai/blog/ai-packing-list-one-bag.html">post-trip debrief pattern</a> applied to the form — next year's decision starts from this year's record, not from zero.</li>
+<li><strong>The mid-year watch.</strong> The model flags the triggers that let you change off-cycle — marriage, a new job, losing coverage, a qualifying life event — so a January diagnosis doesn't wait for the next open enrollment to get the right plan. The <a href="https://fishbone67.github.io/onepass-ai/blog/ai-emergency-fund-plan.html">emergency-plan structure</a> applied to eligibility windows.</li>
+<li><strong>The HSA/FSA pass.</strong> If a high-deductible plan wins the math, the model adds the health savings account step — the tax-advantaged account that changes the high-deductible comparison — and the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-habit-building-30-day.html">habit-building logic</a> of automating the contribution before you can spend it.</li>
+</ul>
+
+
+<h2>The honest limits</h2>
+
+<ul>
+<li><strong>It can't read your contract.</strong> The model works from the plan documents you paste in and the summary you find — and plan documents vary, errors happen, and the official summary of benefits and the insurer's own confirmation are the source of truth. The <a href="https://fishbone67.github.io/onepass-ai/blog/summarize-long-documents-with-ai.html">verify-the-source rule</a> applies with force: this is the domain where a wrong detail costs thousands.</li>
+<li><strong>It can't predict your health.</strong> The math runs on the usage you report and the assumptions you make together; next year's diagnosis isn't in either. The model plans for the years you know and prices the year you don't — that's what the out-of-pocket maximum is for.</li>
+<li><strong>It isn't a licensed broker.</strong> For Medicaid/CHIP eligibility, employer plan grievances, COBRA choices and anything with legal or tax consequences, the model builds the questions and the comparison — a licensed broker or the marketplace navigator answers them. The line is drawn on purpose.</li>
+</ul>
+
+
+<h2>What to use, and what it costs</h2>
+
+<ul>
+<li><strong>Models.</strong> Mid-tier models from every major family handle the whole workflow; free-tagged versions cover the entire worksheet at $0 — see the <a href="https://fishbone67.github.io/onepass-ai/blog/try-ai-models-without-credit-card.html">no-credit-card options</a>.</li>
+<li><strong>Workspace.</strong> A BYOK setup with <a href="https://fishbone67.github.io/onepass-ai/blog/ai-workspace-multiple-providers.html">multiple providers</a> keeps the usage inventory, the math and the decision record in one file — the insurance file where next enrollment starts from last year's record, which is the thing a shoebox of plan brochures never becomes.</li>
+<li><strong>The math.</strong> One enrollment season of comparisons is a few thousand tokens: free-tier territory, or cents on metered billing. Against one out-of-network surprise — the <a href="https://fishbone67.github.io/onepass-ai/blog/best-ai-value-for-money.html">value-per-cost</a> case is measured in the thousands the wrong plan quietly costs.</li>
+</ul>
+
+
+<p>The honest framing: the model can't read your contract, and it won't pretend a worksheet replaces a licensed broker. What it does is move the decision from premium to total cost — the math run on your real usage, the network checked before you fall in love, the worst day priced before it happens, and the decision recorded so next year starts from evidence. The premium is the number designed to mislead. The math is the part the model can take off.</p>
+
+<div class="cta-box"><p><strong>Choose by total cost, not by premium.</strong></p><p>OnePass AI gives you 470+ models behind one login — free tier with your own OpenRouter key, $10 one-time unlock for premium models. Bring the plan documents; get the worksheet.</p><a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a></div>
+
+<h3>More reading</h3>
+<ul>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-doctor-appointment-prep.html">AI for Doctor Appointment Prep: The Visit Plan on a Free Model</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-personal-finance-budgeting.html">AI for Personal Finance: The Budget That Actually Runs on a Free Model</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-emergency-fund-plan.html">AI for Your Emergency Fund: The Savings Plan on a Free Model</a></li>
+
+</ul>
+
+</main>
+<footer>
+  <p><a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a> · <a href="https://fishbone67.github.io/onepass-ai/privacy.html">Privacy</a> · <a href="https://fishbone67.github.io/onepass-ai/terms.html">Terms</a></p>
+  <p>© 2026 OnePass AI. Model counts and prices reflect the platform at time of writing.</p>
+</footer>
+<script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
+</body>
+</html>
