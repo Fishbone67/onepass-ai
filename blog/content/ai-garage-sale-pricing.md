@@ -1,0 +1,59 @@
+---
+title: AI for the Garage Sale: The Pricing That Sells on a Free Model
+description: The garage sale fails at the pricing table — everything marked from feeling, the good stuff priced like treasure, the junk priced like it's still in the store, and the whole lot driven back inside at 4 p.m. An AI model prices the sale the way a careful dealer would: the research pass that replaces guesses with sold-listings reality, the tier system that makes every tag a decision, the negotiation lines that protect the floor, and the end-of-day plan that turns unsold into gone. The stuff you already decided to lose, sold like it was measured, with the honest limits of a helper that can't haggle for you.
+faq:
+  - q: How do I price items for a garage sale?
+    a: Price from what things actually sell for, not what they cost or what they mean to you. A model runs the [research pass](https://fishbone67.github.io/onepass-ai/blog/ai-selling-used-stuff-online.html) applied to the driveway: the tag built from sold listings is one a buyer meets halfway, and the tag built from memory of the receipt is one that rides back inside at the end of the day.
+  - q: What sells best at a garage sale?
+    a: Tools, working electronics, kids' gear, furniture in solid condition and anything priced under a third of new. A model sorts your inventory into the [tier system](https://fishbone67.github.io/onepass-ai/blog/ai-decluttering-plan.html) applied to pricing: the items with a clear category and a clear price sell by noon, and the pile of "make me an offer" is the pile that never leaves.
+  - q: How do I stop people from lowballing everything?
+    a: You don't stop it — you plan for it. A model writes your floor prices and your negotiation lines in advance, because the [budget discipline](https://fishbone67.github.io/onepass-ai/blog/ai-personal-finance-budgeting.html) applied to haggling: the seller who knows the floor concedes from strength, and the seller deciding in the moment concedes everything just to end the conversation.
+  - q: Can AI help me run a garage sale?
+    a: It can price the inventory, build the tier system, write the signs and the end-of-day plan from what you tell it — the items, the condition, the goal. It can't haggle, spot the fake bill or lift the table. The system works from honest inputs: what you have, what it's really worth, and the number that makes the whole morning worth it.
+---
+
+The garage sale doesn't fail on the day. It fails at the pricing table the night before — everything marked from feeling, the good coat priced like treasure, the dead extension cord priced like it still works, and no plan for the first person who asks "will you take less?" By 4 p.m. the good stuff is unsold, the junk is unsold, and the whole lot gets carried back inside to wait for next year, which is to say: forever. A careful dealer doesn't price from feeling; they price from the market: what it sold for, what tier it's in, what the floor is, and what happens to it at 4 p.m. either way. An AI model builds that system around the stuff you already decided to lose. It can't haggle for you, and the system is built around that. Here's the sale that actually empties the garage.
+
+## The research pass: prices from the market, not the memory
+
+- **The sold-listing check.** The model prices each meaningful item from what similar listings actually sold for — not asking prices, sold prices — because the [online-selling method](https://fishbone67.github.io/onepass-ai/blog/ai-selling-used-stuff-online.html) applied to the driveway: the asking price tells you what a seller hopes, and the sold price tells you what a buyer does, and only one of them is a garage sale price.
+- **The one-third anchor.** The model applies the working default — garage sale items move at a fraction of new, a third at most for the good stuff, a dollar-or-two logic for the rest — because the [decluttering method](https://fishbone67.github.io/onepass-ai/blog/ai-decluttering-plan.html) applied to pricing: the goal is the empty shelf, not the recovered receipt, and the tag that remembers what you paid is the tag that comes back inside.
+- **The exception list.** The model pulls out the items that break the rule — the tool worth real money, the collectible, the electronics with a market — and routes them to the right channel instead of the card table, because the [side-hustle math](https://fishbone67.github.io/onepass-ai/blog/ai-side-hustle-weekend-plan.html) applied to inventory: the item worth sixty online shouldn't sell for eight in the driveway, and the item worth nothing shouldn't take a listing photo.
+- **The goal number.** The model sets what the morning is actually for — the [budget line](https://fishbone67.github.io/onepass-ai/blog/ai-personal-finance-budgeting.html) it feeds, the space it clears, the fund it tops up — because the [emergency-fund logic](https://fishbone67.github.io/onepass-ai/blog/ai-emergency-fund-plan.html) applied to clutter: the sale with a number attached ends at a decision, and the sale without one ends at "everything must go for whatever."
+
+## The tier system: every tag a decision, nothing a guess
+
+- **The three-tier table.** The model sorts everything into tiers — priced-to-move, fair-value, worth-its-number — with one rule per tier, because the [sorting logic](https://fishbone67.github.io/onepass-ai/blog/ai-decluttering-plan.html) applied to tags: the buyer who sees consistent prices trusts the whole table, and the table where identical mugs are $2 and $7 sells one mug and teaches the neighborhood to haggle everything.
+- **The bundle builder.** The model pre-writes the bundles — all the kitchen stuff for one price, the box of kids' books for another — because the [weekend-reset logic](https://fishbone67.github.io/onepass-ai/blog/ai-weekend-reset.html) applied to volume: the buyer who takes the box takes what a dozen single sales would have, and the bundle price you decided the night before is the one you don't fumble at 9 a.m.
+- **The free pile strategy.** The model puts a true free box at the front — the things below the dignity of a price tag — because the [deep-cleaning rotation logic](https://fishbone67.github.io/onepass-ai/blog/ai-deep-cleaning-schedule.html) applied to foot traffic: the free box stops the cars, and the cars stop for the free box browse the table you actually care about.
+- **The sign system.** The model writes the signs the sale needs — big, honest, from the main road — because the [start-small method](https://fishbone67.github.io/onepass-ai/blog/ai-procrastination-start.html) applied to turnout: the sale that nobody finds is a pricing system with no customers, and the sign is the cheapest marketing decision of the whole morning.
+
+## The negotiation: the floor you decided before the sun came up
+
+- **The floor list.** The model writes a floor price next to every tag — the number you'll actually take — because the [budget-review discipline](https://fishbone67.github.io/onepass-ai/blog/ai-personal-finance-budgeting.html) applied to haggling: the concession made from a written floor feels like a win, and the concession made in the moment feels like relief, which is why moment-decisions always go lower.
+- **The two lines.** The model scripts the only two answers you need — "I can do X" for the near-miss offers, and the polite no for the insult — because the [weekly-planning method](https://fishbone67.github.io/onepass-ai/blog/ai-weekly-planning-time-blocking.html) applied to conversations: the decision made in advance takes four seconds, and the same decision improvised takes the sale's energy and your morning with it.
+- **The afternoon rule.** The model sets the time-based discount in advance — half price after 2 p.m., because the goal is gone, not full price — because the [new-year-resolution logic](https://fishbone67.github.io/onepass-ai/blog/ai-new-year-resolutions.html) applied to unsold piles: the stuff that goes back inside is the stuff that comes back out next January, and the discount you planned is a strategy, not a defeat.
+- **The end-of-day routing.** The model pre-decides the 4 p.m. plan — charity pickup, the free curb, the [online listing](https://fishbone67.github.io/onepass-ai/blog/ai-selling-used-stuff-online.html) for the holdouts — because the [moving-day checklist logic](https://fishbone67.github.io/onepass-ai/blog/ai-moving-house-checklist.html) applied to leftovers: the sale that ends with a truck booked is the sale that actually ends, and the one that ends with "we'll deal with it later" is the one that refills the garage by Sunday.
+
+## The honest limits
+
+- **It can't haggle for you.** The model prices the table, writes the floors and scripts the lines; the handshake is yours. Its job is to make the negotiation the only hard part — and to make the lowball an answer you already wrote, not a decision you get talked out of.
+- **It doesn't know your stuff.** Condition, missing parts and the drawer full of extension cords are things it learns only from what you report. The pricing pass is built from your honest inventory — fudge the condition and the price will fit an item you don't actually have.
+- **It's not an appraiser.** The tier system prices ordinary household goods; it doesn't replace a real appraisal for the genuinely valuable piece. What it removes is the guesswork — the feeling-priced tags, the unscripted haggle, the unsold pile riding back inside — which is where most garage sales actually die.
+
+## What to use, and what it costs
+
+- **Models.** Any mid-tier model prices a photographed-and-described inventory, builds the tiers and writes the negotiation lines in one conversation; free-tagged versions cover the whole workflow at $0 — see the [no-subscription options](https://fishbone67.github.io/onepass-ai/blog/ai-models-without-subscription.html).
+- **Workspace.** A BYOK setup with [one login across providers](https://fishbone67.github.io/onepass-ai/blog/byok-ai-chat.html) keeps the inventory, the floors and the end-of-day plan in one file — the sale file that works whether you sell one Saturday or every month, which is what a head full of "I think this is worth maybe" never becomes at 8 a.m. with a buyer holding cash.
+- **The math.** Pricing the sale is a few thousand tokens: free-tier territory, or cents on metered billing. Against the unsold pile, the re-hauled garage and next year's identical sale — the [value-per-cost](https://fishbone67.github.io/onepass-ai/blog/compare-ai-model-prices.html) case is measured in the most expensive sentence in the driveway: "make me an offer."
+
+The honest framing: the model can't haggle, and it won't make the junk valuable. What it does is install the system most sales never have — the research pass that replaces guesses, the tiers that make every tag a decision, the floors that survive the first haggle, and the 4 p.m. plan that turns unsold into gone. The garage didn't need a better Saturday. It needed a pricing table that was decided — and the table is the part the model can build.
+
+<div class="cta-box"><p><strong>Price the sale tonight.</strong></p><p>OnePass AI gives you 470+ models behind one login — free tier with your own OpenRouter key, $10 one-time unlock for premium models. Bring your inventory list; get the pricing that sells.</p><a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a></div>
+
+<h3>More reading</h3>
+<ul>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-selling-used-stuff-online.html">AI for Selling Used Stuff Online: The Listing System on a Free Model</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-decluttering-plan.html">AI for Decluttering: The Plan That Lasts on a Free Model</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-weekend-reset.html">AI for the Weekend Reset: The Two-Hour Catch-Up on a Free Model</a></li>
+</ul>
