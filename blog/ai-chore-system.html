@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI for Chore Systems: The Chore Wheel on a Free Model | OnePass AI</title>
+<meta name="description" content="Somebody loaded the dishwasher wrong, somebody else &quot;didn&#x27;t see&quot; the trash, the bathroom has been on both of your lists for two weeks and on nobody&#x27;s sponge, and the conversation about whose turn it is has quietly become a conversation about who cares more — which is a fight no household wins. The problem isn&#x27;t lazy people; it&#x27;s that the chores have no system behind them — the work lives in the air instead of on a list, &quot;clean&quot; means four different things to four different people, the split was decided by whoever complained loudest, and every week gets renegotiated from scratch. An AI model is a genuinely good chore partner when you bring it the inventory: it turns the invisible work into one visible table, writes the standards down so &quot;done&quot; means one thing, drafts a split that survives fairness arguments, and keeps the log that ends the who-does-more debate with numbers instead of volume. It can&#x27;t hold the sponge. It can make sure the bathroom gets cleaned by the person whose turn it actually is — because the missing part was never effort; it was a wheel that turns without a meeting. Here&#x27;s the system.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/ai-chore-system.html">
+<meta property="og:title" content="AI for Chore Systems: The Chore Wheel on a Free Model | OnePass AI">
+<meta property="og:description" content="Somebody loaded the dishwasher wrong, somebody else &quot;didn&#x27;t see&quot; the trash, the bathroom has been on both of your lists for two weeks and on nobody&#x27;s sponge, and the conversation about whose turn it is has quietly become a conversation about who cares more — which is a fight no household wins. The problem isn&#x27;t lazy people; it&#x27;s that the chores have no system behind them — the work lives in the air instead of on a list, &quot;clean&quot; means four different things to four different people, the split was decided by whoever complained loudest, and every week gets renegotiated from scratch. An AI model is a genuinely good chore partner when you bring it the inventory: it turns the invisible work into one visible table, writes the standards down so &quot;done&quot; means one thing, drafts a split that survives fairness arguments, and keeps the log that ends the who-does-more debate with numbers instead of volume. It can&#x27;t hold the sponge. It can make sure the bathroom gets cleaned by the person whose turn it actually is — because the missing part was never effort; it was a wheel that turns without a meeting. Here&#x27;s the system.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/ai-chore-system.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is it safe to put my household's chores and schedules into an AI chat?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Keep it to what the wheel needs \u2014 rooms, tasks, frequency, who's available when \u2014 and leave out anything that maps the system to a household's private life: work schedules in detail, the kids' school names, anything about who is home alone and when. If you'd rather choose where even that lives, run the wheel through your own key. The model applies the [what-is-byok-explained logic](https://fishbone67.github.io/onepass-ai/blog/what-is-byok-explained.html) to the chore system: bringing your own key means the household's routines pass through infrastructure you picked and pay for directly \u2014 and \"two adults, one teen, trash/bathrooms/kitchen, weekends tight\" is already enough for every step below."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will the model actually divide chores fairly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It will draft a split, and the draft is worth exactly one thing \u2014 a starting point nobody has to defend alone, because \"the model proposed it\" removes the personal stake from round one. The model applies the [ai-prompt-testing logic](https://fishbone67.github.io/onepass-ai/blog/ai-prompt-testing.html) to the split: the same second-draft discipline that tests a prompt before relying on it tests a chore split before the household lives with it \u2014 ask how the plan fails for the person with the worst commute, and fix the failure before the first Monday proves it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Our schedules change every week. Does the wheel still work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That's the case the weekly pass handles \u2014 one rebuild session that re-fits the assignments to the week's real availability instead of pretending every week is the same. The model applies the [batch-ai-processing logic](https://fishbone67.github.io/onepass-ai/blog/batch-ai-processing.html) to the wheel: the same run-one-prompt-over-a-list discipline that processes a spreadsheet processes a week of shifting schedules \u2014 paste the week's availability once, get back the re-fitted assignments, and nobody renegotiates anything from scratch."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does running a chore system like this cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A setup session and a weekly rebuild are a few hundred to a few thousand tokens \u2014 free-tier territory on most models, or cents on metered billing \u2014 and the honest way to know yours is to watch the meter instead of guessing. The model applies the [ai-usage-cost-tracking logic](https://fishbone67.github.io/onepass-ai/blog/ai-usage-cost-tracking.html) to the habit: the same see-what-every-reply-costs discipline that keeps an API bill from surprising you keeps the chore system priced in reality \u2014 a year of sessions costs less than one professional deep clean the wheel exists to make unnecessary."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "OnePass AI",
+  "description": "AI aggregator with 470+ models (GPT, Claude, Gemini and more) in one workspace. Free tier with your own OpenRouter key; $10 one-time unlock for premium models.",
+  "brand": {"@type": "Brand", "name": "OnePass AI"},
+  "offers": {"@type": "Offer", "price": "10.00", "priceCurrency": "USD",
+    "url": "https://fishbone67.github.io/onepass-ai/app/index.html",
+    "availability": "https://schema.org/InStock"}
+}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>
+  <a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a>
+</header>
+<main>
+<h1>AI for Chore Systems: The Chore Wheel on a Free Model</h1>
+<p class="meta">Updated 2026-12-14 · OnePass AI · 470+ models · Free tier + $10 one-time unlock</p>
+
+<p>Somebody loaded the dishwasher wrong, somebody else "didn't see" the trash, the bathroom has been on both of your lists for two weeks and on nobody's sponge, and the conversation about whose turn it is has quietly become a conversation about who cares more — which is a fight no household wins. The chores themselves aren't hard; that's the insult of it. The hard part is that the work lives in the air: invisible until it's not done, noticed by whoever notices everything, and assigned by whoever complained last. "Clean" means four different things to four different people, so even completed chores get re-argued. The split was decided once, by exhaustion, and every week drifts from it. And because nothing is written down, every week gets renegotiated from scratch, which means the real chore is the negotiation. An AI model is a genuinely good chore partner when you bring it the inventory: it turns the invisible work into one visible table, writes the standards down so "done" means one thing, drafts a split that survives fairness arguments, and keeps the log that ends the who-does-more debate with numbers instead of volume. It can't hold the sponge. It can make sure the bathroom gets cleaned by the person whose turn it actually is — because the missing part was never effort; it was a wheel that turns without a meeting. Here's the system.</p>
+
+<h2>The inventory: making the invisible visible</h2>
+
+<ul>
+<li><strong>The chore table.</strong> The model turns the household's floating resentment into one table — task, room, frequency, real time it takes, who did it last — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-json-mode-structured-output.html">ai-json-mode-structured-output logic</a> applied to the chores: the structured-format discipline that makes model output reliable makes a household's work legible — "I do everything around here" is a feeling, and a table with tasks, times and names is a claim that can be checked, which is precisely what makes it stop being a fight.</li>
+<li><strong>The standards.</strong> The model writes down what "done" means for each task — the shower gets the glass and the drain, the floor gets under the table, the dishes end put away, not "in the machine" — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-system-prompts-explained.html">ai-system-prompts-explained logic</a> applied to the chores: the standing-instructions discipline that keeps a model consistent across a session keeps a standard consistent across people — the definition is written once, and every future check, every "is this done," runs on the same rule instead of on whoever is inspecting.</li>
+<li><strong>The fair split.</strong> From the table — real times, not guesses — the model drafts the split across the people who actually live there, weighted by availability and rotated so nobody keeps the worst job forever — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-brainstorming-multiple-models.html">ai-brainstorming-multiple-models logic</a> applied to the split: the same two-models-independently-propose discipline that surfaces better ideas surfaces a fairer division — where both drafts agree, that's the obvious baseline; where they differ is the negotiation worth having, once, with numbers on the table.</li>
+<li><strong>The weekly view.</strong> The split lands on the actual week — chores assigned to real days that have real minutes, heavy jobs on the open ones — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-weekly-planning-time-blocking.html">ai-weekly-planning-time-blocking logic</a> applied to the chores: the same plan-the-blocks-first discipline that protects a calendar protects a chore wheel — a system that ignores the shape of the week dies on its first busy Tuesday, while one that puts the deep clean where the time actually is survives contact with real life.</li>
+</ul>
+
+
+<h2>The run: the wheel turns by itself</h2>
+
+<ul>
+<li><strong>The daily pass.</strong> Each morning, the model reads the week's assignments against what got done yesterday and returns today's short list per person — because the <a href="https://fishbone67.github.io/onepass-ai/blog/batch-ai-processing.html">batch-ai-processing logic</a> applied to the wheel: the same run-one-prompt-over-a-list discipline that processes a spreadsheet processes a household — the whole week's state goes in, today's three lines per person come out, and nobody holds the entire system in their head to know what today requires.</li>
+<li><strong>The reminders.</strong> The model times the nudges to the chore, not to a generic alarm — trash the night before collection, the slow cooker prep before the workday swallows the cook — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-rate-limits.html">ai-rate-limits logic</a> applied to the household: the same respect-for-limits discipline that keeps an API account healthy keeps a family's attention sane — a reminder at the moment a chore is possible gets done, while six generic pings a day train everyone to ignore the channel.</li>
+<li><strong>The catch-up block.</strong> One weekly block exists for what slipped — fifteen minutes where the missed items get done without ceremony, no archaeology about why — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-meeting-prep.html">ai-meeting-prep logic</a> applied to the reset: the same walk-in-with-an-agenda discipline that makes a meeting short makes a catch-up short — the model prepares the list of what slid before the block starts, so the fifteen minutes go to doing, not to reconstructing the week's failures.</li>
+<li><strong>The done log.</strong> Completed chores get logged — who, what, when — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-decision-journal.html">ai-decision-journal logic</a> applied to the wheel: the same keep-the-record discipline that turns decisions into evidence turns household labor into a ledger — the who-does-more argument ends not because feelings changed but because the answer became a number anyone can read, and numbers are very hard to shout at.</li>
+</ul>
+
+
+<h2>The upkeep: the system stays fair</h2>
+
+<ul>
+<li><strong>The seasonal deep clean.</strong> Twice a year, the model drafts the deep-clean rotation — windows, oven, behind the fridge, the things the weekly wheel never touches — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-closet-seasonal-swap.html">ai-closet-seasonal-swap logic</a> applied to the chores: the same twice-a-year rotation discipline that keeps a wardrobe current keeps a household from accumulating a decade of "we should really" — the deep list is drafted, split across the available weekends, and gone before it becomes a monument.</li>
+<li><strong>The supplies run.</strong> The model tracks what the system consumes — sponges, sprays, bags — and folds the list into the weekly shop — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-grocery-list.html">ai-grocery-list logic</a> applied to the supplies: the same one-list discipline that turns a week of meals into a single run turns chore maintenance into a line on the existing errand — a chore system that runs out of supplies is a chore system that quietly stops, and the groceries were already going anyway.</li>
+<li><strong>The chore audit.</strong> Once a quarter, the model asks the uncomfortable question — which tasks earn their place, which are habit instead of need, which two can merge — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-subscription-audit.html">ai-subscription-audit logic</a> applied to the chore list: the same cancel-the-quiet-charges discipline that trims subscriptions trims chores — every task on the wheel costs somebody's minutes, and a system that never asks what it can retire eventually becomes a monument to a routine nobody chose.</li>
+<li><strong>The year tally.</strong> At the end of the year, the model reads the log back — total hours by person, by task, by month, what changed when the teen got their own laundry — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-year-in-review.html">ai-year-in-review logic</a> applied to the household: the same honest-tally discipline that turns a year into numbers turns a year of chores into a fairness review — the split for next year gets argued from the ledger instead of from last month's worst memory.</li>
+</ul>
+
+
+<h2>The honest limits</h2>
+
+<p>It can't see the mess — only your notes. The system runs on what gets reported, not on what's actually on the floor — the chore done badly and marked done is invisible until somebody says so, which is why the standards exist and why the catch-up block includes a real look, not just a checklist. It doesn't know your household's weather. The week a kid gets sick, the deadline that eats the weekend, the energy nobody has in February — the model reasons from the availability you report, and the weekly rebuild is what keeps the wheel honest instead of aspirational. It's not the authority. The model can draft the split and keep the log, but it can't make anyone accept either — the household agrees to the wheel or the wheel is paper, and the system's whole job is making the agreement small enough to actually happen.</p>
+
+<h2>What to use, and what it costs</h2>
+
+<p><strong>Models.</strong> Chore coordination is small-context, low-frequency work — a weekly session with a capable free-tier model covers the rebuild, the daily pass and the tally without touching a paid plan, and the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-models-without-subscription.html">how to use premium AI models without a monthly subscription</a> approach fits the household exactly: pay per use, not per month, for a job that runs once a week. <strong>BYOK workspace.</strong> If the household's routines and the done log live anywhere long-term, run the wheel through your own key — the <a href="https://fishbone67.github.io/onepass-ai/blog/byok-ai-chat.html">BYOK AI chat</a> setup means the household's patterns pass through infrastructure you chose, and the bill stays metered to actual use. <strong>Math.</strong> Before committing to any paid tier for a job this size, run the numbers — the <a href="https://fishbone67.github.io/onepass-ai/blog/compare-ai-model-prices.html">AI model price comparison</a> method applied to the chores: a weekly session of a few thousand tokens costs less than the takeout the average chore argument ends in, and it should stay that way.</p>
+
+<p>The honest framing: an AI model won't make anyone love scrubbing the shower, and a wheel won't survive a household that never agrees to look at it. What it does is smaller and realer — one table instead of floating resentment, one definition of "done" instead of four, a split argued once with numbers instead of weekly with volume, and a log that makes fairness checkable instead of felt. The chore fight was never about the chores. It's about the negotiation, and the negotiation is the part that can be automated.</p>
+
+<div style="border:1px solid #ddd;border-radius:8px;padding:16px;margin:24px 0;background:#fafafa"><strong>Run your whole household through one workspace.</strong> OnePass gives you 470+ models in one chat, a free tier with your OpenRouter key, and a $10 one-time plan when you outgrow it. <a href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a></div>
+
+<h3>More reading</h3>
+<ul>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-cleaning-schedule.html">AI for Cleaning Schedules: The Clean Slate on a Free Model</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-home-maintenance.html">AI for Home Maintenance: The Tune-Up on a Free Model</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-pantry-organization.html">AI for Pantry Organization: The FIFO Reset on a Free Model</a></li>
+
+</ul>
+
+</main>
+<footer>
+  <p><a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a> · <a href="https://fishbone67.github.io/onepass-ai/privacy.html">Privacy</a> · <a href="https://fishbone67.github.io/onepass-ai/terms.html">Terms</a></p>
+  <p>© 2026 OnePass AI. Model counts and prices reflect the platform at time of writing.</p>
+</footer>
+<script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
+</body>
+</html>
