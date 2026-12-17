@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI for Recipe Rotation: The Cookbook on a Free Model | OnePass AI</title>
+<meta name="description" content="You cook the same five dinners, get sick of all five by Thursday, order takeout on Friday, and promise that next week will be different — and next week is this week with different takeout. The problem isn&#x27;t a small repertoire; it&#x27;s that home cooking has no system behind it — the recipes you love live scattered across a screenshots folder, a bookmark graveyard and one stained card, nobody remembers what you actually ate last month, &quot;what&#x27;s for dinner&quot; gets answered at 6 p.m. from exhaustion instead of at noon from a plan, and the same three meals rotate until the household rebels. An AI model is a genuinely good cookbook partner when you bring it the material: it turns the scattered recipes into one book with honest ratings, builds a rotation that repeats the winners and retires the duds, hands you the week&#x27;s plan and its grocery list in one pass, and keeps the record that makes next month&#x27;s dinners better than last month&#x27;s. It can&#x27;t chop an onion. It can make sure &quot;what&#x27;s for dinner&quot; was answered on Sunday — because the missing part was never recipes; it was a book that remembers. Here&#x27;s the system.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/ai-recipe-rotation.html">
+<meta property="og:title" content="AI for Recipe Rotation: The Cookbook on a Free Model | OnePass AI">
+<meta property="og:description" content="You cook the same five dinners, get sick of all five by Thursday, order takeout on Friday, and promise that next week will be different — and next week is this week with different takeout. The problem isn&#x27;t a small repertoire; it&#x27;s that home cooking has no system behind it — the recipes you love live scattered across a screenshots folder, a bookmark graveyard and one stained card, nobody remembers what you actually ate last month, &quot;what&#x27;s for dinner&quot; gets answered at 6 p.m. from exhaustion instead of at noon from a plan, and the same three meals rotate until the household rebels. An AI model is a genuinely good cookbook partner when you bring it the material: it turns the scattered recipes into one book with honest ratings, builds a rotation that repeats the winners and retires the duds, hands you the week&#x27;s plan and its grocery list in one pass, and keeps the record that makes next month&#x27;s dinners better than last month&#x27;s. It can&#x27;t chop an onion. It can make sure &quot;what&#x27;s for dinner&quot; was answered on Sunday — because the missing part was never recipes; it was a book that remembers. Here&#x27;s the system.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/ai-recipe-rotation.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is it safe to put my recipes and dietary details into an AI chat?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Keep it to what the book needs \u2014 dishes, cooking times, the household's dietary rules, which recipes worked \u2014 and leave out anything that maps the meals to a household: addresses, delivery accounts, anything tied to a person's schedule. If you'd rather choose where even that lives, run the book through your own key. The model applies the [what-is-byok-explained logic](https://fishbone67.github.io/onepass-ai/blog/what-is-byok-explained.html) to the cookbook: bringing your own key means the household's eating history passes through infrastructure you picked and pay for directly \u2014 and \"four people, one vegetarian, 30-minute weeknights\" is already enough for every step below."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the model invent new recipes for the rotation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It can propose them, and that's exactly the right verb \u2014 treat every new recipe as a hypothesis the kitchen confirms or rejects, never as a tested instruction. The model applies the [ai-prompt-testing logic](https://fishbone67.github.io/onepass-ai/blog/ai-prompt-testing.html) to the trial: the same second-draft discipline that tests a prompt before relying on it tests a recipe before it earns a permanent slot \u2014 one new dish a week, cooked once, rated honestly, promoted or retired on evidence instead of on the enthusiasm of a chatbot."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does running a recipe rotation like this cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A Sunday planning session and a midweek check are a few hundred to a few thousand tokens \u2014 free-tier territory on most models, or cents on metered billing \u2014 and the honest way to know yours is to watch the meter instead of guessing. The model applies the [ai-usage-cost-tracking logic](https://fishbone67.github.io/onepass-ai/blog/ai-usage-cost-tracking.html) to the habit: the same see-what-every-reply-costs discipline that keeps an API bill from surprising you keeps the cookbook priced in reality \u2014 a year of planning sessions costs less than two Friday takeouts the rotation exists to make unnecessary."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "We have a picky eater and a vegetarian. Can one rotation serve everyone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That's the constraint set it handles best \u2014 the rules go in once, and every week's plan runs against all of them at the same time. The model applies the [batch-ai-processing logic](https://fishbone67.github.io/onepass-ai/blog/batch-ai-processing.html) to the household: the same run-one-prompt-over-a-list discipline that processes a spreadsheet processes a table of constraints \u2014 paste the household's rules with the week's plan request, and the plan comes back with the vegetarian line built in and the picky eater's no-list already respected, instead of negotiated at the table."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "OnePass AI",
+  "description": "AI aggregator with 470+ models (GPT, Claude, Gemini and more) in one workspace. Free tier with your own OpenRouter key; $10 one-time unlock for premium models.",
+  "brand": {"@type": "Brand", "name": "OnePass AI"},
+  "offers": {"@type": "Offer", "price": "10.00", "priceCurrency": "USD",
+    "url": "https://fishbone67.github.io/onepass-ai/app/index.html",
+    "availability": "https://schema.org/InStock"}
+}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>
+  <a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a>
+</header>
+<main>
+<h1>AI for Recipe Rotation: The Cookbook on a Free Model</h1>
+<p class="meta">Updated 2026-12-14 · OnePass AI · 470+ models · Free tier + $10 one-time unlock</p>
+
+<p>You cook the same five dinners, get sick of all five by Thursday, order takeout on Friday, and promise that next week will be different — and next week is this week with different takeout. The recipes you actually love exist, but they live scattered: a screenshots folder full of dishes you cooked once, a bookmarks folder you never open, one stained index card for the thing the household asks for by name. Nobody remembers what you ate last month, so "varied" is a guess. "What's for dinner" gets answered at 6 p.m. by whoever's most tired, from whatever's nearest, which is how the same three meals rotate until the household rebels. And when a new recipe works, nothing records it, so it drifts back into the pile and gets lost. The problem isn't a small repertoire; it's that home cooking has no system behind it — no book, no memory, no rotation, no plan. An AI model is a genuinely good cookbook partner when you bring it the material: it turns the scattered recipes into one book with honest ratings, builds a rotation that repeats the winners and retires the duds, hands you the week's plan and its grocery list in one pass, and keeps the record that makes next month's dinners better than last month's. It can't chop an onion. It can make sure "what's for dinner" was answered on Sunday — because the missing part was never recipes; it was a book that remembers. Here's the system.</p>
+
+<h2>The book: recipes with a memory</h2>
+
+<ul>
+<li><strong>The capture pass.</strong> The model turns the scattered material into one table — dish, source, time it really takes, rough cost, last cooked, household verdict — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-json-mode-structured-output.html">ai-json-mode-structured-output logic</a> applied to the cookbook: the structured-format discipline that makes model output reliable makes a repertoire legible — "we cook a lot of stuff" is a vibe, and a table with dishes, times and verdicts is a book with a table of contents. The screenshots folder gets read once, and everything worth keeping gets a row.</li>
+<li><strong>The standing rules.</strong> The model holds the household's cooking rules in one place — the vegetarian line, the no-list, the weeknight time ceiling, the spice tolerance — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-system-prompts-explained.html">ai-system-prompts-explained logic</a> applied to the book: the standing-instructions discipline that keeps a model consistent across a session keeps a meal plan consistent across weeks — the rules are written once, and every future plan, every new-recipe suggestion and every substitution runs through the same filter instead of through whoever is hungriest at the moment.</li>
+<li><strong>The honest ratings.</strong> Every cooked meal gets a one-line verdict logged — made it, would make again, needs a tweak, retire — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-decision-journal.html">ai-decision-journal logic</a> applied to the cookbook: the same keep-the-record discipline that turns decisions into evidence turns dinners into data — the difference between a household that cooks the same five things forever and one whose repertoire improves is not talent, it's that one of them wrote down what happened.</li>
+<li><strong>The rotation draft.</strong> From the table and the verdicts, the model drafts the week's rotation — winners on repeat with room for one new dish, the duds quietly not scheduled — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-brainstorming-multiple-models.html">ai-brainstorming-multiple-models logic</a> applied to the rotation: the same two-models-independently-propose discipline that surfaces better ideas surfaces a better menu — where both drafts agree, that's the week's spine; where they differ is a genuine choice, which is exactly what dinner planning should feel like instead of an argument at 6 p.m.</li>
+</ul>
+
+
+<h2>The week: from plan to plate</h2>
+
+<ul>
+<li><strong>The Sunday plan.</strong> Seven dinners get assigned to real days — the twenty-minute dishes on the nights that are actually twenty minutes, the project dish on the night nothing else is happening — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-weekly-planning-time-blocking.html">ai-weekly-planning-time-blocking logic</a> applied to the cookbook: the same plan-the-blocks-first discipline that protects a calendar protects a meal plan — a rotation that ignores the shape of the week dies on its first busy Tuesday, while a plan that puts the fast dishes on the fast nights survives contact with real life.</li>
+<li><strong>The list handoff.</strong> The plan becomes the shopping run in one step — every dinner's ingredients consolidated into one list, checked against the pantry — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-grocery-list.html">ai-grocery-list logic</a> applied to the rotation: the same one-list discipline that turns a week of meals into a single store run turns a cookbook into groceries — the plan and the list are the same document wearing two outfits, and the handoff is where most meal-planning systems quietly fail because nobody built the bridge.</li>
+<li><strong>The leftover lane.</strong> The rotation builds cook-once-eat-twice in on purpose — the braised thing on Tuesday becomes Wednesday's lunch by design, not by accident — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-fridge-reset.html">ai-fridge-reset logic</a> applied to the plan: the same clear-the-shelf discipline that resets a fridge resets a cooking rhythm — planned leftovers are two meals for one effort, while unplanned leftovers are a science experiment, and the difference is one line in the plan.</li>
+<li><strong>The prep card.</strong> The whole weekly routine — consult the book, draft the rotation, assign the days, emit the list — gets written once as a card the household reruns every Sunday — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-workflow-templates.html">ai-workflow-templates logic</a> applied to the cookbook: the same recipe-card discipline that makes a workflow repeatable makes a meal system repeatable — the first week takes a real setup session, and every week after starts from the card, which is what separates a system from a burst of Sunday enthusiasm that dies by Wednesday.</li>
+</ul>
+
+
+<h2>The growth: the book gets better</h2>
+
+<ul>
+<li><strong>The new-recipe trial.</strong> One new dish enters the rotation each week — proposed by the model, cooked once, rated honestly, promoted or retired on evidence — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-prompt-testing.html">ai-prompt-testing logic</a> applied to the repertoire: the same second-draft discipline that tests a prompt before relying on it tests a recipe before it earns a permanent slot — a trial slot keeps novelty flowing without letting an untested dish hijack a week, and the rating line decides its fate instead of anybody's mood.</li>
+<li><strong>The budget check.</strong> The model keeps the food-fun honest — the specialty ingredients, the good olive oil, the one splurge fish — against the month's grocery number, because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-hobby-budget-plan.html">ai-hobby-budget-plan logic</a> applied to the kitchen: the same fun-you-can-afford honesty that grounds a hobby budget grounds a pantry — cooking is a hobby with a grocery bill attached, and a rotation that knows its splurge lines can keep them on purpose instead of discovering them on the statement.</li>
+<li><strong>The seasonal swap.</strong> Twice a year, the rotation changes clothes — the heavy braises step aside for the twenty-minute salads, the soups come back in October — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-closet-seasonal-swap.html">ai-closet-seasonal-swap logic</a> applied to the cookbook: the same twice-a-year rotation discipline that keeps a wardrobe current keeps a menu from going stale — the book holds both wardrobes, the swap is a fifteen-minute session, and the rotation never has to reinvent itself from scratch twice a year because it kept last winter's winners.</li>
+<li><strong>The year tally.</strong> At the end of the year, the model reads the whole book back — what got cooked most, what got rated highest, what the household actually eats versus what it imagines — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-year-in-review.html">ai-year-in-review logic</a> applied to the cookbook: the same honest-tally discipline that turns a year into numbers turns a year of dinners into a repertoire review — the answer to "what should we cook more of" was in the ratings all year, and the tally is where it finally gets read.</li>
+</ul>
+
+
+<h2>The honest limits</h2>
+
+<p>It can't taste anything — only your notes. The ratings run on what the household reports, not on flavor itself — the dish that "needed a tweak" needs somebody to say what tweak, which is why the one-line verdict is the part that makes the book learn instead of just remember. It doesn't know your kitchen's reality. The pan that heats unevenly, the oven that runs hot, the twenty minutes that is really forty at your altitude and your stove — the model reasons from the recipe and your notes, and the first weeks of honest corrections are what teach the book your kitchen instead of a generic one. It's not a chef. It can organize two hundred recipes, draft a rotation and plan a week, but it can't chop, sear or season — the cooking is yours, and the system's whole job is making sure that when you stand at the counter, the decision was already made and the ingredients are already home.</p>
+
+<h2>What to use, and what it costs</h2>
+
+<p><strong>Models.</strong> Cookbook work is small-context, low-frequency — a Sunday session with a capable free-tier model covers the rotation, the plan and the tally without touching a paid plan, and the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-models-without-subscription.html">how to use premium AI models without a monthly subscription</a> approach fits the kitchen exactly: pay per use, not per month, for a job that runs once a week. <strong>BYOK workspace.</strong> If the book, the ratings and the household's dietary history live anywhere long-term, run it through your own key — the <a href="https://fishbone67.github.io/onepass-ai/blog/byok-ai-chat.html">BYOK AI chat</a> setup means the household's eating history passes through infrastructure you chose, and the bill stays metered to actual use. <strong>Math.</strong> Before committing to any paid tier for a job this size, run the numbers — the <a href="https://fishbone67.github.io/onepass-ai/blog/compare-ai-model-prices.html">AI model price comparison</a> method applied to the cookbook: a weekly session of a few thousand tokens is the cheapest ingredient in the house, and it should stay that way.</p>
+
+<p>The honest framing: an AI model won't make anyone love cooking on a Tuesday, and a rotation won't survive a household that never runs the Sunday session. What it does is smaller and realer — one book instead of a screenshots graveyard, a repertoire that improves monthly instead of repeating forever, a week whose dinners were chosen on Sunday instead of negotiated at 6 p.m., and a grocery list that exists because the plan did. The rotation was never going to be fixed by another saved recipe. It's fixed by a book that remembers what happened last time — and by twenty minutes on Sunday, holding it.</p>
+
+<div style="border:1px solid #ddd;border-radius:8px;padding:16px;margin:24px 0;background:#fafafa"><strong>Run your whole week through one workspace.</strong> OnePass gives you 470+ models in one chat, a free tier with your OpenRouter key, and a $10 one-time plan when you outgrow it. <a href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a></div>
+
+<h3>More reading</h3>
+<ul>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-grocery-list.html">AI for Grocery Lists: The Weekly Shop on a Free Model</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-pantry-organization.html">AI for Pantry Organization: The FIFO Reset on a Free Model</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-fridge-reset.html">AI for the Fridge Reset: The Shelf Map on a Free Model</a></li>
+
+</ul>
+
+</main>
+<footer>
+  <p><a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a> · <a href="https://fishbone67.github.io/onepass-ai/privacy.html">Privacy</a> · <a href="https://fishbone67.github.io/onepass-ai/terms.html">Terms</a></p>
+  <p>© 2026 OnePass AI. Model counts and prices reflect the platform at time of writing.</p>
+</footer>
+<script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
+</body>
+</html>
