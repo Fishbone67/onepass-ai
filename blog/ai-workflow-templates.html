@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI for Workflow Templates: The Recipe Card on a Free Model | OnePass AI</title>
+<meta name="description" content="You wrote a brilliant prompt three weeks ago — the one that turned messy notes into a clean client brief, the one that drafted the listing, the one that prepped the meeting — and now you&#x27;re scrolling chat history at 11 p.m. trying to reconstruct it from a half-remembered thread, retyping it worse, getting worse output, and telling yourself AI is inconsistent. It isn&#x27;t inconsistent. It&#x27;s unrepeatable, because you never wrote the recipe down. Every routine you run by hand — the weekly report, the content draft, the invoice check, the research sweep — is a workflow pretending to be a fresh conversation, and every fresh conversation makes you pay the setup cost again. An AI model builds the recipe card the chat window never keeps: the scan that spots which of your routines is worth templating, the skeleton that separates what&#x27;s fixed from what changes, the slots that make reruns a fill-in instead of a rewrite, and the maintenance loop that keeps the card working after the model underneath it moves. The work is still yours. The retyping doesn&#x27;t have to be. Here&#x27;s the system.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/ai-workflow-templates.html">
+<meta property="og:title" content="AI for Workflow Templates: The Recipe Card on a Free Model | OnePass AI">
+<meta property="og:description" content="You wrote a brilliant prompt three weeks ago — the one that turned messy notes into a clean client brief, the one that drafted the listing, the one that prepped the meeting — and now you&#x27;re scrolling chat history at 11 p.m. trying to reconstruct it from a half-remembered thread, retyping it worse, getting worse output, and telling yourself AI is inconsistent. It isn&#x27;t inconsistent. It&#x27;s unrepeatable, because you never wrote the recipe down. Every routine you run by hand — the weekly report, the content draft, the invoice check, the research sweep — is a workflow pretending to be a fresh conversation, and every fresh conversation makes you pay the setup cost again. An AI model builds the recipe card the chat window never keeps: the scan that spots which of your routines is worth templating, the skeleton that separates what&#x27;s fixed from what changes, the slots that make reruns a fill-in instead of a rewrite, and the maintenance loop that keeps the card working after the model underneath it moves. The work is still yours. The retyping doesn&#x27;t have to be. Here&#x27;s the system.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/ai-workflow-templates.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What counts as a workflow worth turning into a template?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The test is repetition plus shape \u2014 you've done the task three or more times, the steps were roughly the same each time, and only the inputs changed. The model applies the [ai-weekly-planning-time-blocking logic](https://fishbone67.github.io/onepass-ai/blog/ai-weekly-planning-time-blocking.html) to the scan: the routines that already own a fixed slot in your week are the ones that pay back a template fastest, because a repeatable slot and a repeatable prompt are the same discovery wearing different clothes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is a workflow template different from just a really good prompt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A great prompt solves one instance; a template packages the whole routine \u2014 the fixed instructions, the input format, the output contract and the steps \u2014 so a new instance takes minutes, not a fresh engineering effort. The model applies the [ai-prompt-testing logic](https://fishbone67.github.io/onepass-ai/blog/ai-prompt-testing.html) to the build: the template deserves the same baseline-and-single-edit discipline as any prompt, tested once properly before you freeze it, because a broken recipe photocopied twenty times is twenty bad dinners."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do templates stop working when the model gets updated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The template survives; the behavior underneath it drifts \u2014 an output contract that a model honored in November can quietly bend after a December update, which is why maintenance is part of the system, not an afterthought. The model applies the [ai-model-deprecation-guide logic](https://fishbone67.github.io/onepass-ai/blog/ai-model-deprecation-guide.html) to the upkeep: model updates and retirements are the scheduled trigger to rerun one real case through every template you depend on and patch the ones that drifted."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it expensive to run the same template over and over?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The per-run cost is whatever the template's fixed instructions weigh, and a bloated card pays that rent on every single run \u2014 which is the difference between a prompt's one-time cost and a template's recurring bill. The model applies the [ai-token-usage logic](https://fishbone67.github.io/onepass-ai/blog/ai-token-usage.html) to the card: trim the fixed prefix once and the saving multiplies across every future run, which makes the template the one place where a diet is worth more than anywhere else in your AI setup."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "OnePass AI",
+  "description": "AI aggregator with 470+ models (GPT, Claude, Gemini and more) in one workspace. Free tier with your own OpenRouter key; $10 one-time unlock for premium models.",
+  "brand": {"@type": "Brand", "name": "OnePass AI"},
+  "offers": {"@type": "Offer", "price": "10.00", "priceCurrency": "USD",
+    "url": "https://fishbone67.github.io/onepass-ai/app/index.html",
+    "availability": "https://schema.org/InStock"}
+}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>
+  <a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a>
+</header>
+<main>
+<h1>AI for Workflow Templates: The Recipe Card on a Free Model</h1>
+<p class="meta">Updated 2026-12-14 · OnePass AI · 470+ models · Free tier + $10 one-time unlock</p>
+
+<p>You wrote a brilliant prompt three weeks ago. The one that turned messy notes into a clean client brief. The one that drafted the listing. The one that prepped the meeting. And now you're scrolling chat history at 11 p.m. trying to reconstruct it from a half-remembered thread, retyping it from memory, getting worse output, and telling yourself AI is inconsistent. It isn't inconsistent. It's unrepeatable — because you never wrote the recipe down. Every routine you run by hand is a workflow pretending to be a fresh conversation: the weekly report, the content draft, the invoice check, the research sweep. Each one re-charges you the full setup cost every time, in the most expensive currency you have — attention at the end of a working day. An AI model builds the recipe card the chat window never keeps: the scan that spots which routine is worth templating, the skeleton that separates fixed from variable, the slots that make a rerun a fill-in instead of a rewrite, and the maintenance loop that keeps the card alive after the model underneath it moves. The work is still yours. The retyping doesn't have to be. Here's the system.</p>
+
+<h2>The scan: spotting the routine worth a card</h2>
+
+<ul>
+<li><strong>The repeat test.</strong> The model starts with the count, because the only routines that earn a template are the ones that already recur — once is a prompt, twice is a coincidence, three times with the same shape is a workflow in disguise — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-weekly-planning-time-blocking.html">ai-weekly-planning-time-blocking logic</a> applied to the scan: the tasks that already own a protected slot in your calendar are the same tasks whose instructions you retyped from memory last week, and the overlap between "scheduled" and "retyped" is your template backlog, ranked and ready.</li>
+<li><strong>The shape read.</strong> The model splits the routine into what never changes and what changes every run, because that split is the actual template — the fixed part is the recipe, the changing part is the ingredients — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-system-prompts-explained.html">ai-system-prompts-explained logic</a> applied to the skeleton: the standing rules (tone, format, must-include lists, quality bars) belong in the fixed layer you write once, and the date, the topic, the document, the numbers belong in marked slots, and a template that blurs the two lines forces you to re-edit the rules you never needed to touch.</li>
+<li><strong>The payback check.</strong> The model prices the build honestly, because a template costs one focused session to build and pays back in minutes per run — which means a routine you run weekly pays for its card in a month, and a routine you run twice a year never will — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-token-usage.html">ai-token-usage logic</a> applied to the ledger: the honest unit isn't tokens, it's your evening minutes, and the template that saves twenty minutes per run on a weekly job is the highest-yield automation you'll build this month, while the one-off masterpiece prompt can stay a one-off.</li>
+<li><strong>The engine fit.</strong> The model matches the routine to the right model class before you build, because a daily summarizing card wants a cheap fast engine and a weekly quality-draft card wants the strongest one you can reach — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-model-names-explained.html">ai-model-names-explained logic</a> applied to the fit: the version numbers and tier tags in the model's name are the documentation for this decision, and building a card on the wrong tier either burns premium quota on mechanical work or asks a budget engine to do craft work.</li>
+</ul>
+
+
+<h2>The build: writing the card once, properly</h2>
+
+<ul>
+<li><strong>The skeleton draft.</strong> The model drafts the template from your last three real runs instead of from imagination, because the three actual cases contain the shape — the instructions you really needed, the inputs you really had, the output you really used — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-prompt-testing.html">ai-prompt-testing logic</a> applied to the draft: the fresh template gets the same discipline as any prompt — run it on a real case twice, change one thing at a time, freeze the version that wins — and a card built from a hypothetical case fails on the first real Tuesday.</li>
+<li><strong>The slot design.</strong> The model marks every variable as a named blank with a stated format, because "paste the notes here" invites chaos while "INPUT: raw meeting notes, unedited, up to 10 pages" makes the rerun mechanical — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-json-mode-structured-output.html">ai-json-mode-structured-output logic</a> applied to the slots: a template whose inputs are specified the way structured output specifies fields turns every future run into a fill-in exercise, and the model stops guessing what kind of thing you just handed it.</li>
+<li><strong>The context budget.</strong> The model weighs what the fixed layer carries, because every run pays for the whole card — instructions, examples, rules — whether or not that run needed all of it — because the <a href="https://fishbone67.github.io/onepass-ai/blog/prompt-caching-explained.html">prompt-caching-explained logic</a> applied to the fixed prefix: the stable instructions that ride along on every rerun are exactly the material worth compressing once, and a card that shrank from 1,200 fixed words to 400 is a permanent discount applied to every run for the life of the template.</li>
+<li><strong>The portability pass.</strong> The model checks whether the card survives an engine change, because a template is infrastructure and infrastructure that only works on one model is a dependency you didn't choose — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-model-switching.html">ai-model-switching logic</a> applied to the card: the day your routine's model is rate-limited or retired, a portable template reroutes in one dropdown click, while a card larded with one engine's quirks needs a rewrite session exactly when you least have one.</li>
+</ul>
+
+
+<h2>The run: keeping the card alive</h2>
+
+<ul>
+<li><strong>The rerun ritual.</strong> The model runs the card the same way every time — same input format, same slot discipline, same output check — because the template's value is exactly its boringness, and every improvisation re-introduces the variance you built the card to remove — because the <a href="https://fishbone67.github.io/onepass-ai/blog/use-gpt-and-claude-in-one-app.html">use-gpt-and-claude-in-one-app logic</a> applied to the ritual: a workspace where the template, the inputs and the outputs live in one place keeps the rerun a two-minute job, while a card stored in one app, inputs in another and outputs in a third quietly reassembles the scattered workflow the template was built to end.</li>
+<li><strong>The drift watch.</strong> The model schedules a regression run whenever the engine underneath changes, because output contracts bend silently across model updates and the worst failure mode is the quiet one — the card still runs, the quality just slid — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-model-deprecation-guide.html">ai-model-deprecation-guide logic</a> applied to the drift: the update and retirement notices you already know how to read are the trigger to push one real case through every active card, and the ten-minute check catches in November what otherwise surfaces as a bad weekly report in December.</li>
+<li><strong>The version note.</strong> The model logs every card change with a date and a reason, because a template you edit silently is a template you can't roll back and can't trust — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-year-in-review.html">ai-year-in-review logic</a> applied to the library: the tally habit that makes a year of activity legible makes a template collection legible too — "client-brief v3, added the deadline slot after v2 buried it" is a working tool, while "the brief prompt, I think I changed it last week?" is archaeology.</li>
+<li><strong>The quota plan.</strong> The model batches card runs inside your platform's limits, because a weekly template plus a daily template plus a research card can walk a free tier into a ceiling by Thursday — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-rate-limits.html">ai-rate-limits logic</a> applied to the schedule: the same window-and-tier math that governs any usage governs the fleet of cards, and the routines that run on autopilot are exactly the ones that will silently eat the quota you were saving for the work that isn't templated yet.</li>
+</ul>
+
+
+<h2>The honest limits</h2>
+
+<ul>
+<li><strong>It can't see your weeks.</strong> The model can shape, slot and stress-test a card from the runs you show it, but spotting which of your routines repeats — and which repeat is worth automating — requires the person who lived the weeks; the scan starts with your calendar, not the model's imagination.</li>
+<li><strong>It doesn't remember the last run.</strong> Nothing carries your template's history forward automatically — the version notes, the drift checks and the rollback points exist only if you kept them, and a card without a log is a card you'll rebuild from scratch the first time something breaks.</li>
+<li><strong>It's not a judgment replacement.</strong> The template handles the repeatable middle of the routine; the edge cases, the client who wants the unusual format and the week the inputs are garbage still route to you — a card that runs on autopilot is a reason to spend attention on the parts that aren't routine, not a permission to stop reading the output.</li>
+</ul>
+
+
+<h2>What to use, and what it costs</h2>
+
+<ul>
+<li><strong>Models.</strong> Any mid-tier model scans your routines, drafts the skeleton, designs the slots and runs the regression checks from a description of the routine and your last few real cases; free-tagged versions cover the whole build at $0 — see the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-models-without-subscription.html">no-subscription options</a>.</li>
+<li><strong>Workspace.</strong> A BYOK setup with <a href="https://fishbone67.github.io/onepass-ai/blog/byok-ai-chat.html">one login across providers</a> keeps the cards, the inputs and the version notes in one place — which is what turns a folder of remembered prompts into an actual template library that survives model changes.</li>
+<li><strong>The math.</strong> Building one card is a few thousand tokens: free-tier territory, or cents on metered billing. Against the setup cost you were re-paying every week by retyping from memory — the <a href="https://fishbone67.github.io/onepass-ai/blog/compare-ai-model-prices.html">value-per-cost</a> case is one focused evening that stops charging you rent every week after.</li>
+</ul>
+
+
+<p>The honest framing: the model can't know which of your routines deserves the card, and it won't stop you from building a beautiful template for a task you'll do twice a year. What it does is write the recipe the chat window never kept — the scan that finds the repeat, the skeleton that separates fixed from variable, the slots that make reruns mechanical and the maintenance that keeps the card honest across model updates. The routine was never going to template itself. It just needed someone to stop retyping it — and the card is the part the model can draft tonight.</p>
+
+<div class="cta-box"><p><strong>Write your first recipe card tonight.</strong></p><p>OnePass AI gives you 470+ models behind one login — free tier with your own OpenRouter key, $10 one-time unlock for premium models. Pick the routine you retyped last week and template it once.</p><a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a></div>
+
+<h3>More reading</h3>
+<ul>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-system-prompts-explained.html">AI System Prompts Explained: How to Give Any Model Standing Instructions</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-prompt-testing.html">AI for Prompt Testing: The Second Draft on a Free Model</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-model-switching.html">AI for Model Switching: The Relay Race on a Free Model</a></li>
+
+</ul>
+
+</main>
+<footer>
+  <p><a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a> · <a href="https://fishbone67.github.io/onepass-ai/privacy.html">Privacy</a> · <a href="https://fishbone67.github.io/onepass-ai/terms.html">Terms</a></p>
+  <p>© 2026 OnePass AI. Model counts and prices reflect the platform at time of writing.</p>
+</footer>
+<script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
+</body>
+</html>

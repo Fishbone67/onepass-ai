@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI for Decision Journaling: The Audit Trail on a Free Model | OnePass AI</title>
+<meta name="description" content="Six months ago you were certain — about the tool you bought, the client you dropped, the price you set, the offer you turned down — and today you can&#x27;t remember why any of it felt obvious, only that some of it went well and some of it didn&#x27;t and the reasons have dissolved into a fog of &quot;I think it seemed right at the time.&quot; That fog is expensive. It&#x27;s how the same mistake gets made three times under three names, how a lucky win gets converted into a strategy it was never evidence for, and how every future decision gets made with a memory that flatters you at exactly the wrong moments. A decision journal fixes the record before memory rewrites it — and an AI model is the assistant the journal always needed: the structure that captures your reasoning while it&#x27;s still true, the scheduled revisit that compares prediction against what actually happened, the pattern read across months of entries that names your recurring failure modes out loud, and the honesty checks that keep the log from becoming a highlight reel. The decisions are still yours. The fog doesn&#x27;t have to be. Here&#x27;s the system.">
+<link rel="canonical" href="https://fishbone67.github.io/onepass-ai/blog/ai-decision-journal.html">
+<meta property="og:title" content="AI for Decision Journaling: The Audit Trail on a Free Model | OnePass AI">
+<meta property="og:description" content="Six months ago you were certain — about the tool you bought, the client you dropped, the price you set, the offer you turned down — and today you can&#x27;t remember why any of it felt obvious, only that some of it went well and some of it didn&#x27;t and the reasons have dissolved into a fog of &quot;I think it seemed right at the time.&quot; That fog is expensive. It&#x27;s how the same mistake gets made three times under three names, how a lucky win gets converted into a strategy it was never evidence for, and how every future decision gets made with a memory that flatters you at exactly the wrong moments. A decision journal fixes the record before memory rewrites it — and an AI model is the assistant the journal always needed: the structure that captures your reasoning while it&#x27;s still true, the scheduled revisit that compares prediction against what actually happened, the pattern read across months of entries that names your recurring failure modes out loud, and the honesty checks that keep the log from becoming a highlight reel. The decisions are still yours. The fog doesn&#x27;t have to be. Here&#x27;s the system.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fishbone67.github.io/onepass-ai/blog/ai-decision-journal.html">
+<link rel="icon" type="image/png" href="https://fishbone67.github.io/onepass-ai/app/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a decision journal and why keep one?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It's a dated record of significant decisions made before you know how they turn out \u2014 what you decided, why, what you expected and what would change your mind \u2014 kept so the outcome can be judged against the reasoning, not against a memory that edits itself. The model applies the [ai-year-in-review logic](https://fishbone67.github.io/onepass-ai/blog/ai-year-in-review.html) to the record: a year-end tally is only as honest as the evidence you can actually produce, and the journal is the difference between reviewing your decisions and reviewing your recollections of them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should each journal entry contain?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The same few named fields every time \u2014 the decision, the options you rejected, your reasoning, the expected outcome, your confidence, and the date you'll revisit \u2014 because a fixed structure is what makes entries comparable months later. The model applies the [ai-json-mode-structured-output logic](https://fishbone67.github.io/onepass-ai/blog/ai-json-mode-structured-output.html) to the entry: named fields turn a diary into a dataset, and the model that reads fifty entries with consistent fields can find the pattern that fifty prose paragraphs hide."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will my journal stay private if I run it through an AI model?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The entries you paste into a model leave your device, so the privacy decision is per-entry \u2014 keep truly sensitive entries offline and bring the model the ones you're comfortable processing. The model applies the [what-is-byok-explained logic](https://fishbone67.github.io/onepass-ai/blog/what-is-byok-explained.html) to the boundary: working through your own API key under terms you control, instead of a consumer chatbot's fine print, is the version of this workflow where you know whose hands the entries are in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often should I revisit past entries?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Set the revisit date when you write the entry \u2014 a month for fast-feedback decisions, a quarter or a year for slow ones \u2014 and batch the reviews into a fixed session instead of ruminating daily. The model applies the [ai-weekly-planning-time-blocking logic](https://fishbone67.github.io/onepass-ai/blog/ai-weekly-planning-time-blocking.html) to the ritual: a protected review slot is what separates a journal from a guilt pile, and the calendar entry you make today is the only reason the check-in happens at all."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "OnePass AI",
+  "description": "AI aggregator with 470+ models (GPT, Claude, Gemini and more) in one workspace. Free tier with your own OpenRouter key; $10 one-time unlock for premium models.",
+  "brand": {"@type": "Brand", "name": "OnePass AI"},
+  "offers": {"@type": "Offer", "price": "10.00", "priceCurrency": "USD",
+    "url": "https://fishbone67.github.io/onepass-ai/app/index.html",
+    "availability": "https://schema.org/InStock"}
+}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f8f7f4;color:#1a1a1a;line-height:1.7}
+header{background:#fff;border-bottom:1px solid #e5e2dc;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#1a1a1a;text-decoration:none;font-weight:700;font-size:18px}
+header .cta{background:#1a1a1a;color:#fff;padding:8px 18px;border-radius:8px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:40px 24px}
+h1{font-size:32px;line-height:1.25;margin-bottom:8px}
+.meta{color:#6b6b6b;font-size:14px;margin-bottom:32px}
+h2{font-size:24px;margin:36px 0 14px}
+h3{font-size:19px;margin:24px 0 10px}
+p{margin:12px 0}
+ul,ol{margin:12px 0 12px 24px}
+li{margin:6px 0}
+a{color:#0b5cad}
+.cta-box{background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:20px 24px;margin:32px 0;text-align:center}
+.cta-box a.btn{display:inline-block;background:#1a1a1a;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+.cta-box p{margin:4px 0}
+blockquote{border-left:4px solid #1a1a1a;padding:8px 16px;margin:16px 0;background:#fff;border-radius:0 8px 8px 0}
+footer{text-align:center;color:#8a8a8a;font-size:13px;padding:32px 24px}
+footer a{color:#0b5cad}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a>
+  <a class="cta" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a>
+</header>
+<main>
+<h1>AI for Decision Journaling: The Audit Trail on a Free Model</h1>
+<p class="meta">Updated 2026-12-14 · OnePass AI · 470+ models · Free tier + $10 one-time unlock</p>
+
+<p>Six months ago you were certain. About the tool you bought, the client you dropped, the price you set, the offer you turned down. Today you can't remember why any of it felt obvious — only that some of it went well, some of it didn't, and the reasons have dissolved into a fog of "it seemed right at the time." That fog is expensive. It's how the same mistake gets made three times under three different names. It's how a lucky win gets promoted into a strategy it was never evidence for. It's how every new decision gets made by a memory that flatters you at exactly the wrong moments. A decision journal fixes the record before memory rewrites it — a dated, structured note of what you decided and why, written while the reasoning is still true. And an AI model is the assistant the journal always needed but never had: it structures the entry, keeps the revisit honest, reads across months of entries for the patterns you can't see from inside one of them, and argues the other side before you commit. The decisions are still yours. The fog doesn't have to be. Here's the system.</p>
+
+<h2>The entry: capturing the decision while it's true</h2>
+
+<ul>
+<li><strong>The decision split.</strong> The model separates the quality of the decision from the quality of the outcome, because they are different variables and memory insists on merging them — a good decision that landed badly is not a bad decision, and a reckless bet that paid off is not a method — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-year-in-review.html">ai-year-in-review logic</a> applied to the entry: the honest tally counts the reasoning you can produce, not the result you're celebrating or mourning, and the journal entry is where that reasoning gets fixed in writing before the result is known and hindsight starts editing it.</li>
+<li><strong>The field structure.</strong> The model gives every entry the same named fields — decision, alternatives considered, reasoning, expected outcome, confidence, revisit date — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-json-mode-structured-output.html">ai-json-mode-structured-output logic</a> applied to the log: consistent fields are what let fifty entries be compared as data instead of reread as prose, and the field you'll most regret skipping is "what would change my mind," because it's the one that catches the decision you're defending rather than making.</li>
+<li><strong>The money entries.</strong> The model treats spending decisions as first-class citizens of the journal, because money is where the fog costs actual dollars — the subscription renewed by inertia, the tool bought on enthusiasm, the rate set by guesswork — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-personal-finance-budgeting.html">ai-personal-finance-budgeting logic</a> applied to the entry: the questions a budget review asks of your past spending — what was this for, did it earn its keep, would you make it again — are exactly the questions a decision journal answers with evidence instead of a shrug, and the entries make the next renewal a decision instead of a default.</li>
+<li><strong>The cheap ledger.</strong> The model keeps the storage almost free, because a journal entry is a few hundred tokens of plain text and the whole year of decisions costs less than one month of most AI habits — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-token-usage.html">ai-token-usage logic</a> applied to the ledger: the entries are input, not conversation — no history tax, no re-pasted context — which makes the decision journal one of the highest-value-per-token workflows you can run on a free tier, and the cost excuse for not keeping it doesn't survive contact with the actual numbers.</li>
+</ul>
+
+
+<h2>The revisit: reading the record without lying to yourself</h2>
+
+<ul>
+<li><strong>The scheduled check-in.</strong> The model anchors every entry to a revisit date set at write time — a month for fast-feedback calls, a quarter for slow ones — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-weekly-planning-time-blocking.html">ai-weekly-planning-time-blocking logic</a> applied to the ritual: an unscheduled review is a review that happens never, and the calendar block you create the day you write the entry is the only mechanism that guarantees the journal gets read while the lesson is still actionable.</li>
+<li><strong>The prediction audit.</strong> The model reads the entry next to what actually happened and scores the gap without softening it, because the <a href="https://fishbone67.github.io/onepass-ai/blog/forecast-monthly-ai-api-bill.html">forecast-monthly-ai-api-bill logic</a> applied to the audit: the forecast-versus-actual discipline that keeps a spending estimate honest applies verbatim to decisions — the interesting number is never "was I right" but "was I calibrated," and a journal that shows your confident calls missing at the same rate as your hedged ones is teaching you something no single outcome can.</li>
+<li><strong>The pattern scan.</strong> The model reads across the whole log — months of entries in one pass — and names the recurrences you can't see from inside any single decision: the deadlines you always underestimate, the clients you always keep too long, the purchases that always follow the same bad week — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-context-window.html">ai-context-window logic</a> applied to the scan: a year of entries fits in a modern model's window with room to spare, and the pattern that costs you the most is usually invisible in any one entry and obvious in the fiftieth.</li>
+<li><strong>The second read.</strong> The model runs the same entries past a different engine before you accept the first model's read, because a pattern scan is itself a judgment and judgments have accents — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-brainstorming-multiple-models.html">ai-brainstorming-multiple-models logic</a> applied to the review: the same log run past two models either converges on the same failure mode — which is how you know it's real — or diverges, which is how you learn the first read was one interpretation and not the verdict.</li>
+</ul>
+
+
+<h2>The discipline: keeping the journal honest</h2>
+
+<ul>
+<li><strong>The no-rewrite rule.</strong> The model treats old entries as read-only, because the entire value of the record is that it was written before the outcome was known — and editing it after the fact converts the journal from evidence into a highlight reel — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-prompt-testing.html">ai-prompt-testing logic</a> applied to the log: the version-note habit that keeps prompts honest — dated entries, changes logged, nothing silently overwritten — applies verbatim to decisions, and the entry you're tempted to soften is usually the one carrying the lesson.</li>
+<li><strong>The privacy line.</strong> The model draws the boundary per entry, not per journal, because some decisions involve people and facts that should never be pasted anywhere — and the habit that protects them is deciding at write time which entries stay offline — because the <a href="https://fishbone67.github.io/onepass-ai/blog/what-is-byok-explained.html">what-is-byok-explained logic</a> applied to the boundary: the entries you do process go through your own key under terms you chose, and the journal's sensitivity level is your decision, made once, instead of a setting you discover you needed after the paste.</li>
+<li><strong>The engine independence.</strong> The model keeps the archive in plain text you own, because a journal that lives inside one app's proprietary format is a ten-year record hostage to a one-year product decision — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-model-deprecation-guide.html">ai-model-deprecation-guide logic</a> applied to the archive: models and apps both get retired on somebody else's schedule, and the decision record that outlives them is the one stored where no retirement notice can reach it.</li>
+<li><strong>The stakes filter.</strong> The model helps you skip the entries that aren't worth writing, because a journal where every lunch choice gets an entry dies of its own weight in three weeks — because the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-hobby-budget-plan.html">ai-hobby-budget-plan logic</a> applied to the filter: the same judgment that separates a budget worth tracking from pennies worth ignoring separates decisions worth logging from choices that cost more to record than to make, and the filter is what keeps the journal running in March instead of dying in December.</li>
+</ul>
+
+
+<h2>The honest limits</h2>
+
+<ul>
+<li><strong>It can't make the decision.</strong> The model structures the entry, audits the prediction and names the pattern, but the call — and the responsibility for it — stays with you; a journal that records "the model recommended it" is a journal about the model, not about your judgment, and the calibration it measures is yours.</li>
+<li><strong>It doesn't know what you left out.</strong> The journal reads exactly as honestly as it was written — the reasoning you omitted to look decisive, the doubt you didn't record, the option you never wrote down — and no amount of pattern scanning can recover a consideration that never made it into the entry.</li>
+<li><strong>It's not a substitute for acting.</strong> The log, the audits and the pattern reads are all preparation; the journal that becomes a substitute for deciding — endlessly documenting, rarely committing — is a diary of avoidance with good formatting, and the model can't tell you which one you're keeping.</li>
+</ul>
+
+
+<h2>What to use, and what it costs</h2>
+
+<ul>
+<li><strong>Models.</strong> Any mid-tier model structures the entries, runs the prediction audits and scans the patterns from your plain-text log; free-tagged versions cover the whole workflow at $0 — see the <a href="https://fishbone67.github.io/onepass-ai/blog/ai-models-without-subscription.html">no-subscription options</a>.</li>
+<li><strong>Workspace.</strong> A BYOK setup with <a href="https://fishbone67.github.io/onepass-ai/blog/byok-ai-chat.html">one login across providers</a> lets you run the same log past different engines for the second read — which is what turns one model's interpretation into a finding you can actually trust.</li>
+<li><strong>The math.</strong> A year of decision journaling is a few thousand tokens of input plus a handful of review passes: free-tier territory, or cents on metered billing. Against the price of remaking the same expensive mistake under a new name — the <a href="https://fishbone67.github.io/onepass-ai/blog/compare-ai-model-prices.html">value-per-cost</a> case is the cheapest insurance you'll ever run through a model.</li>
+</ul>
+
+
+<p>The honest framing: the model can't decide for you, and it won't stop you from keeping a journal that flatters you if that's what you ask it to do. What it does is build the audit trail memory won't — the entry that captures the reasoning while it's true, the revisit that scores the prediction without softening it, the pattern scan that names your recurring miss out loud, and the discipline that keeps the record honest enough to be worth keeping. The fog was never going to clear on its own. It needed a record — and the record is the part the model can start tonight.</p>
+
+<div class="cta-box"><p><strong>Start the audit trail tonight.</strong></p><p>OnePass AI gives you 470+ models behind one login — free tier with your own OpenRouter key, $10 one-time unlock for premium models. Log the next decision before the fog gets it.</p><a class="btn" href="https://fishbone67.github.io/onepass-ai/app/index.html">Start Free</a></div>
+
+<h3>More reading</h3>
+<ul>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-year-in-review.html">AI for the Year in Review: The Honest Tally on a Free Model</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-json-mode-structured-output.html">AI Structured Output and JSON Mode: Getting Reliable Data Out of Chat Models</a></li>
+<li><a href="https://fishbone67.github.io/onepass-ai/blog/ai-personal-finance-budgeting.html">AI for Personal Finance: Budgeting and Money Questions You Can Ask a Free Model</a></li>
+
+</ul>
+
+</main>
+<footer>
+  <p><a href="https://fishbone67.github.io/onepass-ai/app/index.html">OnePass AI</a> · <a href="https://fishbone67.github.io/onepass-ai/privacy.html">Privacy</a> · <a href="https://fishbone67.github.io/onepass-ai/terms.html">Terms</a></p>
+  <p>© 2026 OnePass AI. Model counts and prices reflect the platform at time of writing.</p>
+</footer>
+<script>!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3S3LuOfGWQQP0Hiv",ck:"3S3LuOfGWQQP0Hiv",hashMode:true});</script>
+</body>
+</html>
